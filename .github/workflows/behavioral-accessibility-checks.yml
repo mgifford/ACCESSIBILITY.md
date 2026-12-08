@@ -83,7 +83,7 @@ jobs:
 
       - name: Install pinned Chromium
         working-directory: examples/playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run fixture test suite
         working-directory: examples/playwright

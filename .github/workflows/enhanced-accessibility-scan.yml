@@ -72,7 +72,7 @@ jobs:
 
       - name: Install pinned Chromium
         working-directory: examples/playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Serve built site under the project baseurl
         run: |
