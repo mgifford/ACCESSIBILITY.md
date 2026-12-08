@@ -31,7 +31,7 @@ full_width: true
     <!-- Polite ARIA live region announces result counts to screen readers -->
     <div id="search-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
-    <div id="search-results" aria-label="Search results"></div>
+    <div id="search-results" role="region" aria-label="Search results"></div>
   </div>
 </div>
 

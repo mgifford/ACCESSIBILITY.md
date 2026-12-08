@@ -4,7 +4,10 @@ layout: default
 
 <nav class="prose-nav" aria-label="Breadcrumb">
   <div class="wrap">
-    <a href="{{ '/' | relative_url }}">← Home</a>
+    <ol>
+      <li><a href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
+      <li><span aria-current="page">{{ page.title | default: "Document" }}</span></li>
+    </ol>
   </div>
 </nav>
 
@@ -24,6 +27,41 @@ layout: default
       '.prose-body h1[id], .prose-body h2[id], .prose-body h3[id], .prose-body h4[id]'
     );
     var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // A code block that overflows horizontally needs to be reachable by
+    // keyboard so its content can be scrolled. Only add it to the tab order
+    // when it is actually scrollable, and re-evaluate after layout changes.
+    function syncScrollableCodeBlocks() {
+      document.querySelectorAll('.prose-body pre').forEach(function (pre) {
+        if (pre.scrollWidth > pre.clientWidth + 1) {
+          pre.setAttribute('tabindex', '0');
+        } else {
+          pre.removeAttribute('tabindex');
+        }
+      });
+    }
+
+    syncScrollableCodeBlocks();
+    var resizeFrame = null;
+    window.addEventListener('resize', function () {
+      if (resizeFrame) {
+        window.cancelAnimationFrame(resizeFrame);
+      }
+      resizeFrame = window.requestAnimationFrame(syncScrollableCodeBlocks);
+    });
+
+    // Disabled task-list checkboxes are generated from Markdown `- [ ]` items.
+    // They are not interactive, but they still need an accessible name. Use the
+    // list item text so the state is announced with its meaning.
+    document.querySelectorAll('.task-list-item-checkbox').forEach(function (checkbox) {
+      var item = checkbox.closest('li');
+      var text = item ? item.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (text) {
+        checkbox.setAttribute('aria-label', text);
+      } else {
+        checkbox.setAttribute('aria-hidden', 'true');
+      }
+    });
 
     headings.forEach(function (heading) {
       var id = heading.getAttribute('id');

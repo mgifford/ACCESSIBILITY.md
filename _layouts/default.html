@@ -67,7 +67,7 @@
       <header class="site-header">
         <div class="wrap site-header-inner">
           <!-- Site title / home link -->
-          <a href="{{ '/' | relative_url }}" class="site-header-title" aria-label="{{ site.title }} home">{{ site.title }}</a>
+          <a href="{{ '/' | relative_url }}" class="site-header-title" aria-label="{{ site.title }} home"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
 
           <!-- Inline header search — submits to /search/ with ?q= -->
           <form
@@ -143,7 +143,7 @@
         </div>
       </header>
       <main id="main-content" tabindex="-1">
-        {% if page.full_width %}
+        {% if page.full_width or page.layout == "prose" %}
           {{ content }}
         {% else %}
           <div class="prose-page">
