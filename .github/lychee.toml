@@ -2,6 +2,10 @@ include_mail = false
 accept = [200, 206, 429]
 max_concurrency = 12
 
+# Jekyll renders .html pages from .md sources. When a relative .html link
+# does not exist in the source tree, check the .md source instead.
+fallback_extensions = ["md"]
+
 # Known local placeholders that should not be treated as broken web links.
 # GitHub project/repo links are excluded because GitHub frequently returns 404
 # for automated link checkers even when the resource is publicly accessible.

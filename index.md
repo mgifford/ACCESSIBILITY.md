@@ -22,7 +22,7 @@ full_width: true
       </p>
       <div class="cta-row">
         <a class="button primary" href="#framework">Explore Framework</a>
-        <a class="button secondary" href="./examples/BEYOND_AA_BEST_PRACTICES.md">Go Beyond AA</a>
+        <a class="button secondary" href="./examples/BEYOND_AA_BEST_PRACTICES.html">Go Beyond AA</a>
         <a class="button secondary" href="https://github.com/mgifford/ACCESSIBILITY.md">View on GitHub</a>
       </div>
     </div>
@@ -126,7 +126,7 @@ full_width: true
 ├── _layouts/, _config.yml          ← Jekyll site (for documentation)
 └── README.md                       ← Complete adoption guide</code></pre>
       <p>
-        <a href="./examples/BEYOND_AA_BEST_PRACTICES.md"><strong>Beyond AA: Accessibility Best Practices</strong></a>
+        <a href="./examples/BEYOND_AA_BEST_PRACTICES.html"><strong>Beyond AA: Accessibility Best Practices</strong></a>
         explains how to implement applicable WCAG AAA criteria, preserve
         enhanced accessibility, and improve user experiences beyond minimum
         compliance.
@@ -178,7 +178,7 @@ full_width: true
         requirements, but satisfying some of them is not Level AAA conformance.
       </p>
       <p>
-        <a href="./examples/BEYOND_AA_BEST_PRACTICES.md"><strong>Read the Beyond AA guide</strong></a>
+        <a href="./examples/BEYOND_AA_BEST_PRACTICES.html"><strong>Read the Beyond AA guide</strong></a>
         for the full set of 31 criteria, practical implementation defaults,
         contextual decisions, exceptions, and testing approaches.
       </p>
@@ -192,7 +192,7 @@ full_width: true
 
       <h3>Enhanced Accessibility</h3>
       <div class="cards">
-      <a class="card" href="./examples/BEYOND_AA_BEST_PRACTICES.md">
+      <a class="card" href="./examples/BEYOND_AA_BEST_PRACTICES.html">
         <article>
           <h3>Beyond AA: Accessibility Best Practices</h3>
           <p>Implement applicable WCAG 2.2 AAA criteria, preserve enhanced accessibility, and improve user experiences beyond minimum compliance</p>
@@ -477,7 +477,7 @@ full_width: true
       <article class="step">
         <h3>5. Reference Component Guides</h3>
         <p>
-          Adapt the best practice guides for forms, SVGs, keyboard navigation, light/dark mode, user personalization, and diagrams from the examples directory to your project's needs. Use the <a href="./examples/BEYOND_AA_BEST_PRACTICES.md">Beyond AA guide</a> to identify applicable Level AAA improvements rather than stopping at the AA minimum.
+          Adapt the best practice guides for forms, SVGs, keyboard navigation, light/dark mode, user personalization, and diagrams from the examples directory to your project's needs. Use the <a href="./examples/BEYOND_AA_BEST_PRACTICES.html">Beyond AA guide</a> to identify applicable Level AAA improvements rather than stopping at the AA minimum.
         </p>
       </article>
       <article class="step">
