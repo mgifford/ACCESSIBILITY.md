@@ -17,6 +17,8 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 ## Contents
 
 - [Definition of Done for accessibility reports](./DEFINITION_OF_DONE.md)
+- [Measured accessibility baseline](./ACCESSIBILITY_BASELINE.md) — dated site
+  measurements and regression-review guidance
 - [Beyond AA cross-repository change inventory](./BEYOND_AA_SYNC_INVENTORY.md) —
   canonical changes prepared for the accessibility-skills synchronization
 - [Design and content standards](./STYLES.md)
