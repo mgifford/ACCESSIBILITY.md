@@ -4098,15 +4098,18 @@ sources:
   - '2.2'
   last_reviewed: '2026-12-08'
   owner: WebAIM
-  license: unknown
+  license: WebAIM copyright
   license_notes: >
-    Reuse terms were not established during review. Cite and link; do not
-    reproduce substantial content.
+    WebAIM permits reproduction and distribution at no cost to recipients
+    when full credit and a link to webaim.org are given and the copyright
+    notice remains intact. This entry cites and links rather than
+    reproducing the article.
   status: active
   ai_scraping: restricted
   ai_scraping_notes: >
-    Licence and reuse terms were not established. Use for reference and
-    citation only until the terms are reviewed.
+    The published terms address reproduction and distribution but not AI
+    training or scraping. The registry conservatively restricts this entry
+    to reference and citation until AI-use expectations are confirmed.
   local_guidance:
   - examples/BEYOND_AA_BEST_PRACTICES.md
 - id: cerovac-why-aaa-not-recommended
