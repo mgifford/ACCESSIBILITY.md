@@ -124,6 +124,24 @@ import { expect, test } from '@playwright/test';
 
 const colorSchemes = ['light', 'dark'] as const;
 
+// Required baseline. Include wcag21a: WCAG 2.1 Level A criteria such as
+// 1.3.4 Orientation and 1.3.5 Identify Input Purpose are not in wcag2a.
+const baselineTags = [
+  'wcag2a',
+  'wcag2aa',
+  'wcag21a',
+  'wcag21aa',
+  'wcag22aa',
+];
+
+// Enhanced (AAA) rules, disabled by default in axe-core 4.11. Ask for them
+// explicitly rather than relying on a tag that may change between versions.
+const enhancedRules = [
+  'color-contrast-enhanced',
+  'identical-links-same-purpose',
+  'meta-refresh-no-exceptions',
+];
+
 for (const colorScheme of colorSchemes) {
   test(`home page in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -131,11 +149,31 @@ for (const colorScheme of colorSchemes) {
 
     await expect(page.getByRole('main')).toBeVisible();
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    const baseline = await new AxeBuilder({ page })
+      .withTags(baselineTags)
       .analyze();
 
-    expect(results.violations).toEqual([]);
+    const enhanced = await new AxeBuilder({ page })
+      .withRules(enhancedRules)
+      .analyze();
+
+    const assessment = {
+      baseline: {
+        violations: baseline.violations,
+        incomplete: baseline.incomplete,
+      },
+      enhanced: {
+        violations: enhanced.violations,
+        incomplete: enhanced.incomplete,
+      },
+    };
+
+    // Required failures block. Enhanced results are reported for review.
+    expect(baseline.violations).toEqual([]);
+    test.info().attach('axe-assessment.json', {
+      body: JSON.stringify(assessment, null, 2),
+      contentType: 'application/json',
+    });
   });
 }
 
@@ -153,6 +191,29 @@ Adapt selectors, routes, tags, and expected results to the application. Confirm
 that each tag is supported by the installed axe-core version. A clean scan
 means no violations were found in the tested scope; it does not mean no
 accessibility barriers exist.
+
+`withRules` runs the named rules whether or not they are enabled by default;
+`withTags` runs every rule carrying a tag. Both narrow the scan. In axe-core
+4.11.1 the supported tags include `wcag2a`, `wcag2aa`, `wcag2aaa`, `wcag21a`,
+`wcag21aa`, and `wcag22aa`, and the three rules above are the only ones tagged
+for Level AAA.
+
+Keep required and enhanced results separate:
+
+- a required violation fails the check;
+- an enhanced violation or incomplete result is retained for review, not
+  silently dropped and not automatically treated as a release blocker;
+- a criterion elevated to a local requirement can fail the check through an
+  explicit project rule;
+- `identical-links-same-purpose` produces results that need contextual review,
+  because identical link text can be appropriate in context; and
+- record the tool and rule versions, tested scope, theme, and viewport with the
+  results.
+
+A rule mapping to a WCAG criterion does not mean the rule completely evaluates
+that criterion. Absence of violations is not conformance. See
+[Beyond AA](./BEYOND_AA_BEST_PRACTICES.md) for the criteria and evidence each
+rule does and does not cover.
 
 ### Cover states and preferences deliberately
 

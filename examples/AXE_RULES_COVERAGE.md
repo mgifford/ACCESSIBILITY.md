@@ -352,6 +352,37 @@ Axe-core 4.11 includes **100+** automated accessibility checks organized into ca
 4. Compare results to expected errors for each page
 5. Use violations to validate scanner accuracy
 
+## WCAG 2.x Level AAA rules (disabled by default)
+
+Axe-core 4.11 includes three rules tagged for Level AAA. They are not part of a
+default `axe.run()` scan and are not an AA baseline. Enable them explicitly and
+keep their output separate from required results.
+
+| Rule | Relevant criteria | What it checks | Review needed |
+|---|---|---|---|
+| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced) | Text contrast against the 7:1 / 4.5:1 thresholds. | Background images, gradients, overlays, opacity, and states can prevent a reliable result. |
+| `identical-links-same-purpose` | 2.4.9 Link Purpose (Link Only) | Flags identical link text with different destinations. | A human must decide whether the text and destinations are genuinely equivalent in context. |
+| `meta-refresh-no-exceptions` | 2.2.4 Interruptions; 3.2.5 Change on Request | Flags meta refresh without an allowed exception. | Timing, interruption, and context-change behavior need manual review. |
+
+### Using these rules without overstating them
+
+- Tag names and rule availability change between axe-core versions. Confirm the
+  installed version supports the tag or rule before relying on it. In 4.11.1,
+  the supported WCAG tags are `wcag2a`, `wcag2aa`, `wcag2aaa`, `wcag21a`,
+  `wcag21aa`, and `wcag22aa`.
+- `withTags(['wcag2aaa'])` runs every rule tagged AAA; `withRules([...])` runs
+  only the named rules. Both narrow the scan.
+- Keep `incomplete` results. They are evidence that needs review, not passes.
+- Do not fail a build on every enhanced result. Reserve blocking gates for
+  required criteria, criteria elevated by local policy, or reviewed regressions.
+- A rule mapping to a criterion does not mean the rule evaluates the whole
+  criterion. Automated results cannot establish AAA conformance.
+- Record the axe-core version, rule IDs, tested URLs and states, browser, and
+  theme with the results.
+
+See [Beyond AA](./BEYOND_AA_BEST_PRACTICES.md) and
+[CI/CD Accessibility](./CI_CD_ACCESSIBILITY_BEST_PRACTICES.md).
+
 ## Notes
 
 - Each page is designed to test 3-5 specific error types
@@ -359,6 +390,8 @@ Axe-core 4.11 includes **100+** automated accessibility checks organized into ca
 - Some rules are combined on pages to maximize coverage
 - Best practices rules are tested across multiple pages
 - Rules disabled by default (AAA, Experimental) are noted but not extensively tested
+- The three AAA rules above are covered as assessment prompts, not as a
+  complete AAA test suite
 - axe-core does not perform behavioral testing: it does not resize the
   viewport, send keyboard input, or compare rendered states. Reflow risk
   (SC 1.4.10) and Focus Visible behavioral evidence (SC 2.4.7) require the

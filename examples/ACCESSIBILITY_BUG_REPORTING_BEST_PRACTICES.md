@@ -377,6 +377,25 @@ A WCAG mapping (11.1) states what standard applies. It does not by itself say wh
 
 Do not infer obligation from severity, and do not infer handling from lifecycle status. A `blocker`-severity finding can still be `unmapped` if no standard has been cited yet; a `resolved` finding is not automatically `suppress`ed, and a `suppress`ed finding is not automatically resolved.
 
+### 11.5 Reporting enhanced accessibility opportunities
+
+Report enhanced (AAA) findings and broader inclusive-design opportunities
+separately from required failures. A useful report states:
+
+- the criterion or practice, with its correct level;
+- the user need and affected task;
+- the evidence status, even when it is only an automated indicator;
+- whether the finding is `required`, `aspirational`, or `advisory` under the
+  project's policy;
+- whether the criterion is applicable, not applicable, or not tested;
+- for a regression, the previous measured behavior and the new behavior; and
+- the decision owner when the fix needs design, content, product, security, or
+  specialist input.
+
+An AAA finding is not automatically a release blocker, and it is not
+automatically low severity. Do not discard it because the project targets AA.
+Do not present a collection of enhanced findings as Level AAA conformance.
+
 ## 12. Plan Complementary Testing and Verification
 
 Automated testing, manual accessibility evaluation, and testing with disabled people provide different evidence. A verification plan should state which methods are required, why they are appropriate, and what their limits are.
@@ -596,6 +615,8 @@ This section is optional at intake and is triage's responsibility to complete, n
 ### Standards and tests (optional)
 
 - WCAG version, success criterion, and level:
+- Requirement kind: Required baseline / Enhanced (AAA) opportunity / Broader inclusive-design improvement / Unsure
+- Previous enhanced behavior, if this is a regression:
 - Relationship: Confirmed / Suspected / Needs review
 - Tool, rule, version, and configuration:
 - Test method and raw outcome:

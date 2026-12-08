@@ -214,6 +214,23 @@ This document maps each axe-core 4.11 rule to specific test pages and describes 
 4. Run the scan
 5. Compare detected violations to expected errors in this document
 
+## Level AAA Rules (Disabled by Default)
+
+These rules are not part of the AA baseline. They are mapped here so a project
+can assess enhanced accessibility deliberately. None of them completely
+evaluates its criterion.
+
+| Rule | WCAG mapping | Expected on test pages | Review notes |
+|---|---|---|---|
+| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced), AAA | Text that passes AA but not 7:1 / 4.5:1 | Backgrounds and overlays can block reliable detection. |
+| `identical-links-same-purpose` | 2.4.9 Link Purpose (Link Only), AAA | Repeated generic link text with different destinations | Contextual review required; identical text is sometimes appropriate. |
+| `meta-refresh-no-exceptions` | 2.2.4 Interruptions; 3.2.5 Change on Request, AAA | Pages using meta refresh without a permitted exception | Timing and interruption behavior still need manual testing. |
+
+Enable them with `withRules([...])` or the `wcag2aaa` tag, keep `incomplete`
+results, and report them separately from required findings. See
+[Beyond AA](./BEYOND_AA_BEST_PRACTICES.md) and
+[Axe Rules Coverage](./AXE_RULES_COVERAGE.md).
+
 ---
 
 **Last Updated:** January 2026

@@ -34,6 +34,7 @@ Fixes #<!-- issue number, if applicable -->
 ### Code examples
 
 - [ ] All HTML/CSS/JS examples meet **WCAG 2.2 Level AA**
+- [ ] Applicable enhanced (AAA) opportunities were considered, and any that were implemented are labelled accurately
 - [ ] ARIA roles, states, and properties are valid for the host element
 - [ ] Colour is not used as the sole means of conveying information
 - [ ] Colour contrast in examples meets WCAG 1.4.3 (4.5:1 text) and 1.4.11 (3:1 non-text)
@@ -46,6 +47,24 @@ Fixes #<!-- issue number, if applicable -->
 <!-- e.g. WCAG 1.1.1 Non-text Content, WCAG 2.4.7 Focus Visible -->
 
 Relevant WCAG criterion: <!-- or "N/A – documentation-only change" -->
+
+---
+
+## Enhanced accessibility review
+
+> Skip items that are not applicable and note why. This is not a requirement to
+> conform to WCAG AAA. See `examples/BEYOND_AA_BEST_PRACTICES.md`.
+
+- [ ] Relevant AAA opportunities were considered.
+- [ ] Practical enhancements were implemented where appropriate.
+- [ ] Existing enhanced accessibility was preserved.
+- [ ] Significant remaining barriers or trade-offs were documented.
+- [ ] Accessibility claims are supported by evidence.
+
+Relevant AAA improvements or remaining opportunities:
+
+<!-- Describe applicable criteria, decisions and evidence.
+     Use "Not applicable" with a brief explanation when appropriate. -->
 
 ---
 

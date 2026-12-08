@@ -361,6 +361,59 @@ The following illustrate the eight scenarios below; see [`accessibility-finding-
 - **Rejected false positive:** `obligation: not-applicable`, `handling: suppress` (with full suppression detail), `evidence_status: rejected-false-positive`.
 - **Temporary suppression:** `obligation: required`, `handling: suppress` (narrow scope, owner, and expiry date), `evidence_status: confirmed-user-facing-barrier`.
 
+## Regressions from Enhanced Accessibility
+
+A change can satisfy every required AA criterion and still make the experience
+worse. Do not regress from existing enhanced accessibility merely because the
+resulting implementation still satisfies AA.
+
+For example, a component may initially provide:
+
+- 8:1 normal-text contrast;
+- 48-pixel pointer targets;
+- strong keyboard focus indicators;
+- unobscured focus; and
+- reduced-motion support.
+
+A redesign that reduces contrast to 4.6:1 and targets to 24 pixels may pass the
+relevant AA criteria while representing a meaningful accessibility regression.
+
+### Distinguish the regression type
+
+| Regression type | What it means | Default treatment |
+| --- | --- | --- |
+| Required accessibility | A required criterion regresses (for example, AA contrast now fails). | Fix before release. |
+| Explicitly established enhanced requirement | A criterion the project elevated to required regresses. | Treat as required; apply the local policy gate. |
+| Aspirational strength | A previously achieved enhanced behavior regresses while AA still passes. | Report, evaluate, and justify; not automatically blocking. |
+| Improvement | Enhanced accessibility improves. | Record as achieved enhancement. |
+
+These distinctions do not add a new lifecycle status, severity value, schema
+field, fingerprint, or score. Record the regression through the existing
+evidence and lifecycle fields:
+
+- use `evidence_status` to say how the regression was established;
+- use `policy.standards_obligations[].obligation` to say whether the affected
+  criterion is `required` or `aspirational`;
+- use `impact.severity` to describe the real user impact, not the WCAG level;
+- use `tracking.lifecycle.status` for whether the regression is new, recurring,
+  or resolved relative to comparable history.
+
+### Detect and report it
+
+Capture a baseline before a redesign when practical: measured contrast ratios,
+rendered target dimensions, focus indicator width, area and pixel contrast,
+focus visibility under sticky content, reduced-motion behavior, and reading
+measures.
+
+When evidence changes, report the before and after measurement, the affected
+user task, the criterion or practice, and the decision. Do not rely on a visual
+impression or a tool score alone.
+
+Not every aspirational regression should block a release. A meaningful
+reduction — especially in a frequently used or critical task — should be
+visible, evaluated, and justified by an accountable owner. Do not silently
+accept it because AA still passes.
+
 ## Actionability: Valid Report vs. Ready for Remediation
 
 A finding can be valid at intake without being ready for a team to act on. Treating every credible report as immediately actionable, or rejecting every incomplete report as invalid, both fail teams and the people who file reports.
