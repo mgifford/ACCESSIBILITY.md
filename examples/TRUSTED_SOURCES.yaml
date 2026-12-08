@@ -4055,3 +4055,105 @@ sources:
   - examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md
   additional_urls:
   - https://www.aaron-gustafson.com/notebook/a-web-component-starter-template/
+- id: webaim-wcag-aaa-second-look
+  domain: WebAIM
+  url: webaim.org/blog/wcag-aaa-second-look/
+  full_url: https://webaim.org/blog/wcag-aaa-second-look/
+  best_for: practical case for selected WCAG AAA criteria, landmark regions, visual presentation, link purpose, section headings
+  description: >
+    WebAIM article by John Northup arguing that four Level AAA success
+    criteria deliver substantial user benefit for modest implementation cost:
+    Identify Purpose, Visual Presentation, Link Purpose (Link Only), and
+    Section Headings. The article also explains why full AAA conformance is not
+    a realistic universal requirement.
+  resource_type: guidance
+  normative_status: informative
+  audience:
+  - content designers
+  - developers
+  - accessibility evaluators
+  scope: >
+    Argument and practical observations about selected AAA criteria. It is not
+    a complete AAA checklist and does not evaluate any specific product.
+  limitations: >
+    Informative practitioner guidance, not a W3C standard or a conformance
+    method. Criterion descriptions are summaries and may omit exceptions. Do
+    not use the article as a substitute for the normative success-criterion
+    text.
+  authority_level: established
+  authority_basis: >
+    WebAIM is a long-running accessibility training and evaluation
+    organization with a public evaluation record. The article is an informed
+    practitioner argument, not normative guidance or peer-reviewed research.
+  topic_tags:
+  - wcag-aaa
+  - wcag
+  - landmarks
+  - visual-presentation
+  - link-purpose
+  - headings
+  jurisdiction: global
+  wcag_version:
+  - '2.1'
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: WebAIM
+  license: unknown
+  license_notes: >
+    Reuse terms were not established during review. Cite and link; do not
+    reproduce substantial content.
+  status: active
+  ai_scraping: restricted
+  ai_scraping_notes: >
+    Licence and reuse terms were not established. Use for reference and
+    citation only until the terms are reviewed.
+  local_guidance:
+  - examples/BEYOND_AA_BEST_PRACTICES.md
+- id: cerovac-why-aaa-not-recommended
+  domain: Bogdan Cerovac on Digital Accessibility (A11y)
+  url: cerovac.com/a11y/2024/08/why-is-reaching-wcag-level-aaa-not-recommended/
+  full_url: https://cerovac.com/a11y/2024/08/why-is-reaching-wcag-level-aaa-not-recommended/
+  best_for: why full AAA conformance is not universally required while individual AAA criteria should still be implemented
+  description: >
+    Practitioner article distinguishing the W3C recommendation against
+    requiring full Level AAA conformance from a recommendation against
+    individual AAA criteria. It notes that some jurisdictions require parts of
+    AAA and encourages implementing applicable AAA improvements.
+  resource_type: guidance
+  normative_status: informative
+  audience:
+  - accessibility evaluators
+  - product owners
+  - developers
+  scope: >
+    Argument about conformance policy and selected legal context. It is not a
+    criterion-by-criterion implementation guide.
+  limitations: >
+    Opinion and practitioner interpretation, not a W3C standard or legal
+    advice. Legal examples are jurisdiction-specific and time-sensitive.
+  authority_level: community-expert
+  authority_basis: >
+    Author is an IAAP-certified Web Accessibility Specialist with a public
+    practice record. The article is a reasoned practitioner argument, not
+    normative guidance, consensus, or peer-reviewed research.
+  topic_tags:
+  - wcag-aaa
+  - wcag
+  - conformance
+  - policy
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Bogdan Cerovac
+  license: CC BY-NC 4.0
+  license_notes: >
+    Non-commercial licence. Cite and link; do not reproduce, adapt for
+    commercial use, or use for training without checking the terms.
+  status: active
+  ai_scraping: restricted
+  ai_scraping_notes: >
+    Non-commercial licence terms apply. Use for reference and citation only;
+    do not scrape for training or redistribute the content.
+  local_guidance:
+  - examples/BEYOND_AA_BEST_PRACTICES.md
