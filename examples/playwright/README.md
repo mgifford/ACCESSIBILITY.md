@@ -53,6 +53,25 @@ Tests start an in-process HTTP server for the `fixtures/` directory on a
 free port (no fixed port, no conflicts between parallel runs) and exercise
 both modules against every fixture with a headless Chromium instance.
 
+## Report-only baseline and enhanced scan
+
+`lib/enhanced-scan.mjs` runs axe-core baseline tags and the three Level AAA
+rules disabled by default in axe-core 4.11, writes `enhanced-results.json`, and
+prints a summary. It is report-only: findings do not fail the run, but a page
+or scan error exits non-zero so a broken harness is not mistaken for a clean
+result.
+
+```bash
+SITE_BASE_URL=http://127.0.0.1:4000/ACCESSIBILITY.md npm run scan:enhanced
+```
+
+Override `PAGE_PATHS` with a comma-separated list when adapting it. The
+repository workflow is
+[`.github/workflows/enhanced-accessibility-scan.yml`](../../.github/workflows/enhanced-accessibility-scan.yml).
+A clean result is not WCAG AA or AAA conformance; the enhanced rules do not
+fully evaluate the criteria they map to. See
+[Beyond AA](../BEYOND_AA_BEST_PRACTICES.md).
+
 ## Using the modules against your own site
 
 Both modules take an already-created Playwright `page` and a URL, and
