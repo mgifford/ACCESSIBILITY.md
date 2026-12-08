@@ -134,6 +134,11 @@ When content is inserted, removed, reordered, or filtered, preserve focus or mov
 
 Every keyboard-operable user-interface component must have a visible focus indicator.
 
+Prefer an indicator that remains easy to find: at least 3 CSS pixels thick,
+offset from the component, persistent, and visible against every surface. The
+browser default is a legitimate starting point, but do not assume it is
+sufficient on custom backgrounds.
+
 ```css
 :focus-visible {
   outline: 3px solid var(--focus-color, #005fcc);
@@ -183,6 +188,17 @@ html {
 CSS scroll spacing can help but does not prove conformance. Test every breakpoint, zoom level, text-spacing configuration, and persistent overlay.
 
 Prefer designs where the complete focused component and its indicator remain visible. That exceeds the AA minimum and aligns with Focus Not Obscured (Enhanced), WCAG 2.4.12 AAA.
+
+Distinguish the two requirements:
+
+- **2.4.11 Focus Not Obscured (Minimum), AA:** the focused component must not be
+  entirely hidden by author-created content.
+- **2.4.12 Focus Not Obscured (Enhanced), AAA:** no part of the focused
+  component may be hidden by author-created content.
+
+Both are about author-created content, not browser or operating-system chrome.
+Test sticky headers, sticky footers, cookie notices, chat panels, virtual
+keyboards, scroll containers, and dialogs at every breakpoint and zoom level.
 
 ---
 
@@ -517,7 +533,50 @@ Retain manual keyboard walkthroughs for every new or changed interaction pattern
 
 ---
 
-## 19. Definition of done
+## 19. Beyond AA: preferred keyboard defaults
+
+These are preferred defaults for new work, not a conformance claim.
+
+- Make every function keyboard operable with no exception, including
+  drag-and-drop, media, and canvas interactions (**2.1.3 Keyboard (No
+  Exception)**, AAA).
+- Keep the complete focused component visible, not merely partly visible
+  (**2.4.12**).
+- Prefer a focus indicator with sufficient area and a 3:1 change between the
+  same pixels focused and unfocused (**2.4.13 Focus Appearance**, AAA).
+- Do not require specific keystroke timing or rapid repeated input.
+- Keep focus order and shortcut behavior predictable, and let users turn off or
+  remap character-key shortcuts.
+- Preserve focus behavior in forced-colors and increased-contrast modes.
+
+```css
+:root {
+  --focus-indicator-width: 3px;
+  --focus-indicator-offset: 3px;
+  --focus-indicator-color: currentColor;
+}
+
+:focus-visible {
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+```
+
+A 3-pixel outline is a useful default, not proof that 2.4.13 is satisfied for
+every component. Measure the indicator area and the focused-versus-unfocused
+pixel contrast, and confirm the outline is not clipped.
+
+See [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md).
+
+---
+
+## 20. Definition of done
 
 An interface is complete when:
 
@@ -528,6 +587,9 @@ An interface is complete when:
 - No positive `tabindex` is used without a documented exceptional need.
 - Every keyboard-operable component has a visible focus indicator.
 - Author-created content does not entirely obscure focused components.
+- Applicable enhanced keyboard defaults were considered: no-exception keyboard
+  access, fully visible focus, and a strong indicator with measured area and
+  pixel contrast.
 - Modal and non-modal focus behaviour matches their interaction model.
 - Focus returns logically after dialogs and destructive DOM updates.
 - Composite widgets follow their complete documented keyboard pattern.
@@ -546,6 +608,7 @@ An interface is complete when:
 - 1.4.11 Non-text Contrast (AA)
 - 2.1.1 Keyboard (A)
 - 2.1.2 No Keyboard Trap (A)
+- 2.1.3 Keyboard (No Exception) (AAA)
 - 2.1.4 Character Key Shortcuts (A)
 - 2.4.1 Bypass Blocks (A)
 - 2.4.3 Focus Order (A)
@@ -568,6 +631,7 @@ Applicability depends on the interface. Conformance with a keyboard criterion do
 
 - [Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
 - [Understanding 2.1.2: No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html)
+- [Understanding 2.1.3: Keyboard (No Exception)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception.html)
 - [Understanding 2.1.4: Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html)
 - [Understanding 2.4.1: Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html)
 - [Understanding 2.4.3: Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)

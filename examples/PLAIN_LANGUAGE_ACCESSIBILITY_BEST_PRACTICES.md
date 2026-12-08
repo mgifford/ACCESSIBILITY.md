@@ -17,7 +17,10 @@ Plain language is the primary accessibility strategy for:
 - Users accessing content via screen reader, where re-reading is slow
 - Users in reader mode or using text-to-speech, where complex syntax breaks down
 
-WCAG 3.1.5 Reading Level (AAA) targets Grade 8 or lower for general audiences.
+WCAG 3.1.5 Reading Level (AAA) requires supplemental content or a simpler
+version when text needs reading ability beyond lower secondary education.
+Grade 8 or lower is a common practical target for general audiences, not an
+exact universal WCAG requirement.
 Plain language is also an Opquast requirement (rules 5, 7) and aligns with the
 [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) —
 concise content reduces data transfer and reading time.
@@ -275,6 +278,34 @@ Run these checks before publishing:
 
 ---
 
+## Beyond AA: preferred enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [3.1.5 Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) (AAA) | Write so general content does not require reading ability beyond lower secondary education, or provide a simplified version or supplemental content. | "Lower secondary education" is the normative phrase. Grade 8 is a common practical local target, not an exact universal WCAG requirement. Proper names and titles are excluded. |
+| [3.1.3 Unusual Words](https://www.w3.org/WAI/WCAG22/Understanding/unusual-words.html) (AAA) | Define jargon, idioms, and restricted terms on first use, or link a nearby definition. | Only words used in an unusual or restricted way need definitions; everyday vocabulary does not. |
+| [3.1.4 Abbreviations](https://www.w3.org/WAI/WCAG22/Understanding/abbreviations.html) (AAA) | Expand abbreviations and acronyms on first use and keep a glossary. | Very widely understood forms may not need expansion in context. Do not rely on `abbr` support alone for the expansion. |
+| [3.1.6 Pronunciation](https://www.w3.org/WAI/WCAG22/Understanding/pronunciation.html) (AAA) | Provide a pronunciation guide, phonetic spelling, audio sample, or glossary entry where meaning depends on pronunciation. | Applies only where meaning is ambiguous without the pronunciation. |
+
+Testing and evidence:
+
+- Review with the intended audience, including people with cognitive
+  disabilities where possible. Readability scores and abbreviation detection
+  are rough indicators, not pass or fail tests.
+- Check that each definition, expansion, and pronunciation guide is available
+  as text, not only in a `title` attribute or tooltip.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Reading level: Grade 8 or lower (Flesch-Kincaid) for general audiences
@@ -290,6 +321,9 @@ Run these checks before publishing:
 * [ ] One `<h1>`; headings descriptive and hierarchical
 * [ ] Reader Mode test passed
 * [ ] Read Aloud test passed
+* [ ] Applicable enhanced (AAA) opportunities were considered and practical improvements implemented or documented
+* [ ] Existing reading-level, jargon, abbreviation, or pronunciation enhancements were preserved or a regression documented
+* [ ] Enhanced results are reported separately from required AA results
 
 ---
 
@@ -297,7 +331,7 @@ Run these checks before publishing:
 
 * 3.1.1 Language of Page (A) — `lang` attribute on `<html>`
 * 3.1.2 Language of Parts (AA) — `lang` on elements in a different language
-* 3.1.5 Reading Level (AAA) — Grade 8 or lower target for general audiences
+* 3.1.5 Reading Level (AAA) — supplemental content or a simpler version when text needs reading ability beyond lower secondary education; Grade 8 is a common local target
 * 1.3.1 Info and Relationships (A) — heading hierarchy, list markup
 * 2.4.2 Page Titled (A) — descriptive page title
 
@@ -305,6 +339,7 @@ Run these checks before publishing:
 
 ## References
 
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) — canonical guidance for applicable Level AAA criteria, exceptions, and evidence
 - [Plain Language Guidelines — digital.gov](https://digital.gov/guides/plain-language/)
 - [Plainlanguage.gov](https://digital.gov/guides/plain-language)
 - [Hemingway Editor](https://hemingwayapp.com/)

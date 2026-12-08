@@ -842,7 +842,33 @@ Run both commands in a dedicated pull-request lint job, alongside Markdown and l
 
 ---
 
-## 14. Definition of done
+## 14. Beyond AA: preferred enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) (AAA) | Aim for 7:1 for normal text and 4.5:1 for large text in every supported theme, including `prefers-contrast: more`. | Incidental text and logotypes are the criterion exceptions. Measure the rendered pair in each resolved theme. |
+| [1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA, user-selectable foreground and background) | Provide or preserve a mechanism to select foreground and background colours, and keep width, spacing, and alignment within the criterion. | A mechanism is required, and it may be supplied by the browser or the operating system. The maximum line width is 80 characters (40 for CJK); a 65-character measure is a design preference. |
+| [2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) (AAA, indicator contrast across themes) | Keep the focus indicator large enough and sufficiently contrasting in every theme, including dark and forced-colours. | Applies where the author controls the indicator. A 3-pixel outline is a useful default, not a guarantee of the required area. |
+| [1.4.9 Images of Text (No Exception)](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text-no-exception.html) (AAA, logos are the permitted essential case) | Use real text for theme-aware content, and reserve images of text for decoration or where a presentation is essential. | Logotypes are treated as essential. Matching the brand does not, by itself, establish that a presentation is essential. |
+
+Testing and evidence:
+
+- Measure each text pair, focus indicator, and non-text boundary in the resolved light and dark themes.
+- Test 200% text resize, text-spacing overrides, and the colour mechanism while the theme selector is in each state.
+- Confirm that theme-specific images and logos remain readable without presenting content as an image of text.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+---
+
+## 15. Definition of done
 
 An implementation is complete when:
 
@@ -859,6 +885,9 @@ An implementation is complete when:
 - Images, graphics, tables, and embedded content work in every supported mode.
 - Optional transitions are scoped and respect reduced-motion preferences.
 - Manual, automated, CSS, and browser tests pass.
+- Applicable enhanced (AAA) opportunities were considered, and practical improvements implemented or documented.
+- Existing enhanced accessibility, such as contrast ratios, reading measure, and focus indicator contrast, was preserved or a regression documented.
+- Enhanced criteria were recorded as tested, not tested, or not applicable, without claiming Level AAA conformance.
 
 ---
 
@@ -884,6 +913,7 @@ An implementation is complete when:
 - [MDN: prefers-contrast](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-contrast)
 - [MDN: forced-colors](https://developer.mozilla.org/docs/Web/CSS/@media/forced-colors)
 - [User Personalization and Accessibility Best Practices](./USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 - [Aaron Gustafson: Theme Switching Made Easy](https://www.aaron-gustafson.com/notebook/theme-switching-made-easy/)
 - [`<theme-switcher>` repository](https://github.com/aarongustafson/theme-switcher)
 

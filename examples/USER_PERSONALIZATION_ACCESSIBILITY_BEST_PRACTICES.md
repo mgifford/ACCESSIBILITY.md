@@ -784,7 +784,34 @@ Include people who use relevant personalization and assistive-technology feature
 
 ---
 
-## 22. Definition of Done
+## 22. Beyond AA: Preferred Enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|:---|:---|:---|
+| [1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA) | Provide or preserve a mechanism to select foreground and background colours, and keep text blocks within the criterion's width, spacing, and alignment values. | A mechanism is required, and it may be supplied by the browser or another tool rather than a site control. These values are not required by default. The maximum line width is 80 characters (40 for CJK); a 65-character measure is a design preference. |
+| [2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) (AAA) | Let users disable interaction-triggered animation unless the motion is essential. | Where motion carries essential state, keep the information and provide an equivalent non-motion presentation. |
+| [2.2.4 Interruptions](https://www.w3.org/WAI/WCAG22/Understanding/interruptions.html) (AAA) | Let users postpone or suppress non-emergency interruptions, and prefer persistent non-modal notices. | Emergencies are excepted. Do not label promotional or convenience messages as emergencies. |
+| [2.5.6 Concurrent Input Mechanisms](https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms.html) (AAA) | Keep keyboard, touch, pointer, and speech input available together instead of switching modes from detected input. | Restriction may be essential, required for security, or required to respect user settings; record the reason. |
+| [1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) (AAA) | Aim for 7:1 for normal text and 4.5:1 for large text in every theme and preset, including preference-driven ones. | Incidental text and logotypes are the criterion exceptions. Measure rendered pairs after opacity, overlays, and state styles. |
+
+Testing and evidence:
+
+- Exercise each setting through the preference controls and through the system or browser mechanism alone.
+- Measure rendered contrast and line length, then test 200% text resize, spacing overrides, and reduced-motion emulation.
+- Confirm that preferences do not remove required content or override a user's operating-system contrast and motion settings.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+---
+
+## 23. Definition of Done
 
 - [ ] The base experience is accessible without the preference editor.
 - [ ] Browser zoom, text resizing, user styles, extensions, and assistive technology are not blocked.
@@ -808,10 +835,13 @@ Include people who use relevant personalization and assistive-technology feature
 - [ ] The implementation works when JavaScript, storage, or account services fail.
 - [ ] Individual settings and high-risk combinations have been manually tested.
 - [ ] Claims do not imply that personalization repairs accessibility conformance.
+- [ ] Applicable enhanced (AAA) opportunities were considered, and practical improvements implemented or documented.
+- [ ] Existing enhanced accessibility, such as contrast ratios, reading measure, and reduced-motion behavior, was preserved or a regression documented.
+- [ ] Enhanced criteria were recorded as tested, not tested, or not applicable, without claiming Level AAA conformance.
 
 ---
 
-## 23. WCAG 2.2 Mapping
+## 24. WCAG 2.2 Mapping
 
 | Success criterion | Level | Personalization relevance |
 |:---|:---:|:---|
@@ -837,8 +867,9 @@ COGA guidance and WAI-Adapt drafts are supplemental. They should not be represen
 
 ---
 
-## 24. Related Guides
+## 25. Related Guides
 
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 - [Light/Dark Mode Accessibility Best Practices](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Color Contrast Accessibility Best Practices](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Keyboard Accessibility Best Practices](./KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md)

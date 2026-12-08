@@ -535,7 +535,36 @@ Test server-rendered errors as well as client-side validation.
 
 ---
 
-## 20. Definition of done
+## 20. Beyond AA: preferred enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+| --- | --- | --- |
+| [3.3.5 Help](https://www.w3.org/WAI/WCAG22/Understanding/help.html) (AAA) | Offer context-sensitive help beside the field or step, not only on a separate help page. | The form of help depends on the service. A help link that exists but does not answer the question does not satisfy the criterion. |
+| [3.3.6 Error Prevention (All)](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-all.html) (AAA) | Make every submission reversible, checked, or reviewable, including non-financial and non-legal submissions. | At least one of those three must hold, and confirmation must allow correction rather than only a final yes. |
+| [2.2.5 Re-authenticating](https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating.html) (AAA) | Preserve safely storable entered data across session expiry and re-authentication. | Preservation needs a privacy and security decision; some values must not be retained. |
+| [2.2.6 Timeouts](https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html) (AAA) | Warn before inactivity limits that could cause data loss, or preserve data for more than 20 hours. | Retention may be limited by privacy or legal requirements; warn clearly where it is not allowed. |
+| [3.3.9 Accessible Authentication (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced.html) (AAA) | Support passkeys or another method that avoids a cognitive function test, and keep password managers and paste working. | Stricter than 3.3.8: the object-recognition and user-provided-content allowances do not apply, so those tests need a permitted alternative or assistance mechanism. |
+| [1.3.6 Identify Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose.html) (AAA) | Use correct `autocomplete` tokens, native landmarks, and named repeated regions so field and page purpose is programmatic. | Covers programmatically determinable purpose, not visual clarity; a decorative icon needs no accessible name. |
+| [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) (AAA) | Size pointer-operated controls at least 44 by 44 CSS pixels, with the padding on the interactive element. | Do not force inline links into 44-pixel boxes; apply the criterion's defined exceptions. |
+
+Testing and evidence:
+
+- Exercise help, review, reversal, expiry, and re-authentication as complete tasks, not as single rule checks.
+- Test each supported authentication alternative with keyboard, screen reader, and a password manager.
+- Measure rendered target sizes and confirm that inline links and equivalent controls were not enlarged.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+---
+
+## 21. Definition of done
 
 A form is complete when:
 
@@ -556,6 +585,9 @@ A form is complete when:
 - Time limits meet WCAG 2.2.1 where applicable.
 - The form reflows and remains usable with zoom, text spacing, and contrast preferences.
 - Automated tests and representative manual assistive-technology tests pass.
+- Applicable enhanced (AAA) opportunities were considered, and practical improvements were implemented or documented.
+- Existing enhanced accessibility, such as preserved entries, helpful error recovery, and usable target sizes, was preserved or a regression documented.
+- Enhanced criteria were recorded as tested, not tested, or not applicable, without claiming Level AAA conformance.
 
 ---
 
@@ -614,6 +646,10 @@ Applicability depends on the form and process. This list is not a substitute for
 
 - [Aaron Gustafson: Easy Data-entry Verification with a Web Component](https://www.aaron-gustafson.com/notebook/matching-form-fields-with-a-web-component/)
 - [`<form-matching-fields>` repository](https://github.com/aarongustafson/form-matching-fields)
+
+### Related guidance
+
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 
 ### HTML and structured standards
 

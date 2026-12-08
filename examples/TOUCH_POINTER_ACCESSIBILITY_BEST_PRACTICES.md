@@ -256,7 +256,20 @@ Do not reduce the criterion to a vague instruction to add spacing. The spacing e
 
 ### WCAG 2.2 Level AAA
 
-Success Criterion 2.5.5 requires a target size of at least 44 by 44 CSS pixels, with exceptions for an equivalent target, inline text, unmodified user-agent controls, and essential presentation.
+Success Criterion 2.5.5 requires a target size of at least 44 by 44 CSS pixels
+except when:
+
+- **Equivalent:** the target is available through an equivalent link or control
+  on the same page that is at least 44 by 44 CSS pixels;
+- **Inline:** the target is in a sentence or block of text;
+- **User Agent Control:** the target size is determined by the user agent and is
+  not modified by the author; or
+- **Essential:** a particular presentation of the target is essential to the
+  information being conveyed.
+
+These are the actual exceptions. Do not claim that every inline link must
+occupy a 44 by 44 CSS-pixel area, and do not broaden an exception beyond its
+defined conditions.
 
 ### Recommended default
 
@@ -281,7 +294,14 @@ The visible icon can be smaller than the target. Padding inside the link or butt
 
 At a default root font size of 16 CSS pixels, `2.75rem` is 44 CSS pixels. Using `rem` also lets the target grow when a user increases the default text size.
 
-Do not apply a blanket minimum width and height to every `<a>` element. Inline links have a defined exception, and forcing them into square boxes damages reading and wrapping.
+Prefer `max(44px, 2.75rem)` so the target never falls below 44 CSS pixels even
+when a user reduces the root font size. The visual icon can stay at its
+designed size.
+
+Do not apply a blanket minimum width and height to every `<a>` element. Inline
+links have a defined exception, and forcing them into square boxes damages
+reading and wrapping. Test the rendered hit area, including padding, borders,
+and any absolutely positioned overlay.
 
 ---
 
@@ -762,6 +782,25 @@ Prioritize failures by actual user impact, task criticality, reach, and frequenc
 
 ---
 
+## 21a. Beyond AA: preferred pointer defaults
+
+These are preferred defaults for new work, not a conformance claim.
+
+- Prefer real targets of at least 44 by 44 CSS pixels for controls, especially
+  frequent actions (**2.5.5 Target Size (Enhanced)**, AAA).
+- Do not restrict available input modalities (**2.5.6 Concurrent Input
+  Mechanisms**, AAA). Support keyboard, touch, pointer, and speech together;
+  restricting an input method is only acceptable when it is essential, required
+  for security, or required to respect user settings.
+- Keep the visible icon at its designed size while enlarging the interactive
+  area.
+- Preserve target size when text is resized, the theme changes, or controls are
+  translated into longer labels.
+
+See [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md).
+
+---
+
 ## 22. Definition of Done
 
 - [ ] The viewport allows browser and pinch zoom.
@@ -774,6 +813,12 @@ Prioritize failures by actual user impact, task criticality, reach, and frequenc
 - [ ] Destructive actions can be confirmed, cancelled, or undone as appropriate.
 - [ ] Every pointer target is at least 24 by 24 CSS pixels or satisfies a documented 2.5.8 exception.
 - [ ] Important and frequent controls target at least 44 by 44 CSS pixels.
+- [ ] All controls target at least 44 by 44 CSS pixels, or a specific 2.5.5
+      exception is recorded.
+- [ ] Rendered hit areas were measured after zoom, text resizing, and theme
+      changes.
+- [ ] Supported input mechanisms can still be used together, unless a
+      documented security or user-setting requirement restricts them.
 - [ ] Clickable padding belongs to the interactive element.
 - [ ] Core functions do not depend on hover, fine pointing, pressure, tilt, swipe, or long press.
 - [ ] Pointer and hover media queries enhance an already accessible base.
@@ -806,6 +851,7 @@ Prioritize failures by actual user impact, task criticality, reach, and frequenc
 | [2.5.3 Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) | A | A control's accessible name must contain its visible text label. |
 | [2.5.4 Motion Actuation](https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html) | A | Device-motion functions need a user-interface alternative and a way to disable motion response. |
 | [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | AAA | Pointer targets must be at least 44 by 44 CSS pixels unless a defined exception applies. |
+| [2.5.6 Concurrent Input Mechanisms](https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms.html) | AAA | Content must not restrict available input modalities unless essential, security-related, or required to respect user settings. |
 | [2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | AA | Drag functions need a single-pointer alternative that does not require dragging unless essential. |
 | [2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | AA | Targets must be at least 24 by 24 CSS pixels or satisfy a defined exception. |
 | [3.2.1 On Focus](https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html) | A | Receiving focus must not unexpectedly change context. |
@@ -823,6 +869,7 @@ Prioritize failures by actual user impact, task criticality, reach, and frequenc
 - [Color Contrast Accessibility Best Practices](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [SVG Accessibility Best Practices](./SVG_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Light/Dark Mode Accessibility Best Practices](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 
 ---
 
