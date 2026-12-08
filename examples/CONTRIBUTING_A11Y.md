@@ -19,6 +19,7 @@ Every contribution should:
 - Use automated checks and human evaluation in proportion to the change.
 - Document what was tested, what was not tested, and any known limitations.
 - Avoid claiming conformance based on a single tool, score, test, or pull request.
+- Identify applicable Level AAA opportunities and implement low-risk enhancements within the change; preserve existing enhanced accessibility and record significant deferred improvements.
 
 Accessibility is a shared engineering and editorial responsibility. Contributors with disabilities are not expected to disclose disability status or carry the full responsibility for accessibility review.
 
@@ -55,7 +56,11 @@ These answers determine the required implementation guidance and testing.
 
 ### 2. Find the applicable guidance
 
-Start with [ACCESSIBILITY-template.md](ACCESSIBILITY-template.md), then use the topic-specific guides in this directory. Do not copy a pattern without reading its limitations and testing guidance.
+Start with [ACCESSIBILITY-template.md](ACCESSIBILITY-template.md), then use
+[Beyond AA](BEYOND_AA_BEST_PRACTICES.md) to identify applicable Level AAA
+opportunities and the topic-specific guides in this directory for implementation
+detail. Do not copy a pattern without reading its limitations and testing
+guidance.
 
 When adding or revising factual guidance:
 
@@ -78,6 +83,10 @@ For changes to an existing page, component, workflow, or generated asset:
 - Open a separate issue when an unrelated barrier is discovered and cannot reasonably be addressed in the current contribution.
 
 The goal is to prevent regressions while keeping the contribution focused.
+Where a previous implementation measured stronger than the AA minimum — for
+example 8:1 contrast or a 48-pixel target — record the measurement so a redesign
+can be evaluated against it. A regression that still passes AA is still a
+regression to report and review.
 
 ## Choose the Required Level of Verification
 
@@ -384,7 +393,8 @@ Include enough information for a reviewer to reproduce the result. Adapt this te
 
 - Affected user task or content:
 - Change types:
-- Applicable guidance or standards:
+- Applicable baseline guidance or standards:
+- Applicable enhanced (AAA) opportunities and decisions:
 - Expected accessibility effect:
 
 ## Verification
@@ -398,6 +408,7 @@ Include enough information for a reviewer to reproduce the result. Adapt this te
 ## Limitations
 
 - Checks not performed and why:
+- AAA criteria not tested or determined not applicable:
 - Known issues or follow-up work:
 - Workaround, if any:
 ```
@@ -433,7 +444,11 @@ Keep these decisions separate:
 
 A newly introduced barrier that blocks or seriously impairs a user task should normally block merge. Lower-severity issues still require an explicit decision and tracked follow-up when they cannot be resolved in the contribution.
 
-Do not use a tool score alone to assign severity.
+Do not use a tool score alone to assign severity. A finding's WCAG level also
+does not determine severity: a AAA finding can have significant user impact, and
+a required AA failure can have limited impact in a narrow context. Multiple
+minor findings in one journey are assessed by their cumulative effect on the
+task, not upgraded to Critical automatically.
 
 ## Reviewer Guidance
 
@@ -446,6 +461,10 @@ Reviewers should verify that:
 - Accessibility alternatives remain synchronized with visual or interactive content.
 - Security, sanitization, optimization, and rendering have not removed required semantics.
 - Known limitations are visible, owned, and tracked.
+- Applicable AAA opportunities were considered and practical enhancements were
+  implemented or explicitly deferred.
+- Existing enhanced accessibility was preserved, or a meaningful regression is
+  documented with before-and-after evidence.
 - Standards and support claims cite appropriate current sources.
 
 Ask for clarification when evidence is missing. Do not assume that a contributor's use of an assistive technology proves that all users of that technology will have the same result.
@@ -466,6 +485,9 @@ A contribution is complete when all applicable items are true:
 - [ ] The final rendered, generated, sanitized, optimized, or exported output was tested.
 - [ ] Commands, tools, versions, platforms, states, and results are recorded.
 - [ ] No new accessibility regression is knowingly introduced without an approved, tracked exception.
+- [ ] Applicable AAA opportunities were identified and low-risk enhancements were implemented or documented as deferred.
+- [ ] Enhanced accessibility strengths were preserved, or a regression was reported with evidence.
+- [ ] Required findings and enhanced opportunities are reported separately, with untested criteria stated.
 - [ ] Documentation and tests were updated with the implementation.
 - [ ] Changed links were checked.
 
@@ -489,6 +511,7 @@ Avoid these recurring mistakes:
 ## Related References
 
 - [ACCESSIBILITY-template.md](ACCESSIBILITY-template.md)
+- [Beyond AA: Accessibility Best Practices](BEYOND_AA_BEST_PRACTICES.md)
 - [Root Contributing Guide](../CONTRIBUTING.md)
 - [Examples Index](./README.md)
 - [Manual Accessibility Testing Guide](./MANUAL_ACCESSIBILITY_TESTING_GUIDE.md)

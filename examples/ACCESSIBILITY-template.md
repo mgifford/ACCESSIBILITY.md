@@ -34,6 +34,8 @@ appropriate people review it, and link to it from this file.
 | Contributing guide | `{{CONTRIBUTING_GUIDE_URL}}` |
 | Public accessibility statement | `{{STATEMENT_URL_OR_NOT_APPLICABLE}}` |
 | Target standard | `{{FOR_EXAMPLE_WCAG_2_2_LEVEL_AA}}` |
+| Stretch goal | Applicable Level AAA criteria, or `{{NONE_OR_PROJECT_SPECIFIC_AAA_GOAL}}` |
+| AAA criteria elevated to requirements | `{{CRITERIA_OR_NONE}}` |
 | Additional requirements | `{{LAWS_POLICIES_PLATFORM_STANDARDS_OR_NONE}}` |
 | Last reviewed | `{{YYYY-MM-DD}}` |
 | Next review due | `{{YYYY-MM-DD_OR_TRIGGER}}` |
@@ -51,6 +53,20 @@ and support.
 Our target is `{{TARGET_STANDARD_AND_LEVEL}}` for the in-scope experiences
 defined below. This is a target unless the project has completed an evaluation
 that supports a formal conformance claim.
+
+Level AA is a baseline, not a ceiling. We actively pursue applicable Level AAA
+success criteria where they improve the user experience without introducing
+disproportionate implementation costs, accessibility regressions, security
+risks, or material functional constraints. For new development, we prefer
+enhanced accessibility practices from the outset and do not deliberately design
+to the lower AA threshold when an applicable AAA criterion can reasonably be
+satisfied.
+
+For each change, contributors and agents should identify relevant AAA
+criteria, implement low-risk enhancements by default, escalate significant
+trade-offs, preserve existing enhanced accessibility, and document significant
+deferred opportunities. Satisfying individual AAA criteria does not establish
+Level AAA conformance.
 
 We will:
 
@@ -166,6 +182,54 @@ including full pages, complete processes, accessibility-supported ways of
 using technologies, and non-interference. Record the date, scope, version,
 level, technologies relied upon, and evaluation method.
 
+Satisfying individual Level AAA criteria — or many of them — does not support a
+Level AAA conformance claim. WCAG 2.2 removed SC 4.1.1 Parsing; do not cite it
+as a current requirement, and do not treat its removal as permission for markup
+that breaks parsing or name, role, and value exposure.
+
+### Enhanced accessibility commitments
+
+Complete the parts that apply. A comprehensive AAA exception register is not
+required; record only what the project actually decides and can maintain.
+
+**Aspirational AAA criteria.** List the criteria the project actively pursues,
+or state that none are actively pursued.
+
+| Criterion | Level | Why it matters here | Scope | Status | Owner | Review date |
+|---|---|---|---|---|---|---|
+| `{{SC_NUMBER_AND_NAME}}` | AAA | `{{USER_NEED}}` | `{{PAGES_COMPONENTS_FLOWS}}` | `{{IMPLEMENTED_PARTIAL_NOT_STARTED_NOT_TESTED}}` | `{{ROLE}}` | `{{YYYY-MM-DD}}` |
+
+**AAA criteria elevated to project requirements.** Record the local policy,
+contract, safety need, or product commitment that justifies elevation.
+
+| Criterion | Basis for elevation | Scope | Evidence required | Owner |
+|---|---|---|---|---|
+| `{{SC_NUMBER_AND_NAME}}` | `{{LOCAL_POLICY_CONTRACT_OR_USER_NEED}}` | `{{SCOPE}}` | `{{EVIDENCE}}` | `{{ROLE}}` |
+
+**Existing enhanced accessibility to preserve.** Record measured strengths so a
+redesign can be evaluated against them.
+
+| Component or flow | Current enhanced behavior | Measurement or evidence | Date |
+|---|---|---|---|
+| `{{COMPONENT}}` | `{{FOR_EXAMPLE_8_TO_1_CONTRAST_48PX_TARGETS_REDUCED_MOTION}}` | `{{TOOL_OR_TEST}}` | `{{YYYY-MM-DD}}` |
+
+**Contextual constraints and deferred opportunities.** Describe significant
+deferred enhancements, the affected user need, the constraint, and who reviews
+the decision.
+
+| Opportunity | Affected users and task | Constraint | Decision owner | Tracking issue | Review date |
+|---|---|---|---|---|---|
+| `{{OPPORTUNITY}}` | `{{USERS_AND_TASK}}` | `{{COST_DESIGN_SECURITY_CONTENT_PRODUCTION}}` | `{{ROLE}}` | `{{URL}}` | `{{YYYY-MM-DD}}` |
+
+**Verification evidence for enhanced commitments.** State what was tested, how,
+against which build, and what remains untested.
+
+| Commit | Criterion or commitment | Method | Scope and environment | Result | Date |
+|---|---|---|---|---|---|
+| `{{COMMIT}}` | `{{CRITERION}}` | `{{AUTOMATED_MANUAL_AT_EXPERT_REVIEW}}` | `{{SCOPE}}` | `{{RESULT_AND_LIMITATIONS}}` | `{{YYYY-MM-DD}}` |
+
+Do not convert this table into a score or a conformance percentage.
+
 ## 5. Supported User Experiences
 
 Define support from actual product requirements and evidence. Avoid vague
@@ -221,14 +285,17 @@ Every contribution must:
 8. update documentation, tests, structured alternatives, and change records
    together;
 9. avoid claiming testing that a person or tool did not perform;
-10. for changes affecting layout or keyboard focus, apply the applicable
+10. identify applicable AAA opportunities and implement practical, low-risk
+    enhancements within the change; preserve existing enhanced accessibility
+    and document significant deferred improvements;
+11. for changes affecting layout or keyboard focus, apply the applicable
     checks in
     [Behavioral Accessibility Automation](BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md):
     Reflow risk at a 320 CSS-pixel-equivalent viewport, and behavioral
     Focus Visible testing. Review automated indicators, record any SC
     1.4.10 exceptions and unresolved `cantTell` results, and do not treat
     a clean automated result as proof of conformance; and
-11. when a check runs across many pages, components, or a fleet-wide
+12. when a check runs across many pages, components, or a fleet-wide
     scan, classify each result (indicator, confirmed failure, `cantTell`,
     test error, reviewed exception) before deciding whether it blocks a
     build; gate only on regressions against a reviewed baseline; group
@@ -257,7 +324,8 @@ Use this summary:
 
 - User task:
 - Affected components and states:
-- Applicable guidance:
+- Applicable baseline guidance:
+- Applicable enhanced (AAA) opportunities and decisions:
 
 ## Testing performed
 
@@ -309,6 +377,9 @@ See [Keyboard Accessibility Best Practices](KEYBOARD_ACCESSIBILITY_BEST_PRACTICE
 - Preserve entered data after validation errors when it is safe to do so.
 - Announce important asynchronous status without unexpectedly moving focus.
 - Do not block password managers or accessible authentication methods.
+- Where relevant, provide context-sensitive help, error prevention for
+  consequential submissions, and preservation of work across re-authentication.
+- Warn about inactivity limits that could cause data loss.
 
 ### Visual presentation and preferences
 
@@ -321,6 +392,33 @@ See [Keyboard Accessibility Best Practices](KEYBOARD_ACCESSIBILITY_BEST_PRACTICE
   selector is provided.
 
 See [Light/Dark Mode Accessibility Best Practices](LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md).
+
+### Enhanced accessibility defaults
+
+These are preferred defaults for new work, not a conformance claim.
+
+- Prefer 7:1 contrast for normal text and 4.5:1 for large text across themes
+  and component states. Do not design to exactly the AA minimum.
+- Prefer pointer targets of at least 44 by 44 CSS pixels, particularly for
+  frequently used controls. The visible icon may stay smaller. Respect the
+  WCAG 2.5.5 and 2.5.8 exceptions, and do not force inline links into 44-pixel
+  boxes.
+- Keep focused components fully visible, with a strong indicator that has
+  sufficient area and contrast change.
+- Prefer real text over images of text.
+- Provide location awareness, meaningful section headings, and independently
+  meaningful link text where practical.
+- Provide mechanisms for jargon, abbreviations, and pronunciation where
+  meaning depends on them.
+- Allow non-essential interaction-triggered motion to be disabled.
+- Do not restrict input mechanisms unnecessarily; support keyboard, pointer,
+  touch, and speech together.
+
+Test rendered hit areas, focus indicator geometry and pixel contrast, and
+theme-specific contrast. Do not treat a token value or a CSS comment as
+evidence.
+
+See [Beyond AA: Accessibility Best Practices](BEYOND_AA_BEST_PRACTICES.md).
 
 ### Media, images, and data
 
@@ -413,6 +511,21 @@ Automated checks must:
 - pin or record tool and rule versions; and
 - avoid converting a tool pass rate into a WCAG conformance percentage.
 
+### Enhanced accessibility checks
+
+Keep these separate from required baseline checks:
+
+- run applicable AAA rules (`color-contrast-enhanced`,
+  `identical-links-same-purpose`, `meta-refresh-no-exceptions` in axe-core
+  4.11) and retain incomplete results for review;
+- verify the installed tool version supports each rule and tag;
+- record which AAA criteria were assessed, which were not tested, and which
+  were determined not applicable;
+- report enhanced opportunities without automatically blocking merges, unless
+  local policy has elevated a criterion; and
+- do not convert satisfied criteria or rule results into a conformance claim or
+  an AAA percentage.
+
 ### Required manual checks
 
 Choose checks based on impact and risk:
@@ -450,6 +563,9 @@ A release is ready when:
 - required manual tests for changed and critical tasks are complete;
 - critical and high-severity regressions are resolved or the release authority
   has documented why release must be blocked or exceptionally proceed;
+- previously achieved enhanced accessibility (for example measured contrast,
+  target size, or focus behavior) is preserved, or a meaningful reduction is
+  documented, reviewed, and justified;
 - alternatives, help, and reporting routes work;
 - known limitations and user impact are current;
 - evidence identifies the tested build, date, environment, and tester; and
@@ -542,6 +658,10 @@ updates.
 Keep this table current and link each item to a tracked issue. Do not hide a
 barrier because disclosing it is uncomfortable.
 
+Significant deferred enhanced-accessibility opportunities belong in the
+[enhanced accessibility commitments](#enhanced-accessibility-commitments)
+table, not here, unless they are confirmed barriers for users.
+
 | Barrier | Affected scope and task | User impact | Workaround or alternative | Tracking issue | Owner | Target date | Last reviewed |
 |---|---|---|---|---|---|---|---|
 | `{{BARRIER}}` | `{{SCOPE}}` | `{{IMPACT}}` | `{{ALTERNATIVE_OR_NONE}}` | `{{URL}}` | `{{OWNER}}` | `{{DATE_OR_UNSCHEDULED}}` | `{{YYYY-MM-DD}}` |
@@ -614,6 +734,11 @@ must not be disabled merely to preserve an inaccessible implementation.
 | Known limitations and public statement | `{{ROLE}}` | `{{SCHEDULE_OR_RELEASE}}` |
 | Third-party dependencies | `{{ROLE}}` | `{{UPGRADE_OR_VENDOR_CHANGE}}` |
 
+Use the W3C [Accessibility Roles and Responsibilities Mapping
+(ARRM)](https://www.w3.org/WAI/planning/arrm/) to identify which roles own
+design, content, engineering, testing, product, and governance decisions. Do
+not invent role mappings for the organization.
+
 Review this file:
 
 - at least `{{REVIEW_FREQUENCY}}`;
@@ -634,6 +759,7 @@ Review this file:
 
 ### Project guidance
 
+- [Beyond AA: Accessibility Best Practices](BEYOND_AA_BEST_PRACTICES.md)
 - [Contributing Accessibility Guide](CONTRIBUTING_A11Y.md)
 - [Manual Accessibility Testing Guide](MANUAL_ACCESSIBILITY_TESTING_GUIDE.md)
 - [Accessibility Bug Reporting Best Practices](ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md)
@@ -668,6 +794,12 @@ Before adopting this template:
 - [ ] Automated, manual, and user-centered testing responsibilities are clear.
 - [ ] SVG, Mermaid, and other transformation paths are addressed where used.
 - [ ] Release gates and temporary exception controls are documented.
+- [ ] The baseline target and the AAA stretch goal are distinguished.
+- [ ] Applicable AAA criteria are identified, and any elevated criteria record
+      their local basis.
+- [ ] Existing enhanced accessibility to preserve is recorded with evidence.
+- [ ] Enhanced verification evidence and untested criteria are documented.
+- [ ] No unsupported AA, AAA, or partial-conformance claim is present.
 - [ ] Severity and response language reflects user impact.
 - [ ] Known limitations have issues, owners, alternatives, and review dates.
 - [ ] Every published metric has a definition, scope, source, date, and owner.

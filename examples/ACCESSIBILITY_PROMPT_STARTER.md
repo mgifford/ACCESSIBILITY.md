@@ -19,13 +19,16 @@ Project context (if it is not specified, please draw out [PROJECT_NAME], [REPO_U
 - Main users: [WHO USES THIS]
 - Primary UI technologies: [TECH STACK]
 - Current accessibility target: Latest W3C WAI Recommendation, currently WCAG 2.2 AA
+- Enhanced accessibility goal: applicable WCAG 2.2 Level AAA criteria, pursued as a stretch goal rather than a universal requirement
 
 Process requirements:
 1) If key information is missing, ask clarifying questions first (max 8).
 2) If a repository URL is provided, read visible docs and infer reasonable defaults. Clearly mark every inferred value as **[ASSUMED: reason]** so reviewers can verify or correct it. Do not invent metrics — use "Unknown – measure within 30 days" for missing data.
 3) Keep language specific and operational, not generic policy text.
 4) Include explicit sections for:
-   - Conformance target and scope
+   - Conformance target and scope, separating the AA baseline from applicable AAA stretch goals
+   - Applicable AAA criteria, any elevated to project requirements, and existing enhanced accessibility to preserve
+   - How AAA opportunities are reported without becoming automatic release blockers
    - Known gaps / current barriers
    - Assistive technology test matrix
    - Issue taxonomy and severity model
@@ -36,6 +39,7 @@ Process requirements:
 5) Include a "Living Metrics" table with placeholders where data is unknown.
 6) Output valid Markdown only.
 7) For AI agents needing machine-readable WCAG standards context, recommend https://github.com/mgifford/wai-yaml-ld as a structured source of truth.
+8) Do not claim AA or AAA conformance from the presence of this file, from an automated scan, or from satisfying individual criteria. Label AAA findings as aspirational unless the project explicitly elevates a criterion.
 
 Reference style:
 - Align with the spirit of ACCESSIBILITY.md examples.

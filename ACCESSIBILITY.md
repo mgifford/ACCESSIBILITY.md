@@ -16,8 +16,9 @@
 | Public reporting | [GitHub issues](https://github.com/mgifford/ACCESSIBILITY.md/issues/new) |
 | Private reporting | No private or non-GitHub channel is currently documented |
 | Target standard | WCAG 2.2 Level AA for in-scope documentation and examples |
-| Conformance status | Target only; no repository-wide conformance claim |
-| Last reviewed | 2026-07-19 |
+| Stretch goal | Applicable WCAG 2.2 Level AAA success criteria, adopted where the benefit justifies the cost |
+| Conformance status | Target only; no repository-wide AA or AAA conformance claim |
+| Last reviewed | 2026-12-08 |
 
 The reusable starting point for other projects is
 [ACCESSIBILITY-template.md](examples/ACCESSIBILITY-template.md). This file describes
@@ -39,9 +40,54 @@ We aim to:
 - test final rendered and generated output, not only source text;
 - provide structured alternatives for complex visual information;
 - document uncertainty, version dependencies, and known limitations;
+- pursue applicable Level AAA improvements by default where they are low
+  risk and high value;
+- protect existing enhanced accessibility from unintended regression;
 - welcome contributions from people with disabilities without requiring
   disability disclosure; and
 - correct harmful or misleading guidance promptly when it is identified.
+
+### Accessibility target and continuous improvement
+
+This project targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) as its
+accessibility baseline, together with any additional applicable legal,
+contractual, or project-specific requirements.
+
+Level AA is a baseline, not a ceiling. We actively pursue applicable WCAG 2.2
+Level AAA success criteria where they improve the user experience without
+introducing disproportionate implementation costs, accessibility regressions,
+security risks, or material functional constraints.
+
+For new development, prefer enhanced accessibility practices from the outset.
+Where an applicable AAA success criterion can reasonably be satisfied through
+ordinary implementation choices, do not deliberately design to the lower AA
+threshold.
+
+Human and AI contributors should:
+
+- identify relevant AAA success criteria during design, implementation, and
+  review;
+- implement low-risk, high-value accessibility enhancements by default;
+- recommend additional improvements when implementation requires design,
+  product, or specialist decisions;
+- preserve existing accessibility enhancements and prevent unintended
+  regressions;
+- document significant deferred opportunities, their user impact, and material
+  constraints;
+- distinguish required accessibility findings from aspirational improvements;
+  and
+- consider accessibility needs beyond WCAG, including cognitive accessibility,
+  personalization, and research with people with disabilities.
+
+Individual AAA success criteria may be elevated to project requirements where
+justified by user needs, service criticality, or applicable obligations.
+
+Satisfying individual AAA success criteria does not establish Level AAA
+conformance. All conformance claims must be supported by appropriate evaluation
+and clearly defined scope.
+
+The canonical implementation reference is
+[Beyond AA: Accessibility Best Practices](examples/BEYOND_AA_BEST_PRACTICES.md).
 
 ## 3. Scope
 
@@ -96,6 +142,22 @@ technologies relied upon, evaluation method, and evidence that the applicable
 conformance requirements are met. Until that work is completed, describe the
 project as targeting WCAG 2.2 Level AA.
 
+Conformance is assessed for a whole scope, not success criterion by success
+criterion. Satisfying individual Level AAA criteria — even many of them — does
+not establish Level AAA conformance, and does not justify a partial-conformance
+badge or a percentage claim. Conversely, a Level AA target does not make an
+applicable Level AAA improvement optional to consider; it changes how the
+finding is classified, not whether it matters to users.
+
+WCAG 2.2 builds on WCAG 2.1 and WCAG 2.0. WCAG 2.2 removed Success Criterion
+4.1.1 Parsing, so a WCAG 2.2 target must not cite it as a current requirement.
+Its removal is not permission for invalid markup: content still has to expose
+names, roles, values, and relationships reliably, and must not break parsing in
+a way that affects assistive technology or the user task. Older contracts,
+audits, and procurement documents may still reference 4.1.1; treat that as a
+scope and version question, not as evidence that the current standard requires
+it.
+
 This policy is not legal advice. WCAG, laws, regulations, procurement
 standards, and organizational policies have different scopes. Do not assume
 that targeting WCAG alone satisfies every applicable obligation.
@@ -119,14 +181,19 @@ Every contribution should:
 8. state what was not tested and any known limitations;
 9. update related examples, indexes, tests, and alternatives together; and
 10. avoid claiming conformance or assistive technology testing that was not
-    performed.
+    performed;
+11. identify applicable AAA opportunities and implement practical, low-risk
+    enhancements within the requested scope; and
+12. preserve existing enhanced accessibility, and document any significant
+    deferred improvement with its user impact and constraints.
 
 ### Pull request evidence
 
 For changes that affect rendered output, include:
 
 - the affected user task and files;
-- applicable WCAG success criteria or other requirements;
+- applicable WCAG success criteria or other requirements, separated into
+  required baseline criteria and applicable enhanced (AAA) criteria;
 - automated tools, versions, rules, and results;
 - manual keyboard, zoom, reflow, text-spacing, theme, contrast, and
   forced-color checks as applicable;
@@ -134,6 +201,11 @@ For changes that affect rendered output, include:
 - generated, embedded, and fallback output checked;
 - tests not performed; and
 - known limitations or follow-up issues.
+
+Significant enhanced-accessibility opportunities that were considered and not
+implemented belong in the pull request or the project's existing issue and
+decision process. Do not create a separate comprehensive AAA exception
+register for every project.
 
 Testing by people with disabilities is valuable evidence. Contributors are not
 required to disclose disability status or serve as the sole accessibility
@@ -169,12 +241,89 @@ reviewer.
 ### Visual presentation and user preferences
 
 - Do not use color alone to convey meaning.
-- Meet applicable text and non-text contrast requirements.
+- Meet applicable AA contrast requirements. When creating color palettes,
+  design tokens, and components, prefer enhanced text contrast: 7:1 for normal
+  text and 4.5:1 for large text. Do not design to exactly the AA minimum.
+- Check contrast in light, dark, increased-contrast, and forced-color
+  presentation, including secondary text, navigation, links, form labels and
+  help text, errors, and hover and focus states.
 - Verify zoom, reflow, orientation, and text-spacing behavior.
 - Support forced colors and increased contrast where relevant.
-- Respect reduced motion.
+- Respect reduced motion, and allow non-essential interaction-triggered motion
+  to be disabled.
+- Do not restrict which input mechanisms a user may use.
 - When providing a manual theme selector, offer System, Light, and Dark as one
   single-choice group and preserve an accessible non-JavaScript default.
+
+### Enhanced accessibility defaults
+
+These are preferred implementation defaults, not a claim that satisfying them
+establishes AAA conformance. Apply them where relevant, keep the behavior
+maintainable, and test the rendered result.
+
+| Text type | AA minimum | AAA preferred |
+|---|---|---|
+| Normal text | 4.5:1 | 7:1 |
+| Large text | 3:1 | 4.5:1 |
+
+- Prefer pointer targets of at least 44 by 44 CSS pixels for controls,
+  especially frequently used actions. The visible icon does not need to grow.
+  Respect the exceptions defined in WCAG 2.5.5 and 2.5.8.
+- Keep the complete focused component and its indicator visible, including
+  under sticky headers, overlays, and scroll containers. Prefer a prominent
+  indicator with sufficient area and contrast change.
+- Prefer real text over images of text, respecting the defined exceptions.
+- Provide location awareness, meaningful section headings, and independently
+  meaningful link text.
+- Provide mechanisms to understand jargon, abbreviations, and specialized
+  language where they appear.
+- Choose progressive, targeted motion enhancement rather than global
+  animation-disabling rules.
+
+Illustrative tokens and patterns:
+
+```css
+:root {
+  --preferred-target-size: max(44px, 2.75rem);
+  --focus-indicator-width: 3px;
+  --focus-indicator-offset: 3px;
+  --focus-indicator-color: currentColor;
+  --reading-line-length: 65ch;
+}
+
+.button,
+.icon-button {
+  min-inline-size: var(--preferred-target-size);
+  min-block-size: var(--preferred-target-size);
+}
+
+:focus-visible {
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
+}
+
+.prose {
+  max-inline-size: var(--reading-line-length);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+```
+
+Test actual rendered hit areas, focus indicator area and pixel contrast, and
+focus clipping. Do not present a 65-character line length as the normative
+requirement of WCAG 1.4.8, which requires a mechanism and specifies a maximum
+of 80 characters (40 for CJK). Do not apply global styles that break
+specialized controls or existing accessible components.
+
+See [Beyond AA: Accessibility Best Practices](examples/BEYOND_AA_BEST_PRACTICES.md)
+for the applicable criteria, user needs, exceptions, and verification methods.
 
 ### Forms and status
 
@@ -265,6 +414,29 @@ current triggers, versions, scope, and results.
 Automated rule coverage is not “percentage of WCAG covered.” Record the exact
 tool, version, rules, pages, states, exclusions, and date.
 
+### Enhanced accessibility assessment
+
+Assess AA requirements and AAA opportunities separately, so that a required
+failure is not diluted and an aspirational opportunity is not silently dropped.
+
+- Keep the required baseline scan and the enhanced scan as separate results.
+- Retain incomplete results and anything that needs contextual review.
+- Never report the absence of violations as AA or AAA conformance.
+- Do not block routine merges on every aspirational finding. Apply a blocking
+  gate only where local policy has explicitly elevated a criterion, or where a
+  confirmed regression reduces previously achieved enhanced accessibility.
+- Record the tool, version, rule IDs, tags, tested scope, theme, and settings,
+  because AAA rules and mappings change between tool versions.
+
+axe-core 4.11 provides these Level AAA rules, disabled by default:
+`color-contrast-enhanced`, `identical-links-same-purpose`, and
+`meta-refresh-no-exceptions`. A rule mapping to a WCAG criterion does not mean
+the rule completely evaluates that criterion;
+`identical-links-same-purpose` results in particular need contextual review.
+Verify tag and rule availability against the installed version. See
+[CI/CD Accessibility Best Practices](examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md)
+for a baseline-plus-enhanced example.
+
 ### Manual evaluation
 
 Use the [Manual Accessibility Testing Guide](examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md).
@@ -274,11 +446,15 @@ Check, as applicable:
 - headings, landmarks, labels, reading order, and link purpose;
 - accessible names, roles, states, relationships, errors, and status;
 - zoom, reflow, orientation, and text spacing;
-- color independence, text contrast, and non-text contrast;
+- color independence, text contrast, and non-text contrast, including the
+  enhanced 7:1 and 4.5:1 contrast targets where applicable;
 - light, dark, increased-contrast, and forced-color presentation;
 - reduced motion, timing, pause, stop, and hide behavior;
-- touch targets, pointer cancellation, dragging alternatives, and gestures;
-- screen reader reading and interaction for representative tasks; and
+- touch targets, pointer cancellation, dragging alternatives, and gestures,
+  including the 44 by 44 CSS-pixel preferred target;
+- screen reader reading and interaction for representative tasks;
+- applicable AAA criteria, documented individually rather than as a single
+  pass or fail; and
 - final GitHub, GitHub Pages, SVG, raster, print, and PDF output.
 
 Applicable changes should also apply
@@ -351,12 +527,24 @@ Tool-reported impact labels such as critical, serious, moderate, or minor are
 inputs to triage. They are not automatically the project's user-impact
 severity. Evaluate the affected task and real user consequences.
 
+A finding's WCAG conformance level also does not determine severity. Do not
+assign low severity to an AAA finding merely because AAA is outside the
+baseline, and do not treat a required AA failure as severe when its real impact
+in context is limited.
+
 ## 11. Known Limitations
 
 Current limitations include:
 
 - The repository does not have a completed, repository-wide WCAG 2.2 Level AA
   evaluation or formal conformance claim.
+- There is no repository-wide WCAG 2.2 Level AAA evaluation. AAA criteria are
+  assessed selectively and unevenly across examples.
+- Enhanced accessibility improvements are not consistently evidenced for every
+  page, component, theme, and example.
+- Some AAA criteria depend on content, media production, translation, or
+  specialist judgment and cannot be satisfied generically by a template or an
+  automated check.
 - Much of the content has AI-assisted origins and has not been fully validated
   in production conditions.
 - Examples are illustrative and may require significant adaptation.
@@ -393,6 +581,15 @@ Use these verifiable signals:
 
 Any future metric should define its purpose, numerator and denominator, scope,
 source, collection method, date, owner, update frequency, and limitations.
+
+Do not create an AAA score, an “AAA percentage,” or partial-conformance badge.
+If counts of reviewed AAA criteria are published, state the unit (criteria, not
+findings or pages), the assessed scope, the evaluation method, and the
+denominator. A count of satisfied criteria is not Level AAA conformance.
+
+Where comparable evidence exists, reporting should show newly achieved
+enhanced accessibility, remaining opportunities, regressions, and significant
+deferred improvements. Do not present progress as conformance.
 
 ## 13. Trusted Sources and Machine-Readable Standards
 
@@ -469,6 +666,21 @@ rendered behavior. Disclose material AI assistance according to the project's
 [README](README.md) and pull request expectations. Only identify tools that
 were actually used.
 
+Agents must consider enhanced accessibility without being asked:
+
+- identify applicable AAA criteria for the change;
+- implement low-risk, high-value enhancements in scope by default;
+- escalate decisions about security architecture, brand identity, editorial
+  meaning, information density, or application behavior to a human;
+- preserve existing accessibility strengths and avoid regressions that still
+  technically satisfy AA; and
+- report which AAA criteria were satisfied, which remain opportunities, and
+  which were not tested.
+
+Do not assign a low severity to a finding merely because its WCAG mapping is
+AAA, and do not upgrade clustered minor findings to Critical without assessing
+the cumulative effect on the actual task.
+
 Human review is required for conformance claims, risk acceptance, temporary
 exceptions, security-sensitive changes, and guidance with significant user
 impact.
@@ -526,6 +738,7 @@ Review this file and affected guidance:
 ## 18. Quick Reference
 
 - Reusable template: [ACCESSIBILITY-template.md](examples/ACCESSIBILITY-template.md)
+- Beyond AA: [BEYOND_AA_BEST_PRACTICES.md](examples/BEYOND_AA_BEST_PRACTICES.md)
 - Contribution overview: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Detailed contributor guidance:
   [CONTRIBUTING_A11Y.md](examples/CONTRIBUTING_A11Y.md)
@@ -547,11 +760,34 @@ Review this file and affected guidance:
 
 ## 19. References
 
+### Normative and W3C guidance
+
 - [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
-- [Understanding WCAG 2.2 Conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance)
+- [WCAG 2.2 conformance requirements](https://www.w3.org/TR/WCAG22/#conformance)
+- [Understanding WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/)
+- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
+- [WCAG 2.2 Techniques](https://www.w3.org/WAI/WCAG22/Techniques/)
+- [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
+- [W3C Accessibility Roles and Responsibilities Mapping (ARRM)](https://www.w3.org/WAI/planning/arrm/)
+- [Machine-readable WCAG resources (wai-yaml-ld)](https://github.com/mgifford/wai-yaml-ld)
 - [WAI: Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/)
 - [WAI: Planning and Managing Web Accessibility](https://www.w3.org/WAI/planning-and-managing/)
 - [WAI: Developing an Accessibility Statement](https://www.w3.org/WAI/planning/statements/)
+
+### Explanatory and practitioner discussion of AAA
+
+These are informative. They are useful for understanding why full AAA
+conformance is not a universal requirement while individual AAA criteria still
+matter. They do not define the standard.
+
+- [WebAIM: Four Reasons to Give WCAG AAA a Second Look](https://webaim.org/blog/wcag-aaa-second-look/)
+- [Bogdan Cerovac: Why is reaching WCAG level AAA not recommended?](https://cerovac.com/a11y/2024/08/why-is-reaching-wcag-level-aaa-not-recommended/)
+
+The citations above were reviewed for relevance and accuracy when added. Other
+widely shared AAA articles were reviewed but not adopted as references because
+they omitted WCAG 2.1 and 2.2 AAA criteria, mislabelled success-criterion
+levels, or no longer matched the cited topic. Always check the current W3C
+Recommendation before relying on a secondary summary.
 
 ---
 
