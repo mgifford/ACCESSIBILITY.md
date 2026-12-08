@@ -51,7 +51,10 @@ Content design and accessibility are inseparable. A technically accessible page 
 
 ## 6. Link Text
 
-- Every link must make sense when read without surrounding context.
+- Link text should name the destination so the link makes sense without
+  surrounding context (2.4.9, Level AAA). At minimum, make the link purpose
+  clear from the link text together with its programmatically determined
+  context (2.4.4, Level A).
 - Distinguish links to documents (PDF, spreadsheet) by including file type and size in the link text or immediately after.
 - Use consistent terminology: if a concept is called "accessibility statement" in one place, do not call it "a11y disclosure" somewhere else.
 - Do not open links in new tabs or windows without warning the user in the link text.
@@ -74,7 +77,10 @@ Content design and accessibility are inseparable. A technically accessible page 
 
 ## 9. Reading Level and Cognitive Accessibility
 
-- Run content through a readability checker before publishing. Aim for Flesch-Kincaid Grade 8 or lower for general audiences.
+- Run content through a readability checker before publishing. Aim for
+  Flesch-Kincaid Grade 8 or lower for general audiences as a practical local
+  target. WCAG 3.1.5 refers to reading ability beyond lower secondary education
+  and does not specify Grade 8.
 - Supplement complex content with summaries, key takeaways, or "what you need to know" sections.
 - Break long processes into numbered steps.
 - Use examples and analogies to explain abstract concepts.
@@ -112,7 +118,34 @@ Content design and accessibility are inseparable. A technically accessible page 
 - Check that all links are descriptive and functional.
 - Run a readability score on key pages and track it over time.
 
-## 14. Definition of Done
+## 14. Beyond AA: Preferred Enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [2.4.10 Section Headings](https://www.w3.org/WAI/WCAG22/Understanding/section-headings.html) (AAA) | Break longer content into sections with descriptive real headings, not styled paragraphs. | Headings serve sections of writing; very short content may not need them, and not every component needs one. |
+| [2.4.9 Link Purpose (Link Only)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html) (AAA) | Write link text that names the destination without relying on the surrounding sentence. | The narrow ambiguity exception is not permission for repeated generic labels. |
+| [1.4.9 Images of Text (No Exception)](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text-no-exception.html) (AAA) | Publish text as text, including quotes, tables, and screenshots, and provide an equivalent when an image is unavoidable. | Decoration and essential presentation are permitted; logotypes count as essential. |
+| [3.1.3 Unusual Words](https://www.w3.org/WAI/WCAG22/Understanding/unusual-words.html) (AAA) | Define jargon, idioms, and terms used in a restricted way on first use or in a linked glossary. | Only words used unusually or restrictively need definitions, not every technical term. |
+| [3.1.4 Abbreviations](https://www.w3.org/WAI/WCAG22/Understanding/abbreviations.html) (AAA) | Expand abbreviations and acronyms on first use and provide a glossary. | Widely understood forms may not need expansion in context. `abbr` support is inconsistent, so do not rely on it alone. |
+| [3.1.5 Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) (AAA) | Write plainly for the intended audience and provide a simpler version or supplement when advanced reading ability is needed. | Grade 8 is a common practical local target, not an exact universal WCAG requirement. |
+| [3.1.6 Pronunciation](https://www.w3.org/WAI/WCAG22/Understanding/pronunciation.html) (AAA) | Provide a pronunciation guide, phonetic spelling, or audio sample where pronunciation changes meaning. | Applies only where meaning is ambiguous without the pronunciation. |
+
+Testing and evidence:
+
+- Review the heading list and confirm each heading describes the section beneath it.
+- Review the links list and confirm each link remains meaningful when read alone.
+- Ask a reviewer outside the team to confirm jargon, abbreviations, and reading level for the intended audience; readability scores are rough indicators only.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+## 15. Definition of Done
 
 Content is ready to publish when:
 
@@ -123,6 +156,8 @@ Content is ready to publish when:
 - Tables have captions and proper markup.
 - A readability score meets the target for the intended audience.
 - Content has been reviewed by someone outside the team.
+- Applicable enhanced (AAA) opportunities were considered and practical improvements implemented or documented.
+- Existing enhanced accessibility was preserved or a regression documented.
 
 ---
 
@@ -146,6 +181,10 @@ Content is ready to publish when:
 
 - [UX Writing Hub: Content Style Guides](https://uxwritinghub.com/content-style-guides/) - How to write a content style guide
 - [UX Design Institute: Content Design Principles](https://www.uxdesigninstitute.com/blog/content-design-principles/) - Core content design principles
+
+### Project Guidance
+
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) - Applicable WCAG 2.2 Level AAA criteria, preferred defaults, and evidence expectations
 
 ### Machine-Readable Standards
 

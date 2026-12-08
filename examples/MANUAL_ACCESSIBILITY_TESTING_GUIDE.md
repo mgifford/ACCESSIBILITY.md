@@ -224,8 +224,8 @@ For each interactive element, verify:
 - Browser DevTools (Chrome/Firefox/Edge have built-in checkers)
 
 **Requirements:**
-- **Normal text (under 18pt or 14pt bold):** 4.5:1 minimum
-- **Large text (18pt+ or 14pt+ bold):** 3:1 minimum
+- **Normal text (under 18pt or 14pt bold):** 4.5:1 minimum, 7:1 preferred
+- **Large text (18pt+ or 14pt+ bold):** 3:1 minimum, 4.5:1 preferred
 - **UI components and graphics:** 3:1 minimum
 
 **Test:**
@@ -233,6 +233,11 @@ For each interactive element, verify:
 2. Check contrast ratio using tool
 3. Test with different color modes (light/dark theme)
 4. Test focus indicators (must be 3:1 against adjacent colors)
+5. Record the measured ratio for required pairs, and whether enhanced
+   contrast was attempted for new or revised components
+
+Do not round a failing ratio upward. The enhanced target is a design
+preference, not a replacement for the applicable AA requirement.
 
 ### 6.2 Zoom, Text Resize, and Reflow Testing
 
@@ -389,7 +394,32 @@ verifies that a focus indicator meets SC 1.4.11 (contrast) or SC 2.4.13
 (minimum area, AAA). Use screenshot-difference testing as a supplementary
 check alongside manual verification, not as a sole focus indicator test.
 
-### 6.4 Forced Colors Mode Testing
+### 6.4 Enhanced (AAA) checks
+
+These checks are optional under an AA target, but they are often cheap and
+high value. Assess them individually, and record which criteria were tested,
+not tested, or found not applicable.
+
+| Check | What to do | Related criterion |
+|---|---|---|
+| Enhanced text contrast | Measure normal text against 7:1 and large text against 4.5:1. | 1.4.6 |
+| Enhanced pointer targets | Measure rendered target dimensions and hit areas; confirm at least 44 by 44 CSS pixels or a defined exception. | 2.5.5 |
+| Fully visible focus | Tab to every control under sticky headers, overlays, and scroll containers; confirm no part is hidden. | 2.4.12 |
+| Focus appearance | Measure indicator area and the focused-versus-unfocused pixel contrast change. | 2.4.13 |
+| Reading presentation | Check line length, justification, line and paragraph spacing, and 200% text resize without horizontal scrolling. | 1.4.8 |
+| Reduced motion | Emulate `prefers-reduced-motion: reduce` and confirm non-essential interaction motion is disabled. | 2.3.3 |
+| Location and headings | Confirm breadcrumbs, current-page state, and meaningful section headings. | 2.4.8, 2.4.10 |
+| Link purpose | Read the link list out of context; each link should make sense from its text alone where practical. | 2.4.9 |
+| Jargon and abbreviations | Confirm definitions or expansions are available where needed. | 3.1.3, 3.1.4 |
+| Help and error prevention | Exercise context-sensitive help, review, cancellation, and recovery. | 3.3.5, 3.3.6 |
+| Re-authentication | Simulate session expiry and confirm work is preserved safely. | 2.2.5, 2.2.6 |
+| Accessible authentication | Complete authentication with a password manager and at least one alternative method. | 3.3.9 |
+
+Each row is a prompt for evaluation, not proof that the criterion is satisfied.
+Assistive-technology testing, user research, and specialist review may still be
+required. See [Beyond AA](./BEYOND_AA_BEST_PRACTICES.md).
+
+### 6.5 Forced Colors Mode Testing
 
 **Why automated tools miss this:**
 
@@ -593,7 +623,11 @@ For each issue found:
 **Optional but Helpful:**
 - Screenshot or screen recording
 - Error message or console output
-- WCAG success criterion violated (if known)
+- WCAG success criterion violated (if known), with its level
+- Whether the finding is a required baseline failure, an enhanced (AAA)
+  opportunity, or a broader inclusive-design improvement
+- Evidence status: automated indicator, reproduced, confirmed, or
+  rejected
 
 ### 8.2 Severity Classification
 
@@ -701,7 +735,12 @@ For each issue found:
 - [ ] Check color contrast (sample text and UI components)
 - [ ] Verify content is readable without color alone
 - [ ] Test light and dark color modes (if applicable)
-- [ ] Test in forced colors mode (see [section 6.4](#64-forced-colors-mode-testing))
+- [ ] Test in forced colors mode (see [section 6.5](#65-forced-colors-mode-testing))
+- [ ] Measure enhanced contrast (7:1 normal, 4.5:1 large) where pursued
+- [ ] Measure enhanced pointer targets (44 by 44 CSS pixels) where pursued
+- [ ] Confirm focus is fully visible and the indicator has sufficient area and contrast change
+- [ ] Confirm non-essential motion can be disabled
+- [ ] Record any AAA criteria that were not tested or found not applicable
 
 ## 11. Building a Manual Testing Culture
 

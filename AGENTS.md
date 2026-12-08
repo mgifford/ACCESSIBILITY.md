@@ -62,9 +62,61 @@ examples. This target is not a repository-wide conformance claim. Do not turn
 it into one in documentation, pull requests, issue comments, or generated
 reports.
 
+Level AA is the baseline, not the ceiling. Applicable WCAG 2.2 Level AAA
+criteria are an explicit stretch goal: prefer the most accessible,
+maintainable implementation that reasonably meets users' needs, and implement
+low-risk, high-value enhancements by default. Do not design to the lower AA
+threshold when an applicable AAA criterion can be satisfied through ordinary
+implementation choices. Satisfying individual AAA criteria does not establish
+Level AAA conformance.
+
 Much of the repository has AI-assisted origins and has not been fully
 validated in production. Treat existing content as material to inspect and
 verify, not as automatically correct precedent.
+
+## Accessibility Target and Enhanced Defaults
+
+Unless a project or task defines a stricter requirement:
+
+- **Baseline:** WCAG 2.2 Level AA plus any applicable legal, contractual, or
+  project-specific requirements.
+- **Stretch goal:** applicable WCAG 2.2 Level AAA criteria that improve the
+  user experience without disproportionate cost, regression, security risk, or
+  material functional constraint.
+- **Default behavior:** identify relevant AAA criteria during design,
+  implementation, and review; implement practical enhancements within scope;
+  preserve existing accessibility strengths; and report what remains.
+- **Conformance:** never claim AA or AAA conformance from automated results,
+  from satisfied individual criteria, or from a partial evaluation.
+
+For each new or modified feature:
+
+1. Identify relevant required accessibility criteria.
+2. Identify applicable AAA opportunities.
+3. Examine existing accessibility strengths that must be preserved.
+4. Implement practical, low-risk enhancements within the requested scope.
+5. Escalate meaningful trade-offs to the appropriate human decision-makers.
+6. Evaluate the resulting implementation.
+7. Report verified improvements, remaining opportunities, and testing
+   limitations.
+
+Prefer action over unnecessary questioning. An agent creating a new button does
+not need permission to choose a practical 44-pixel target. An agent designing a
+color palette should attempt enhanced contrast before falling back to AA
+thresholds. An agent implementing authentication should consider accessible
+authentication enhancements. An agent changing session management should
+consider whether user-entered information can be preserved safely.
+
+An agent must not unilaterally make significant changes to security
+architecture, brand identity, editorial meaning, information density, or
+application behavior. For those decisions, explain the accessibility
+opportunity, affected user needs, relevant criterion, proposed implementation,
+alternatives, material costs and risks, and the evidence required to evaluate
+the result.
+
+Never dismiss a genuine barrier because its WCAG mapping is AAA. Do not
+automatically assign low severity to AAA findings; severity is determined by
+user impact, not conformance level.
 
 ## Required Project Context
 
@@ -184,6 +236,14 @@ and testing.
 
 ## Topic Guide Routing
 
+Start with the cross-cutting target:
+
+- [Beyond AA: Accessibility Best Practices](examples/BEYOND_AA_BEST_PRACTICES.md)
+  — the canonical reference for applicable WCAG 2.2 AAA criteria, preferred
+  implementation defaults, contextual decisions, specialist investments,
+  exceptions, and verification. Use it to identify relevant AAA opportunities;
+  then use the topic guide for implementation detail.
+
 ### Contribution, testing, and delivery
 
 - [Contributing Accessibility](examples/CONTRIBUTING_A11Y.md)
@@ -263,6 +323,34 @@ in [Behavioral Accessibility Automation](examples/BEHAVIORAL_ACCESSIBILITY_AUTOM
 (Reflow risk at a 320 CSS-pixel-equivalent viewport, behavioral Focus
 Visible testing) and record any exceptions or unresolved `cantTell`
 results rather than treating a clean automated result as conformance.
+
+### Preferred enhanced defaults
+
+Apply these by default where relevant, then test the rendered result:
+
+- Prefer 7:1 contrast for normal text and 4.5:1 for large text, across light,
+  dark, increased-contrast, and forced-color presentation.
+- Prefer pointer targets of at least 44 by 44 CSS pixels, particularly for
+  frequently used controls, while respecting the WCAG 2.5.5 and 2.5.8
+  exceptions.
+- Keep the complete focused component and indicator visible; prefer a strong
+  focus indicator with sufficient area and contrast change.
+- Prefer real text over images of text.
+- Provide location awareness, meaningful section headings, and independently
+  meaningful link text.
+- Provide mechanisms for jargon, abbreviations, and pronunciation where
+  meaning depends on them.
+- Allow non-essential interaction-triggered motion to be disabled.
+- Do not restrict available input mechanisms unnecessarily.
+- Prefer help, error prevention, and safe re-authentication and session
+  behavior.
+
+Do not regress from existing enhanced accessibility merely because the
+resulting implementation still satisfies AA. A reduction from 8:1 to 4.6:1
+contrast, or from a 48-pixel to a 24-pixel target, is a regression to report
+and review even when it passes the AA threshold. Not every aspirational
+regression blocks a release, but a meaningful reduction must be visible,
+evaluated, and justified.
 
 ## SVG, Mermaid, and Transformation Rules
 
@@ -425,12 +513,14 @@ current workflow and run evidence support that statement.
 |---|---|
 | Markdown or prose | Build or render, headings, lists, link purpose, relative links, factual sources |
 | HTML example | Semantics, names, roles, values, automated rules, keyboard, zoom and reflow |
-| CSS or theme | Text and non-text contrast, focus, zoom, text spacing, forced colors, reduced motion, light and dark |
+| CSS or theme | Text and non-text contrast (including enhanced targets), focus, zoom, text spacing, forced colors, reduced motion, light and dark |
 | JavaScript interaction | Keyboard behavior, focus, state, errors, status, pointer and touch, no-script or fallback behavior |
 | SVG or Mermaid | Naming metadata, structured alternative, security, renderer/version, final output |
 | Chart, map, or table | Exact data and relationships, structured alternative, color independence, reflow |
 | Workflow or dependency | Syntax, permissions, event threats, versions, untrusted input, build and output regression |
 | Policy or metric | Scope, source, date, owner, definition, limitations, absence of unsupported claims |
+| Enhanced accessibility or AAA finding handling | Correct obligation classification (aspirational unless elevated), preserved evidence, no invented conformance, visible reporting, and no automatic low severity |
+| Component redesign | Previous enhanced accessibility (contrast, target size, focus, motion) preserved or a documented trade-off and review |
 
 Run tests that are available and proportionate to the change. If a required
 environment is unavailable, do not fabricate the result. State the gap and
@@ -479,7 +569,14 @@ Use the project taxonomy from [ACCESSIBILITY.md](ACCESSIBILITY.md):
 
 Tool labels such as critical, serious, moderate, or minor are triage inputs,
 not automatic project severity. Do not upgrade a cluster of minor findings to
-Critical without evaluating the actual task and user impact.
+Critical without evaluating the actual task and user impact. Multiple minor
+findings in one user journey do not automatically become Critical; assess their
+cumulative effect on the actual task.
+
+A finding's WCAG conformance level does not determine its severity. Do not
+assign low severity to a AAA finding merely because AAA is outside the baseline,
+and do not treat a required AA failure as severe when its real user impact in
+context is limited.
 
 Never knowingly introduce a Critical or High barrier. If a requested change
 would do so, stop and explain the conflict.
@@ -618,7 +715,8 @@ Use this structure in a pull request or final task report:
 ## Accessibility impact
 
 - User task:
-- Requirements:
+- Requirements (baseline):
+- Applicable enhanced (AAA) opportunities:
 - Expected improvement:
 
 ## Validation
@@ -662,9 +760,12 @@ A task is complete when:
 6. required manual checks were performed or handed off precisely;
 7. the final output was inspected where practical;
 8. unsupported claims and fabricated evidence were not introduced;
-9. remaining limitations and follow-up have owners or clear next steps; and
-10. the handoff states what changed, what was tested, and what remains
-    uncertain.
+9. remaining limitations and follow-up have owners or clear next steps;
+10. applicable AAA opportunities were identified, practical enhancements were
+    implemented or explicitly deferred, and existing enhanced accessibility was
+    preserved; and
+11. the handoff states what changed, what was tested, what remains uncertain,
+    and which AAA criteria were not tested.
 
 ## References
 

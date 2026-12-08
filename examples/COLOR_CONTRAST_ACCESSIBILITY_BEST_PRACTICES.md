@@ -6,7 +6,7 @@ title: Color Contrast Accessibility Best Practices
 
 Use sufficient contrast so that people can read text, identify controls, understand graphics, and track keyboard focus. Do not use color as the only way to communicate meaning.
 
-This guide targets WCAG 2.2 Level AA. Level AAA requirements are identified separately and are not presented as Level AA requirements.
+This guide uses WCAG 2.2 Level AA as the baseline. It prefers enhanced contrast as the default for new palettes, design tokens, and components: 7:1 for normal text and 4.5:1 for large text. Level AAA requirements are identified separately and are not presented as Level AA requirements. Satisfying the enhanced target for one component does not establish Level AAA conformance; see [Beyond AA](./BEYOND_AA_BEST_PRACTICES.md).
 
 ---
 
@@ -15,7 +15,10 @@ This guide targets WCAG 2.2 Level AA. Level AAA requirements are identified sepa
 A conforming implementation must:
 
 - provide at least 4.5:1 contrast for normal text and images of text;
-- provide at least 3:1 contrast for large text and images of large text;
+- prefer at least 7:1 contrast for normal text and images of text in new
+  work;
+- provide at least 3:1 contrast for large text and images of large text, and
+  prefer at least 4.5:1;
 - provide at least 3:1 contrast for visual information needed to identify user interface components and their states;
 - provide at least 3:1 contrast for parts of graphics needed to understand the content;
 - provide a visual cue other than color when color communicates meaning, state, or an available action;
@@ -67,6 +70,11 @@ Frequency matters, but it does not make a blocking problem more serious than an 
 | Normal text | 4.5:1 | 7:1 |
 | Large text | 3:1 | 4.5:1 |
 
+Choose the enhanced ratio when creating or revising a palette. Do not design a
+token pair to land just above 4.5:1 when a slightly darker foreground would
+clear 7:1 without changing the visual design. Do not present the AAA column as
+a new legal baseline, and do not round a failing result upward.
+
 For Latin text, WCAG defines large-scale text as at least:
 
 - 18 point, approximately 24 CSS pixels, at normal weight; or
@@ -88,21 +96,50 @@ The requirement includes:
 
 Logotypes, purely decorative text, and text in an inactive component are among the defined exceptions. Do not extend those exceptions to brand colors used for ordinary content.
 
+### Consider enhanced contrast across the system
+
+Enhanced contrast is not only a body-text decision. Check it across:
+
+- light and dark themes, and any user-selectable theme;
+- secondary and muted text;
+- navigation and breadcrumbs;
+- links, including visited and hover states;
+- form labels, hints, and help text;
+- error, warning, and success messages;
+- hover, focus, active, selected, and disabled states; and
+- text over images, gradients, and translucent surfaces.
+
+The same measurement method applies. WCAG 2.x contrast is calculated from
+relative luminance. Do not substitute APCA or another perceptual model when
+evaluating WCAG 2.2 conformance.
+
 ### Specify both sides of a color pair
 
 If author CSS specifies a foreground without a background, or a background without a foreground, the other color may come from an unknown user preference.
 
 ```css
+:root {
+  /* Enhanced pairs: state the measured ratio, not just "accessible". */
+  --text: #1b1f23; /* 16.6:1 on --surface */
+  --text-muted: #3f4a56; /* 9.0:1 on --surface */
+  --surface: #ffffff;
+  --notice-text: #243447; /* 11.7:1 on --notice-surface */
+  --notice-surface: #f2f6fa;
+}
+
 html {
-  background: #ffffff;
-  color: #1b1f23;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .notice {
-  background: #f2f6fa;
-  color: #243447;
+  background: var(--notice-surface);
+  color: var(--notice-text);
 }
 ```
+
+Those ratios are examples for the stated pairs at the time of writing. Verify
+every pair in the rendered theme; do not copy a ratio comment as evidence.
 
 ### Prefer real text
 
@@ -510,11 +547,20 @@ for (const theme of ["light", "dark"]) {
       element.dataset.theme = value;
     }, theme);
 
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    const baseline = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
 
-    expect(results.violations).toEqual([]);
+    // Enhanced rules are disabled by default in axe-core; ask for them
+    // explicitly and keep the results separate from the AA baseline.
+    const enhanced = await new AxeBuilder({ page })
+      .withRules(["color-contrast-enhanced"])
+      .analyze();
+
+    expect(baseline.violations).toEqual([]);
+    // Report enhanced results for review; do not fail the build on every
+    // aspirational contrast result unless the project has elevated it.
+    console.log(JSON.stringify({ enhanced }, null, 2));
   });
 }
 ```
@@ -584,7 +630,10 @@ See the [current WCAG 3 Working Draft](https://www.w3.org/TR/wcag-3.0/) for its 
 ## 16. Definition of Done
 
 - [ ] Normal text and images of text meet 4.5:1 or a documented exception.
+- [ ] New or revised text pairs were designed toward 7:1, or the reason for
+      stopping below it is documented.
 - [ ] Large text and images of large text meet 3:1 or a documented exception.
+- [ ] New or revised large text pairs were designed toward 4.5:1.
 - [ ] Required component boundaries, icons, controls, and states meet 3:1 against relevant adjacent colors.
 - [ ] Required graphical information meets 3:1 against relevant adjacent colors.
 - [ ] Color is never the only visual cue for meaning, state, or action.
@@ -596,6 +645,10 @@ See the [current WCAG 3 Working Draft](https://www.w3.org/TR/wcag-3.0/) for its 
 - [ ] Automated tests run against rendered pages, with manual review for incomplete coverage.
 - [ ] Approved design-token pairings are documented and tested.
 - [ ] CSS validation and linting run locally and in continuous integration.
+- [ ] Enhanced contrast was checked for secondary text, navigation, links,
+      labels, help text, errors, and interactive states in every theme.
+- [ ] Enhanced rule results are reported separately from required AA results,
+      with incomplete results retained for review.
 
 ---
 
@@ -608,6 +661,7 @@ See the [current WCAG 3 Working Draft](https://www.w3.org/TR/wcag-3.0/) for its 
 - [Keyboard Accessibility Best Practices](./KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md)
 - [User Personalization Accessibility Best Practices](./USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Print Accessibility Best Practices](./PRINT_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 
 ---
 

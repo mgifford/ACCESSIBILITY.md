@@ -19,18 +19,22 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 - Keep interfaces keyboard-navigable and screen reader friendly.
 - Treat accessibility as an operational quality, like reliability and security.
 - Improve continuously rather than waiting for perfect compliance.
+- Treat WCAG 2.2 AA as the baseline and applicable WCAG 2.2 AAA criteria as a
+  stretch goal. Prefer the most accessible maintainable implementation, and do
+  not design to the AA minimum when a low-risk enhancement is available.
 
 ## Rollout approach
 
 ### Phase 1: Starter commitment + CI gates first
 
-- Publish a short public commitment in `ACCESSIBILITY.md`.
+- Publish a short public commitment in `ACCESSIBILITY.md`, naming WCAG 2.2 AA as the baseline and applicable AAA criteria as the stretch goal.
 - Run axe-core or Lighthouse on every PR against the live site URL as an early indicator, not a conformance gate. A Lighthouse accessibility score is not a WCAG conformance result; it does not test keyboard operation, focus order, or assistive technology behavior.
 - Start with a realistic warning threshold (for example this repository's own `minScore: 0.9` accessibility score in [`.lighthouserc.json`](.lighthouserc.json)) to catch meaningful issues while stabilizing signal quality, before treating any threshold as a merge-blocking gate.
 
 ### Phase 2: Full template adoption after ownership is clear
 
 - Add full sections for ownership, scope, exceptions, and governance.
+- Record which AAA criteria the project pursues, which (if any) are elevated to requirements, and which enhanced strengths must be preserved.
 - Establish metric baselines and monthly targets per owner.
 - Tighten automated thresholds progressively as reviewed regressions are resolved. Raise a warning to a blocking gate only for a specific, deterministic, confirmed failure — never for an aggregate score across categories a tool does not test for WCAG conformance.
 
@@ -39,7 +43,7 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 ### 1) Plan with accessibility in mind
 
 - Tag work items with accessibility impact labels (for example: `a11y`, `keyboard-nav`, `screen-reader`, `color-contrast`, `aria`).
-- Identify one expected accessibility improvement for each change (for example: better semantic markup, improved keyboard navigation, reduced cognitive load).
+- Identify one expected required accessibility improvement and one applicable enhanced opportunity for each change (for example: better semantic markup, improved keyboard navigation, reduced cognitive load, 7:1 text contrast, a 44-pixel target).
 - Assign an owner for measurement and follow-up.
 
 ### 2) Build with accessible defaults
@@ -47,7 +51,8 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 - Prefer semantic HTML elements over generic divs with ARIA.
 - Ensure all interactive elements are keyboard accessible.
 - Provide text alternatives for non-text content.
-- Use sufficient color contrast and don't rely on color alone.
+- Use sufficient color contrast and don't rely on color alone. Prefer 7:1 for normal text and 4.5:1 for large text, and prefer 44 by 44 CSS-pixel pointer targets.
+- Keep focus fully visible, respect reduced motion, and provide meaningful link text and section headings.
 - Keep third-party dependencies to a justified minimum and verify their accessibility.
 
 ### 3) Review with an accessibility gate
@@ -55,6 +60,7 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 - Verify no confirmed regressions in automated accessibility checks, and confirm keyboard navigation and screen reader support with manual testing where automated coverage cannot verify them.
 - Require explicit justification for complex ARIA patterns when semantic HTML suffices.
 - Block merges only on confirmed, deterministic failures against a reviewed baseline; treat an aggregate score drop as an indicator to investigate, not an automatic block.
+- Run enhanced (AAA) rule checks separately. Report their results for review, and block only where a criterion has been elevated by local policy or a reviewed enhanced-accessibility regression is confirmed.
 - Review axe-core or Lighthouse trendlines each month and ratchet warning thresholds upward as issues are resolved.
 
 ## Monthly cadence (team)
@@ -85,6 +91,8 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 - Ensure all generated components are keyboard accessible by default.
 - Include appropriate ARIA labels only when semantic HTML is insufficient.
 - Generate accessible names for all interactive elements.
+- Identify applicable AAA criteria, implement low-risk enhancements by default, preserve existing enhanced accessibility, and report remaining opportunities.
+- Escalate decisions that change security architecture, brand identity, editorial meaning, information density, or application behavior. Never assign low severity to a finding only because it is AAA.
 
 ### Allowed high-value AI use
 
@@ -134,7 +142,8 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 
 Track at least these indicators:
 
-- WCAG conformance level (A, AA, or AAA).
+- WCAG baseline target (for example, 2.2 AA) and the applicable AAA criteria
+  under review, reported by criterion and status rather than as an AAA score.
 - Automated accessibility test pass rate.
 - Number of open accessibility issues by severity.
 - Keyboard navigation coverage percentage.

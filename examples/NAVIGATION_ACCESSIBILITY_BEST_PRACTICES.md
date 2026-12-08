@@ -619,7 +619,34 @@ Retain manual keyboard, screen-reader, magnification, speech-input, and touch te
 
 ---
 
-## 20. Definition of done
+## 20. Beyond AA: preferred enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [1.3.6 Identify Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose.html) (AAA) | Use native landmarks and give repeated navigation regions and icon-only controls a programmatically determinable purpose. | Covers programmatic purpose, not visual clarity. Do not add redundant roles to native elements. |
+| [2.4.8 Location](https://www.w3.org/WAI/WCAG22/Understanding/location.html) (AAA) | Provide breadcrumbs, step indicators, and a current navigation state that is not indicated by colour alone. | Applies to multi-page sites and multi-step processes. A single-page site may satisfy it differently, but location within a long document still matters. |
+| [2.4.9 Link Purpose (Link Only)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html) (AAA) | Write navigation link text that identifies its destination without relying on surrounding context. | The criterion retains a narrow ambiguity exception. Do not assume a surrounding card or sentence settles the question. |
+| [2.4.10 Section Headings](https://www.w3.org/WAI/WCAG22/Understanding/section-headings.html) (AAA) | Use real heading elements and descriptive titles for sections of navigation content. | Headings serve sections of writing, not every navigation control. Very short content may not need them. |
+| [3.2.5 Change on Request](https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html) (AAA) | Open submenus, redirects, and new windows only on request, or provide a way to turn the automatic change off. | The criterion permits a turn-off mechanism instead of removing useful automatic behaviour. |
+
+Testing and evidence:
+
+- Confirm the page title, breadcrumbs, current-item state, and step indicators agree on every route.
+- Review the link list in at least one supported screen reader and confirm each navigation name is understandable without surrounding context.
+- Exercise disclosure, hover, redirect, and route behaviour and confirm no context change occurs without a request.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
+---
+
+## 21. Definition of done
 
 Navigation is complete when:
 
@@ -640,6 +667,8 @@ Navigation is complete when:
 - Client-side route changes establish a clear new context without duplicate announcements.
 - Generated CMS or component markup passes the same requirements as hand-authored markup.
 - Automated checks and representative manual assistive-technology tests pass.
+- Applicable enhanced (AAA) opportunities were considered and practical improvements implemented or documented.
+- Existing enhanced accessibility was preserved or a regression documented.
 
 ---
 
@@ -693,6 +722,10 @@ Applicability depends on the navigation interface and the relationship between p
 - [wai-yaml-ld: WCAG 2.2 normative data](https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/wcag-2.2-normative.yaml)
 - [wai-yaml-ld: ARIA informative data](https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/wai-aria-informative.yaml)
 - [wai-yaml-ld: HTML accessibility data](https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/html-living-standard-accessibility.yaml)
+
+### Project guidance
+
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 
 ---
 

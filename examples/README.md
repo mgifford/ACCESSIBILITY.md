@@ -12,6 +12,11 @@ Start with the task-based [resource discovery guide](../TRUSTED_SOURCES.md#findi
 rather than searching this whole directory. The registry is a discovery aid,
 not a vetted list or an endorsement.
 
+## Enhanced Accessibility (Beyond AA)
+
+- [BEYOND_AA_BEST_PRACTICES](./BEYOND_AA_BEST_PRACTICES.md) - Canonical guide to the 31 WCAG 2.2 Level AAA success criteria, preferred implementation defaults, contextual decisions, specialist investments, exceptions, regression prevention, and reporting
+- [BEYOND_AA_EVALUATION_SCENARIOS](./BEYOND_AA_EVALUATION_SCENARIOS.md) - Review scenarios and expected outcomes for enhanced accessibility decisions, regressions, and negative cases
+
 ## Testing and Automation
 
 - [CI_CD_ACCESSIBILITY_BEST_PRACTICES](./CI_CD_ACCESSIBILITY_BEST_PRACTICES.md)

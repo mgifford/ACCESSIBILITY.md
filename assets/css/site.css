@@ -1,6 +1,13 @@
 :root {
   color-scheme: light dark;
   --bg: #ffffff;
+  /* Enhanced interaction and reading tokens. */
+  --preferred-target-size: max(44px, 2.75rem);
+  --focus-indicator-width: 3px;
+  --focus-indicator-offset: 3px;
+  --focus-indicator-color: currentColor;
+  --reading-measure: 70ch;
+  --control-border: #767676;
   --bg-soft: #f7f7f8;
   --text: #121212;
   --muted: #4b5563;
@@ -29,6 +36,7 @@
     --notice-bg: #1c1407;
     --notice-border-top: #f59e0b;
     --notice-border-bottom: #78350f;
+    --control-border: #9aa3b2;
   }
 }
 
@@ -47,6 +55,7 @@
   --notice-bg: #1c1407;
   --notice-border-top: #f59e0b;
   --notice-border-bottom: #78350f;
+  --control-border: #9aa3b2;
 }
 
 [data-theme="light"] {
@@ -63,6 +72,7 @@
   --notice-bg: #fffbeb;
   --notice-border-top: #d97706;
   --notice-border-bottom: #fcd34d;
+  --control-border: #767676;
 }
 
 * {
@@ -85,12 +95,22 @@ a {
   text-underline-offset: 2px;
 }
 
+/* Enhanced focus indicator for any control without a component-specific rule.
+   Components may override the colour, but should keep the width and offset. */
+:focus-visible {
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
+}
+
 /* ── Skip link ── */
 
 .skip-link {
   position: absolute;
   top: -100%;
   left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   padding: 0.5rem 1rem;
   background: var(--button);
   color: var(--button-text);
@@ -172,6 +192,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-block-size: var(--preferred-target-size);
   border-radius: 999px;
   padding: 0.68rem 1.1rem;
   border: 1px solid transparent;
@@ -186,7 +207,7 @@ a {
 }
 
 .button.secondary {
-  border-color: var(--line);
+  border-color: var(--control-border);
 }
 
 .code-card {
@@ -228,7 +249,8 @@ section h2 {
 }
 
 .prose {
-  max-width: 760px;
+  max-width: min(760px, var(--reading-measure));
+  overflow-wrap: break-word;
 }
 
 .cards {
@@ -264,8 +286,8 @@ a.card:hover {
 }
 
 a.card:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
 }
 
 .card h3 {
@@ -313,15 +335,22 @@ form label {
   margin: 0.6rem 0 0.35rem;
 }
 
-input,
+input:not([type="checkbox"]):not([type="radio"]),
 textarea {
   width: 100%;
-  border: 1px solid var(--line);
+  min-block-size: 2.75rem;
+  border: 1px solid var(--control-border);
   border-radius: 0.6rem;
   background: var(--bg);
   color: var(--text);
   font: inherit;
   padding: 0.65rem 0.75rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
 textarea {
@@ -381,6 +410,27 @@ textarea {
   font-size: 0.9rem;
 }
 
+.prose-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose-nav li + li::before {
+  content: "/";
+  margin-inline-end: 0.5rem;
+  color: var(--muted);
+}
+
+.prose-nav [aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .prose-nav a {
   text-decoration: none;
   color: var(--muted);
@@ -393,8 +443,8 @@ textarea {
 }
 
 .prose-nav a:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
 }
 
 .prose-page {
@@ -402,7 +452,8 @@ textarea {
 }
 
 .prose-body {
-  max-width: 760px;
+  max-width: min(760px, var(--reading-measure));
+  overflow-wrap: break-word;
 }
 
 .prose-body h1 {
@@ -441,8 +492,8 @@ textarea {
 .prose-body h2[tabindex="-1"]:focus,
 .prose-body h3[tabindex="-1"]:focus,
 .prose-body h4[tabindex="-1"]:focus {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
   border-radius: 2px;
 }
 
@@ -476,8 +527,8 @@ textarea {
 
 .anchor-link:focus-visible {
   opacity: 1;
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
   border-radius: 2px;
 }
 
@@ -490,6 +541,7 @@ textarea {
 .prose-body ol {
   margin: 0.75rem 0;
   line-height: 1.75;
+  text-align: start;
 }
 
 .prose-body ul,
@@ -507,8 +559,8 @@ textarea {
 }
 
 .prose-body a:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
 }
 
 .prose-body hr {
@@ -559,6 +611,9 @@ textarea {
   border: 1px solid var(--line);
   padding: 0.55rem 0.85rem;
   text-align: left;
+  /* Long tokens and headings must wrap rather than forcing page-wide
+     horizontal scrolling at narrow viewports. */
+  overflow-wrap: anywhere;
 }
 
 .prose-body th {
@@ -569,6 +624,17 @@ textarea {
 .prose-body img {
   max-width: 100%;
   height: auto;
+}
+
+/* At narrow widths and high zoom, wrap code rather than creating a
+   horizontally scrollable region that keyboard users cannot reach. */
+@media (max-width: 700px) {
+  .prose-body pre,
+  .code-card pre,
+  .structure-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 900px) {
@@ -594,8 +660,10 @@ textarea {
 
 .site-header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
+  gap: 0.25rem;
   padding: 0.4rem 0;
 }
 
@@ -610,7 +678,7 @@ textarea {
 #theme-selector {
   display: inline-flex;
   gap: 2px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   padding: 2px;
   background: var(--bg);
@@ -619,9 +687,12 @@ textarea {
 .theme-mode-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
+  min-block-size: var(--preferred-target-size);
+  min-inline-size: 2.75rem;
   padding: 0.4rem 0.6rem;
-  border: 2px solid var(--line);
+  border: 2px solid var(--control-border);
   border-radius: 4px;
   background: var(--bg);
   color: var(--muted);
@@ -644,8 +715,8 @@ textarea {
 }
 
 .theme-mode-btn:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
 }
 
 /* Selected state — icon gets vibrant colour, text stays readable */
@@ -688,6 +759,9 @@ textarea {
 /* ── Site header title ── */
 
 .site-header-title {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
@@ -702,8 +776,8 @@ textarea {
 }
 
 .site-header-title:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
   border-radius: 2px;
 }
 
@@ -711,10 +785,11 @@ textarea {
 
 .header-search-form {
   display: flex;
+  flex: 0 1 12rem;
   align-items: center;
   gap: 0;
   margin: 0 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 4px;
   overflow: hidden;
   background: var(--bg);
@@ -722,6 +797,7 @@ textarea {
 
 .header-search-form input[type="search"] {
   width: clamp(8rem, 20vw, 18rem);
+  min-block-size: 2.75rem;
   border: none;
   border-radius: 0;
   padding: 0.35rem 0.6rem;
@@ -742,7 +818,7 @@ textarea {
 }
 
 .header-search-form:focus-within {
-  outline: 2px solid var(--text);
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
   outline-offset: 0;
 }
 
@@ -750,6 +826,8 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
   padding: 0.35rem 0.5rem;
   border: none;
   border-left: 1px solid var(--line);
@@ -796,7 +874,7 @@ textarea {
 
 .search-input-row input[type="search"] {
   flex: 1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 0.5rem;
   padding: 0.65rem 0.85rem;
   font: inherit;
@@ -812,8 +890,8 @@ textarea {
 }
 
 .search-input-row input[type="search"]:focus {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
 }
 
 .search-submit-btn {
@@ -861,8 +939,8 @@ textarea {
 }
 
 .search-result-title:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
+  outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
+  outline-offset: var(--focus-indicator-offset);
   border-radius: 2px;
 }
 
@@ -874,13 +952,32 @@ textarea {
   max-width: 680px;
 }
 
+/* ── Increased contrast preference ── */
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--text);
+    --line: var(--text);
+    --control-border: var(--text);
+  }
+
+  .card,
+  .code-card,
+  .step,
+  .header-search-form,
+  #theme-selector,
+  .search-input-row input[type="search"] {
+    border-color: var(--text);
+  }
+}
+
 /* ── Forced-colors / Windows High Contrast Mode ── */
 
 @media (forced-colors: active) {
   /* Restore focus ring — box-shadow and custom outlines are removed in WHCM */
   :focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: 2px;
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
   }
 
   /* Restore theme selector border */

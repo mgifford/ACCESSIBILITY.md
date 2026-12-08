@@ -4,7 +4,7 @@ Thanks for your interest in improving ACCESSIBILITY.md.
 
 We welcome contributions from the community, especially from people with disabilities (PwD) and others with lived accessibility experience. Your feedback helps ensure this project remains practical, inclusive, and grounded in real-world use.
 
-For project accessibility standards and requirements, see [ACCESSIBILITY-template.md](./examples/ACCESSIBILITY-template.md), which provides the framework this repository follows.
+For project accessibility standards and requirements, see [ACCESSIBILITY.md](./ACCESSIBILITY.md) and [ACCESSIBILITY-template.md](./examples/ACCESSIBILITY-template.md). WCAG 2.2 AA is the baseline; applicable AAA criteria are an explicit stretch goal. See [Beyond AA: Accessibility Best Practices](./examples/BEYOND_AA_BEST_PRACTICES.md).
 
 > [!IMPORTANT]
 > **Participation from people with disabilities is highly valued in this project.**
@@ -34,7 +34,12 @@ For project accessibility standards and requirements, see [ACCESSIBILITY-templat
 - Update relevant docs in [examples/](examples/) when introducing new guidance.
 - Ensure documentation links pass repository link checks.
 - Follow the accessibility standards outlined in [ACCESSIBILITY-template.md](./examples/ACCESSIBILITY-template.md).
-- If proposing code examples, ensure they meet WCAG 2.2 AA standards.
+- If proposing code examples, ensure they meet WCAG 2.2 AA standards and
+  consider applicable AAA improvements. See
+  [Beyond AA: Accessibility Best Practices](./examples/BEYOND_AA_BEST_PRACTICES.md).
+- Report required findings and enhanced (AAA) opportunities separately. An AAA
+  finding is not a release blocker by default, but it must not disappear from
+  reporting.
 - Consider testing with assistive technologies when relevant (screen readers, keyboard navigation, etc.).
 
 ## Code of collaboration

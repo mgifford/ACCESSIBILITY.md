@@ -700,7 +700,36 @@ This table does not describe "percentage of WCAG covered." A cell listing
 a method means that method can contribute evidence for that requirement,
 not that the requirement is fully automatable.
 
-## 10. Definition of done for a behavioral check
+## 10. Enhanced accessibility checks
+
+The checks above are required-baseline evidence. The same infrastructure can
+produce evidence for enhanced (AAA) opportunities. Treat these results as
+evidence for review, not as pass/fail WCAG verdicts.
+
+| Opportunity | Practical behavioral approach | Evidence to keep | Limits |
+| --- | --- | --- | --- |
+| 2.5.5 Enhanced pointer targets | Measure the rendered bounding box and hit area of pointer targets. | Selector, rect, computed padding, viewport, zoom. | Applicability of the inline and equivalent exceptions needs review. |
+| 2.4.12 Fully visible focus | Compare the focused element's rect against sticky, fixed, and overlapping elements. | Focused rect, overlay rects, intersection area, scroll position. | Element geometry can change during scroll or animation. |
+| 2.4.13 Focus appearance | Capture focused and unfocused screenshots of the same region; measure indicator area and pixel contrast change. | Screenshot pair, measured area, contrast change, theme. | Cannot decide the final result for every component; clipping and animation can mislead. |
+| 1.4.8 Visual presentation | Measure rendered line length and test 200% text resize and text-spacing overrides. | Computed line count, measure, horizontal overflow, viewport. | The mechanism may be provided by the user agent; presence of CSS is not proof. |
+| 2.3.3 Reduced motion | Emulate `prefers-reduced-motion: reduce` and exercise the interaction. | Media emulation, before/after state, screenshot or trace. | Deciding whether motion is essential is a human judgment. |
+| 2.5.6 Concurrent input | Complete the same task with each supported input mechanism. | Input method, task steps, result. | Some environments cannot be automated faithfully. |
+| 2.2.5 Re-authentication | Simulate session expiry and verify preservation of work. | Steps, state before/after, retained data. | Privacy and security decisions need human review. |
+| 3.3.6 Error prevention | Exercise review, cancellation, reversal, and recovery. | Steps, observed state, retained data. | Confirmation quality needs human judgment. |
+| 3.3.9 Accessible authentication | Exercise supported authentication alternatives, including a password manager. | Method, steps, result. | Authentication policy and security architecture need human ownership. |
+
+For contextual checks, report the evidence and the unresolved question rather
+than a definitive pass or fail. Do not add a new testing engine when an
+existing module can be extended. Reuse the fixture and result conventions in
+this guide, and keep enhanced results separate from required findings.
+
+Blocking policy for enhanced results follows [Section 3.2](#32-false-positives-at-site-and-fleet-scale):
+gate only deterministic failures or reproducible regressions against a reviewed
+baseline, unless the project has elevated the criterion to a local requirement.
+
+See [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md).
+
+## 11. Definition of done for a behavioral check
 
 - [ ] The check states its viewport, timing, and stabilization assumptions.
 - [ ] The result distinguishes indicator, confirmed-for-this-instance
@@ -723,7 +752,7 @@ not that the requirement is fully automatable.
   reproducible regressions against a reviewed baseline, not first-seen
   indicators (Section 3.2).
 
-## 11. Related project guidance
+## 12. Related project guidance
 
 - [Manual Accessibility Testing Guide](./MANUAL_ACCESSIBILITY_TESTING_GUIDE.md)
 - [Shift-Left Accessibility Automation](./SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md)
@@ -731,8 +760,9 @@ not that the requirement is fully automatable.
 - [AXE Rules Coverage](./AXE_RULES_COVERAGE.md)
 - [Playwright examples and tests](./playwright/README.md)
 - [Definition of Done](../docs/DEFINITION_OF_DONE.md)
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 
-## 12. Primary references
+## 13. Primary references
 
 - [WCAG 2.2 SC 1.4.10 Reflow — Understanding](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - [WCAG 2.2 SC 2.4.7 Focus Visible — Understanding](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)

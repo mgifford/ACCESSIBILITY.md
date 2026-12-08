@@ -17,6 +17,8 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 ## Contents
 
 - [Definition of Done for accessibility reports](./DEFINITION_OF_DONE.md)
+- [Beyond AA cross-repository change inventory](./BEYOND_AA_SYNC_INVENTORY.md) —
+  canonical changes prepared for the accessibility-skills synchronization
 - [Design and content standards](./STYLES.md)
 - [Comparison with KreerC/ACCESSIBILITY.md](./COMPARISON_WITH_KREERC.md) —
   legacy redirect to the current [comparison page](../COMPARISONS.md)

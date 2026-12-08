@@ -66,6 +66,31 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: requirement-kind
+    attributes:
+      label: Requirement kind
+      description: Is this a baseline requirement, an enhanced (AAA) opportunity, or a broader accessibility improvement?
+      options:
+        - Required baseline or applicable obligation
+        - Enhanced accessibility opportunity (for example, a WCAG AAA criterion)
+        - Broader inclusive-design improvement (not a specific WCAG criterion)
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: enhanced-opportunity
+    attributes:
+      label: Enhanced accessibility opportunity (optional)
+      description: If this is beyond the project's baseline, describe the user need and the applicable criterion or best practice. An AAA finding is reported even when it is not a release blocker.
+      placeholder: |
+        User need: ...
+        Criterion or practice: ...
+        Suggested improvement: ...
+    validations:
+      required: false
+
   - type: input
     id: wcag-criterion
     attributes:

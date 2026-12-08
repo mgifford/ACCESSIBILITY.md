@@ -665,6 +665,32 @@ interaction mode, and relevant verbosity settings.
 | Linking into closed or inactive content | Reveal the containing disclosure or panel before navigation |
 | Assuming a screen reader will announce one exact phrase | Test the resulting orientation and focus across supported combinations |
 
+## Beyond AA: Preferred Enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [2.4.8 Location](https://www.w3.org/WAI/WCAG22/Understanding/location.html) (AAA) | Mark the current section in a table of contents or scroll-spy list with a visible state and `aria-current="location"`. | Applies to long documents and multi-step pages. A single-page site may satisfy the criterion differently, but orientation within the page still matters. |
+| [2.4.9 Link Purpose (Link Only)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html) (AAA) | Name the destination in the link text itself, including table-of-contents, permalink, and back-to-top links. | The criterion retains a narrow ambiguity exception. Repeated "read more" links remain a recorded gap, not a satisfied criterion. |
+| [2.4.12 Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced.html) (AAA) | Reserve space so the entire focused link, skip target, or permalink stays visible under sticky headers, banners, and overlays. | Stricter than 2.4.11 Focus Not Obscured (Minimum), which only prohibits a control from being entirely hidden. |
+| [2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) (AAA) | Give skip links, permalinks, and contents links a persistent indicator with sufficient area and contrast change. | Applies to author-controlled indicators. A 3-pixel outline is a useful default, not a formula that guarantees the required area. |
+| [2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) (AAA) | Scroll immediately by default, and enable smooth scrolling only when the user has not requested reduced motion. | Motion essential to the functionality may remain, with an equivalent non-motion representation where practical. |
+
+Testing and evidence:
+
+- Activate anchor links with reduced motion enabled and confirm the destination is reached without animation.
+- Compare focused and unfocused states of skip links, permalinks, and contents links, and confirm the indicator stays visible at 200 percent and 400 percent zoom.
+- Confirm only one table-of-contents entry is current and that scroll-spy updates do not move focus or add history entries.
+- Review the links list in a supported screen reader and confirm each name remains meaningful out of context.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
 ## Definition of Done
 
 - [ ] Navigation uses real anchors with meaningful `href` values.
@@ -690,6 +716,9 @@ interaction mode, and relevant verbosity settings.
   testing has been completed for supported environments.
 - [ ] Automated checks supplement, but do not replace, manual navigation and
   focus testing.
+- [ ] Applicable enhanced (AAA) opportunities were considered and practical
+  improvements implemented or documented.
+- [ ] Existing enhanced accessibility was preserved or a regression documented.
 
 ## Related WCAG Criteria
 
@@ -712,6 +741,7 @@ interaction mode, and relevant verbosity settings.
 
 ## Related Guides
 
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 - [Keyboard Accessibility Best Practices](./KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Navigation Accessibility Best Practices](./NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Speech Recognition Accessibility Best Practices](./SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md)

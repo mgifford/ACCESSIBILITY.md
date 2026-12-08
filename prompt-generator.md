@@ -74,6 +74,7 @@ Project context:
 - Main users: ${users}
 - Primary UI technologies: ${stack}
 - Current accessibility target: ${target}
+- Enhanced accessibility goal: applicable WCAG 2.2 Level AAA criteria as a stretch goal, not a universal requirement or a conformance claim
 - Additional context: ${notes}
 
 Process requirements:
@@ -88,15 +89,19 @@ Process requirements:
    - Definition of done for pull requests
    - CI/CD enforcement and automation checks
    - Exception handling and escalation path
+   - Applicable AAA opportunities, any criteria elevated to project requirements, and existing enhanced accessibility to preserve
+   - How AI coding agents should distinguish required findings from aspirational improvements
    - How AI coding agents should use this file
 5) Include a "Living Metrics" table with placeholders where data is unknown.
-6) Output valid Markdown only.
+6) Do not claim AA or AAA conformance from the file, an automated scan, or satisfied individual criteria.
+7) Output valid Markdown only.
 
 Suggested clarifying questions to ask if needed:
 - Which user journeys are highest priority for accessibility?
 - What assistive technologies do you actively test with today?
 - Which checks currently run in CI (if any)?
 - Which issues should block release vs be tracked as debt?
+- Which applicable AAA criteria improve user experience at reasonable cost, and which need a product or specialist decision?
 - Who owns accessibility sign-off for UI changes?
 
 Deliverables:

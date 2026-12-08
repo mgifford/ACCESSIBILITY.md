@@ -143,13 +143,17 @@ source in the handoff so a reviewer can verify it.
    maintainer.
 6. Use "not measured" only when that is a confirmed status. Do not attach an
    invented completion date or owner.
-7. Keep project-specific policy in ACCESSIBILITY.md and link to detailed
+7. Record the baseline target (normally WCAG 2.2 AA) and, separately, that
+   applicable Level AAA criteria are a stretch goal. Do not elevate a specific
+   AAA criterion to a project requirement without an explicit maintainer
+   decision, and do not claim Level AAA conformance.
+8. Keep project-specific policy in ACCESSIBILITY.md and link to detailed
    implementation guidance instead of duplicating it.
-8. Preserve practical reporting routes. Do not expose a private address,
+9. Preserve practical reporting routes. Do not expose a private address,
    personal information, or inaccessible contact method.
-9. If the repository controls generated SVG, Mermaid, PDF, documentation, or
-   other transformed output, include that final output in scope only when the
-   project owner confirms it.
+10. If the repository controls generated SVG, Mermaid, PDF, documentation, or
+    other transformed output, include that final output in scope only when the
+    project owner confirms it.
 
 ## 4. Use Sources Carefully
 

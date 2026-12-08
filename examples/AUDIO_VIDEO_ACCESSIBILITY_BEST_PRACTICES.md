@@ -43,7 +43,7 @@ applicable Level A requirements.
 
 | Media type | WCAG Level A | WCAG Level AA | Level AAA or additional practice |
 |---|---|---|---|
-| Prerecorded audio-only | Alternative for time-based media, normally a transcript | No additional criterion in Guideline 1.2 | Enhanced presentation and navigation as useful |
+| Prerecorded audio-only | Alternative for time-based media, normally a transcript | No additional criterion in Guideline 1.2 | Low or no background audio under 1.4.7; enhanced presentation and navigation as useful |
 | Prerecorded video-only | Alternative for time-based media or an equivalent audio track | No additional criterion in Guideline 1.2 | Media alternative under 1.2.8 |
 | Prerecorded synchronized audio and video | Captions; audio description or a full media alternative | Audio description | Sign-language interpretation, extended audio description when needed, and a media alternative |
 | Live synchronized audio and video | No Level A caption criterion | Live captions | Additional language and description services based on audience needs |
@@ -829,6 +829,34 @@ delivery. Manual content and interaction review is required.
 | Trusting a third-party accessibility statement without testing | Test the configured current player and keep alternatives outside the embed |
 | Using a fixed assistive-technology behavior matrix | Document tested versions and actual results without universal guarantees |
 
+## Beyond AA: preferred enhancements
+
+The requirements in this guide are the WCAG 2.2 Level AA baseline. The
+following Level AAA criteria commonly apply to this topic. They are preferred
+goals, not a conformance requirement. See
+[Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md) for
+the full criteria, user needs, exceptions, and evidence expectations.
+
+| Criterion | Preferred practice | Context and limits |
+|---|---|---|
+| [1.2.6 Sign Language (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded.html) (AAA) | Provide qualified sign-language interpretation synchronized with the program, in a visible and adequately sized region, or an equivalent linked signed version. | The criterion defines no exception. Deciding not to produce interpretation is a known gap, not a permitted exception. Sign languages are not universal; name the language used. |
+| [1.2.7 Extended Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded.html) (AAA) | Provide extended audio description that pauses the video where pauses in the main audio cannot fit essential visual information. | Applies where pauses in foreground audio are insufficient; if standard description already conveys the sense of the video, extended description is not needed. Requires production resources and player support. |
+| [1.2.8 Media Alternative (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded.html) (AAA) | Provide a complete text alternative that presents dialogue, speaker identification, and significant sounds and visual information, and keep it current with the published media. | The alternative must present equivalent information, not a summary. A caption file alone does not satisfy this criterion. |
+| [1.2.9 Audio-only (Live)](https://www.w3.org/WAI/WCAG22/Understanding/audio-only-live.html) (AAA) | Provide real-time captions or another equivalent live text alternative for live audio-only events. | The criterion has no exception. Staffing, rehearsal, and a failure plan are planning decisions, not conformance exceptions. |
+| [1.4.7 Low or No Background Audio](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio.html) (AAA) | Remove background sound, provide a control to turn it off, or keep it at least 20 decibels below foreground speech, apart from occasional one- or two-second sounds. | Applies only to prerecorded audio-only content that is primarily foreground speech; audio CAPTCHAs, audio logos, and primarily musical vocalization are excluded. |
+
+Testing and evidence:
+
+- Identify these opportunities during media planning; interpretation, extended
+  description, and live alternatives cannot be retrofitted reliably after
+  publication.
+- Review the delivered alternative with the intended audience and record the
+  media version, reviewer, and date. Markup or track checks do not establish
+  quality.
+- These practices improve the user experience but do not establish Level AAA
+  conformance. Record which criteria were tested, not tested, or found not
+  applicable.
+
 ## Definition of Done
 
 - [ ] The media is classified as audio-only, video-only, synchronized, live, or
@@ -864,6 +892,12 @@ delivery. Manual content and interaction review is required.
   live-event tests have been completed as applicable.
 - [ ] Automated checks supplement, but do not replace, manual content and
   player testing.
+- [ ] Applicable enhanced (AAA) opportunities were considered and practical
+  improvements implemented or documented.
+- [ ] Existing enhanced media access (sign language, extended description,
+  media alternative, live alternative, background-audio treatment) was
+  preserved or a regression documented.
+- [ ] Enhanced media results are reported separately from required AA results.
 
 ## Related WCAG Criteria
 
@@ -900,6 +934,7 @@ delivery. Manual content and interaction review is required.
 
 ## Related Guides
 
+- [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
 - [ARIA Live Regions Best Practices](./ARIA_LIVE_REGIONS_BEST_PRACTICES.md)
 - [Color Contrast Accessibility Best Practices](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Keyboard Accessibility Best Practices](./KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md)

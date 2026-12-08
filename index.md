@@ -16,26 +16,49 @@ full_width: true
         a predictable place for humans and AI coding agents to find your a11y
         standards.
       </p>
+      <p class="lede">
+        <strong>WCAG 2.2 AA is the baseline. Enhanced accessibility is the
+        preferred direction.</strong>
+      </p>
       <div class="cta-row">
         <a class="button primary" href="#framework">Explore Framework</a>
+        <a class="button secondary" href="./examples/BEYOND_AA_BEST_PRACTICES.md">Go Beyond AA</a>
         <a class="button secondary" href="https://github.com/mgifford/ACCESSIBILITY.md">View on GitHub</a>
       </div>
     </div>
     <aside class="code-card" aria-label="Simple sample ACCESSIBILITY.md snippet">
       <h2>Simple Sample ACCESSIBILITY.md</h2>
       <p><a href="./examples/ACCESSIBILITY-template.md">See full ACCESSIBILITY-template.md</a></p>
-      <pre><code># ACCESSIBILITY.md
+      <pre tabindex="0"><code># ACCESSIBILITY.md
 
-## Conformance
-- Target: WCAG 2.2 AA
+## Accessibility Target
+
+- Baseline: WCAG 2.2 Level AA.
+- Stretch goal: Applicable WCAG 2.2 Level AAA criteria.
+- Prefer enhanced accessibility by default.
+- Targeting a standard does not establish conformance.
+
+## Contributor Expectations
+
+- Implement practical accessibility enhancements beyond AA.
+- Preserve existing accessibility strengths.
+- Consider the needs of people with disabilities throughout development.
+- Document significant barriers and deferred improvements.
 
 ## CI Guardrails
-- axe-core checks in pull requests
-- Fail build on critical a11y regressions
+
+- Run automated accessibility checks.
+- Block confirmed regressions according to project policy.
+- Report AAA improvement opportunities separately.
+- Do not treat automated results as conformance claims.
 
 ## Definition of Done
-- Keyboard and screen-reader checks required
-- No unresolved blockers in merged PRs</code></pre>
+
+- Relevant accessibility requirements have been evaluated.
+- Applicable AAA opportunities have been considered.
+- Practical enhancements have been implemented.
+- Relevant keyboard and assistive technology checks are complete.
+- Remaining barriers and testing limitations are documented.</code></pre>
     </aside>
   </div>
 </header>
@@ -92,6 +115,7 @@ full_width: true
 ├── AGENTS.md                       ← AI agent instructions
 │
 ├── examples/                       ← Reference and adapt for your project
+│   ├── BEYOND_AA_BEST_PRACTICES.md ← WCAG AAA criteria and enhanced defaults
 │   ├── A11Y_SHIFT_LEFT_WORKFLOW.yml
 │   ├── PRE_COMMIT_ACCESSIBILITY_SAMPLE.yaml
 │   ├── TRUSTED_SOURCES.yaml
@@ -101,6 +125,12 @@ full_width: true
 ├── .github/workflows/              ← This repo's automation (reference)
 ├── _layouts/, _config.yml          ← Jekyll site (for documentation)
 └── README.md                       ← Complete adoption guide</code></pre>
+      <p>
+        <a href="./examples/BEYOND_AA_BEST_PRACTICES.md"><strong>Beyond AA: Accessibility Best Practices</strong></a>
+        explains how to implement applicable WCAG AAA criteria, preserve
+        enhanced accessibility, and improve user experiences beyond minimum
+        compliance.
+      </p>
       <p>
         <strong>Key:</strong><br>
         📋 Reference and adapt: <code>ACCESSIBILITY-template.md</code>, files in <code>examples/</code><br>
@@ -139,12 +169,36 @@ full_width: true
         </p>
       </article>
     </div>
+    <div class="prose">
+      <p>
+        The AA target is a floor. Applicable WCAG AAA criteria are an explicit
+        stretch goal: prefer 7:1 text contrast, 44-pixel pointer targets,
+        unobscured focus, meaningful links and headings, and user-controlled
+        motion by default. Individual AAA criteria can be elevated to project
+        requirements, but satisfying some of them is not Level AAA conformance.
+      </p>
+      <p>
+        <a href="./examples/BEYOND_AA_BEST_PRACTICES.md"><strong>Read the Beyond AA guide</strong></a>
+        for the full set of 31 criteria, practical implementation defaults,
+        contextual decisions, exceptions, and testing approaches.
+      </p>
+    </div>
   </div>
 </section>
 
 <section id="examples">
   <div class="wrap">
       <h2>Reference Examples</h2>
+
+      <h3>Enhanced Accessibility</h3>
+      <div class="cards">
+      <a class="card" href="./examples/BEYOND_AA_BEST_PRACTICES.md">
+        <article>
+          <h3>Beyond AA: Accessibility Best Practices</h3>
+          <p>Implement applicable WCAG 2.2 AAA criteria, preserve enhanced accessibility, and improve user experiences beyond minimum compliance</p>
+        </article>
+      </a>
+      </div>
 
       <h3>Testing and Automation</h3>
       <div class="cards">
@@ -423,7 +477,7 @@ full_width: true
       <article class="step">
         <h3>5. Reference Component Guides</h3>
         <p>
-          Adapt the best practice guides for forms, SVGs, keyboard navigation, light/dark mode, user personalization, and diagrams from the examples directory to your project's needs.
+          Adapt the best practice guides for forms, SVGs, keyboard navigation, light/dark mode, user personalization, and diagrams from the examples directory to your project's needs. Use the <a href="./examples/BEYOND_AA_BEST_PRACTICES.md">Beyond AA guide</a> to identify applicable Level AAA improvements rather than stopping at the AA minimum.
         </p>
       </article>
       <article class="step">
