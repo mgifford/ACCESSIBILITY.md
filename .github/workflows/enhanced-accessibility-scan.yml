@@ -1,0 +1,122 @@
+name: Enhanced Accessibility Scan (report only)
+
+# Builds the Jekyll site, serves it under the project baseurl, and runs
+# axe-core baseline and enhanced (Level AAA) rule scans against a small set
+# of representative pages.
+#
+# This workflow is REPORT-ONLY. Enhanced findings are uploaded as an
+# artifact and written to the job summary; they do not fail the build.
+# A clean result is not WCAG AA or AAA conformance. See
+# examples/BEYOND_AA_BEST_PRACTICES.md and
+# examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md.
+#
+# The job fails only when the scan harness cannot run (for example, a page
+# returns an HTTP error), so a broken scan is not silently treated as clean.
+
+on:
+  pull_request:
+    paths:
+      - "examples/**"
+      - "docs/**"
+      - "agents/**"
+      - "_layouts/**"
+      - "assets/**"
+      - "_config.yml"
+      - ".github/workflows/enhanced-accessibility-scan.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/**"
+      - "docs/**"
+      - "_layouts/**"
+      - "assets/**"
+      - "_config.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enhanced-a11y-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  enhanced-scan:
+    name: Baseline and enhanced axe rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Install Playwright example dependencies
+        working-directory: examples/playwright
+        run: npm ci
+
+      - name: Install pinned Chromium
+        working-directory: examples/playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Serve built site under the project baseurl
+        run: |
+          mkdir -p /tmp/site-root
+          ln -s "$PWD/_site" /tmp/site-root/ACCESSIBILITY.md
+          python3 -m http.server 4000 --directory /tmp/site-root &
+          echo $! > /tmp/site-server.pid
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4000/ACCESSIBILITY.md/ > /dev/null; then
+              echo "Site is up"
+              break
+            fi
+            sleep 0.5
+          done
+
+      - name: Run baseline and enhanced scans
+        working-directory: examples/playwright
+        env:
+          SITE_BASE_URL: http://127.0.0.1:4000/ACCESSIBILITY.md
+        run: node lib/enhanced-scan.mjs | tee /tmp/enhanced-scan.txt
+
+      - name: Stop local server
+        if: always()
+        run: |
+          if [ -f /tmp/site-server.pid ]; then
+            kill "$(cat /tmp/site-server.pid)" || true
+          fi
+
+      - name: Add scan summary to the job
+        if: always()
+        run: |
+          if [ -f /tmp/enhanced-scan.txt ]; then
+            cat /tmp/enhanced-scan.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The enhanced scan did not produce a summary." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Report only: enhanced findings are not release blockers and do not establish conformance." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload enhanced scan results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: enhanced-accessibility-results-${{ github.run_id }}
+          path: examples/playwright/enhanced-results.json
+          if-no-files-found: warn
+          retention-days: 14

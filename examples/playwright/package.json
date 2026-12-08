@@ -8,12 +8,14 @@
     "test": "node --test tests/**/*.test.mjs",
     "test:reflow": "node --test tests/reflow-risk.test.mjs",
     "test:focus-visible": "node --test tests/focus-visible-risk.test.mjs",
-    "serve:fixtures": "node lib/serve-fixtures.mjs"
+    "serve:fixtures": "node lib/serve-fixtures.mjs",
+    "scan:enhanced": "node lib/enhanced-scan.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "axe-core": "4.11.1",
     "playwright": "1.56.1"
   }
 }
