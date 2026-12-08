@@ -60,6 +60,24 @@ quality, component safety, or conformance. Keep that boundary in the report.
   unmerged branch. Prefer merge commits, or update the recorded commit after a
   squash.
 
+## Cross-repository retirement and handoff
+
+- Branch cleanup is recurring maintenance, not a one-time event. Automation
+  recreates maintenance, dependabot, and cache branches. Agree on a cadence and
+  check for active PRs or uncommitted work before deleting anything.
+- Do not clean branches while another agent is working in the same checkout.
+  Use a separate Git worktree for an isolated documentation change, or wait
+  until the active work is committed.
+- A missing sibling checkout is a hard stop for local synchronization. Do not
+  guess a path or silently compare against an unrelated clone. Report the
+  missing repository and the expected layout.
+- Record lessons before deleting the branches that hold the context. Once the
+  branches are gone, the reasoning is hard to reconstruct.
+- When handing the skills repository to another maintainer, ask them to verify
+  the current path, branch state, open PRs, and sync status before changing
+  anything. A clean `main` is not proof that the downstream repository is still
+  where the workflow expects it.
+
 ## What to preserve if this work is retired
 
 - `examples/` as the canonical guidance location.
