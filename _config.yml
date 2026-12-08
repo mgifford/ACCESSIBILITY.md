@@ -9,7 +9,10 @@ github_url: "https://github.com/mgifford/ACCESSIBILITY.md/"
 markdown: kramdown
 kramdown:
   input: GFM
-plugins: []
+# Rewrites relative .md links to .html for pages with front matter, and
+# leaves static .md files such as the adoption template as .md.
+plugins:
+  - jekyll-relative-links
 exclude:
   - examples/playwright/node_modules
   - examples/playwright/tests
