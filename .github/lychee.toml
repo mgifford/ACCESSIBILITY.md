@@ -31,5 +31,9 @@ exclude = [
   # Stack Overflow returns 403 to automated link checkers
   "^https://stackoverflow\\.com",
   # Slack workspace invitations return 403 to automated link checkers
-  "^https://web-a11y\\.slack\\.com"
+  "^https://web-a11y\\.slack\\.com",
+  # NIST CSRC intermittently returns 503 to automated checkers for this FIPS
+  # page, although it is reachable in a browser. Re-check it manually if the
+  # citation changes.
+  "^https://csrc\\.nist\\.gov/pubs/fips/180-4/upd1/final$"
 ]
