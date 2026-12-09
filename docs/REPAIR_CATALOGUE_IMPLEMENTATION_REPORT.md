@@ -168,8 +168,10 @@ opportunities:
 | `bundle exec jekyll build` | Built successfully |
 | axe-core scan of generated pages | 25 pages, 0 WCAG A/AA rule violations; no assistive-technology or conformance claim |
 | Reflow behavioural check | 25 pages at a 320×720 viewport; 25 `no-overflow-detected`, 0 overflow indicators |
+| Text-spacing check | 26 pages at 320 and 1280 CSS pixels with WCAG overrides; 52/52 no page-level overflow after fixing the homepage |
 | Focus Visible behavioural check | 24 pages, 192 tab stops: 173 `visible-change-detected`, 0 confirmed missing, 19 `cantTell` (one per page, inconclusive) |
 | Forced-colors focus check | 3 pages, 18 tab stops: 15 `visible-change-detected`, 0 confirmed missing, 3 `cantTell` |
+| Dark-mode axe scan | 26 pages, 0 WCAG A/AA rule violations |
 | Local link checker | 110 Markdown files; no broken local links |
 | Link checker tests | 8/8 passed |
 | Finding schema validation | Schema compiled; 3 valid examples, 8 policy examples, 1 shared fixture, 13 expected invalid examples; fingerprints match |
@@ -209,6 +211,13 @@ opportunities:
   reading order.
 - A 320-pixel Reflow check found no page-level overflow on 25 pages. The Reflow
   module is a risk indicator and does not prove SC 1.4.10.
+- Text-spacing overrides at 320 and 1280 CSS pixels initially exposed a homepage
+  overflow caused by the hero grid's min-content width and an unbreakable title.
+  The fix adds `min-width: 0` to the hero grid children, allows the title to
+  wrap, and constrains the step grid and structure code. All 52 page/width
+  checks then showed no page-level overflow.
+- A dark-mode axe scan of 26 pages found no WCAG A/AA rule violations. This is
+  not a visual dark-mode review.
 - A Focus Visible check observed 192 tab stops across 24 pages: 173 visible
   changes, 0 confirmed missing indicators, and 19 `cantTell`. In a sampled page,
   the inconclusive stop was the first stop, the skip link, which moves from

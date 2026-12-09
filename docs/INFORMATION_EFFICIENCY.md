@@ -253,8 +253,10 @@ reduce its size.
   overflow indicators), and a Focus Visible risk check on 24 pages (173 visible
   changes, 0 confirmed missing, 19 inconclusive). A three-page forced-colors
   focus check found 15 visible changes, 0 confirmed missing, and 3 inconclusive.
-  These are not conformance results and do not cover assistive technology or
-  manual task evaluation. Evidence is in
+  Text-spacing overrides produced no page-level overflow on 26 pages at two
+  widths after a homepage CSS fix, and a dark-mode axe scan of 26 pages found no
+  A/AA rule violations. These are not conformance results and do not cover
+  assistive technology or manual task evaluation. Evidence is in
   [repair-catalogue-page-checks.json](./repair-catalogue-page-checks.json).
 
 ## Reproducing the measurements
