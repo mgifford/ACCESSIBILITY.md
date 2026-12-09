@@ -139,7 +139,7 @@ Requirements:
 - Do not use `display: none`, `visibility: hidden`, or the `hidden` attribute on the focusable skip link.
 - Ensure sticky headers do not obscure the destination.
 
-A skip link does not have to be the first node in `<body>`, but it should be one of the first useful keyboard stops. WCAG also permits other conforming bypass mechanisms, such as appropriate headings or landmarks, depending on the content and conformance approach.
+A skip link does not have to be the first node in `<body>`, but it should be one of the first useful keyboard stops. WCAG also permits other conforming bypass mechanisms, such as appropriate headings or landmarks, depending on the content and conformance approach. When a page has many landmarks and headings, a page-structure menu such as [SkipTo](https://github.com/paypal/skipto) can supplement the skip link; see [Anchor Links](./ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md#page-structure-menus) for the caveats.
 
 ---
 

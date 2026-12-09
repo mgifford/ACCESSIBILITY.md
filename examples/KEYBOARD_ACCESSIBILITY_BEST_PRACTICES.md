@@ -421,7 +421,7 @@ Provide a mechanism to bypass repeated navigation. A visible-on-focus skip link 
 - Use native landmarks without redundant role attributes. For example, use `<header>` rather than `<header role="banner">`, unless the element is used in a context where its native landmark role is not exposed.
 - Give multiple navigation landmarks distinct accessible names.
 
-Heading navigation and landmarks can also help users bypass blocks, but test the mechanism required by the project’s conformance approach.
+Heading navigation and landmarks can also help users bypass blocks, but test the mechanism required by the project’s conformance approach. When a page has many landmarks and headings, a page-structure menu such as [SkipTo](https://github.com/paypal/skipto) can supplement the skip link; see [Anchor Links](./ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md#page-structure-menus) for the requirements and caveats.
 
 ---
 

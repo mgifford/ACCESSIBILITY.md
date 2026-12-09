@@ -262,6 +262,33 @@ not put the target in sequential tab order. Test the actual browser behavior;
 add narrowly scoped script only if the supported environment does not move
 focus reliably.
 
+#### Page-structure menus
+
+A native skip link remains the baseline. When a page has many landmarks and
+headings, an author-provided page-structure menu can supplement it. PayPal's [SkipTo](https://github.com/paypal/skipto) is one established
+example ([documentation and demo](https://paypal.github.io/skipto/)): it adds
+a menu button that lists important landmarks and headings.
+
+- Keep the native skip link, semantic landmarks and headings. The menu does not
+  replace them.
+- Load it as a progressive enhancement. It depends on JavaScript and changes the
+  DOM; the no-JavaScript skip link must still work.
+- Keep the menu short and useful. Upstream suggests roughly 7–12 destinations;
+  more items take longer to scan.
+- Test the menu button as an early Tab stop, the menu's accessible name, arrow
+  keys, Enter to move focus, Escape to close, and screen-reader behavior.
+- The default access key (`0`) can conflict with browser, operating-system or
+  site shortcuts. Document it and test it on mobile; upstream notes limited
+  access-key support on iOS/iPadOS and none on Android.
+- Self-host the
+  [runtime script](https://github.com/paypal/skipto/tree/main/downloads/js) or
+  pin an audited copy. A CDN adds availability and supply-chain risk.
+
+See the `paypal-skipto` entry in
+[TRUSTED_SOURCES.yaml](./TRUSTED_SOURCES.yaml) and the
+[component curation guidance](../TRUSTED_SOURCES.md#component-reference-curation)
+for the reviewed version, licence and limitations.
+
 ### Scripted focus
 
 If custom navigation requires explicit focus, focus the destination after it
