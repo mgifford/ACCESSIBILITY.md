@@ -105,6 +105,28 @@ full_width: true
   </div>
 </section>
 
+<section id="repair">
+  <div class="wrap">
+    <h2>Prevent and repair accessibility barriers</h2>
+    <div class="prose">
+      <p>
+        The <a href="./examples/repair-catalogue/README.html">Accessibility Repair Catalogue</a>
+        connects a user barrier to WCAG 2.2 requirements, detection methods,
+        established repair options for the technology already in use, verification
+        procedures, and applicable AAA opportunities.
+      </p>
+      <p>
+        <strong>Do not generate a new accessibility solution when a suitable,
+        established solution already exists.</strong>
+      </p>
+      <p>
+        <a class="button primary" href="./examples/repair-catalogue/browse.html">Browse repair patterns</a>
+        <a class="button secondary" href="./examples/repair-catalogue/technology-context.html">Describe your technology context</a>
+      </p>
+    </div>
+  </div>
+</section>
+
 <section id="structure">
   <div class="wrap">
     <h2>Repository Structure</h2>
@@ -119,6 +141,7 @@ full_width: true
 │   ├── A11Y_SHIFT_LEFT_WORKFLOW.yml
 │   ├── PRE_COMMIT_ACCESSIBILITY_SAMPLE.yaml
 │   ├── TRUSTED_SOURCES.yaml
+│   ├── repair-catalogue/          ← Repair patterns, JSON, schemas, fixtures
 │   ├── Component best practices (SVG, forms, keyboard, diagrams)
 │   └── Automation guides (axe-core, shift-left testing)
 │
@@ -189,6 +212,16 @@ full_width: true
 <section id="examples">
   <div class="wrap">
       <h2>Reference Examples</h2>
+
+      <h3>Repair and Prevention</h3>
+      <div class="cards">
+      <a class="card" href="./examples/repair-catalogue/README.html">
+        <article>
+          <h3>Accessibility Repair Catalogue</h3>
+          <p>Ten reviewed repair patterns with WCAG mappings, detection methods, technology-specific options, verification contracts, AAA opportunities, and machine-readable JSON</p>
+        </article>
+      </a>
+      </div>
 
       <h3>Enhanced Accessibility</h3>
       <div class="cards">

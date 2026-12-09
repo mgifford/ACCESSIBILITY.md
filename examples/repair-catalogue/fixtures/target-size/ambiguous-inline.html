@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a small inline link inside a paragraph.
+  Intended behaviour: the link opens the referenced policy.
+  Expected automated finding: no axe-core target-size violation (inline exception).
+  Expected behavioural finding: the link is small, but it is inline text and the exception may apply.
+  Relevant WCAG: 2.5.8.
+  Manual assessment: required. Decide whether the inline exception applies or the link needs a larger target.
+  Known limitations: the exception is contextual and cannot be decided from CSS alone.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: inline link target</title>
+</head>
+<body>
+<main>
+  <h1>Inline link target</h1>
+  <p>Read the <a href="#policy">privacy policy</a> before continuing. The link is part of a sentence.</p>
+</main>
+</body>
+</html>

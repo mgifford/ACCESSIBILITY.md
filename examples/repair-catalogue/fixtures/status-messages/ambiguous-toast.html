@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a routine success message announced as an assertive alert and removed after three seconds.
+  Intended behaviour: the message reports that an item was added to a basket.
+  Expected automated finding: none.
+  Expected behavioural finding: the message interrupts and then disappears before every user can read it.
+  Relevant WCAG: 4.1.3, 2.2.1; 2.2.3 (AAA opportunity).
+  Manual assessment: required. Decide whether the interruption and timeout are appropriate.
+  Known limitations: whether a specific screen reader interrupts depends on the product and configuration.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous toast</title>
+</head>
+<body>
+<main>
+  <h1>Ambiguous toast</h1>
+  <button type="button" id="add">Add to basket</button>
+  <div id="toast" role="alert" hidden>Item added to basket</div>
+</main>
+<script>
+  document.getElementById('add').addEventListener('click', function () {
+    var toast = document.getElementById('toast');
+    toast.hidden = false;
+    window.setTimeout(function () { toast.hidden = true; }, 3000);
+  });
+</script>
+</body>
+</html>

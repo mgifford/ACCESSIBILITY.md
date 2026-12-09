@@ -1,0 +1,664 @@
+schema_version: "1.0"
+
+id: images-and-svg
+title: Images, icons, and SVG
+summary: >
+  An image barrier is almost never "the image has no alt attribute". It is an
+  image whose purpose is wrong, a decorative image that is announced, a complex
+  graphic reduced to a filename, or an icon whose meaning exists only in its
+  shape.
+
+component: image
+aliases:
+  - img
+  - svg
+  - icon
+  - graphic
+  - illustration
+  - alternative text
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Informative, decorative, functional, and complex images.
+    - Inline and external SVG used as images, icons, or illustrations.
+    - Image maps, input images, and object elements that render non-text content.
+    - Images of text.
+  excludes:
+    - Video posters and synchronized media alternatives, which are covered by the audio and video guidance.
+    - Charts and data visualizations that need a structured data alternative; those need a dedicated review.
+    - CSS background images used only for decoration.
+
+barriers:
+  - id: image-missing-alternative
+    title: An informative image has no alternative
+    description: >
+      An img, input image, image map area, object, or role="img" element conveys
+      information but has no accessible name or text alternative.
+    user_impact: >
+      Screen reader users miss the information entirely. Speech input users may
+      be unable to refer to an image-based control.
+    wcag:
+      - "1.1.1"
+
+  - id: image-decorative-announced
+    title: A decorative image is announced
+    description: >
+      A spacer, flourish, or redundant icon has a non-empty alt, a title, or a
+      role that exposes it to assistive technology.
+    user_impact: >
+      Users hear irrelevant content and cannot tell which images carry meaning,
+      which slows navigation and increases cognitive load.
+    wcag:
+      - "1.1.1"
+
+  - id: image-uninformative-alternative
+    title: The alternative is not useful
+    description: >
+      The alt text is a filename, "image", "photo", "logo", a duplicate of
+      nearby text, or a description of the pixels rather than the purpose.
+    user_impact: >
+      The text alternative exists but does not convey the same information or
+      function, so the barrier remains for screen reader users.
+    wcag:
+      - "1.1.1"
+
+  - id: image-complex-no-description
+    title: A complex image has no adequate description
+    description: >
+      A chart, diagram, infographic, or map has a short alt but no long
+      description or structured alternative conveying the relationships and
+      data.
+    user_impact: >
+      Users who cannot see the image cannot access the information it conveys,
+      even though a brief alt is present.
+    wcag:
+      - "1.1.1"
+
+  - id: svg-unlabeled
+    title: A meaningful SVG has no accessible name
+    description: >
+      An inline SVG used as content or a control has no title, aria-label,
+      aria-labelledby, or text alternative, or the SVG is focusable but
+      unlabeled.
+    user_impact: >
+      Screen reader users hear an unlabeled graphic or skip it, and cannot
+      understand or operate the control.
+    wcag:
+      - "1.1.1"
+
+  - id: svg-decorative-exposed
+    title: A decorative SVG is exposed
+    description: >
+      A decorative icon or shape is announced and adds noise instead of being
+      hidden consistently.
+    user_impact: >
+      Users hear meaningless graphics, and the accessibility tree no longer
+      distinguishes meaningful from decorative content.
+    wcag:
+      - "1.1.1"
+
+  - id: icon-meaning-visual-only
+    title: An icon conveys meaning with no text equivalent
+    description: >
+      Status, trend, priority, or required-state meaning is carried only by an
+      icon's shape or color, even when the icon has an accessible name like
+      "warning".
+    user_impact: >
+      Users who cannot see the icon, or who cannot distinguish its shape or
+      color, miss the meaning. The accessible name may describe the icon rather
+      than the information.
+    wcag:
+      - "1.1.1"
+      - "1.4.1"
+
+  - id: image-of-text
+    title: Meaningful text is rendered as an image
+    description: >
+      Headings, instructions, tables, or other text are embedded in an image and
+      cannot be resized, recolored, translated, or reliably read.
+    user_impact: >
+      Users cannot adapt the text to their needs, and the image may become
+      blurry or unreadable at zoom.
+    wcag:
+      - "1.4.5"
+      - "1.4.9"
+
+requirements:
+  wcag:
+    - id: "1.1.1"
+      relationship: primary
+      note: Every non-text element needs a text alternative that serves the equivalent purpose, or must be marked decorative.
+    - id: "1.4.5"
+      relationship: relevant
+      note: Real text is required except for logos and cases where a particular presentation is essential.
+    - id: "1.4.1"
+      relationship: relevant
+      note: Meaning conveyed by icon shape or color must also be available in text.
+    - id: "1.4.9"
+      relationship: contextual
+      note: AAA Images of Text (No Exception) removes the AA exceptions; it is an opportunity, not an AA requirement.
+    - id: "4.1.2"
+      relationship: contextual
+      note: An image used as an interactive control must expose a name, role, and state.
+
+  techniques:
+    - id: H37
+      title: Using alt attributes on img elements
+      url: https://www.w3.org/WAI/WCAG22/Techniques/html/H37
+    - id: H67
+      title: Using null alt text and no title attribute on img elements for images that assistive technology should ignore
+      url: https://www.w3.org/WAI/WCAG22/Techniques/html/H67
+    - id: G94
+      title: Providing short text alternative for non-text content that serves the same purpose and presents the same information as the non-text content
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G94
+    - id: G95
+      title: Providing short text alternatives that provide a brief description of the non-text content
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G95
+    - id: ARIA10
+      title: Using aria-labelledby to provide a text alternative for non-text content
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA10
+    - id: F30
+      title: Failure of Success Criteria 1.1.1 and 1.2.1 due to using text alternatives that are not alternatives (e.g., filenames or placeholder text)
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F30
+    - id: F39
+      title: Failure of Success Criterion 1.1.1 due to providing a text alternative that is not null (e.g., alt="spacer" or alt="image") for images that should be ignored by assistive technology
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F39
+    - id: F65
+      title: Failure of Success Criterion 1.1.1 due to omitting the alt attribute or text alternative on img elements, area elements, and input elements of type "image"
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F65
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: image-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/image-alt
+      barrier_ids:
+        - image-missing-alternative
+      limitations: >
+        Detects img elements without alt text or a decorative role. It cannot
+        judge whether the alt text is accurate, useful, or appropriately
+        decorative.
+    - engine: axe-core
+      rule_id: svg-img-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/svg-img-alt
+      barrier_ids:
+        - svg-unlabeled
+      limitations: >
+        Applies to SVG elements with an img, graphics-document, or
+        graphics-symbol role. It does not evaluate inline SVG without a role.
+    - engine: axe-core
+      rule_id: role-img-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/role-img-alt
+      barrier_ids:
+        - image-missing-alternative
+      limitations: Detects role="img" elements without an accessible name.
+    - engine: axe-core
+      rule_id: area-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/area-alt
+      barrier_ids:
+        - image-missing-alternative
+      limitations: Detects image map areas without alternative text.
+    - engine: axe-core
+      rule_id: input-image-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/input-image-alt
+      barrier_ids:
+        - image-missing-alternative
+      limitations: Detects input type="image" without alternative text.
+    - engine: axe-core
+      rule_id: object-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/object-alt
+      barrier_ids:
+        - image-missing-alternative
+      limitations: Detects object elements without alternative text.
+    - engine: axe-core
+      rule_id: image-redundant-alt
+      url: https://dequeuniversity.com/rules/axe/4.11/image-redundant-alt
+      barrier_ids:
+        - image-uninformative-alternative
+      limitations: >
+        Best-practice rule: detects alt text repeated in adjacent text. It does
+        not detect filenames, "image of", or other unhelpful alternatives.
+      default_enabled: false
+
+  behavioral:
+    - id: image-name-and-role
+      description: >
+        Inspect the accessibility tree for each image and icon and confirm it is
+        exposed with the intended name and role, or hidden when decorative.
+      fixture: fixtures/images-and-svg/accessible-images.html
+      assertion: Informative images expose a useful name; decorative images are absent from the accessibility tree.
+      automation_status: documented-only
+    - id: icon-meaning-text
+      description: >
+        Confirm any meaning carried by an icon is also available as text in the
+        accessibility tree and visually.
+      fixture: fixtures/images-and-svg/ambiguous-alt.html
+      assertion: Status or priority meaning is present as text, not only as an icon.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: image-alternative-announcement
+      description: >
+        With a supported screen reader, navigate the page and confirm
+        informative images announce useful alternatives, decorative images are
+        silent, and complex images lead to a usable description.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: Meaningful images are announced with their purpose; decorative images are not announced.
+    - id: svg-navigation
+      description: >
+        Navigate to each meaningful inline SVG and confirm its name and role,
+        and confirm decorative SVGs are skipped.
+      screen_readers:
+        - voiceover
+        - nvda
+
+  manual:
+    - Confirm every informative image's alternative serves the same purpose in context.
+    - Confirm decorative and redundant images are hidden consistently.
+    - Confirm complex images have a long description or structured alternative that conveys the same information.
+    - Confirm icons that convey status, trend, or required state also have text.
+    - Confirm meaningful text is real text rather than an image of text, except for logos.
+    - Confirm images remain understandable at 200% zoom and in forced-colors mode.
+
+repair_options:
+  - id: native-img-alt
+    title: Use native img alternative text correctly
+    strategy: native-platform
+    summary: >
+      The img alt attribute is the correct mechanism for images. Decide whether
+      the image is informative, decorative, functional, or complex, then write
+      the alternative for that purpose.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: html-img-element
+          scope: platform
+    guidance:
+      - For informative images, write alt text that conveys the purpose in context, not the pixels or the filename.
+      - For decorative images, use alt="" and remove title and role so the image is consistently ignored.
+      - For functional images inside a link or button, describe the destination or action, and avoid duplicating the visible text.
+      - For complex images, provide a short alt plus a long description in nearby text or a linked page; do not cram the entire description into alt.
+      - Do not repeat adjacent text in alt; if the image is redundant, mark it decorative.
+      - Do not use images of text for headings, instructions, or data; use real text and CSS.
+    sources:
+      - mdn-img
+      - technique-h37
+      - technique-h67
+      - technique-g94
+      - technique-g95
+      - technique-f30
+      - technique-f39
+    compatibility:
+      status: confirmed
+      basis: The img alt attribute is supported by all current browsers and assistive technologies.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Alt text quality is a content judgement that automation cannot make.
+      - Decorative treatment depends on context; an image that is decorative on one page can be informative on another.
+      - Complex images need a real long-description strategy, not a longer alt.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: native-svg-accessible-name
+    title: Name inline SVG or hide it consistently
+    strategy: native-platform
+    summary: >
+      A meaningful SVG needs a programmatic name and role; a decorative SVG
+      must be hidden from the accessibility tree. Inline SVG needs explicit
+      handling because it is not an img.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: html-svg
+          scope: platform
+    guidance:
+      - For a meaningful inline SVG, add role="img" and connect it to a <title> with aria-labelledby, or use aria-label when a visible title is not appropriate.
+      - Add a <desc> when a short name is not enough, and connect it with aria-labelledby or aria-describedby.
+      - For a decorative SVG, add aria-hidden="true" and focusable="false" so it is not announced or focusable in older browsers.
+      - Do not put a title on a decorative SVG and then also mark it aria-hidden; choose one consistent treatment.
+      - For an SVG used as an image source, use the img element's alt instead of an internal title.
+      - Give interactive SVG controls real focus, role, name, and state, or use native HTML controls instead.
+    sources:
+      - mdn-svg-title
+      - mdn-svg-desc
+      - technique-aria10
+    compatibility:
+      status: confirmed
+      basis: SVG title, desc, role, and aria-hidden are supported by current browsers and assistive technologies.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - SVG accessibility support and announcement order vary by browser and screen reader.
+      - Nested SVGs and SVGs inside shadow DOM need explicit testing.
+      - Decorative treatment must be consistent across icon systems.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-image-component
+    title: Repair the project's image or icon component
+    strategy: existing-project-component
+    summary: >
+      When a shared image, figure, or icon component produces the barrier,
+      correct its alt-text and decorative behavior once so every use inherits
+      the fix.
+    applies_to: {}
+    guidance:
+      - Find the shared image, figure, icon, and logo components.
+      - Make alt text a required decision rather than an optional prop, or require an explicit decorative flag.
+      - Hide decorative icons by default and expose a semantic label only when the icon conveys meaning.
+      - Require a long-description slot for complex images.
+      - Add a fixture or story for informative, decorative, functional, and complex images.
+    sources:
+      - project-internal-image
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing image components, which
+        the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the component API or its consumers.
+      - A shared change can affect many images and needs content review.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: uswds-icon
+    title: Use the USWDS icon component
+    strategy: existing-framework-component
+    summary: >
+      USWDS documents icon usage, including decorative and meaningful icons, for
+      projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented icon markup and decorative treatment rather than copying an SVG without a name or hiding decision.
+      - For a meaningful icon, provide the documented accessible name and ensure any visual meaning is also in text.
+      - For a decorative icon, hide it consistently so it is not announced.
+      - Do not rely on the icon alone for status or required-state meaning.
+    sources:
+      - uswds-icon
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using USWDS.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - Icon documentation does not decide the meaning or alternative text for the project's content.
+      - The catalogue has not independently tested the component.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Using the filename as alt text.
+  - Writing alt="image", alt="photo", alt="logo", or alt="icon" without the purpose.
+  - Adding alt text to a purely decorative spacer or flourish.
+  - Repeating the adjacent caption verbatim in alt.
+  - Embedding headings, instructions, or data tables in an image.
+  - Adding role="img" to an inline SVG without a name.
+  - Leaving a decorative SVG focusable and announced.
+  - Describing the icon's shape, such as "red triangle", instead of the status it represents.
+  - Treating an axe image-alt pass as proof that the alternative is useful.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: image-alt
+      note: Run on every page template, including images loaded conditionally.
+    - engine: axe-core
+      rule_id: svg-img-alt
+      note: Run where SVG has role="img" or an equivalent graphics role.
+    - engine: axe-core
+      rule_id: role-img-alt
+      note: Run where role="img" is used on non-img elements.
+    - engine: axe-core
+      rule_id: object-alt
+      note: Run where object elements render non-text content.
+  behavioral:
+    - Inspect the accessibility tree and assert informative images expose the intended name and decorative images are absent.
+    - Assert functional images describe the action or destination, not the graphic.
+    - Assert complex images link to or sit beside a long description.
+    - Assert icon-only meaning is also present as text.
+  assistive_technology:
+    - Verify image alternatives and decorative suppression with at least one supported screen reader.
+    - Verify inline SVG names and roles, and confirm decorative SVGs are skipped.
+    - Verify complex-image descriptions can be reached and are associated with the image.
+  manual:
+    - Confirm each alternative serves the same purpose in context.
+    - Confirm decorative and redundant images are consistently hidden.
+    - Confirm complex images convey the same information through a structured alternative.
+    - Confirm images remain understandable at 200% zoom and in forced-colors mode.
+  evidence:
+    - "Record the image type tested: informative, decorative, functional, complex, or image of text."
+    - Record the screen reader, browser, and operating system used.
+    - Record any image whose alternative required subject-matter judgement and who approved it.
+
+enhancements:
+  - wcag: "1.4.9"
+    level: AAA
+    recommendation: >
+      Use real text rather than images of text, including for logos where a
+      scalable text alternative can preserve the brand.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      When text appears in an image that cannot be replaced, prefer enhanced
+      contrast for that text.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: icon-library-alt-upstream
+    opportunity: >
+      If an icon library cannot distinguish decorative from meaningful icons,
+      contribute a documented decorative mode or an accessible-name API rather
+      than hiding icons ad hoc in every product.
+    owner: The icon library maintainer
+    status: identified
+  - id: cms-alt-field-upstream
+    opportunity: >
+      If a content management field makes alternative text optional for
+      informative images, contribute a required-alt or decorative-decision
+      behavior to the field or module.
+    owner: The CMS or module maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:1.1.1
+    strength: exact
+  - type: addresses
+    target: wcag:1.4.5
+    strength: partial
+  - type: detected-by
+    target: axe-core:image-alt
+    strength: partial
+  - type: detected-by
+    target: axe-core:svg-img-alt
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:H37
+    strength: exact
+  - type: informed-by
+    target: w3c-technique:H67
+    strength: exact
+  - type: verified-by
+    target: behavioral:image-name-and-role
+    strength: partial
+  - type: enhancement
+    target: wcag:1.4.9
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-img
+    title: "<img> HTML image embed element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-svg-title
+    title: "<title> — the SVG accessible name element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-svg-desc
+    title: "<desc> SVG element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/desc
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-h37
+    title: "H37: Using alt attributes on img elements"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/html/H37
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-h67
+    title: "H67: Using null alt text and no title attribute on img elements for images that assistive technology should ignore"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/html/H67
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g94
+    title: "G94: Providing short text alternative for non-text content that serves the same purpose and presents the same information as the non-text content"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G94
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g95
+    title: "G95: Providing short text alternatives that provide a brief description of the non-text content"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G95
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-aria10
+    title: "ARIA10: Using aria-labelledby to provide a text alternative for non-text content"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA10
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f30
+    title: "F30: Failure of Success Criteria 1.1.1 and 1.2.1 due to using text alternatives that are not alternatives (e.g., filenames or placeholder text)"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F30
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f39
+    title: "F39: Failure of Success Criterion 1.1.1 due to providing a text alternative that is not null for images that should be ignored by assistive technology"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F39
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f65
+    title: "F65: Failure of Success Criterion 1.1.1 due to omitting the alt attribute or text alternative on img elements, area elements, and input elements of type image"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F65
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: uswds-icon
+    title: USWDS Icon
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/components/icon/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+  - id: project-internal-image
+    title: The project's existing image and icon components
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Automated image alternative rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. Accessibility-tree behavior with a screen reader and the quality of the alternatives were not exercised.
+  - No assistive-technology testing was performed for this record.
+  - Automated rules cannot judge whether alternative text is accurate, useful, or appropriate for the image's context.
+  - Complex images and icons that convey data require subject-matter review and a structured alternative.
+  - The catalogue does not evaluate images supplied by a CMS or user uploads, which may bypass component-level controls.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. Automated
+    image alternative fixture checks were executed on 2026-12-08 with axe-core
+    4.11.1 in headless Chromium. No assistive-technology testing was performed,
+    so the record is not marked fixture-tested or assistive-technology-tested.

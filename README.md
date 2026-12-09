@@ -93,6 +93,7 @@ This repository is organized to separate **content you adopt** from **project do
 │   ├── A11Y_SHIFT_LEFT_WORKFLOW.yml          ← GitHub Actions workflow
 │   ├── PRE_COMMIT_ACCESSIBILITY_SAMPLE.yaml  ← Pre-commit hooks
 │   ├── TRUSTED_SOURCES.yaml                  ← Discovery/review registry (not a vetted list)
+│   ├── repair-catalogue/                     ← Context-aware repair patterns, JSON, schemas, fixtures
 │   ├── AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md ← Component guides
 │   ├── ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
 │   ├── CI_CD_ACCESSIBILITY_BEST_PRACTICES.md
@@ -264,6 +265,7 @@ pre-commit install
 
 Copy relevant guides to your project's documentation:
 
+- **Repair and prevention**: [examples/repair-catalogue/README.md](./examples/repair-catalogue/README.md) — context-aware repair patterns, technology options, verification contracts, AAA opportunities, and machine-readable JSON
 - **Accessibility bug reporting**: [examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md](./examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md)
 - **Anchor links**: [examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md](./examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md)
 - **Audio/Video**: [examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md](./examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md)
@@ -337,7 +339,7 @@ This ensures the trusted resources list remains high-quality and up-to-date with
 
 To ensure your AI coding assistant respects your accessibility standards, add this to your `.cursorrules`, `AGENTS.md`, or system prompt:
 
-> *"Before modifying or creating UI components, read `ACCESSIBILITY.md`. Meeting WCAG 2.2 AA is the baseline: also identify applicable AAA criteria and implement practical, low-risk enhancements such as 7:1 contrast, 44-pixel targets, and unobscured focus. Preserve existing accessibility strengths, follow the component-specific best practices in the examples directory, and report any significant trade-offs. Do not claim conformance. Optimize assets and use AI judiciously."*
+> *"Before modifying or creating UI components, read `ACCESSIBILITY.md`. Identify the technologies and components already in use, prefer native and existing solutions, and consult the accessibility repair catalogue before generating a new implementation. Meeting WCAG 2.2 AA is the baseline: also identify applicable AAA criteria and implement practical, low-risk enhancements such as 7:1 contrast, 44-pixel targets, and unobscured focus. Preserve existing accessibility strengths, follow the component-specific best practices in the examples directory, and report any significant trade-offs. Do not claim conformance. Optimize assets and use AI judiciously."*
 
 For a comprehensive guide on AI agent instructions for this project, see [AGENTS.md](./AGENTS.md).
 
@@ -348,6 +350,10 @@ For LLMs to provide more accurate, standards-grounded accessibility guidance, co
 * Separate normative vs informative references
 * Produce auditable, standards-aligned recommendations
 * Explain the reasoning behind accessibility advice
+
+The [repair catalogue](./examples/repair-catalogue/README.md) adds a stable,
+static JSON contract for curated repair patterns and a deterministic retrieval
+reference implementation. It is usable without an LLM or an MCP server.
 
 ### Research: AI and digital accessibility
 
@@ -417,6 +423,8 @@ These are complementary resources, not equivalents or endorsements. See
 - [Awesome Copilot A11y Instructions](https://github.com/github/awesome-copilot/blob/main/instructions/a11y.instructions.md)
 - [AccessLint skills](https://github.com/AccessLint/skills)
 - [Upstream First](https://github.com/mgifford/upstream-first) - agent skills for deciding whether a fix belongs locally, upstream, or in an existing dependency
+- [Open Scans](https://github.com/mgifford/open-scans) - testing execution, findings, and evidence collection; the repair catalogue does not replace it
+- [WCAG Spine](https://github.com/mgifford/wcag-spine) - relationships between requirements, rules, and techniques; the catalogue publishes compatible relationship data but does not modify it
 
 ## Cross-repository synchronization
 
@@ -438,6 +446,12 @@ filed in both repositories.
 A skill is a distillation, not a copy. A changed canonical guide requires a
 reviewed decision (update, no update needed, intentional divergence, or
 deferred) before the skill's metadata is advanced.
+
+The repair catalogue is not automatically synchronized into
+`accessibility-skills`, Open Scans, or WCAG Spine. Recommended downstream
+integration work is documented in
+[examples/repair-catalogue/governance.md](./examples/repair-catalogue/governance.md#downstream-synchronization)
+and requires separate, reviewed changes in those repositories.
 
 ### Local development
 

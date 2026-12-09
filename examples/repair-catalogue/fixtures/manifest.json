@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "note": "Minimal regression fixtures for the repair catalogue. A fixture's expected result is a test expectation for the stated method, not a WCAG conformance claim. Existing Reflow and Focus Visible fixtures are reused rather than duplicated.",
+  "fixtures": [
+    {
+      "path": "fixtures/buttons/missing-name.html",
+      "pattern_id": "buttons",
+      "verdict": "failure",
+      "intended_behavior": "An icon-only settings button performs an action.",
+      "expected_automated": [
+        "axe-core button-name violation"
+      ],
+      "expected_behavioral": "The button is focusable but exposes an empty accessible name.",
+      "wcag": [
+        "4.1.2",
+        "1.1.1"
+      ],
+      "manual_assessment": "Confirm the icon is not the only carrier of meaning.",
+      "limitations": "A rule may also report the inner SVG if it is not hidden."
+    },
+    {
+      "path": "fixtures/buttons/accessible-name.html",
+      "pattern_id": "buttons",
+      "verdict": "correction",
+      "intended_behavior": "A visually hidden label names an icon button; a toggle exposes aria-pressed.",
+      "expected_automated": [
+        "no axe-core button-name or aria-valid-attr-value violation"
+      ],
+      "expected_behavioral": "Enter and Space activate; aria-pressed changes with the visual state; focus remains visible.",
+      "wcag": [
+        "4.1.2",
+        "2.1.1",
+        "2.5.3"
+      ],
+      "manual_assessment": "Confirm the icon label describes the action and the toggle state is understandable.",
+      "limitations": "A clean scan does not prove the action is correct or that the label is the best wording."
+    },
+    {
+      "path": "fixtures/buttons/ambiguous-name.html",
+      "pattern_id": "buttons",
+      "verdict": "ambiguous",
+      "intended_behavior": "The button exports the current report.",
+      "expected_automated": [
+        "no axe-core button-name violation"
+      ],
+      "expected_behavioral": "The button has a name and activates, but the visible text and accessible name disagree.",
+      "wcag": [
+        "4.1.2",
+        "2.5.3"
+      ],
+      "manual_assessment": "Required: decide the canonical label and whether the tooltip should be part of the name.",
+      "limitations": "Automation cannot detect label-in-name mismatches when both names are non-empty."
+    },
+    {
+      "path": "fixtures/forms/missing-label.html",
+      "pattern_id": "forms",
+      "verdict": "failure",
+      "intended_behavior": "The form collects an email address using nearby text that is not a label.",
+      "expected_automated": [
+        "axe-core label violation"
+      ],
+      "expected_behavioral": "The field cannot be located by a label and the error is not in its description.",
+      "wcag": [
+        "1.3.1",
+        "3.3.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "manual_assessment": "Confirm the purpose and error meaning without relying on the placeholder.",
+      "limitations": "Axe-core 4.11.1 accepts a non-empty placeholder as a label; this fixture removes the placeholder so the label rule can detect the missing relationship."
+    },
+    {
+      "path": "fixtures/forms/accessible-form.html",
+      "pattern_id": "forms",
+      "verdict": "correction",
+      "intended_behavior": "Labels, a group legend, autocomplete, required text, and an associated error are present.",
+      "expected_automated": [
+        "no axe-core label, select-name, autocomplete-valid, or form-field-multiple-labels violation"
+      ],
+      "expected_behavioral": "The field is retrievable by its visible label and the error is in its accessible description.",
+      "wcag": [
+        "1.3.1",
+        "1.3.5",
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "4.1.2"
+      ],
+      "manual_assessment": "Confirm the error text is actionable and the required indicator is understandable.",
+      "limitations": "The fixture is static; server-side validation and recovery are not exercised."
+    },
+    {
+      "path": "fixtures/forms/ambiguous-error.html",
+      "pattern_id": "forms",
+      "verdict": "ambiguous",
+      "intended_behavior": "The form rejects an invalid postcode and should explain what to change.",
+      "expected_automated": [
+        "no axe-core label violation"
+      ],
+      "expected_behavioral": "The error is associated with the field but says only \"Invalid input\".",
+      "wcag": [
+        "3.3.1",
+        "3.3.3"
+      ],
+      "manual_assessment": "Required: decide whether the error tells the user how to recover.",
+      "limitations": "Automation cannot judge whether error language is actionable."
+    },
+    {
+      "path": "fixtures/dialogs/missing-name.html",
+      "pattern_id": "dialogs",
+      "verdict": "failure",
+      "intended_behavior": "A confirmation dialog asks whether to delete an item.",
+      "expected_automated": [
+        "axe-core aria-dialog-name violation"
+      ],
+      "expected_behavioral": "The dialog is exposed without an accessible name.",
+      "wcag": [
+        "4.1.2",
+        "1.3.1",
+        "2.4.3"
+      ],
+      "manual_assessment": "Confirm the visible heading and dialog name communicate the purpose.",
+      "limitations": "Focus movement and background inertness are separate barriers not covered by this fixture."
+    },
+    {
+      "path": "fixtures/dialogs/accessible-name.html",
+      "pattern_id": "dialogs",
+      "verdict": "correction",
+      "intended_behavior": "Opening moves focus into a native dialog; Escape closes it and restores focus.",
+      "expected_automated": [
+        "no axe-core aria-dialog-name or aria-hidden-focus violation while open"
+      ],
+      "expected_behavioral": "The dialog is named \"Preferences\", focus is inside, Escape closes it, and the trigger regains focus.",
+      "wcag": [
+        "4.1.2",
+        "2.4.3",
+        "2.1.1",
+        "2.1.2"
+      ],
+      "manual_assessment": "Confirm the heading and name explain the dialog and initial focus is appropriate.",
+      "limitations": "Native focus restoration differs in older browsers; the fixture assumes a current browser."
+    },
+    {
+      "path": "fixtures/dialogs/ambiguous-name.html",
+      "pattern_id": "dialogs",
+      "verdict": "ambiguous",
+      "intended_behavior": "A session-timeout dialog asks the user to stay signed in or sign out.",
+      "expected_automated": [
+        "no axe-core aria-dialog-name violation"
+      ],
+      "expected_behavioral": "The dialog is named and focus moves into it, but the name \"Information\" does not state the purpose.",
+      "wcag": [
+        "4.1.2",
+        "2.4.6"
+      ],
+      "manual_assessment": "Required: decide whether \"Information\" helps a user understand the dialog.",
+      "limitations": "Automation cannot judge whether an accessible name is meaningful."
+    },
+    {
+      "path": "fixtures/navigation/landmarks.html",
+      "pattern_id": "navigation",
+      "verdict": "correction",
+      "intended_behavior": "A skip link, named navigation landmarks, and aria-current are present.",
+      "expected_automated": [
+        "no axe-core landmark-one-main, region, skip-link, or link-name violation"
+      ],
+      "expected_behavioral": "Tab focuses the skip link; activating it focuses main; the current item has aria-current=\"page\".",
+      "wcag": [
+        "2.4.1",
+        "1.3.1",
+        "2.4.4"
+      ],
+      "manual_assessment": "Confirm navigation names and link text make sense out of context.",
+      "limitations": "Cross-page consistency is not tested."
+    },
+    {
+      "path": "fixtures/navigation/missing-landmarks.html",
+      "pattern_id": "navigation",
+      "verdict": "failure",
+      "intended_behavior": "A repeated navigation block and content are built from divs.",
+      "expected_automated": [
+        "axe-core landmark-one-main and region violations"
+      ],
+      "expected_behavioral": "There is no skip link and no main landmark to move to.",
+      "wcag": [
+        "2.4.1",
+        "1.3.1"
+      ],
+      "manual_assessment": "Confirm a keyboard user can bypass the repeated links.",
+      "limitations": "Landmark rules are best-practice rules, not complete 2.4.1 tests."
+    },
+    {
+      "path": "fixtures/navigation/ambiguous-labels.html",
+      "pattern_id": "navigation",
+      "verdict": "ambiguous",
+      "intended_behavior": "A secondary navigation contains section links.",
+      "expected_automated": [
+        "no axe-core landmark or link-name violation"
+      ],
+      "expected_behavioral": "The landmark is announced as \"Section\", which does not distinguish its purpose.",
+      "wcag": [
+        "1.3.1",
+        "2.4.1",
+        "2.4.6"
+      ],
+      "manual_assessment": "Required: decide whether \"Section\" identifies the region's purpose.",
+      "limitations": "Automation cannot judge landmark name quality."
+    },
+    {
+      "path": "fixtures/navigation/mobile-disclosure.html",
+      "pattern_id": "navigation",
+      "verdict": "correction",
+      "intended_behavior": "A collapsed navigation disclosure updates aria-expanded and keeps focus on the button.",
+      "expected_automated": [
+        "no axe-core landmark, link-name, or aria-valid-attr-value violation"
+      ],
+      "expected_behavioral": "Enter or Space toggles aria-expanded; links are reachable when open.",
+      "wcag": [
+        "1.3.1",
+        "2.1.1",
+        "4.1.2"
+      ],
+      "manual_assessment": "Confirm the button name and expanded state are understandable and the menu can be closed by keyboard.",
+      "limitations": "The fixture is a disclosure, not a modal menu, so it does not implement focus containment."
+    },
+    {
+      "path": "../playwright/fixtures/focus-visible/02-outline-none-no-replacement.html",
+      "pattern_id": "focus-indicators",
+      "verdict": "failure",
+      "reused": true,
+      "intended_behavior": "The default outline is removed with no replacement.",
+      "expected_automated": [
+        "no general axe-core focus-visible rule is claimed"
+      ],
+      "expected_behavioral": "Focus demonstrably moves and no pixels change; the existing module reports confirmed-no-visible-change.",
+      "wcag": [
+        "2.4.7"
+      ],
+      "manual_assessment": "Confirm the failure visually and in forced-colors mode.",
+      "limitations": "The existing module's verdict is a risk indicator; see BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md."
+    },
+    {
+      "path": "../playwright/fixtures/focus-visible/03-valid-custom-outline.html",
+      "pattern_id": "focus-indicators",
+      "verdict": "correction",
+      "reused": true,
+      "intended_behavior": "A thick, high-contrast custom outline replaces the default.",
+      "expected_automated": [
+        "no general axe-core focus-visible rule is claimed"
+      ],
+      "expected_behavioral": "The existing module reports visible-change-detected.",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "manual_assessment": "Confirm contrast against every background and in forced-colors mode.",
+      "limitations": "A pixel change does not prove sufficient contrast or usability."
+    },
+    {
+      "path": "../playwright/fixtures/focus-visible/07-barely-perceptible-change.html",
+      "pattern_id": "focus-indicators",
+      "verdict": "ambiguous",
+      "reused": true,
+      "intended_behavior": "A very small visual change occurs on focus.",
+      "expected_automated": [
+        "no general axe-core focus-visible rule is claimed"
+      ],
+      "expected_behavioral": "The existing module reports a potential-missing-indicator or ambiguous result.",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "manual_assessment": "Required: decide whether the change is perceivable for low-vision users.",
+      "limitations": "Threshold-based pixel comparison cannot judge human perception."
+    },
+    {
+      "path": "../playwright/fixtures/focus-visible/09-indicator-hidden-under-sticky.html",
+      "pattern_id": "focus-indicators",
+      "verdict": "failure",
+      "reused": true,
+      "intended_behavior": "A focus indicator exists but the focused element is hidden under a sticky header.",
+      "expected_automated": [
+        "no general axe-core focus-visible rule is claimed"
+      ],
+      "expected_behavioral": "The existing module may detect a pixel change while the element is obscured; geometry analysis is required.",
+      "wcag": [
+        "2.4.7",
+        "2.4.11"
+      ],
+      "manual_assessment": "Confirm the focused element and its indicator are not covered by author-created sticky content.",
+      "limitations": "Pixel comparison alone does not detect obscuration; see BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md."
+    },
+    {
+      "path": "fixtures/color-contrast/low-contrast.html",
+      "pattern_id": "color-contrast",
+      "verdict": "failure",
+      "intended_behavior": "A notice, link, and input use low-contrast colors.",
+      "expected_automated": [
+        "axe-core color-contrast violations"
+      ],
+      "expected_behavioral": "Rendered pairs do not meet 4.5:1 for text or 3:1 for the input boundary.",
+      "wcag": [
+        "1.4.3",
+        "1.4.11"
+      ],
+      "manual_assessment": "Measure the exact rendered pairs.",
+      "limitations": "Anti-aliasing can affect sampled pixels, but these failures are deliberate."
+    },
+    {
+      "path": "fixtures/color-contrast/accessible-contrast.html",
+      "pattern_id": "color-contrast",
+      "verdict": "correction",
+      "intended_behavior": "Light and dark sections use enhanced-contrast pairs.",
+      "expected_automated": [
+        "no axe-core color-contrast violation"
+      ],
+      "expected_behavioral": "Each pair meets at least 7:1 for normal text.",
+      "wcag": [
+        "1.4.3",
+        "1.4.11",
+        "1.4.6"
+      ],
+      "manual_assessment": "Confirm brand and hierarchy requirements still hold.",
+      "limitations": "Hover, focus, disabled, and forced-colors states are not covered."
+    },
+    {
+      "path": "fixtures/color-contrast/ambiguous-gradient.html",
+      "pattern_id": "color-contrast",
+      "verdict": "ambiguous",
+      "intended_behavior": "White text sits over a light-to-dark gradient.",
+      "expected_automated": [
+        "axe-core color-contrast may return incomplete or evaluate only part of the gradient"
+      ],
+      "expected_behavioral": "Contrast varies across the text; the light side fails.",
+      "wcag": [
+        "1.4.3",
+        "1.4.5"
+      ],
+      "manual_assessment": "Required: measure the lightest region behind each glyph.",
+      "limitations": "Automated engines cannot reliably composite text over a gradient."
+    },
+    {
+      "path": "fixtures/status-messages/missing-live-region.html",
+      "pattern_id": "status-messages",
+      "verdict": "failure",
+      "intended_behavior": "Saving updates a visual message without moving focus.",
+      "expected_automated": [
+        "no axe-core rule is claimed for status announcement"
+      ],
+      "expected_behavioral": "The message text changes, but the container has no role or live property.",
+      "wcag": [
+        "4.1.3"
+      ],
+      "manual_assessment": "Use a screen reader to confirm the update is silent.",
+      "limitations": "Markup scans cannot establish whether an announcement occurred."
+    },
+    {
+      "path": "fixtures/status-messages/polite-status.html",
+      "pattern_id": "status-messages",
+      "verdict": "correction",
+      "intended_behavior": "A persistent polite status region is updated without moving focus.",
+      "expected_automated": [
+        "no axe-core rule is claimed for status announcement"
+      ],
+      "expected_behavioral": "The region exists before the update, has role=\"status\", and its text changes.",
+      "wcag": [
+        "4.1.3"
+      ],
+      "manual_assessment": "Confirm the announcement is timely and not duplicated.",
+      "limitations": "Announcement timing varies by screen reader."
+    },
+    {
+      "path": "fixtures/status-messages/ambiguous-toast.html",
+      "pattern_id": "status-messages",
+      "verdict": "ambiguous",
+      "intended_behavior": "A routine success message is announced assertively and removed after three seconds.",
+      "expected_automated": [
+        "no axe-core rule is claimed for status announcement"
+      ],
+      "expected_behavioral": "The message interrupts and then disappears before every user can read it.",
+      "wcag": [
+        "4.1.3",
+        "2.2.1",
+        "2.2.3"
+      ],
+      "manual_assessment": "Required: decide whether the interruption and timeout are appropriate.",
+      "limitations": "Whether a screen reader interrupts depends on the product and settings."
+    },
+    {
+      "path": "fixtures/target-size/tiny-targets.html",
+      "pattern_id": "target-size",
+      "verdict": "failure",
+      "intended_behavior": "Three 16 by 16 CSS-pixel row-action buttons have no spacing.",
+      "expected_automated": [
+        "axe-core target-size violations"
+      ],
+      "expected_behavioral": "The rendered targets are too small and too close for reliable pointing.",
+      "wcag": [
+        "2.5.8"
+      ],
+      "manual_assessment": "Measure the targets and test with touch.",
+      "limitations": "Results depend on viewport and may be incomplete for overlaps."
+    },
+    {
+      "path": "fixtures/target-size/adequate-targets.html",
+      "pattern_id": "target-size",
+      "verdict": "correction",
+      "intended_behavior": "Row actions have 44 by 44 CSS-pixel targets and clear spacing.",
+      "expected_automated": [
+        "no axe-core target-size violation"
+      ],
+      "expected_behavioral": "Each target is at least 44 by 44 CSS pixels and remains distinct.",
+      "wcag": [
+        "2.5.8",
+        "2.5.5"
+      ],
+      "manual_assessment": "Confirm the buttons remain distinct at 200% zoom and on touch.",
+      "limitations": "A passing result does not prove touch accuracy."
+    },
+    {
+      "path": "fixtures/target-size/ambiguous-inline.html",
+      "pattern_id": "target-size",
+      "verdict": "ambiguous",
+      "intended_behavior": "A small inline link inside a paragraph opens a policy.",
+      "expected_automated": [
+        "no axe-core target-size violation (inline exception)"
+      ],
+      "expected_behavioral": "The link is small, but it is inline and the exception may apply.",
+      "wcag": [
+        "2.5.8"
+      ],
+      "manual_assessment": "Required: decide whether the inline exception applies.",
+      "limitations": "The exception is contextual and cannot be decided from CSS alone."
+    },
+    {
+      "path": "../playwright/fixtures/reflow/02-fixed-width-layout.html",
+      "pattern_id": "responsive-layouts",
+      "verdict": "failure",
+      "reused": true,
+      "intended_behavior": "A fixed-width layout exceeds a narrow viewport.",
+      "expected_automated": [
+        "axe-core meta-viewport does not detect this"
+      ],
+      "expected_behavioral": "The existing module reports potential-reflow-barrier.",
+      "wcag": [
+        "1.4.10"
+      ],
+      "manual_assessment": "Confirm the content genuinely requires two dimensions before accepting an exception.",
+      "limitations": "The module reports a risk indicator, not a confirmed failure."
+    },
+    {
+      "path": "../playwright/fixtures/reflow/01-responsive-pass.html",
+      "pattern_id": "responsive-layouts",
+      "verdict": "correction",
+      "reused": true,
+      "intended_behavior": "The layout reflows without document-level horizontal overflow.",
+      "expected_automated": [
+        "axe-core meta-viewport does not detect this"
+      ],
+      "expected_behavioral": "The existing module reports no-overflow-detected.",
+      "wcag": [
+        "1.4.10"
+      ],
+      "manual_assessment": "Confirm text spacing, zoom, and orientation also pass.",
+      "limitations": "No overflow does not prove that all content remains visible or operable."
+    },
+    {
+      "path": "../playwright/fixtures/reflow/09-clipped-no-scrollbar.html",
+      "pattern_id": "responsive-layouts",
+      "verdict": "ambiguous",
+      "reused": true,
+      "intended_behavior": "Content is clipped with no scrollbar at a narrow viewport.",
+      "expected_automated": [
+        "no axe-core rule is claimed for this clipping"
+      ],
+      "expected_behavioral": "The existing module may report no overflow because the page does not scroll, while content is lost.",
+      "wcag": [
+        "1.4.10",
+        "1.4.4"
+      ],
+      "manual_assessment": "Required: confirm content is lost, not merely repositioned.",
+      "limitations": "Document-overflow measurement cannot see content hidden inside a clipping container."
+    },
+    {
+      "path": "fixtures/responsive-layouts/text-spacing.html",
+      "pattern_id": "responsive-layouts",
+      "verdict": "failure",
+      "intended_behavior": "A card with a fixed height shows a status summary.",
+      "expected_automated": [
+        "no axe-core rule is claimed for text-spacing clipping"
+      ],
+      "expected_behavioral": "After the spacing overrides, the last line is clipped.",
+      "wcag": [
+        "1.4.12",
+        "1.4.4"
+      ],
+      "manual_assessment": "Confirm the content is lost after applying the overrides.",
+      "limitations": "The failure appears only after the override is applied."
+    },
+    {
+      "path": "fixtures/images-and-svg/missing-alt.html",
+      "pattern_id": "images-and-svg",
+      "verdict": "failure",
+      "intended_behavior": "A bridge photo and a warning SVG convey information.",
+      "expected_automated": [
+        "axe-core image-alt and svg-img-alt violations"
+      ],
+      "expected_behavioral": "Both graphics are exposed without useful names.",
+      "wcag": [
+        "1.1.1"
+      ],
+      "manual_assessment": "Confirm the purpose of each graphic before writing an alternative.",
+      "limitations": "The image source file is illustrative and may not load."
+    },
+    {
+      "path": "fixtures/images-and-svg/accessible-images.html",
+      "pattern_id": "images-and-svg",
+      "verdict": "correction",
+      "intended_behavior": "Informative, decorative, functional, complex, and inline SVG images have appropriate alternatives.",
+      "expected_automated": [
+        "no axe-core image-alt, svg-img-alt, role-img-alt, or object-alt violation"
+      ],
+      "expected_behavioral": "Informative graphics expose useful names; the decorative icon is absent from the accessibility tree.",
+      "wcag": [
+        "1.1.1",
+        "1.4.5"
+      ],
+      "manual_assessment": "Confirm each alternative serves the same purpose in context.",
+      "limitations": "Alt quality and long-description adequacy require human review."
+    },
+    {
+      "path": "fixtures/images-and-svg/ambiguous-alt.html",
+      "pattern_id": "images-and-svg",
+      "verdict": "ambiguous",
+      "intended_behavior": "A chart compares inspection findings across four months.",
+      "expected_automated": [
+        "no axe-core image-alt violation"
+      ],
+      "expected_behavioral": "The image has a name, but the name does not convey the trend or values.",
+      "wcag": [
+        "1.1.1"
+      ],
+      "manual_assessment": "Required: decide whether the alt and linked data table convey the same information.",
+      "limitations": "Automation cannot judge whether a text alternative conveys the chart's meaning."
+    }
+  ]
+}

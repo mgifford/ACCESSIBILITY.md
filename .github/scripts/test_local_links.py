@@ -77,6 +77,15 @@ def main():
         print(f"  {'✓' if ok else '✗'} discovers Markdown files recursively (found {len(files)})")
         results.append(ok)
 
+    with tempfile.TemporaryDirectory() as root:
+        write(os.path.join(root, 'README.md'), '# Readme\n')
+        write(os.path.join(root, 'examples', 'guide.md'), '# Guide\n')
+        write(os.path.join(root, 'examples', 'node_modules', 'pkg', 'README.md'), '# Dependency\n')
+        files = find_markdown_files(root)
+        ok = len(files) == 2 and not any('node_modules' in path for path in files)
+        print(f"  {'✓' if ok else '✗'} excludes node_modules from link discovery (found {len(files)})")
+        results.append(ok)
+
     passed = sum(results)
     print(f"  {passed}/{len(results)} tests passed\n")
     return 0 if passed == len(results) else 1

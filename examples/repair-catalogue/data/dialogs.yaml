@@ -1,0 +1,765 @@
+schema_version: "1.0"
+
+id: dialogs
+title: Dialogs and modal overlays
+summary: >
+  A dialog is a temporary surface that asks for attention or input. The
+  barrier is rarely "the dialog looks wrong": it is that assistive technology
+  cannot identify the surface, keyboard focus stays behind it, the background
+  remains operable, or focus is lost when the dialog closes.
+
+component: dialog
+aliases:
+  - modal
+  - dialog box
+  - alert dialog
+  - modal dialog
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Modal and non-modal dialogs that interrupt or overlay page content.
+    - Alert dialogs that communicate an urgent message or required decision.
+    - Native <dialog> elements, framework dialog components, and platform dialog APIs.
+  excludes:
+    - Tooltips, popovers, and non-modal menus that do not take focus.
+    - Full-page navigation that replaces the current view.
+    - Native operating-system permission prompts outside the page.
+
+barriers:
+  - id: dialog-unnamed
+    title: The dialog has no accessible name
+    description: >
+      A dialog opens without a programmatically determined name, so a screen
+      reader announces only "dialog" or nothing that identifies its purpose.
+    user_impact: >
+      Screen reader users cannot tell which dialog opened, why it opened, or
+      whether it is the surface they expected. Users may dismiss a required
+      confirmation or interact with the wrong overlay.
+    wcag:
+      - "4.1.2"
+      - "1.3.1"
+
+  - id: dialog-focus-not-moved
+    title: Focus stays behind the dialog
+    description: >
+      Opening the dialog does not move focus into it, so keyboard and screen
+      reader users continue interacting with the obscured page.
+    user_impact: >
+      Keyboard users tab through content they cannot see. Screen reader users
+      may never discover the dialog, and may submit or change background
+      content unintentionally.
+    wcag:
+      - "2.4.3"
+      - "2.1.1"
+
+  - id: dialog-background-operable
+    title: Background content remains reachable while the dialog is modal
+    description: >
+      The dialog is presented as modal but the rest of the page is still in the
+      tab order or the accessibility tree.
+    user_impact: >
+      Users can move into hidden content, lose their place, and operate controls
+      that should be unavailable until the dialog is resolved.
+    wcag:
+      - "2.4.3"
+      - "4.1.2"
+
+  - id: dialog-no-escape
+    title: The dialog cannot be dismissed with the keyboard
+    description: >
+      Focus is trapped in the dialog with no documented keyboard mechanism to
+      close it, or Escape is intercepted without an alternative.
+    user_impact: >
+      Keyboard-only users can become stuck and cannot return to the task. This
+      is a keyboard trap, not merely an inconvenience.
+    wcag:
+      - "2.1.2"
+      - "2.1.1"
+
+  - id: dialog-focus-not-restored
+    title: Focus is not restored to the invoking control
+    description: >
+      Closing the dialog leaves focus on the document body or in an unrelated
+      place instead of returning it to the control that opened the dialog.
+    user_impact: >
+      Keyboard and screen reader users lose their position and must navigate
+      from the top of the page to resume the task.
+    wcag:
+      - "2.4.3"
+
+  - id: dialog-purpose-unclear
+    title: The visible heading and accessible name do not explain the purpose
+    description: >
+      The dialog has a name such as "Dialog" or "Information", or the name does
+      not match the visible heading, so the name does not communicate why the
+      dialog appeared.
+    user_impact: >
+      Users with cognitive disabilities and screen reader users cannot decide
+      what the dialog is for, what will happen, or which action is safe.
+    wcag:
+      - "4.1.2"
+      - "2.4.6"
+
+requirements:
+  wcag:
+    - id: "4.1.2"
+      relationship: primary
+      note: >
+        The dialog must expose a name, role, and state. A name is required for
+        every dialog, including alert dialogs.
+    - id: "2.4.3"
+      relationship: primary
+      note: >
+        Focus order must follow a sequence that preserves meaning and
+        operability when focus moves into and out of the dialog.
+    - id: "2.1.1"
+      relationship: relevant
+      note: >
+        Dialog controls and the mechanism used to open and close the dialog
+        must be keyboard operable.
+    - id: "2.1.2"
+      relationship: primary
+      note: >
+        A modal dialog may contain focus, but the user must be able to move
+        away using a documented mechanism such as Escape or a Close control.
+    - id: "1.3.1"
+      relationship: relevant
+      note: >
+        The dialog boundary, heading, and relationships among its content must
+        be programmatically determinable.
+    - id: "2.4.6"
+      relationship: contextual
+      note: >
+        The dialog heading must describe its purpose or topic.
+    - id: "4.1.3"
+      relationship: contextual
+      note: >
+        When a dialog reports success, errors, or progress without moving
+        focus, the message must be programmatically determinable.
+
+  techniques:
+    - id: H102
+      title: Creating modal dialogs with the HTML dialog element
+      url: https://www.w3.org/WAI/WCAG22/Techniques/html/H102
+    - id: F85
+      title: Failure of Success Criterion 2.4.3 due to using dialogs or menus that are not adjacent to their trigger control in the sequential navigation order
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F85
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: aria-dialog-name
+      url: https://dequeuniversity.com/rules/axe/4.11/aria-dialog-name
+      barrier_ids:
+        - dialog-unnamed
+      limitations: >
+        The rule checks that an ARIA dialog or alertdialog node has an
+        accessible name. It does not evaluate whether the name is meaningful,
+        whether focus moves into the dialog, or whether the background is
+        inert.
+      default_enabled: true
+    - engine: axe-core
+      rule_id: aria-hidden-focus
+      url: https://dequeuniversity.com/rules/axe/4.11/aria-hidden-focus
+      barrier_ids:
+        - dialog-background-operable
+      limitations: >
+        This rule detects focusable content inside an aria-hidden subtree. It
+        does not detect background content that remains reachable because the
+        dialog implementation never hid or made it inert.
+      default_enabled: true
+
+  behavioral:
+    - id: dialog-open-and-name
+      description: >
+        Open the dialog from its trigger and confirm the dialog is visible and
+        exposed with the expected accessible name.
+      fixture: fixtures/dialogs/accessible-name.html
+      assertion: The dialog is visible and its accessible name equals the visible heading.
+      automation_status: documented-only
+    - id: dialog-focus-entry
+      description: >
+        Confirm focus moves into the dialog when it opens, and that the initial
+        focus target is appropriate for the dialog's purpose.
+      fixture: fixtures/dialogs/accessible-name.html
+      assertion: Focus is inside the dialog after it opens.
+      automation_status: documented-only
+    - id: dialog-focus-containment
+      description: >
+        Press Tab and Shift+Tab repeatedly and confirm focus remains within a
+        modal dialog and returns to the first or last control at the boundary.
+      fixture: fixtures/dialogs/accessible-name.html
+      assertion: Focus never moves to background content while the modal is open.
+      automation_status: documented-only
+    - id: dialog-escape-and-restore
+      description: >
+        Press Escape and confirm the dialog closes and focus returns to the
+        control that opened it.
+      fixture: fixtures/dialogs/accessible-name.html
+      assertion: The dialog is no longer visible and the trigger has focus.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: dialog-announcement
+      description: >
+        With a supported screen reader, open the dialog and confirm the
+        announcement includes the dialog role, its accessible name, and enough
+        context to understand the purpose.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: The screen reader announces a dialog with the visible heading as its name.
+      environment_note: >
+        Record screen reader, browser, and operating system versions. Do not
+        assert identical speech strings across products or configurations.
+    - id: dialog-reading-order
+      description: >
+        Navigate the open dialog by headings and reading commands and confirm
+        the background is not exposed as part of the dialog's reading order.
+      screen_readers:
+        - voiceover
+        - nvda
+
+  manual:
+    - Confirm the dialog name accurately communicates why the dialog appeared.
+    - Confirm the initial focus target is the most useful starting point and does not land on a destructive action by default.
+    - Confirm the Close control and Escape both behave as documented for the dialog type.
+    - Confirm the dialog remains usable under 200% zoom, text spacing overrides, and a 320 CSS-pixel viewport.
+    - Confirm reduced-motion preferences are respected if the dialog animates.
+
+repair_options:
+  - id: native-dialog-element
+    title: Use the native HTML dialog element with showModal()
+    strategy: native-platform
+    summary: >
+      The <dialog> element provides dialog semantics, modal behavior, Escape
+      handling, and focus restoration in modern browsers. Use it before adding
+      a custom dialog implementation or a dependency.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: html-dialog-element
+          scope: platform
+    guidance:
+      - Give the dialog an accessible name with aria-labelledby pointing at the dialog's visible heading, or use aria-label only when no visible heading is appropriate.
+      - Call showModal() for modal dialogs and show() only for intentionally non-modal dialogs.
+      - Place the initial focus deliberately. Prefer the first meaningful control, or autofocus on a safe control such as a text field or the Close button, depending on the dialog's purpose.
+      - Do not add a second focus trap around a native modal dialog; the browser provides containment.
+      - Use the dialog's close event to return focus to the trigger when the native restoration does not match the application's navigation model.
+      - Keep the dialog content in the DOM only when needed, or use the closed state so hidden content is not exposed.
+      - Style ::backdrop without removing the default modal behavior.
+    sources:
+      - mdn-dialog
+      - html-dialog
+      - technique-h102
+      - apg-dialog
+    compatibility:
+      status: confirmed
+      basis: >
+        Native dialog semantics and showModal() are supported in current
+        Chromium, Firefox, and Safari releases. Older browsers and some
+        embedded webviews require a documented fallback.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+      incompatible_versions:
+        - legacy browsers without HTMLDialogElement support
+    required_dependencies:
+      - name: html-dialog-element
+        scope: platform
+        note: Provided by the browser; no package installation is required.
+    known_limitations:
+      - Browser support and focus behavior vary in older browsers and embedded webviews.
+      - Native focus restoration can be overridden by application routing or by closing the dialog through a path that does not fire close.
+      - Styling ::backdrop and animating the dialog require explicit CSS and reduced-motion handling.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-dialog
+    title: Repair the dialog component already used by the project
+    strategy: existing-project-component
+    summary: >
+      When the project already has a dialog component or a platform dialog API,
+      correct its naming, focus, and dismissal behavior instead of adding a
+      second dialog implementation.
+    applies_to: {}
+    guidance:
+      - Locate every dialog implementation and the shared component or helper that renders it.
+      - Check whether the component accepts a heading or label and whether callers pass a meaningful one.
+      - Check whether the component manages initial focus, containment, Escape, and focus restoration consistently.
+      - Correct the shared component when the barrier is systematic, then update callers that relied on the broken behavior.
+      - Record any temporary local divergence and prefer an upstream fix when the component is maintained outside the project.
+    sources:
+      - project-internal-dialog
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing component inventory,
+        which the catalogue cannot inspect. The retrieval layer marks this
+        option as potential unless the project supplies evidence.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the project's component behavior or API.
+      - A shared component may have callers that depend on its current naming or focus behavior.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: react-aria-dialog
+    title: Use the React Aria Components dialog or modal
+    strategy: existing-framework-component
+    summary: >
+      React Aria Components provides accessible dialog and modal behavior for
+      React applications, including focus management and ARIA semantics.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: react
+          versions: []
+          dependency: react
+      dependencies:
+        - name: react-aria-components
+          scope: runtime
+    guidance:
+      - Confirm the project already depends on react-aria-components, or use React Aria only where the project has decided to adopt it.
+      - Use the documented Modal and Dialog composition; do not copy the internal ARIA attributes into a custom div.
+      - Provide a visible heading and connect it with the documented slot or aria-labelledby mechanism.
+      - Test the project's own open, close, and focus-restoration behavior; the library does not know the application's navigation model.
+      - Check the installed React and react-aria-components versions against the documented compatibility.
+    sources:
+      - react-aria-modal
+    compatibility:
+      status: potential
+      basis: >
+        The option applies only when React and react-aria-components are
+        already part of the project. Version compatibility was not verified
+        against a specific project.
+    required_dependencies:
+      - name: react-aria-components
+        scope: runtime
+        note: Only appropriate if the project has adopted React Aria or is prepared to evaluate it.
+    known_limitations:
+      - Adds a runtime dependency and a component API that the project must maintain.
+      - React Aria documentation describes the component contract; it does not test the project's content or routing.
+      - The catalogue has not independently tested this component in an application.
+    licence: Apache-2.0
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: radix-dialog
+    title: Use Radix Primitives Dialog
+    strategy: existing-framework-component
+    summary: >
+      Radix Primitives provides an unstyled, accessible dialog primitive for
+      React applications that already use Radix.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: react
+          dependency: react
+      dependencies:
+        - name: "@radix-ui/react-dialog"
+          scope: runtime
+    guidance:
+      - Use the documented Dialog.Root, Trigger, Portal, Overlay, Content, Title, and Description parts.
+      - Provide a Dialog.Title; do not replace the title with an unconnected aria-label.
+      - Keep the Dialog.Description when it explains the consequence or required decision.
+      - Verify Escape, overlay click, and close-button behavior against the documented API and the product's requirements.
+      - Do not add a competing focus trap or a second dialog library.
+    sources:
+      - radix-dialog
+    compatibility:
+      status: potential
+      basis: >
+        Applies when the project already uses Radix Primitives. The catalogue
+        did not verify the project's React or Radix versions.
+    required_dependencies:
+      - name: "@radix-ui/react-dialog"
+        scope: runtime
+        note: Only appropriate if Radix Primitives is already an accepted project dependency.
+    known_limitations:
+      - Unstyled primitives shift styling and content responsibilities to the project.
+      - The primitive does not choose an appropriate initial focus target for the product's content.
+      - The catalogue has not independently tested this component in an application.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: uswds-modal
+    title: Use the USWDS modal component
+    strategy: existing-framework-component
+    summary: >
+      The U.S. Web Design System provides a modal component with documented
+      markup, behavior, and design-system conventions for projects already
+      using USWDS.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented modal markup and initialization rather than reproducing its attributes manually.
+      - Set a specific, descriptive modal heading and connect the modal to it as documented.
+      - Confirm the modal's documented focus behavior against the project's content and test it with a keyboard.
+      - Treat USWDS guidance as a starting point, not evidence that the project's modal content is accessible.
+    sources:
+      - uswds-modal
+    compatibility:
+      status: potential
+      basis: >
+        Applies only to projects already using USWDS. The catalogue did not
+        verify a specific USWDS version or the project's initialization.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - USWDS modal behavior depends on its JavaScript initialization and documented markup.
+      - Design-system documentation is not an independent accessibility assessment of the project's implementation.
+      - The catalogue has not independently tested this component.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: drupal-dialog-api
+    title: Correct the existing Drupal dialog API integration
+    strategy: existing-platform-api
+    summary: >
+      Drupal core exposes a dialog API and a core dialog implementation. Where
+      a Drupal project already uses it, correct the integration and the
+      caller-provided title, focus, and close behavior instead of adding a
+      second dialog library.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: drupal
+          versions:
+            - "11.x"
+    guidance:
+      - Inspect the project's existing dialog implementation and the Drupal core dialog API before changing markup.
+      - Provide a meaningful dialog title through the existing API rather than a generic label.
+      - Verify the project's focus, Escape, and focus-restoration behavior in the rendered page.
+      - If the defect is in Drupal core or a contributed module, prepare an upstream issue with a reproduction; do not fork the behavior silently.
+    sources:
+      - drupal-dialog-api
+    compatibility:
+      status: potential
+      basis: >
+        Applies to Drupal projects that use the core dialog API. The catalogue
+        inspected the Drupal 11.x dialog source, but did not test a Drupal
+        installation or a contributed dialog module.
+      verified_versions:
+      - "11.x source inspected"
+    required_dependencies:
+      - name: drupal
+        scope: platform
+        note: Drupal core provides the dialog API; contributed modules may replace it.
+    known_limitations:
+      - Dialog behavior can be replaced by a contributed module, theme, or custom JavaScript.
+      - The catalogue did not run a Drupal site or verify a specific Drupal release.
+      - Upstream source inspection is not evidence that a project's dialog is accessible.
+    licence: GPL-2.0-or-later
+    verification_status: proposed
+    last_verified: null
+
+  - id: apg-dialog-pattern
+    title: Follow the WAI-ARIA Authoring Practices dialog pattern only when a custom dialog is necessary
+    strategy: established-upstream-pattern
+    summary: >
+      The APG dialog pattern documents the roles, states, focus order, and
+      keyboard interaction for a custom dialog. It is a reference for
+      established behavior, not a component to copy blindly.
+    applies_to:
+      platforms:
+        - web
+    guidance:
+      - Prefer native dialog semantics or an existing component before implementing the pattern yourself.
+      - Use role="dialog" or role="alertdialog" with aria-modal="true" only when the implementation actually provides modal behavior.
+      - Give the dialog an accessible name with aria-labelledby.
+      - Move focus into the dialog, contain it while modal, make Escape close it when appropriate, and restore focus to the trigger.
+      - Do not use the pattern to justify a custom implementation when a native element or existing component already meets the requirement.
+    sources:
+      - apg-dialog
+    compatibility:
+      status: potential
+      basis: >
+        Applies when a custom dialog is genuinely required and the project can
+        implement and test the documented interaction.
+    required_dependencies: []
+    known_limitations:
+      - The APG is informative guidance, not a conformance test or a ready-made component.
+      - Custom implementations must reproduce all keyboard and focus behavior and keep it correct over time.
+      - The catalogue has not tested a custom implementation.
+    licence: W3C Document License
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Adding a generic accessible name such as "Dialog" or "Information" without understanding the dialog's purpose.
+  - Putting role="dialog" on a div and adding aria-modal="true" without actually hiding the background from keyboard and assistive technology.
+  - Trapping focus with a script that does not provide Escape, a Close control, or another documented way out.
+  - Moving focus to the most destructive action by default.
+  - Duplicating an existing dialog component or adding a second dialog library to fix one instance.
+  - Replacing native dialog semantics with a custom ARIA implementation for visual control.
+  - Suppressing the aria-dialog-name rule instead of naming the dialog.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: aria-dialog-name
+      note: >
+        Run in the open state. A pass means the tested state had a name that
+        the rule could determine; it does not establish conformance.
+    - engine: axe-core
+      rule_id: aria-hidden-focus
+      note: >
+        Run with the dialog open to detect focusable content inside an
+        aria-hidden subtree.
+  behavioral:
+    - Open the dialog from its trigger and assert the dialog is visible with the expected accessible name.
+    - Assert focus is inside the dialog after opening and that the initial target matches the documented intent.
+    - Tab and Shift+Tab through the dialog and assert focus does not reach background content while modal.
+    - Press Escape and assert the dialog closes when the interaction model allows it.
+    - Assert focus returns to the invoking control after close.
+    - Repeat the open and close interaction with reduce-motion enabled when the dialog animates.
+  assistive_technology:
+    - Verify the dialog announcement includes the dialog role and name with at least one supported screen reader.
+    - Verify heading and reading navigation inside the dialog does not expose background content as part of the dialog.
+    - Verify the Close control and Escape are announced or discoverable as documented.
+  manual:
+    - Confirm the name and visible heading communicate why the dialog appeared and what action is expected.
+    - Confirm the initial focus target is appropriate for the content and does not cause accidental activation.
+    - Confirm the background is visually and programmatically unavailable while the dialog is modal.
+    - Confirm the dialog remains usable at 200% zoom, with increased text spacing, and at a 320 CSS-pixel viewport.
+  evidence:
+    - Record the browser, operating system, and screen reader versions used for behavioral and assistive-technology checks.
+    - Record the dialog state tested (open, closing, validation error, loading) because a pass in one state does not cover another.
+    - Record any test that could not be run as untested rather than passing.
+
+enhancements:
+  - wcag: "2.4.12"
+    level: AAA
+    recommendation: >
+      Keep the dialog's focused control and its focus indicator fully visible,
+      including when a sticky header, footer, or the dialog's own scroll area
+      could obscure them.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+    note: >
+      WCAG 2.2 AA requires the minimum focus-not-obscured behavior; the
+      enhanced criterion removes exceptions and is an opportunity, not an AA
+      requirement.
+  - wcag: "2.4.13"
+    level: AAA
+    recommendation: >
+      Provide a focus indicator with sufficient area and contrast rather than
+      relying on a thin or low-contrast default.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "2.3.3"
+    level: AAA
+    recommendation: >
+      Allow users to disable non-essential opening and closing animation, and
+      respect prefers-reduced-motion.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Prefer enhanced text contrast for dialog content, especially secondary
+      text and placeholder text.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: drupal-dialog-upstream
+    opportunity: >
+      If the project's Drupal dialog defect originates in Drupal core or a
+      contributed module, prepare a focused upstream issue with a minimal
+      reproduction and the expected focus behavior.
+    owner: Drupal core or the contributed module maintainer
+    references:
+      - https://github.com/drupal/drupal/blob/11.x/core/misc/dialog/dialog.js
+    status: identified
+  - id: design-system-dialog-guidance
+    opportunity: >
+      If an adopted design system's dialog component cannot expose a
+      meaningful name or manage focus, contribute the missing behavior or a
+      documented composition example rather than patching every consumer.
+    owner: The design system maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:4.1.2
+    strength: exact
+  - type: addresses
+    target: wcag:2.4.3
+    strength: exact
+  - type: detected-by
+    target: axe-core:aria-dialog-name
+    strength: partial
+  - type: detected-by
+    target: axe-core:aria-hidden-focus
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:H102
+    strength: contextual
+  - type: informed-by
+    target: w3c-apg:dialog-modal
+    strength: contextual
+  - type: verified-by
+    target: behavioral:dialog-open-and-name
+    strength: exact
+  - type: enhancement
+    target: wcag:2.4.13
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: technique-h102
+    title: "H102: Creating modal dialogs with the HTML dialog element"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/html/H102
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: apg-dialog
+    title: Dialog (Modal) Pattern
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+    source_type: authoring-practice
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wai-aria-authoring-practices
+  - id: mdn-dialog
+    title: "<dialog> HTML dialog element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: html-dialog
+    title: "HTML Living Standard: the dialog element"
+    organization: WHATWG
+    url: https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element
+    source_type: specification
+    license: CC BY 4.0
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: null
+  - id: axe-aria-dialog-name
+    title: "axe rule: aria-dialog-name"
+    organization: Deque Systems
+    url: https://dequeuniversity.com/rules/axe/4.11/aria-dialog-name
+    source_type: tool-documentation
+    license: null
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: deque-axe-core
+  - id: axe-aria-hidden-focus
+    title: "axe rule: aria-hidden-focus"
+    organization: Deque Systems
+    url: https://dequeuniversity.com/rules/axe/4.11/aria-hidden-focus
+    source_type: tool-documentation
+    license: null
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: deque-axe-core
+  - id: react-aria-modal
+    title: React Aria Modal
+    organization: Adobe
+    url: https://react-aria.adobe.com/Modal
+    source_type: component-documentation
+    license: Apache-2.0
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: react-aria
+  - id: radix-dialog
+    title: Radix Primitives Dialog
+    organization: WorkOS
+    url: https://www.radix-ui.com/primitives/docs/components/dialog
+    source_type: component-documentation
+    license: MIT
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: radix-primitives
+  - id: uswds-modal
+    title: USWDS Modal
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/components/modal/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+  - id: drupal-dialog-api
+    title: Drupal 11.x core dialog JavaScript
+    organization: Drupal
+    url: https://github.com/drupal/drupal/blob/11.x/core/misc/dialog/dialog.js
+    source_type: api-documentation
+    license: GPL-2.0-or-later
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: drupal-accessibility
+  - id: project-internal-dialog
+    title: The project's existing dialog component or helper
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Automated dialog-naming rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium, including the dialogs/accessible-name.html fixture in its open state. Focus entry, containment, Escape, and focus restoration were not exercised by those checks.
+  - No assistive-technology testing was performed for this record.
+  - Framework options were reviewed from vendor documentation only; none was installed or tested in an application.
+  - The Drupal option was based on source inspection of Drupal 11.x core; no Drupal site or contributed dialog module was tested.
+  - The axe-core rule checks cover only the open, rendered state that is scanned; they do not establish conformance or verify focus restoration.
+  - No approved ACT rule specifically covering dialog naming was identified in the ACT rules catalogue consulted on 2026-12-08.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    Every external URL in this record was fetched and its title checked on
+    2026-12-08. The axe rule identifiers were checked against the repository's
+    installed axe-core 4.11.1 rule list. WCAG mappings were checked against the
+    WCAG 2.2 Recommendation. Automated dialog-naming fixture checks were executed
+    on 2026-12-08 with axe-core 4.11.1 in headless Chromium. No
+    assistive-technology testing was performed, so the record is not marked
+    assistive-technology-tested. It is not marked fixture-tested because only
+    the naming rule expectation, not every interaction state, was executed.

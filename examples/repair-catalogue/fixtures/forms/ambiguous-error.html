@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  Fixture: an associated but non-actionable error message.
+  Intended behaviour: the form rejects an invalid postcode and explains what to change.
+  Expected automated finding: no axe-core label violation; the error is associated.
+  Expected behavioural finding: the field has an accessible description, but the text does not explain the accepted format.
+  Relevant WCAG: 3.3.1, 3.3.3.
+  Manual assessment: required. Decide whether "Invalid input" tells the user how to recover.
+  Known limitations: automation cannot judge whether error language is actionable.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous error message</title>
+</head>
+<body>
+<main>
+  <h1>Ambiguous error message</h1>
+  <form novalidate>
+    <p>
+      <label for="postcode">Postcode</label>
+      <input type="text" id="postcode" name="postcode" autocomplete="postal-code" aria-invalid="true" aria-describedby="postcode-error" required>
+      <span id="postcode-error">Invalid input.</span>
+    </p>
+    <p><button type="submit">Continue</button></p>
+  </form>
+</main>
+</body>
+</html>

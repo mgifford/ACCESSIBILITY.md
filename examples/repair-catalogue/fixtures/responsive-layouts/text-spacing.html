@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a card with a fixed height and hidden overflow that breaks under text spacing overrides.
+  Intended behaviour: the card shows a short status summary.
+  Expected automated finding: none. Reflow and text-spacing require behavioral measurement.
+  Expected behavioural finding: after applying text-spacing overrides, the last line is clipped.
+  Relevant WCAG: 1.4.12, 1.4.4.
+  Manual assessment: required. Confirm the content is lost, not merely moved.
+  Known limitations: the failure appears only after the override is applied.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: text spacing clipping</title>
+<style>
+  .card { width: 20rem; height: 4.5em; overflow: hidden; border: 1px solid #4a4a4a; padding: 0.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Text spacing clipping</h1>
+  <div class="card">
+    <p>Permit status: under review. The assessment team will contact you if more information is required.</p>
+  </div>
+  <p>Apply line-height 1.5, paragraph spacing 2em, letter spacing 0.12em, and word spacing 0.16em.</p>
+</main>
+</body>
+</html>

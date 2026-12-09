@@ -1,0 +1,679 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/ACCESSIBILITY.md/examples/repair-catalogue/schemas/repair-pattern.schema.json",
+  "title": "ACCESSIBILITY.md Repair Pattern",
+  "description": "A human-maintained, machine-readable record connecting an accessibility barrier to applicable WCAG requirements, detection methods, established repair options, verification procedures, provenance, and AAA opportunities. A valid record is a curated knowledge claim, not a conformance result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "summary",
+    "component",
+    "scope",
+    "barriers",
+    "requirements",
+    "detection",
+    "repair_options",
+    "avoid",
+    "verification",
+    "enhancements",
+    "upstream",
+    "relationships",
+    "sources",
+    "assessment_gaps",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Version of this record shape. Schema versions are independent of catalogue releases."
+    },
+    "id": {
+      "$ref": "#/$defs/stableId",
+      "description": "Stable, human-readable identifier. Never reuse an identifier for a different barrier or pattern."
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 600 },
+    "component": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "description": "Primary component category, such as button, form, dialog, navigation, focus-indicator, text, status-message, target, layout, image."
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2, "maxLength": 60 },
+      "uniqueItems": true,
+      "description": "Alternative component or pattern names used by downstream consumers. Never used as an identity source."
+    },
+    "platform": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/platform" },
+      "uniqueItems": true,
+      "description": "Platforms this pattern applies to. Omit when platform-neutral."
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["includes", "excludes"],
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string", "minLength": 3 }, "minItems": 1 },
+        "excludes": { "type": "array", "items": { "type": "string", "minLength": 3 }, "minItems": 1 }
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/barrier" }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wcag"],
+      "properties": {
+        "wcag": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/wcagRequirement" }
+        },
+        "act_rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/actRule" }
+        },
+        "techniques": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/technique" }
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "automated_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/automatedRule" }
+        },
+        "behavioral": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/behavioralCheck" }
+        },
+        "assistive_technology": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/assistiveTechnologyCheck" }
+        },
+        "manual": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 10 }
+        }
+      },
+      "anyOf": [
+        { "required": ["automated_rules"] },
+        { "required": ["behavioral"] },
+        { "required": ["assistive_technology"] },
+        { "required": ["manual"] }
+      ],
+      "description": "At least one detection method is required. A record may describe methods that were not executed; review status records what was actually done."
+    },
+    "repair_options": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/repairOption" }
+    },
+    "avoid": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 10 },
+      "description": "Common incorrect repairs and incentives that produce new barriers."
+    },
+    "verification": { "$ref": "#/$defs/verification" },
+    "enhancements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/enhancement" },
+      "description": "Applicable WCAG 2.2 Level AAA opportunities. Never presented as AA requirements."
+    },
+    "upstream": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/upstreamOpportunity" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" },
+      "description": "Typed links consumable by WCAG Spine and other graph consumers."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "assessment_gaps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 10 },
+      "description": "Known limits of this record and of the evidence behind it. Required so a clean validation result cannot be mistaken for complete assessment."
+    },
+    "review": { "$ref": "#/$defs/review" },
+    "extensions": {
+      "type": "object",
+      "propertyNames": { "format": "uri", "pattern": "^https?://" },
+      "additionalProperties": true,
+      "description": "Namespaced project-owned extension data. The catalogue validator ignores it."
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["web", "ios", "android", "windows", "macos", "linux", "cross-platform", "other"]
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "source-reviewed",
+        "fixture-tested",
+        "assistive-technology-tested",
+        "deprecated"
+      ],
+      "description": "Controlled review status. These are ordered, cumulative evidence steps and are never collapsed into a single score."
+    },
+    "wcagRelationship": {
+      "type": "string",
+      "enum": ["primary", "relevant", "partial", "contextual"],
+      "description": "primary: the barrier is a direct failure of the criterion. relevant: the criterion constrains the repair. partial: the criterion is affected but the barrier is not a full failure on its own. contextual: the criterion applies only in some uses."
+    },
+    "barrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "user_impact", "wcag"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "title": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 20 },
+        "user_impact": { "type": "string", "minLength": 20 },
+        "wcag": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[0-9]\\.[0-9]\\.[0-9]+$" }
+        }
+      }
+    },
+    "wcagRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "relationship"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[0-9]\\.[0-9]\\.[0-9]+$" },
+        "relationship": { "$ref": "#/$defs/wcagRelationship" },
+        "note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "actRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "technique": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(H|G|C|F|ARIA|PDF|SCR|SVR|T)[0-9]+$" },
+        "title": { "type": "string", "minLength": 5 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "automatedRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "rule_id", "url"],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": ["axe-core", "alfa", "ibm-equal-access", "qualweb", "accesslint", "other"]
+        },
+        "rule_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "barrier_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stableId" },
+          "description": "Barriers this rule can detect. A rule can detect only part of a barrier."
+        },
+        "limitations": { "type": "string", "minLength": 10 },
+        "default_enabled": { "type": "boolean" }
+      }
+    },
+    "behavioralCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "description": { "type": "string", "minLength": 20 },
+        "fixture": {
+          "type": "string",
+          "pattern": "^(fixtures/|../playwright/fixtures/)[A-Za-z0-9._/-]+$",
+          "description": "Repository-relative path to a minimal fixture used by this check. Reuse an existing fixture rather than creating a duplicate."
+        },
+        "assertion": { "type": "string", "minLength": 10 },
+        "automation_status": {
+          "type": "string",
+          "enum": ["implemented", "documented-only", "not-applicable"],
+          "description": "implemented means an executable check exists in this repository; it still does not establish conformance."
+        }
+      }
+    },
+    "assistiveTechnologyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "screen_readers"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "description": { "type": "string", "minLength": 20 },
+        "screen_readers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["voiceover", "nvda", "jaws", "talkback", "narrator", "other"]
+          },
+          "uniqueItems": true
+        },
+        "expected": { "type": "string", "minLength": 10 },
+        "environment_note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "repairOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "strategy",
+        "summary",
+        "applies_to",
+        "guidance",
+        "sources",
+        "compatibility",
+        "required_dependencies",
+        "known_limitations",
+        "verification_status",
+        "last_verified"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "title": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "native-platform",
+            "existing-project-component",
+            "existing-framework-component",
+            "existing-platform-api",
+            "upstream-fix",
+            "established-upstream-pattern",
+            "new-implementation"
+          ],
+          "description": "Position in the preferred repair hierarchy. new-implementation requires justification in the summary or guidance."
+        },
+        "summary": { "type": "string", "minLength": 20 },
+        "applies_to": { "$ref": "#/$defs/applicability" },
+        "guidance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 10 }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/stableId" },
+          "description": "Source ids declared in this record's top-level sources array."
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "basis"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["confirmed", "potential", "unknown", "incompatible"],
+              "description": "Declared applicability confidence. Retrieval recomputes compatibility against a technology context and may return a different result."
+            },
+            "basis": { "type": "string", "minLength": 20 },
+            "verified_versions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "incompatible_versions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "required_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "scope"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "scope": {
+                "type": "string",
+                "enum": ["runtime", "development", "peer", "platform", "none"]
+              },
+              "note": { "type": "string", "minLength": 10 }
+            }
+          },
+          "description": "Dependencies a project would need. The catalogue never installs or recommends automatic installation."
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 }
+        },
+        "licence": {
+          "type": ["string", "null"],
+          "description": "Licence observed for the implementation, or null when not verified. Never inferred from a repository being public."
+        },
+        "verification_status": { "$ref": "#/$defs/reviewStatus" },
+        "last_verified": {
+          "anyOf": [
+            { "type": "string", "format": "date" },
+            { "type": "null" }
+          ],
+          "description": "Date this option's sources and stated behavior were last checked. Null means never verified; do not invent a date."
+        },
+        "upstream": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/upstreamReference" }
+        },
+        "deprecation": { "$ref": "#/$defs/deprecation" }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/platform" },
+          "uniqueItems": true
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+              "versions": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 },
+                "description": "Supported version ranges or observed versions. Empty means unknown, not all versions."
+              },
+              "dependency": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "design_systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+              "versions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "dependency": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "scope": { "type": "string", "enum": ["runtime", "development", "peer", "platform", "none"] }
+            }
+          }
+        }
+      },
+      "description": "An empty object means the option is technology-agnostic. Absence of a constraint is not evidence of incompatibility."
+    },
+    "upstreamReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "status"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "reference": { "type": "string", "minLength": 3 },
+        "status": {
+          "type": "string",
+          "enum": ["identified", "reported", "fix-available", "adopted", "none"]
+        },
+        "note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "deprecation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["active", "deprecated"] },
+        "replaced_by": { "type": "string", "minLength": 3 },
+        "note": { "type": "string", "minLength": 10 },
+        "deprecated_on": {
+          "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automated", "behavioral", "assistive_technology", "manual"],
+      "properties": {
+        "automated": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["engine", "rule_id"],
+            "properties": {
+              "engine": { "type": "string", "minLength": 2 },
+              "rule_id": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 10 }
+            }
+          }
+        },
+        "behavioral": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 15 }
+        },
+        "assistive_technology": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 15 }
+        },
+        "manual": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 15 }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 },
+          "description": "Evidence that must be recorded, such as tool version, browser, operating system, screen reader, or fixture."
+        }
+      }
+    },
+    "enhancement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wcag", "level", "recommendation", "assessment", "status"],
+      "properties": {
+        "wcag": { "type": "string", "pattern": "^[0-9]\\.[0-9]\\.[0-9]+$" },
+        "level": { "type": "string", "const": "AAA" },
+        "recommendation": { "type": "string", "minLength": 20 },
+        "assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["automated", "manual"],
+          "properties": {
+            "automated": { "type": "string", "enum": ["full", "partial", "none", "unknown"] },
+            "manual": { "type": "string", "enum": ["required", "recommended", "not-applicable"] }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["opportunity", "implemented", "assessment-required", "not-applicable"]
+        },
+        "note": { "type": "string", "minLength": 10 },
+        "source_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stableId" }
+        }
+      }
+    },
+    "upstreamOpportunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "opportunity", "owner", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "opportunity": { "type": "string", "minLength": 20 },
+        "owner": { "type": "string", "minLength": 2 },
+        "references": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri", "pattern": "^https://" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["identified", "reported", "fix-available", "adopted", "not-applicable"],
+          "description": "A merged or closed upstream item is not resolution until the supported release is adopted and the user-facing behavior is retested."
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "target"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "addresses",
+            "detected-by",
+            "informed-by",
+            "verified-by",
+            "implemented-by",
+            "related-to",
+            "upstream-fix",
+            "enhancement"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^(wcag|act|axe-core|alfa|ibm-equal-access|qualweb|w3c-technique|w3c-apg|behavioral|pattern|upstream|component):[A-Za-z0-9._/#-]+$"
+        },
+        "strength": {
+          "type": "string",
+          "enum": ["exact", "partial", "contextual"],
+          "default": "contextual"
+        },
+        "note": { "type": "string", "minLength": 10 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "organization",
+        "url",
+        "source_type",
+        "ai_scraping",
+        "last_verified"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "title": { "type": "string", "minLength": 3 },
+        "organization": { "type": "string", "minLength": 2 },
+        "url": {
+          "anyOf": [
+            { "type": "string", "format": "uri", "pattern": "^https://" },
+            { "type": "null" }
+          ],
+          "description": "Null only for a project-internal source. All external sources require a canonical HTTPS URL."
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "specification",
+            "technique",
+            "authoring-practice",
+            "api-documentation",
+            "component-documentation",
+            "design-system",
+            "tool-documentation",
+            "research",
+            "project-internal"
+          ]
+        },
+        "license": { "type": ["string", "null"] },
+        "ai_scraping": {
+          "type": "string",
+          "enum": ["allowed", "restricted", "prohibited", "not-recorded"],
+          "description": "Use policy recorded for this source. not-recorded means the policy was not checked, not that scraping is permitted."
+        },
+        "last_verified": {
+          "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }]
+        },
+        "trusted_source_id": {
+          "type": ["string", "null"],
+          "description": "Matching id in examples/TRUSTED_SOURCES.yaml, when the source is registered there."
+        },
+        "note": { "type": "string", "minLength": 10 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "source_type": { "const": "project-internal" } },
+            "required": ["source_type"]
+          },
+          "then": { "properties": { "url": { "type": "null" } } },
+          "else": { "properties": { "url": { "type": "string", "format": "uri", "pattern": "^https://" } } }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "last_verified", "notes"],
+      "properties": {
+        "status": { "$ref": "#/$defs/reviewStatus" },
+        "last_verified": {
+          "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }]
+        },
+        "notes": { "type": "string", "minLength": 20 },
+        "reviewers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    }
+  }
+}

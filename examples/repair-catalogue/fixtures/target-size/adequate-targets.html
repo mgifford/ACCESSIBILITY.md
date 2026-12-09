@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+  Fixture: row actions with 44 by 44 CSS-pixel targets and visible spacing.
+  Intended behaviour: each button performs a different row action.
+  Expected automated finding: no axe-core target-size violation.
+  Expected behavioural finding: each target is at least 44 by 44 CSS pixels with clear separation.
+  Relevant WCAG: 2.5.8; 2.5.5 (AAA opportunity).
+  Manual assessment: confirm the buttons remain distinct at 200% zoom and on touch.
+  Known limitations: a passing automated result does not prove touch accuracy.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: adequate targets</title>
+<style>
+  .row-actions { display: flex; gap: 8px; }
+  .row-actions button { min-width: 44px; min-height: 44px; padding: 8px; }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Adequate targets</h1>
+  <div class="row-actions">
+    <button type="button">Edit</button>
+    <button type="button">Duplicate</button>
+    <button type="button">Delete</button>
+  </div>
+</main>
+</body>
+</html>

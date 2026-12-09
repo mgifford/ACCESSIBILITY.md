@@ -1,0 +1,2094 @@
+{
+  "schema_version": "1.0",
+  "catalogue_version": "1.0",
+  "generated_by": "examples/repair-catalogue/scripts/build.mjs",
+  "note": "A compact index for deterministic filtering. The full records are in catalogue.json.",
+  "count": 10,
+  "patterns": [
+    {
+      "id": "buttons",
+      "title": "Buttons",
+      "summary": "A button triggers an action. The common barriers are a missing accessible name, a control that only responds to a pointer, an element that looks like a button but has the semantics of something else, and a toggle whose state is never exposed.\n",
+      "component": "button",
+      "aliases": [
+        "command button",
+        "icon button",
+        "toggle button",
+        "submit button",
+        "call to action"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "button-no-accessible-name",
+          "title": "The button has no accessible name",
+          "wcag": [
+            "4.1.2",
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "button-not-keyboard-operable",
+          "title": "The button does not respond to the keyboard",
+          "wcag": [
+            "2.1.1",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-wrong-semantics",
+          "title": "The control announces the wrong role",
+          "wcag": [
+            "1.3.1",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-label-mismatch",
+          "title": "The accessible name does not contain the visible label",
+          "wcag": [
+            "2.5.3",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "button-toggle-state-missing",
+          "title": "A toggle button does not expose its state",
+          "wcag": [
+            "4.1.2",
+            "1.3.1"
+          ]
+        },
+        {
+          "id": "button-disabled-unclear",
+          "title": "Disabled or busy state is not communicated",
+          "wcag": [
+            "4.1.2",
+            "3.3.1"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "4.1.2",
+          "relationship": "primary"
+        },
+        {
+          "id": "2.1.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.3.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.1.1",
+          "relationship": "contextual"
+        },
+        {
+          "id": "2.5.3",
+          "relationship": "relevant"
+        },
+        {
+          "id": "3.3.1",
+          "relationship": "contextual"
+        },
+        {
+          "id": "2.4.7",
+          "relationship": "relevant"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "button-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-command-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "nested-interactive"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-valid-attr-value"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-required-attr"
+          }
+        ],
+        "behavioral": [
+          "button-keyboard-activation",
+          "button-toggle-state",
+          "button-focus-visible"
+        ],
+        "assistive_technology": [
+          "button-announcement",
+          "button-speech-activation"
+        ],
+        "manual": 4
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [
+        "react"
+      ],
+      "design_systems": [
+        "govuk",
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.5.5",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.13",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/buttons.html",
+      "json_url": "generated/repair-patterns/catalogue.json#buttons"
+    },
+    {
+      "id": "forms",
+      "title": "Forms and validation",
+      "summary": "A form barrier is usually a missing programmatic relationship: a label that is only visual, a required state that exists only in an asterisk, or an error message that is visible but not associated with the field it describes.\n",
+      "component": "form",
+      "aliases": [
+        "input",
+        "field",
+        "form control",
+        "validation",
+        "error message"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "form-no-label",
+          "title": "The field has no programmatic label",
+          "wcag": [
+            "1.3.1",
+            "4.1.2",
+            "3.3.2"
+          ]
+        },
+        {
+          "id": "form-instructions-unclear",
+          "title": "Required fields and expected format are not explained",
+          "wcag": [
+            "3.3.2",
+            "1.3.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "form-error-not-identified",
+          "title": "Validation errors are not identified in text",
+          "wcag": [
+            "3.3.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "form-error-not-associated",
+          "title": "The error message is not associated with the field",
+          "wcag": [
+            "3.3.1",
+            "1.3.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "form-error-no-recovery",
+          "title": "The error does not explain how to correct it",
+          "wcag": [
+            "3.3.3",
+            "3.3.1"
+          ]
+        },
+        {
+          "id": "form-group-unlabeled",
+          "title": "A group of controls has no group label",
+          "wcag": [
+            "1.3.1",
+            "3.3.2"
+          ]
+        },
+        {
+          "id": "form-autocomplete-missing",
+          "title": "Input purpose is not exposed",
+          "wcag": [
+            "1.3.5"
+          ]
+        },
+        {
+          "id": "form-redundant-entry",
+          "title": "The form asks for the same information again",
+          "wcag": [
+            "3.3.7"
+          ]
+        },
+        {
+          "id": "form-authentication-barrier",
+          "title": "Authentication depends on a cognitive test or transcription",
+          "wcag": [
+            "3.3.8"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "1.3.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "3.3.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "3.3.2",
+          "relationship": "primary"
+        },
+        {
+          "id": "3.3.3",
+          "relationship": "primary"
+        },
+        {
+          "id": "3.3.4",
+          "relationship": "relevant"
+        },
+        {
+          "id": "4.1.2",
+          "relationship": "primary"
+        },
+        {
+          "id": "4.1.3",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.3.5",
+          "relationship": "contextual"
+        },
+        {
+          "id": "3.3.7",
+          "relationship": "contextual"
+        },
+        {
+          "id": "3.3.8",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "label"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "select-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-input-field-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "form-field-multiple-labels"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "autocomplete-valid"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "label-title-only"
+          }
+        ],
+        "behavioral": [
+          "form-label-association",
+          "form-error-announced",
+          "form-error-recovery"
+        ],
+        "assistive_technology": [
+          "form-label-and-state",
+          "form-error-navigation"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "existing-framework-component",
+        "existing-platform-api",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [
+        "drupal",
+        "react"
+      ],
+      "design_systems": [
+        "govuk",
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "3.3.5",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "3.3.6",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "3.3.9",
+          "level": "AAA",
+          "status": "assessment-required"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/forms.html",
+      "json_url": "generated/repair-patterns/catalogue.json#forms"
+    },
+    {
+      "id": "dialogs",
+      "title": "Dialogs and modal overlays",
+      "summary": "A dialog is a temporary surface that asks for attention or input. The barrier is rarely \"the dialog looks wrong\": it is that assistive technology cannot identify the surface, keyboard focus stays behind it, the background remains operable, or focus is lost when the dialog closes.\n",
+      "component": "dialog",
+      "aliases": [
+        "modal",
+        "dialog box",
+        "alert dialog",
+        "modal dialog"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "dialog-unnamed",
+          "title": "The dialog has no accessible name",
+          "wcag": [
+            "4.1.2",
+            "1.3.1"
+          ]
+        },
+        {
+          "id": "dialog-focus-not-moved",
+          "title": "Focus stays behind the dialog",
+          "wcag": [
+            "2.4.3",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "dialog-background-operable",
+          "title": "Background content remains reachable while the dialog is modal",
+          "wcag": [
+            "2.4.3",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "dialog-no-escape",
+          "title": "The dialog cannot be dismissed with the keyboard",
+          "wcag": [
+            "2.1.2",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "dialog-focus-not-restored",
+          "title": "Focus is not restored to the invoking control",
+          "wcag": [
+            "2.4.3"
+          ]
+        },
+        {
+          "id": "dialog-purpose-unclear",
+          "title": "The visible heading and accessible name do not explain the purpose",
+          "wcag": [
+            "4.1.2",
+            "2.4.6"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "4.1.2",
+          "relationship": "primary"
+        },
+        {
+          "id": "2.4.3",
+          "relationship": "primary"
+        },
+        {
+          "id": "2.1.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.1.2",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.3.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.4.6",
+          "relationship": "contextual"
+        },
+        {
+          "id": "4.1.3",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-dialog-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "aria-hidden-focus"
+          }
+        ],
+        "behavioral": [
+          "dialog-open-and-name",
+          "dialog-focus-entry",
+          "dialog-focus-containment",
+          "dialog-escape-and-restore"
+        ],
+        "assistive_technology": [
+          "dialog-announcement",
+          "dialog-reading-order"
+        ],
+        "manual": 5
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-framework-component",
+        "existing-platform-api",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [
+        "drupal",
+        "react"
+      ],
+      "design_systems": [
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.4.12",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.13",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.3.3",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/dialogs.html",
+      "json_url": "generated/repair-patterns/catalogue.json#dialogs"
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation and landmarks",
+      "summary": "Navigation barriers are about orientation and escape: can a keyboard or screen reader user find the navigation, skip repeated content, tell where they are, understand where a link goes, and operate a collapsed menu without a pointer?\n",
+      "component": "navigation",
+      "aliases": [
+        "nav",
+        "menu",
+        "landmark",
+        "skip link",
+        "breadcrumb"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "nav-no-landmark",
+          "title": "Navigation is not exposed as a landmark",
+          "wcag": [
+            "1.3.1",
+            "2.4.1"
+          ]
+        },
+        {
+          "id": "nav-no-bypass",
+          "title": "There is no way to bypass repeated navigation",
+          "wcag": [
+            "2.4.1"
+          ]
+        },
+        {
+          "id": "nav-current-not-exposed",
+          "title": "The current page or section is not programmatically indicated",
+          "wcag": [
+            "1.3.1",
+            "2.4.8"
+          ]
+        },
+        {
+          "id": "nav-link-purpose-unclear",
+          "title": "Link purpose is unclear out of context",
+          "wcag": [
+            "2.4.4",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "nav-inconsistent",
+          "title": "Navigation order or labeling changes between pages",
+          "wcag": [
+            "3.2.3"
+          ]
+        },
+        {
+          "id": "nav-mobile-menu-inoperable",
+          "title": "A collapsed navigation menu cannot be operated by keyboard",
+          "wcag": [
+            "2.1.1",
+            "4.1.2"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "2.4.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.3.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "2.4.4",
+          "relationship": "primary"
+        },
+        {
+          "id": "4.1.2",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.1.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "3.2.3",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.4.7",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.4.8",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "landmark-one-main"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "region"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "landmark-unique"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "skip-link"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "link-name"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "heading-order"
+          }
+        ],
+        "behavioral": [
+          "nav-skip-link",
+          "nav-mobile-disclosure",
+          "nav-current-state"
+        ],
+        "assistive_technology": [
+          "nav-landmark-navigation",
+          "nav-heading-navigation"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [
+        "govuk",
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.4.8",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.9",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.12",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.13",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/navigation.html",
+      "json_url": "generated/repair-patterns/catalogue.json#navigation"
+    },
+    {
+      "id": "focus-indicators",
+      "title": "Focus indicators",
+      "summary": "Keyboard users need to see where focus is before they act. The barrier is not the absence of a pretty outline: it is an invisible, low-contrast, obscured, or disappearing indicator that makes the next action a guess.\n",
+      "component": "focus-indicator",
+      "aliases": [
+        "focus ring",
+        "focus outline",
+        "focus visible",
+        "keyboard focus"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "focus-indicator-removed",
+          "title": "The focus indicator is removed without a replacement",
+          "wcag": [
+            "2.4.7",
+            "2.1.1"
+          ]
+        },
+        {
+          "id": "focus-indicator-low-contrast",
+          "title": "The focus indicator is difficult to perceive",
+          "wcag": [
+            "2.4.7",
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "focus-indicator-color-only",
+          "title": "Focus is conveyed by color change alone",
+          "wcag": [
+            "2.4.7",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "focus-indicator-obscured",
+          "title": "The focused component or indicator is hidden by other content",
+          "wcag": [
+            "2.4.11",
+            "2.4.7"
+          ]
+        },
+        {
+          "id": "focus-indicator-disappears",
+          "title": "The indicator disappears during interaction",
+          "wcag": [
+            "2.4.7"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "2.4.7",
+          "relationship": "primary"
+        },
+        {
+          "id": "2.4.11",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.11",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.1.1",
+          "relationship": "contextual"
+        },
+        {
+          "id": "2.4.13",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [],
+        "rules": [],
+        "behavioral": [
+          "focus-visible-change",
+          "focus-indicator-obscured"
+        ],
+        "assistive_technology": [
+          "focus-location-announced",
+          "focus-forced-colors"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [
+        "govuk"
+      ],
+      "verification_capabilities": [
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.4.13",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.12",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/focus-indicators.html",
+      "json_url": "generated/repair-patterns/catalogue.json#focus-indicators"
+    },
+    {
+      "id": "color-contrast",
+      "title": "Color contrast",
+      "summary": "Contrast barriers make text or controls disappear into their background. The durable fix is a verified color token or palette decision, not a one-off darker color applied to a single screen.\n",
+      "component": "color-contrast",
+      "aliases": [
+        "contrast",
+        "colour contrast",
+        "text contrast",
+        "non-text contrast",
+        "color tokens"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "contrast-text-insufficient",
+          "title": "Text contrast is below the minimum",
+          "wcag": [
+            "1.4.3"
+          ]
+        },
+        {
+          "id": "contrast-non-text-insufficient",
+          "title": "Control boundaries and indicators have insufficient contrast",
+          "wcag": [
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "contrast-theme-regression",
+          "title": "Contrast passes in one theme but fails in another",
+          "wcag": [
+            "1.4.3",
+            "1.4.11"
+          ]
+        },
+        {
+          "id": "contrast-color-only",
+          "title": "Color alone distinguishes meaning",
+          "wcag": [
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "contrast-text-over-media",
+          "title": "Text over an image or gradient is unreadable in some regions",
+          "wcag": [
+            "1.4.3",
+            "1.4.5"
+          ]
+        },
+        {
+          "id": "contrast-images-of-text",
+          "title": "Meaningful text is rendered as an image",
+          "wcag": [
+            "1.4.5"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "1.4.3",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.11",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.5",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.6",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "color-contrast"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "color-contrast-enhanced"
+          }
+        ],
+        "behavioral": [
+          "contrast-theme-states"
+        ],
+        "assistive_technology": [
+          "contrast-forced-colors"
+        ],
+        "manual": 5
+      },
+      "strategies": [
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [
+        "carbon",
+        "govuk",
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.9",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.8",
+          "level": "AAA",
+          "status": "assessment-required"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/color-contrast.html",
+      "json_url": "generated/repair-patterns/catalogue.json#color-contrast"
+    },
+    {
+      "id": "status-messages",
+      "title": "Status messages and live regions",
+      "summary": "A status message reports a change without taking focus: \"Saved\", \"3 results\", \"Item removed\", or \"Payment failed\". The barrier is a message that exists visually but never reaches assistive technology, or one that interrupts, repeats, or disappears before it can be understood.\n",
+      "component": "status-message",
+      "aliases": [
+        "live region",
+        "toast",
+        "notification",
+        "alert",
+        "announcement"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "status-not-announced",
+          "title": "The status message is not programmatically determinable",
+          "wcag": [
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-wrong-politeness",
+          "title": "The message interrupts or fails to announce at the right time",
+          "wcag": [
+            "4.1.3",
+            "3.3.1"
+          ]
+        },
+        {
+          "id": "status-focus-stolen",
+          "title": "The message moves focus unexpectedly",
+          "wcag": [
+            "3.2.1",
+            "2.4.3"
+          ]
+        },
+        {
+          "id": "status-visual-only",
+          "title": "The message relies on color, icon, or motion alone",
+          "wcag": [
+            "1.4.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-disappears",
+          "title": "The message disappears before it can be read",
+          "wcag": [
+            "2.2.1",
+            "4.1.3"
+          ]
+        },
+        {
+          "id": "status-duplicate",
+          "title": "The same message is announced more than once",
+          "wcag": [
+            "4.1.3"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "4.1.3",
+          "relationship": "primary"
+        },
+        {
+          "id": "3.3.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "3.2.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.4.3",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.2.1",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [],
+        "rules": [],
+        "behavioral": [
+          "status-message-announced",
+          "status-message-replaced"
+        ],
+        "assistive_technology": [
+          "status-announcement",
+          "status-log-navigation"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "existing-framework-component",
+        "existing-platform-api",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [
+        "angular",
+        "drupal",
+        "wordpress"
+      ],
+      "design_systems": [],
+      "verification_capabilities": [
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.2.3",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.3.3",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/status-messages.html",
+      "json_url": "generated/repair-patterns/catalogue.json#status-messages"
+    },
+    {
+      "id": "target-size",
+      "title": "Pointer target size",
+      "summary": "A target is the area a pointer can activate. When targets are too small or too close together, people with tremor, limited dexterity, magnification, or touch input activate the wrong control — or cannot activate one at all.\n",
+      "component": "target",
+      "aliases": [
+        "touch target",
+        "tap target",
+        "click target",
+        "pointer target",
+        "spacing"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "target-too-small",
+          "title": "The target is smaller than the minimum",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-spacing-insufficient",
+          "title": "Targets are too close together",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-visual-area-mismatch",
+          "title": "The visual target is smaller than the interactive area, or the reverse",
+          "wcag": [
+            "2.5.8"
+          ]
+        },
+        {
+          "id": "target-dense-controls",
+          "title": "Dense controls become unusable on touch or at magnification",
+          "wcag": [
+            "2.5.8",
+            "1.4.10"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "2.5.8",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.10",
+          "relationship": "contextual"
+        },
+        {
+          "id": "2.5.5",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "target-size"
+          }
+        ],
+        "behavioral": [
+          "target-measure",
+          "target-zoom"
+        ],
+        "assistive_technology": [
+          "target-touch-activation"
+        ],
+        "manual": 5
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "2.5.5",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.13",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/target-size.html",
+      "json_url": "generated/repair-patterns/catalogue.json#target-size"
+    },
+    {
+      "id": "responsive-layouts",
+      "title": "Responsive layouts, zoom, and reflow",
+      "summary": "A layout barrier appears when the page only works at one width, zoom level, text size, or orientation. Content that clips, overlaps, disappears, or forces two-dimensional scrolling turns a usable task into a guessing game.\n",
+      "component": "layout",
+      "aliases": [
+        "reflow",
+        "responsive design",
+        "zoom",
+        "text spacing",
+        "viewport"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "reflow-horizontal-scroll",
+          "title": "The page requires horizontal scrolling at a narrow viewport",
+          "wcag": [
+            "1.4.10"
+          ]
+        },
+        {
+          "id": "reflow-content-clipped",
+          "title": "Content is clipped or disappears instead of reflowing",
+          "wcag": [
+            "1.4.10",
+            "1.4.4"
+          ]
+        },
+        {
+          "id": "reflow-zoom-blocked",
+          "title": "Zoom or text resizing is blocked",
+          "wcag": [
+            "1.4.4"
+          ]
+        },
+        {
+          "id": "reflow-text-spacing",
+          "title": "Content breaks when text spacing is increased",
+          "wcag": [
+            "1.4.12"
+          ]
+        },
+        {
+          "id": "reflow-orientation-locked",
+          "title": "The interface is locked to one orientation",
+          "wcag": [
+            "1.3.4"
+          ]
+        },
+        {
+          "id": "reflow-sticky-obscures",
+          "title": "Sticky content covers the focused or required content",
+          "wcag": [
+            "2.4.11",
+            "1.4.10"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "1.4.10",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.4",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.12",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.3.4",
+          "relationship": "relevant"
+        },
+        {
+          "id": "2.4.11",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.8",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "meta-viewport"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "scrollable-region-focusable"
+          }
+        ],
+        "behavioral": [
+          "reflow-narrow-viewport",
+          "reflow-text-spacing"
+        ],
+        "assistive_technology": [
+          "reflow-magnification",
+          "reflow-reading-order"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "established-upstream-pattern",
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "1.4.8",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "2.4.12",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/responsive-layouts.html",
+      "json_url": "generated/repair-patterns/catalogue.json#responsive-layouts"
+    },
+    {
+      "id": "images-and-svg",
+      "title": "Images, icons, and SVG",
+      "summary": "An image barrier is almost never \"the image has no alt attribute\". It is an image whose purpose is wrong, a decorative image that is announced, a complex graphic reduced to a filename, or an icon whose meaning exists only in its shape.\n",
+      "component": "image",
+      "aliases": [
+        "img",
+        "svg",
+        "icon",
+        "graphic",
+        "illustration",
+        "alternative text"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "barriers": [
+        {
+          "id": "image-missing-alternative",
+          "title": "An informative image has no alternative",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-decorative-announced",
+          "title": "A decorative image is announced",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-uninformative-alternative",
+          "title": "The alternative is not useful",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "image-complex-no-description",
+          "title": "A complex image has no adequate description",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "svg-unlabeled",
+          "title": "A meaningful SVG has no accessible name",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "svg-decorative-exposed",
+          "title": "A decorative SVG is exposed",
+          "wcag": [
+            "1.1.1"
+          ]
+        },
+        {
+          "id": "icon-meaning-visual-only",
+          "title": "An icon conveys meaning with no text equivalent",
+          "wcag": [
+            "1.1.1",
+            "1.4.1"
+          ]
+        },
+        {
+          "id": "image-of-text",
+          "title": "Meaningful text is rendered as an image",
+          "wcag": [
+            "1.4.5",
+            "1.4.9"
+          ]
+        }
+      ],
+      "wcag": [
+        {
+          "id": "1.1.1",
+          "relationship": "primary"
+        },
+        {
+          "id": "1.4.5",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.1",
+          "relationship": "relevant"
+        },
+        {
+          "id": "1.4.9",
+          "relationship": "contextual"
+        },
+        {
+          "id": "4.1.2",
+          "relationship": "contextual"
+        }
+      ],
+      "detection": {
+        "engines": [
+          "axe-core"
+        ],
+        "rules": [
+          {
+            "engine": "axe-core",
+            "rule_id": "image-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "svg-img-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "role-img-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "area-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "input-image-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "object-alt"
+          },
+          {
+            "engine": "axe-core",
+            "rule_id": "image-redundant-alt"
+          }
+        ],
+        "behavioral": [
+          "image-name-and-role",
+          "icon-meaning-text"
+        ],
+        "assistive_technology": [
+          "image-alternative-announcement",
+          "svg-navigation"
+        ],
+        "manual": 6
+      },
+      "strategies": [
+        "existing-framework-component",
+        "existing-project-component",
+        "native-platform"
+      ],
+      "frameworks": [],
+      "design_systems": [
+        "uswds"
+      ],
+      "verification_capabilities": [
+        "automated",
+        "behavioral",
+        "assistive-technology",
+        "manual"
+      ],
+      "enhancements": [
+        {
+          "wcag": "1.4.9",
+          "level": "AAA",
+          "status": "opportunity"
+        },
+        {
+          "wcag": "1.4.6",
+          "level": "AAA",
+          "status": "opportunity"
+        }
+      ],
+      "review_status": "source-reviewed",
+      "last_verified": "2026-12-08",
+      "record_url": "patterns/images-and-svg.html",
+      "json_url": "generated/repair-patterns/catalogue.json#images-and-svg"
+    }
+  ],
+  "facets": {
+    "component": {
+      "button": [
+        "buttons"
+      ],
+      "form": [
+        "forms"
+      ],
+      "dialog": [
+        "dialogs"
+      ],
+      "navigation": [
+        "navigation"
+      ],
+      "focus-indicator": [
+        "focus-indicators"
+      ],
+      "color-contrast": [
+        "color-contrast"
+      ],
+      "status-message": [
+        "status-messages"
+      ],
+      "target": [
+        "target-size"
+      ],
+      "layout": [
+        "responsive-layouts"
+      ],
+      "image": [
+        "images-and-svg"
+      ]
+    },
+    "wcag": {
+      "4.1.2": [
+        "buttons",
+        "dialogs",
+        "forms",
+        "images-and-svg",
+        "navigation"
+      ],
+      "2.1.1": [
+        "buttons",
+        "dialogs",
+        "focus-indicators",
+        "navigation"
+      ],
+      "1.3.1": [
+        "buttons",
+        "dialogs",
+        "forms",
+        "navigation"
+      ],
+      "1.1.1": [
+        "buttons",
+        "images-and-svg"
+      ],
+      "2.5.3": [
+        "buttons"
+      ],
+      "3.3.1": [
+        "buttons",
+        "forms",
+        "status-messages"
+      ],
+      "2.4.7": [
+        "buttons",
+        "focus-indicators",
+        "navigation"
+      ],
+      "3.3.2": [
+        "forms"
+      ],
+      "3.3.3": [
+        "forms"
+      ],
+      "3.3.4": [
+        "forms"
+      ],
+      "4.1.3": [
+        "dialogs",
+        "forms",
+        "status-messages"
+      ],
+      "1.4.1": [
+        "color-contrast",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "status-messages"
+      ],
+      "1.3.5": [
+        "forms"
+      ],
+      "3.3.7": [
+        "forms"
+      ],
+      "3.3.8": [
+        "forms"
+      ],
+      "2.4.3": [
+        "dialogs",
+        "status-messages"
+      ],
+      "2.1.2": [
+        "dialogs"
+      ],
+      "2.4.6": [
+        "dialogs"
+      ],
+      "2.4.1": [
+        "navigation"
+      ],
+      "2.4.4": [
+        "navigation"
+      ],
+      "3.2.3": [
+        "navigation"
+      ],
+      "2.4.8": [
+        "navigation"
+      ],
+      "2.4.11": [
+        "focus-indicators",
+        "responsive-layouts"
+      ],
+      "1.4.11": [
+        "color-contrast",
+        "focus-indicators"
+      ],
+      "2.4.13": [
+        "focus-indicators"
+      ],
+      "1.4.3": [
+        "color-contrast"
+      ],
+      "1.4.5": [
+        "color-contrast",
+        "images-and-svg"
+      ],
+      "1.4.6": [
+        "color-contrast"
+      ],
+      "3.2.1": [
+        "status-messages"
+      ],
+      "2.2.1": [
+        "status-messages"
+      ],
+      "2.5.8": [
+        "target-size"
+      ],
+      "1.4.10": [
+        "responsive-layouts",
+        "target-size"
+      ],
+      "2.5.5": [
+        "target-size"
+      ],
+      "1.4.4": [
+        "responsive-layouts"
+      ],
+      "1.4.12": [
+        "responsive-layouts"
+      ],
+      "1.3.4": [
+        "responsive-layouts"
+      ],
+      "1.4.8": [
+        "responsive-layouts"
+      ],
+      "1.4.9": [
+        "images-and-svg"
+      ]
+    },
+    "engine": {
+      "axe-core": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "target-size"
+      ]
+    },
+    "rule_id": {
+      "button-name": [
+        "buttons"
+      ],
+      "aria-command-name": [
+        "buttons"
+      ],
+      "nested-interactive": [
+        "buttons"
+      ],
+      "aria-valid-attr-value": [
+        "buttons"
+      ],
+      "aria-required-attr": [
+        "buttons"
+      ],
+      "label": [
+        "forms"
+      ],
+      "select-name": [
+        "forms"
+      ],
+      "aria-input-field-name": [
+        "forms"
+      ],
+      "form-field-multiple-labels": [
+        "forms"
+      ],
+      "autocomplete-valid": [
+        "forms"
+      ],
+      "label-title-only": [
+        "forms"
+      ],
+      "aria-dialog-name": [
+        "dialogs"
+      ],
+      "aria-hidden-focus": [
+        "dialogs"
+      ],
+      "landmark-one-main": [
+        "navigation"
+      ],
+      "region": [
+        "navigation"
+      ],
+      "landmark-unique": [
+        "navigation"
+      ],
+      "skip-link": [
+        "navigation"
+      ],
+      "link-name": [
+        "navigation"
+      ],
+      "heading-order": [
+        "navigation"
+      ],
+      "color-contrast": [
+        "color-contrast"
+      ],
+      "color-contrast-enhanced": [
+        "color-contrast"
+      ],
+      "target-size": [
+        "target-size"
+      ],
+      "meta-viewport": [
+        "responsive-layouts"
+      ],
+      "scrollable-region-focusable": [
+        "responsive-layouts"
+      ],
+      "image-alt": [
+        "images-and-svg"
+      ],
+      "svg-img-alt": [
+        "images-and-svg"
+      ],
+      "role-img-alt": [
+        "images-and-svg"
+      ],
+      "area-alt": [
+        "images-and-svg"
+      ],
+      "input-image-alt": [
+        "images-and-svg"
+      ],
+      "object-alt": [
+        "images-and-svg"
+      ],
+      "image-redundant-alt": [
+        "images-and-svg"
+      ]
+    },
+    "framework": {
+      "react": [
+        "buttons",
+        "dialogs",
+        "forms"
+      ],
+      "drupal": [
+        "dialogs",
+        "forms",
+        "status-messages"
+      ],
+      "angular": [
+        "status-messages"
+      ],
+      "wordpress": [
+        "status-messages"
+      ]
+    },
+    "design_system": {
+      "govuk": [
+        "buttons",
+        "color-contrast",
+        "focus-indicators",
+        "forms",
+        "navigation"
+      ],
+      "uswds": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts"
+      ],
+      "carbon": [
+        "color-contrast"
+      ]
+    },
+    "strategy": {
+      "established-upstream-pattern": [
+        "buttons",
+        "dialogs",
+        "focus-indicators",
+        "navigation",
+        "responsive-layouts",
+        "target-size"
+      ],
+      "existing-framework-component": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages"
+      ],
+      "existing-project-component": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ],
+      "native-platform": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ],
+      "existing-platform-api": [
+        "dialogs",
+        "forms",
+        "status-messages"
+      ]
+    },
+    "verification_capability": {
+      "automated": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "target-size"
+      ],
+      "behavioral": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ],
+      "assistive-technology": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ],
+      "manual": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ]
+    },
+    "review_status": {
+      "source-reviewed": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "navigation",
+        "responsive-layouts",
+        "status-messages",
+        "target-size"
+      ]
+    },
+    "aaa": {
+      "1.4.6": [
+        "buttons",
+        "color-contrast",
+        "dialogs",
+        "focus-indicators",
+        "forms",
+        "images-and-svg",
+        "responsive-layouts",
+        "status-messages"
+      ],
+      "2.4.13": [
+        "buttons",
+        "dialogs",
+        "focus-indicators",
+        "navigation",
+        "target-size"
+      ],
+      "2.5.5": [
+        "buttons",
+        "target-size"
+      ],
+      "3.3.5": [
+        "forms"
+      ],
+      "3.3.6": [
+        "forms"
+      ],
+      "3.3.9": [
+        "forms"
+      ],
+      "2.3.3": [
+        "dialogs",
+        "status-messages"
+      ],
+      "2.4.12": [
+        "dialogs",
+        "focus-indicators",
+        "navigation",
+        "responsive-layouts"
+      ],
+      "2.4.8": [
+        "navigation"
+      ],
+      "2.4.9": [
+        "navigation"
+      ],
+      "1.4.8": [
+        "color-contrast",
+        "responsive-layouts"
+      ],
+      "1.4.9": [
+        "color-contrast",
+        "images-and-svg"
+      ],
+      "2.2.3": [
+        "status-messages"
+      ]
+    }
+  }
+}

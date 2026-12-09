@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  Fixture: an informative image and a meaningful inline SVG with no accessible name.
+  Intended behaviour: the image shows a damaged bridge; the SVG shows a warning state.
+  Expected automated finding: axe-core image-alt and svg-img-alt violations.
+  Expected behavioural finding: both graphics are exposed without useful names.
+  Relevant WCAG: 1.1.1.
+  Manual assessment: confirm the purpose of each graphic before writing an alternative.
+  Known limitations: an engine may classify the SVG as decorative if it is hidden, so the fixture keeps it exposed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: images without alternatives</title>
+</head>
+<body>
+<main>
+  <h1>Images without alternatives</h1>
+  <p><img src="bridge.jpg" width="320" height="180"></p>
+  <p><svg role="img" width="48" height="48" viewBox="0 0 24 24"><path d="M12 2l10 20H2z"></path></svg> Structure at risk</p>
+</main>
+</body>
+</html>

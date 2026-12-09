@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  Fixture: buttons with a visible label, a visually hidden icon label, and an exposed toggle state.
+  Intended behaviour: both buttons act once per activation and keep focus.
+  Expected automated finding: no axe-core button-name or aria-valid-attr-value violation.
+  Expected behavioural finding: Enter and Space activate; aria-pressed changes from false to true.
+  Relevant WCAG: 4.1.2, 2.1.1, 2.5.3.
+  Manual assessment: confirm the icon label describes the action and the toggle state is understandable.
+  Known limitations: a clean scan does not prove the action is correct.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: accessible buttons</title>
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  button { min-width: 44px; min-height: 44px; }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accessible buttons</h1>
+  <p>
+    <button type="button" id="save">
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+        <path d="M17 21v-8H7v8M7 3v5h8"></path>
+      </svg>
+      <span class="visually-hidden">Save changes</span>
+    </button>
+  </p>
+  <p>
+    <button type="button" id="notifications" aria-pressed="false">Email notifications</button>
+  </p>
+  <p id="save-result" role="status" aria-live="polite"></p>
+</main>
+<script>
+  document.getElementById('save').addEventListener('click', function () {
+    document.getElementById('save-result').textContent = 'Changes saved';
+  });
+  var toggle = document.getElementById('notifications');
+  toggle.addEventListener('click', function () {
+    var pressed = toggle.getAttribute('aria-pressed') === 'true';
+    toggle.setAttribute('aria-pressed', String(!pressed));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  Fixture: text and control borders that meet enhanced contrast targets.
+  Intended behaviour: the page presents readable text in light and dark sections.
+  Expected automated finding: no axe-core color-contrast violation.
+  Expected behavioural finding: each foreground/background pair meets at least 7:1 for normal text.
+  Relevant WCAG: 1.4.3, 1.4.11; 1.4.6 (AAA opportunity).
+  Manual assessment: confirm the palette and hierarchy still meet brand requirements.
+  Known limitations: a clean scan does not cover hover, focus, disabled, or forced-colors states.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: accessible contrast</title>
+<style>
+  body { background: #ffffff; color: #1a1a1a; }
+  .secondary { color: #4a4a4a; }
+  a { color: #0b3d91; }
+  input { border: 2px solid #4a4a4a; background: #ffffff; color: #1a1a1a; }
+  .dark { background: #111111; color: #ffffff; padding: 1rem; }
+  .dark a { color: #9ecbff; }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accessible contrast</h1>
+  <p>Body text uses a very dark foreground on white.</p>
+  <p class="secondary">Secondary text still meets enhanced contrast.</p>
+  <p><a href="#details">Read the details</a></p>
+  <p><label for="name">Name</label> <input id="name" name="name" type="text"></p>
+  <div class="dark">
+    <p>Light text on a dark surface.</p>
+    <p><a href="#more">A light link on the dark surface</a></p>
+  </div>
+</main>
+</body>
+</html>

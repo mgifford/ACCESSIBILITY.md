@@ -78,6 +78,65 @@ quality, component safety, or conformance. Keep that boundary in the report.
   anything. A clean `main` is not proof that the downstream repository is still
   where the workflow expects it.
 
+## Building a repair catalogue
+
+The repair-catalogue work produced lessons that apply beyond the ten patterns:
+
+- **Model the repair chain, not just the barrier.** A useful record needs the
+  barrier, its WCAG relationships, detection methods, applicable repair
+  options, verification procedures, provenance, and assessment gaps. A list of
+  fixes without evidence is not a catalogue.
+- **Keep evidence states distinct.** `source-reviewed`, `fixture-tested`, and
+  `assistive-technology-tested` answer different questions. A record can be
+  reviewed while its framework options remain untested. Do not collapse these
+  states into one score or one "done" label.
+- **Validate engine identifiers against the installed engine.** Axe rule ids
+  and WCAG tags change between releases. Checking rule ids against the pinned
+  package caught invented or stale mappings before publication.
+- **A rule mapping is not a criterion mapping.** Axe's `label` rule accepted a
+  placeholder-only field in 4.11.1, so the catalogue records that limitation and
+  the failure fixture removes the placeholder. Passing a rule never establishes
+  success with the criterion broadly.
+- **Do not install a tool just to claim coverage.** Guidepup 0.41.0 requires
+  Node.js >=24 and `@guidepup/playwright` 0.21.0 requires Playwright >=1.62.1;
+  this repository pins older versions. Documenting the untested state was more
+  accurate than upgrading the toolchain solely to tick a box.
+- **Partial technology context is normal.** `unknown` compatibility must keep
+  the option visible with a reason. Treating missing context as incompatibility
+  silently removes useful repairs.
+- **Response size is part of usability.** Returning a full record for one repair
+  was wasteful. Summary, repair, evidence, and full profiles reduced the median
+  task payload by 88% (summary) while keeping the complete evidence available.
+- **Fixtures expose what prose hides.** The failure/correction/ambiguous
+  fixtures made engine behavior and human-judgement boundaries explicit. Reuse
+  existing Reflow and Focus Visible fixtures instead of duplicating them.
+- **Generated documentation has its own failure modes.** Front-matter
+  descriptions must be safe in HTML attributes, relative links must resolve
+  from the generated page's directory, and excluding `lib/` or `tests/` from the
+  Jekyll build can break published links that still exist in the source tree.
+- **Link checkers must ignore dependency and build directories.** Adding a
+  second `node_modules` tree made the existing checker report hundreds of
+  third-party broken links. Excluding `node_modules`, `_site`, and caches is a
+  correctness fix, not a convenience.
+- **Test text spacing, not only width.** A 320-pixel Reflow check passed, but
+  WCAG text-spacing overrides exposed a real homepage overflow caused by
+  min-content sizing and an unbreakable title. The fix was a few CSS rules; the
+  test was the valuable part.
+- **Registry validators are worth running locally.** Component and tool entries
+  need curation fields such as `progressive_enhancement`, `test_evidence`,
+  `reviewed_version`, and `authority_basis`. The structure validator caught
+  missing fields that a YAML syntax check would not.
+- **A pinned browser toolchain also pins the runner OS.** Playwright 1.56.1 does
+  not support the `ubuntu26.04` image behind `ubuntu-latest`; the catalogue
+  workflow uses `ubuntu-24.04`, matching the existing behavioural workflow. A
+  browser install that works locally can still fail in CI for this reason.
+- **Metrics are snapshots.** Byte and word counts change whenever the report is
+  edited. Record the method and date; do not present a self-referential count as
+  a permanent fact.
+
+See the [implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md) and
+[information-efficiency review](./INFORMATION_EFFICIENCY.md) for the evidence.
+
 ## What to preserve if this work is retired
 
 - `examples/` as the canonical guidance location.

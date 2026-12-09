@@ -1,0 +1,82 @@
+schema_version: "1.0"
+platform: web
+completeness: partial
+
+# Versions are recorded with the evidence that produced them. A dependency
+# named in documentation or an example is not evidence that it is installed.
+frameworks:
+  - name: drupal
+    version: "11"
+    version_status: declared
+    evidence:
+      - composer.json
+      - composer.lock
+  - name: react
+    version: "19"
+    version_status: unknown
+    evidence:
+      - package.json
+    note: React is declared as a peer dependency but the installed version was not resolved.
+
+component_libraries:
+  - name: project-design-system
+    version: "2.1"
+    version_status: declared
+    evidence:
+      - package.json
+      - components/manifest.json
+
+design_systems:
+  - name: uswds
+    version: "3"
+    version_status: declared
+    evidence:
+      - package.json
+
+languages:
+  - html
+  - css
+  - javascript
+  - php
+
+dependencies:
+  - name: "@uswds/uswds"
+    version: "3.14.0"
+    version_status: installed
+    scope: runtime
+    evidence:
+      - package-lock.json
+  - name: react-aria-components
+    version: null
+    version_status: unknown
+    scope: unknown
+    evidence:
+      - package.json
+
+constraints:
+  prefer_native_html: true
+  prefer_existing_dependencies: true
+  upstream_first: true
+  avoid_unnecessary_dependencies: true
+
+accessibility:
+  conformance_target: WCAG-2.2-AA
+  consider_applicable_aaa: true
+
+unknowns:
+  - The installed React version is not resolved from the lockfile.
+  - Whether the project uses its own dialog component or the Drupal dialog API is not established.
+
+evidence:
+  - path: composer.json
+    kind: manifest
+    note: Declares Drupal and contributed modules.
+  - path: composer.lock
+    kind: lockfile
+    note: Records installed Composer versions.
+  - path: package.json
+    kind: manifest
+    note: Declares front-end dependencies, including React and USWDS.
+  - path: package-lock.json
+    kind: lockfile
+    note: Records installed npm versions where present.

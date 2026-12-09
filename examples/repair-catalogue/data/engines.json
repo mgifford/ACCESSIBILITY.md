@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "engines": [
+    {
+      "id": "axe-core",
+      "label": "axe-core",
+      "kind": "automated-rule-engine",
+      "documentation_url": "https://github.com/dequelabs/axe-core",
+      "rule_documentation_url_template": "https://dequeuniversity.com/rules/axe/4.11/{rule_id}",
+      "verification": "rule-existence-checked",
+      "note": "Rule identifiers in this catalogue are checked against the axe-core version installed in examples/playwright. Rule coverage and WCAG tags can change between axe-core releases."
+    },
+    {
+      "id": "alfa",
+      "label": "ALFA",
+      "kind": "automated-rule-engine",
+      "documentation_url": "https://github.com/Siteimprove/alfa",
+      "verification": "not-checked",
+      "note": "Rule identifiers are accepted but not checked against a pinned ALFA release in this repository. A referenced ALFA rule requires source review before a record is marked reviewed."
+    },
+    {
+      "id": "ibm-equal-access",
+      "label": "IBM Equal Access",
+      "kind": "automated-rule-engine",
+      "documentation_url": "https://github.com/IBMa/equal-access",
+      "verification": "not-checked",
+      "note": "Rule identifiers are accepted but not checked against a pinned IBM Equal Access release in this repository."
+    },
+    {
+      "id": "qualweb",
+      "label": "QualWeb",
+      "kind": "automated-rule-engine",
+      "documentation_url": "https://github.com/qualweb/qualweb",
+      "verification": "not-checked",
+      "note": "Rule identifiers are accepted but not checked against a pinned QualWeb release in this repository."
+    },
+    {
+      "id": "accesslint",
+      "label": "AccessLint",
+      "kind": "automated-rule-engine",
+      "documentation_url": "https://github.com/accesslint/accesslint.js",
+      "verification": "not-checked",
+      "note": "Rule identifiers are accepted but not checked against a pinned AccessLint release in this repository."
+    },
+    {
+      "id": "other",
+      "label": "Other engine",
+      "kind": "automated-rule-engine",
+      "documentation_url": null,
+      "verification": "not-checked",
+      "note": "A project-specific engine. Records using this id require a source URL and review."
+    }
+  ]
+}

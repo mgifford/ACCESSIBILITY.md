@@ -21,6 +21,11 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
   measurements and regression-review guidance
 - [Beyond AA cross-repository change inventory](./BEYOND_AA_SYNC_INVENTORY.md) —
   canonical changes prepared for the accessibility-skills synchronization
+- [Information efficiency review](./INFORMATION_EFFICIENCY.md) — measured
+  documentation, agent-context, duplication, and retrieval-payload baseline and
+  optimization report
+- [Repair catalogue implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md)
+  — inventory, decisions, files, evidence, gaps, and downstream recommendations
 - [Design and content standards](./STYLES.md)
 - [Comparison with KreerC/ACCESSIBILITY.md](./COMPARISON_WITH_KREERC.md) —
   legacy redirect to the current [comparison page](../COMPARISONS.md)

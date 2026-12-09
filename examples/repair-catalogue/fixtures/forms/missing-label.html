@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  Fixture: an input with nearby text that is not a label, plus an unassociated error message.
+  Intended behaviour: the form collects an email address and reports an error after submission.
+  Expected automated finding: axe-core `label` violation on the input.
+  Expected behavioural finding: the field cannot be located by a label; the error is not in its description.
+  Relevant WCAG: 1.3.1, 3.3.1, 3.3.2, 4.1.2.
+  Manual assessment: confirm the field's purpose and the error's meaning without relying on the placeholder.
+  Known limitations: the error message is visually near the field, so a screenshot review may look correct.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: form field without a label</title>
+</head>
+<body>
+<main>
+  <h1>Form field without a label</h1>
+  <form novalidate>
+    <p>
+      <p>Email address</p>
+      <input type="email" name="email" autocomplete="email">
+    </p>
+    <p>Enter a valid email.</p>
+    <p><button type="submit">Continue</button></p>
+  </form>
+</main>
+</body>
+</html>

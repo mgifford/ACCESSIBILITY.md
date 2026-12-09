@@ -1,0 +1,53 @@
+name: Information Efficiency Report
+
+# Non-blocking: measures documentation and retrieval payload size and reports
+# duplicate-content candidates. It does not fail on a size threshold.
+
+on:
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - '.github/copilot-instructions.md'
+      - 'examples/repair-catalogue/data/**'
+      - 'examples/repair-catalogue/lib/**'
+      - 'examples/repair-catalogue/scripts/**'
+      - 'docs/**'
+      - 'examples/**/*.md'
+      - 'examples/*.md'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Measure information efficiency
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Install catalogue dependencies
+        working-directory: examples/repair-catalogue
+        run: npm ci
+
+      - name: Build the catalogue
+        working-directory: examples/repair-catalogue
+        run: npm run build
+
+      - name: Measure information efficiency
+        run: node .github/scripts/audit-information-efficiency.mjs --out information-efficiency-audit.json
+
+      - name: Upload the report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: information-efficiency-audit
+          path: information-efficiency-audit.json
+          if-no-files-found: error

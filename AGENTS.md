@@ -246,6 +246,9 @@ Start with the cross-cutting target:
 
 ### Contribution, testing, and delivery
 
+- [Repair Catalogue Agent Brief](examples/repair-catalogue/AGENT_BRIEF.md) — compact prevention and repair procedure for routine agent tasks
+- [Accessibility Repair Catalogue](examples/repair-catalogue/README.md) — canonical repair patterns, technology context, verification contracts, AAA opportunities, generated JSON, and the preferred repair hierarchy
+- [Repair Catalogue: Verification and Evidence](examples/repair-catalogue/verification.md) — what axe-core, Playwright, Guidepup, and human evaluation can and cannot establish
 - [Contributing Accessibility](examples/CONTRIBUTING_A11Y.md)
 - [Manual Accessibility Testing](examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md)
 - [Behavioral Accessibility Automation](examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md) — Reflow risk and Focus Visible behavioral testing with reusable Playwright modules
@@ -351,6 +354,86 @@ contrast, or from a 48-pixel to a 24-pixel target, is a regression to report
 and review even when it passes the AA threshold. Not every aspirational
 regression blocks a release, but a meaningful reduction must be visible,
 evaluated, and justified.
+
+## Accessibility Prevention and Repair
+
+This applies to this repository and is a recommended contract for projects that
+adopt `ACCESSIBILITY.md`. For the task-level procedure, use the
+[repair catalogue agent brief](examples/repair-catalogue/AGENT_BRIEF.md).
+
+### Before implementing or repairing a component
+
+1. **Inspect the technology context.** Use manifests, lockfiles, configuration,
+   imports, component manifests, and user constraints. Distinguish declared,
+   installed, detected, and unknown versions. Never infer installation from an
+   example, a documentation page, or a commented-out import.
+2. **Find existing components and supported APIs.** Check the project's own
+   component, the installed design-system component, and the platform API before
+   considering a new implementation.
+3. **Retrieve the applicable repair pattern.** Start at
+   [the repair catalogue](examples/repair-catalogue/README.md). If no record
+   covers the barrier, use the normative standard and state the gap; do not
+   invent a pattern id or a repository rule.
+4. **Follow the repair hierarchy.** Native platform, existing project component,
+   installed framework or design system, upstream fix, established pattern, then
+   a new implementation with a written justification.
+5. **Investigate upstream fixes.** Use the
+   [Upstream First](https://github.com/mgifford/upstream-first) decision and
+   record any temporary downstream divergence with an owner and removal
+   condition.
+6. **Run the relevant tests.** Record engine, version, rules, browser, viewport,
+   and tested state. Review `incomplete` and `cantTell`; never convert them to
+   passes.
+7. **Verify rendered states.** Check empty, loading, success, validation, error,
+   disabled, expanded, and open states. A source change is not verification.
+8. **Record evidence and gaps.** State what was tested, what was not, which
+   assistive technology was unavailable, and what needs human judgement.
+9. **Consider applicable AAA improvements.** Implement practical, low-risk
+   enhancements; report the rest as opportunities, not AA failures.
+
+### Do not
+
+- Invent framework APIs, component props, rule ids, source urls, or test results.
+- Add an unnecessary dependency, testing engine, component library, or MCP server.
+- Replace an established component merely because another library documents
+  accessibility better.
+- Suppress or baseline a failure instead of addressing the barrier. For a false
+  positive, record the evidence, owner, and review date.
+- Claim verification because code changed, a test file exists, or a tool is
+  configured.
+- Claim WCAG conformance from automated tests, a component library, or an
+  AI-generated repair.
+- Treat a catalogue record or an AI-generated repair as authoritative without
+  its recorded review and evidence.
+- Install a dependency or change an external project without authorization.
+
+### Retrieval and evidence
+
+- `unknown` compatibility means the context is insufficient; request more
+  context rather than discarding the option.
+- `incompatible` describes the supplied context, not the option's accessibility.
+- Keep applicability and ranking reasons visible in the handoff.
+- Use the smallest adequate response profile: `summary`, `repair`, `evidence`,
+  or `full`. See [deterministic retrieval](examples/repair-catalogue/retrieval.md).
+- A ranking does not decide whether to adopt a framework, design system, or
+  dependency. A human decides.
+
+### Adding a record
+
+Follow [catalogue governance](examples/repair-catalogue/governance.md). Do not
+submit bulk AI-generated records that were not individually reviewed, and do not
+fabricate sources, versions, dates, or assistive-technology observations. Run:
+
+```bash
+cd examples/repair-catalogue
+npm ci
+npm run build
+npm run validate
+npm test
+```
+
+A clean run establishes data quality and internal consistency, not WCAG
+conformance.
 
 ## SVG, Mermaid, and Transformation Rules
 
@@ -695,10 +778,14 @@ When adding or materially revising an example:
    their navigation or claims are affected;
 5. add or update normative and authoritative references;
 6. record version assumptions and review dates;
-7. validate links and the Jekyll build; and
+7. validate links and the Jekyll build;
 8. identify any companion
    [accessibility skill](https://github.com/mgifford/accessibility-skills)
-   that may need a separate update.
+   that may need a separate update;
+9. search for existing guidance and extend the canonical source instead of
+   creating a duplicate record or guide; and
+10. regenerate derived content and run the information-efficiency audit for
+    substantial changes to agent instructions or canonical documentation.
 
 Do not imply that this repository automatically synchronizes the separate
 skills repository unless a current, tested workflow demonstrates it.

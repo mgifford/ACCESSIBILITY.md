@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  Fixture: informative, decorative, functional, complex, and inline SVG images with correct alternatives.
+  Intended behaviour: the page reports a bridge inspection and links to the data table.
+  Expected automated finding: no axe-core image-alt, svg-img-alt, role-img-alt, or object-alt violation.
+  Expected behavioural finding: informative graphics expose useful names; the decorative icon is absent from the accessibility tree.
+  Relevant WCAG: 1.1.1, 1.4.5.
+  Manual assessment: confirm each alternative serves the same purpose in context.
+  Known limitations: alt quality and the adequacy of the long description require human review.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: accessible images</title>
+</head>
+<body>
+<main>
+  <h1>Accessible images</h1>
+  <p><img src="bridge.jpg" width="320" height="180" alt="Cracked support beam on the north side of the bridge"></p>
+  <p><span aria-hidden="true">★</span> Priority: inspect this week</p>
+  <p>
+    <a href="#report"><img src="report-thumb.png" width="64" height="64" alt="Open the inspection report"></a>
+  </p>
+  <figure>
+    <img src="chart.png" width="480" height="240" alt="Inspection findings by month, March to June">
+    <figcaption>
+      Findings rose from 4 in March to 11 in June.
+      <a href="#data-table">View the data table</a>
+    </figcaption>
+  </figure>
+  <p>
+    <svg role="img" aria-labelledby="warning-title warning-desc" width="48" height="48" viewBox="0 0 24 24">
+      <title id="warning-title">Warning</title>
+      <desc id="warning-desc">The north support beam is at risk and needs inspection.</desc>
+      <path d="M12 2l10 20H2z"></path>
+    </svg>
+  </p>
+</main>
+</body>
+</html>

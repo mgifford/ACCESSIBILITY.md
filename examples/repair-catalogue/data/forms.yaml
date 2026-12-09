@@ -1,0 +1,824 @@
+schema_version: "1.0"
+
+id: forms
+title: Forms and validation
+summary: >
+  A form barrier is usually a missing programmatic relationship: a label that
+  is only visual, a required state that exists only in an asterisk, or an error
+  message that is visible but not associated with the field it describes.
+
+component: form
+aliases:
+  - input
+  - field
+  - form control
+  - validation
+  - error message
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Text inputs, selects, textareas, checkboxes, radio groups, and date or address groups.
+    - Visible labels, instructions, required indicators, autocomplete, and validation messages.
+    - Error summaries and inline error recovery.
+  excludes:
+    - Authentication flows beyond the form-level requirements; see the accessible-authentication criteria.
+    - Payment, identity, or legal workflows that need dedicated review.
+    - Target size and focus appearance, which have their own patterns.
+
+barriers:
+  - id: form-no-label
+    title: The field has no programmatic label
+    description: >
+      An input is labeled only by nearby text that is not a <label>, or by a
+      placeholder, title attribute, or visual position.
+    user_impact: >
+      Screen reader users hear an unlabeled edit field. Speech input users
+      cannot address the field by name. When the placeholder disappears on
+      input, everyone loses the instruction.
+    wcag:
+      - "1.3.1"
+      - "4.1.2"
+      - "3.3.2"
+
+  - id: form-instructions-unclear
+    title: Required fields and expected format are not explained
+    description: >
+      Required status is shown only with an asterisk or color, or the expected
+      format is described only in placeholder text or after the user submits.
+    user_impact: >
+      Users cannot know what is required or what format is accepted until they
+      fail. Cognitive and screen reader users carry the extra cost of
+      trial-and-error.
+    wcag:
+      - "3.3.2"
+      - "1.3.1"
+      - "1.4.1"
+
+  - id: form-error-not-identified
+    title: Validation errors are not identified in text
+    description: >
+      A field is marked invalid only with a red border, an icon, or a shake,
+      and no text explains what is wrong.
+    user_impact: >
+      People who cannot see color or motion do not know that validation failed
+      or which field needs attention.
+    wcag:
+      - "3.3.1"
+      - "1.4.1"
+
+  - id: form-error-not-associated
+    title: The error message is not associated with the field
+    description: >
+      An error message is visible near the field but is not connected with
+      aria-describedby, aria-errormessage, or another programmatic
+      relationship, and focus is not moved to an error summary.
+    user_impact: >
+      Screen reader users hear the field without its error, or hear the error
+      with no indication of which field it belongs to.
+    wcag:
+      - "3.3.1"
+      - "1.3.1"
+      - "4.1.3"
+
+  - id: form-error-no-recovery
+    title: The error does not explain how to correct it
+    description: >
+      The message says "Invalid input" or "Error" without stating the accepted
+      format or a concrete correction.
+    user_impact: >
+      Users must guess how to proceed and may repeat the same failure. This is
+      especially costly for people with cognitive disabilities or limited
+      working memory.
+    wcag:
+      - "3.3.3"
+      - "3.3.1"
+
+  - id: form-group-unlabeled
+    title: A group of controls has no group label
+    description: >
+      Radio buttons, checkboxes, or multiple inputs that form one question are
+      not wrapped in a fieldset with a legend or an equivalent named group.
+    user_impact: >
+      Screen reader users hear each option without the question it answers, so
+      they cannot tell whether the choices are mutually exclusive or what they
+      relate to.
+    wcag:
+      - "1.3.1"
+      - "3.3.2"
+
+  - id: form-autocomplete-missing
+    title: Input purpose is not exposed
+    description: >
+      Fields that collect names, contact details, addresses, or credentials do
+      not use the appropriate autocomplete tokens.
+    user_impact: >
+      People with motor or cognitive disabilities lose browser and password
+      manager autofill, and must re-enter information manually.
+    wcag:
+      - "1.3.5"
+
+  - id: form-redundant-entry
+    title: The form asks for the same information again
+    description: >
+      A multi-step process requires information the user already supplied,
+      without pre-filling it or offering a selection.
+    user_impact: >
+      Users with memory or cognitive disabilities must retrieve and re-enter
+      information, increasing errors and abandonment.
+    wcag:
+      - "3.3.7"
+
+  - id: form-authentication-barrier
+    title: Authentication depends on a cognitive test or transcription
+    description: >
+      A login or account step requires remembering a complex password,
+      transcribing a code, or solving a puzzle without an accessible
+      alternative.
+    user_impact: >
+      People with cognitive disabilities, memory loss, or limited dexterity may
+      be unable to authenticate at all.
+    wcag:
+      - "3.3.8"
+
+requirements:
+  wcag:
+    - id: "1.3.1"
+      relationship: primary
+      note: Labels, groups, instructions, and errors must be programmatically related to their controls.
+    - id: "3.3.1"
+      relationship: primary
+      note: Errors must be identified in text and described to the user.
+    - id: "3.3.2"
+      relationship: primary
+      note: Labels or instructions must be provided when content requires user input.
+    - id: "3.3.3"
+      relationship: primary
+      note: When an error is detected and a correction is known, a suggestion must be provided.
+    - id: "3.3.4"
+      relationship: relevant
+      note: Legal, financial, or data submissions need review, confirmation, or reversal.
+    - id: "4.1.2"
+      relationship: primary
+      note: Field name, role, value, and invalid state must be programmatically determinable.
+    - id: "4.1.3"
+      relationship: relevant
+      note: Status messages such as "saved" or "3 errors found" must be programmatically determinable.
+    - id: "1.4.1"
+      relationship: relevant
+      note: Required and error states must not rely on color alone.
+    - id: "1.3.5"
+      relationship: contextual
+      note: Fields collecting information about the user must expose their input purpose.
+    - id: "3.3.7"
+      relationship: contextual
+      note: Previously entered information must be available or pre-filled in a multi-step process.
+    - id: "3.3.8"
+      relationship: contextual
+      note: Authentication must not rely on a cognitive function test unless an alternative or assistance exists.
+
+  techniques:
+    - id: H44
+      title: Using label elements to associate text labels with form controls
+      url: https://www.w3.org/WAI/WCAG22/Techniques/html/H44
+    - id: H32
+      title: Providing submit buttons
+      url: https://www.w3.org/WAI/WCAG22/Techniques/html/H32
+    - id: G131
+      title: Providing descriptive labels
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G131
+    - id: G83
+      title: Providing text descriptions to identify required fields that were not completed
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G83
+    - id: G85
+      title: Providing a text description when user input falls outside the required format or values
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G85
+    - id: G139
+      title: Creating a mechanism that allows users to jump to errors
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G139
+    - id: ARIA2
+      title: Identifying a required field with the aria-required property
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA2
+    - id: ARIA21
+      title: Using aria-invalid to Indicate An Error Field
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
+    - id: SCR32
+      title: Providing client-side validation and adding error text via the DOM
+      url: https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR32
+    - id: F82
+      title: Failure of Success Criterion 3.3.2 by visually formatting a set of phone number fields but not including a text label
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F82
+    - id: F81
+      title: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F81
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: label
+      url: https://dequeuniversity.com/rules/axe/4.11/label
+      barrier_ids:
+        - form-no-label
+      limitations: >
+        Detects form elements without a programmatic label. Axe-core 4.11.1
+        accepts a non-empty placeholder as a label, so a placeholder-only field
+        can pass the rule while still lacking a persistent visible label. The
+        rule cannot judge whether the label text is meaningful or whether
+        instructions are sufficient.
+    - engine: axe-core
+      rule_id: select-name
+      url: https://dequeuniversity.com/rules/axe/4.11/select-name
+      barrier_ids:
+        - form-no-label
+      limitations: Detects an unnamed select element; it does not assess option wording.
+    - engine: axe-core
+      rule_id: aria-input-field-name
+      url: https://dequeuniversity.com/rules/axe/4.11/aria-input-field-name
+      barrier_ids:
+        - form-no-label
+      limitations: Applies to ARIA input fields; it does not test native label association.
+    - engine: axe-core
+      rule_id: form-field-multiple-labels
+      url: https://dequeuniversity.com/rules/axe/4.11/form-field-multiple-labels
+      barrier_ids:
+        - form-no-label
+      limitations: >
+        Detects multiple label elements for one field, which can produce an
+        inconsistent name. It does not detect a single misleading label.
+    - engine: axe-core
+      rule_id: autocomplete-valid
+      url: https://dequeuniversity.com/rules/axe/4.11/autocomplete-valid
+      barrier_ids:
+        - form-autocomplete-missing
+      limitations: >
+        Detects an invalid autocomplete attribute, not a missing one or an
+        inappropriate token for the field's purpose.
+    - engine: axe-core
+      rule_id: label-title-only
+      url: https://dequeuniversity.com/rules/axe/4.11/label-title-only
+      barrier_ids:
+        - form-no-label
+      limitations: >
+        Best-practice rule: detects fields labeled only by title, aria-label, or
+        hidden text rather than a visible label.
+      default_enabled: false
+
+  behavioral:
+    - id: form-label-association
+      description: >
+        Locate each field by its visible label, confirm the accessible name
+        matches, and confirm the expected input type and autocomplete token.
+      fixture: fixtures/forms/accessible-form.html
+      assertion: Each field is retrievable by its visible label and exposes the expected name.
+      automation_status: documented-only
+    - id: form-error-announced
+      description: >
+        Submit an invalid value, confirm the error is identified in text, and
+        confirm focus or a status message makes the error discoverable.
+      fixture: fixtures/forms/missing-label.html
+      assertion: The error text is present and programmatically associated with the field it describes.
+      automation_status: documented-only
+    - id: form-error-recovery
+      description: >
+        Correct the invalid value and resubmit; confirm the error is removed
+        and success is communicated.
+      fixture: fixtures/forms/accessible-form.html
+      assertion: The corrected submission succeeds and the previous error is no longer exposed.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: form-label-and-state
+      description: >
+        With a supported screen reader, navigate the form and confirm each
+        field's label, required state, instructions, and invalid state are
+        announced.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: The field name, type, required state, and error are announced together.
+    - id: form-error-navigation
+      description: >
+        Submit an invalid form and confirm the error summary or error
+        announcement identifies the fields and that activating the error moves
+        focus to the relevant field.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: The user can reach each invalid field from the error mechanism.
+
+  manual:
+    - Confirm every field has a visible label that matches its accessible name.
+    - Confirm required status and expected format are explained before submission.
+    - Confirm errors identify the field, explain the problem, and suggest a correction.
+    - Confirm the form does not clear valid input after a failed submission.
+    - Confirm the form remains usable at 200% zoom, with increased text spacing, and at a 320 CSS-pixel viewport.
+    - Confirm authentication does not depend solely on a cognitive test.
+
+repair_options:
+  - id: native-form-controls
+    title: Use native labels, fieldsets, constraints, and error text
+    strategy: native-platform
+    summary: >
+      Native form elements already provide the role, value, required state, and
+      label relationship. Correct the markup and error handling before adding a
+      form library or custom ARIA widget.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: html-form-elements
+          scope: platform
+    guidance:
+      - Use a <label for="..."> that matches the input id, or wrap the input in the label. Keep the visible label text concise and descriptive.
+      - Use <fieldset> and <legend> for radio groups, checkbox groups, and multi-part questions.
+      - Add visible instructions and mark required fields in text, not only with an asterisk or color. Use the required attribute for native validation and expose the same requirement to assistive technology.
+      - Add the appropriate autocomplete token for name, email, telephone, address, and credential fields.
+      - On validation failure, render an error summary with links to each invalid field, and place a specific error message next to each field connected with aria-describedby or aria-errormessage.
+      - Set aria-invalid="true" on invalid fields only, and remove it when the field is corrected.
+      - Preserve valid input after a failed submission and keep the submit control available.
+      - Do not use placeholder text as the only label or instruction.
+    sources:
+      - mdn-label
+      - mdn-fieldset
+      - mdn-autocomplete
+      - technique-h44
+      - technique-g131
+      - technique-g83
+      - technique-g85
+      - technique-g139
+      - technique-aria21
+    compatibility:
+      status: confirmed
+      basis: >
+        Native labels, fieldsets, constraints, and aria-describedby are
+        supported by current browsers and assistive technologies.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Client-side validation must be duplicated or replaced by server-side validation; native constraints do not protect the server.
+      - Browser-native validation bubbles vary and may not be announced consistently; an inline error summary remains necessary.
+      - Complex fields may need custom widgets, which then need their own accessible name and state handling.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-form-component
+    title: Repair the form component the project already uses
+    strategy: existing-project-component
+    summary: >
+      When a shared form component or form builder generates the fields,
+      correct the component's label, instruction, and error rendering once
+      rather than patching individual forms.
+    applies_to: {}
+    guidance:
+      - Find the shared field component, form builder, or validation helper that renders labels and errors.
+      - Make the label required by the component API, rather than optional and easily omitted.
+      - Connect instructions and errors through the same described-by mechanism the component already uses.
+      - Fix the shared error summary and field-level error rendering together so they cannot disagree.
+      - Add a regression fixture for the shared component, not only for one page.
+    sources:
+      - project-internal-form
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing form infrastructure,
+        which the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - A shared component change can affect many forms and needs regression coverage.
+      - The catalogue cannot verify the component API or whether all forms use it.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: drupal-form-api
+    title: Correct the existing Drupal Form API integration
+    strategy: existing-platform-api
+    summary: >
+      Drupal's Form API already supports labels, descriptions, required flags,
+      and error messages. Correct the render array and validation handlers
+      instead of adding a parallel form library.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: drupal
+          versions:
+            - "11.x"
+    guidance:
+      - "Use the #title, #description, #required, and #attributes properties on form elements instead of hand-written label markup."
+      - "Use #fieldset and #legend or the documented fieldset type for grouped controls."
+      - Attach errors with the Form API's validation and error mechanisms so Drupal renders them in the expected error region.
+      - "Configure autocomplete attributes through #attributes when the field collects user information."
+      - Inspect the rendered form after the change; a correct render array can still be altered by a theme or contributed module.
+    sources:
+      - drupal-form-api
+    compatibility:
+      status: potential
+      basis: >
+        Applies to Drupal projects using the Form API. The Drupal 11.x
+        FormElement source was inspected, but no Drupal site was run.
+      verified_versions:
+      - "11.x source inspected"
+    required_dependencies:
+      - name: drupal
+        scope: platform
+        note: Drupal core provides the Form API; contributed modules can alter rendering.
+    known_limitations:
+      - Themes and contributed modules can override labels, descriptions, and error placement.
+      - The catalogue did not run a Drupal site or verify a specific release.
+      - Server-side validation and error wording remain project responsibilities.
+    licence: GPL-2.0-or-later
+    verification_status: proposed
+    last_verified: null
+
+  - id: react-aria-textfield
+    title: Use React Aria Components TextField
+    strategy: existing-framework-component
+    summary: >
+      React Aria Components provides a text field with documented label,
+      description, error, and validation behavior for React applications
+      already using React Aria.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: react
+          dependency: react
+      dependencies:
+        - name: react-aria-components
+          scope: runtime
+    guidance:
+      - Use the documented Label, Input, Text, and FieldError composition instead of separate hand-wired aria attributes.
+      - Provide a visible label; use a placeholder only as a formatting hint.
+      - Provide the error message through the component's documented validation state so it is associated with the field.
+      - Verify the rendered error and required state in the project's own theme.
+    sources:
+      - react-aria-textfield
+    compatibility:
+      status: potential
+      basis: Applies only when React and react-aria-components are already in use.
+    required_dependencies:
+      - name: react-aria-components
+        scope: runtime
+        note: Only appropriate if the project has adopted React Aria or is evaluating it deliberately.
+    known_limitations:
+      - Adds a runtime dependency and component API.
+      - Vendor documentation is not an independent test of the project's form.
+      - The catalogue has not tested this component in an application.
+    licence: Apache-2.0
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: govuk-error-summary
+    title: Use the GOV.UK Design System error summary and error message pattern
+    strategy: existing-framework-component
+    summary: >
+      GOV.UK Frontend documents an error summary and inline error message
+      pattern for projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: govuk
+          dependency: govuk-frontend
+    guidance:
+      - Use the documented error summary with links to each invalid field and a concise description of the problem.
+      - Use the documented error message component next to the field and keep its text consistent with the summary.
+      - Move focus to the error summary on failed submission when the product's interaction model supports it.
+      - Keep the summary and field messages in sync; do not render one without the other.
+    sources:
+      - govuk-error-summary
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using GOV.UK Frontend.
+    required_dependencies:
+      - name: govuk-frontend
+        scope: runtime
+        note: Only appropriate when GOV.UK Frontend is already the project's design system.
+    known_limitations:
+      - The pattern documents structure and behavior, not the correctness of the project's validation rules.
+      - The catalogue has not independently tested the component.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: uswds-form
+    title: Use the USWDS form patterns
+    strategy: existing-framework-component
+    summary: >
+      USWDS documents form controls, hints, required indicators, and error
+      states for projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented label, hint, and error markup rather than reproducing the classes around an unlabeled input.
+      - Keep the hint and error text connected to the field as documented.
+      - Do not rely on the design system's visual error styling alone; the text and programmatic relationship are required.
+    sources:
+      - uswds-form
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using USWDS.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - Documentation is not an independent assessment of the project's validation or wording.
+      - The catalogue has not independently tested the component.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Using placeholder text as the label.
+  - Replacing a visible label with an aria-label that says something different.
+  - Marking required fields only with an asterisk, a color, or a legend that is not programmatically associated.
+  - Showing errors only when the user leaves a field, before they have had a chance to complete the form.
+  - Moving focus to the first invalid field while hiding the error summary, or showing a summary with no links to the fields.
+  - Using role="alert" on every keystroke or on a container that re-announces the whole form.
+  - Disabling the submit button instead of explaining what is missing.
+  - Clearing all inputs after a failed submission.
+  - Setting autocomplete="off" on fields that collect the user's own information.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: label
+      note: Run on the rendered form, including fields revealed by conditional logic.
+    - engine: axe-core
+      rule_id: select-name
+      note: Run when the form uses select elements.
+    - engine: axe-core
+      rule_id: autocomplete-valid
+      note: Run when autocomplete tokens are present; a missing token requires manual review.
+    - engine: axe-core
+      rule_id: form-field-multiple-labels
+      note: Run to detect conflicting labels for one field.
+  behavioral:
+    - Locate every field by its visible label and assert the accessible name matches.
+    - Submit an invalid value and assert the error text is present, associated with the field, and includes a correction where one is known.
+    - Correct the value, resubmit, and assert the error is removed and success is communicated.
+    - Assert required fields and expected formats are explained before submission.
+    - Assert valid input is preserved after a failed submission.
+  assistive_technology:
+    - Verify label, required state, instructions, and invalid state with at least one supported screen reader.
+    - Verify the error summary or error announcement identifies each invalid field and can move the user to it.
+    - Verify group labels are announced for radio and checkbox groups.
+  manual:
+    - Confirm labels and instructions are understandable without prior knowledge of the form.
+    - Confirm error language is specific, plain, and actionable.
+    - Confirm the form does not rely on color, position, or motion to communicate required, invalid, or successful states.
+    - Confirm authentication has an accessible alternative where a cognitive test would otherwise be required.
+  evidence:
+    - "Record the field states tested: empty, partially complete, invalid, corrected, and successful."
+    - Record the browser, operating system, and screen reader versions for assistive-technology checks.
+    - Record any server-side validation that could not be exercised.
+
+enhancements:
+  - wcag: "3.3.5"
+    level: AAA
+    recommendation: >
+      Provide contextual help for fields whose purpose or expected format is
+      not obvious, available without completing the form first.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "3.3.6"
+    level: AAA
+    recommendation: >
+      For legal, financial, or data submissions, provide review, confirmation,
+      or reversal for every submission rather than only the AA subset.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "3.3.9"
+    level: AAA
+    recommendation: >
+      Avoid requiring users to remember or transcribe information for
+      authentication, and support password managers and copy-paste of
+      one-time codes where the threat model permits.
+    assessment:
+      automated: none
+      manual: required
+    status: assessment-required
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Prefer enhanced text contrast for labels, hints, and error messages.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: drupal-form-render
+    opportunity: >
+      If a Drupal form's labels or errors are lost because of a core or
+      contributed render pipeline, prepare an upstream issue with a minimal form
+      and the rendered output.
+    owner: Drupal core or the contributed module maintainer
+    references:
+      - https://github.com/drupal/drupal/blob/11.x/core/lib/Drupal/Core/Render/Element/FormElement.php
+    status: identified
+  - id: design-system-error-pattern
+    opportunity: >
+      If an adopted design system's error pattern cannot associate a message
+      with its field, contribute the relationship rather than reimplementing the
+      pattern per product.
+    owner: The design system maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:3.3.1
+    strength: exact
+  - type: addresses
+    target: wcag:3.3.2
+    strength: exact
+  - type: addresses
+    target: wcag:1.3.1
+    strength: exact
+  - type: detected-by
+    target: axe-core:label
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:H44
+    strength: exact
+  - type: informed-by
+    target: w3c-technique:G83
+    strength: contextual
+  - type: verified-by
+    target: behavioral:form-label-association
+    strength: exact
+  - type: enhancement
+    target: wcag:3.3.9
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-label
+    title: "<label> HTML label element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-fieldset
+    title: "<fieldset> HTML field set element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-autocomplete
+    title: autocomplete HTML attribute
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-h44
+    title: "H44: Using label elements to associate text labels with form controls"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/html/H44
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g131
+    title: "G131: Providing descriptive labels"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G131
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g83
+    title: "G83: Providing text descriptions to identify required fields that were not completed"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G83
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g85
+    title: "G85: Providing a text description when user input falls outside the required format or values"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G85
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g139
+    title: "G139: Creating a mechanism that allows users to jump to errors"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G139
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-aria21
+    title: "ARIA21: Using aria-invalid to Indicate An Error Field"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: project-internal-form
+    title: The project's existing form component or builder
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+  - id: drupal-form-api
+    title: Drupal 11.x FormElement render element
+    organization: Drupal
+    url: https://github.com/drupal/drupal/blob/11.x/core/lib/Drupal/Core/Render/Element/FormElement.php
+    source_type: api-documentation
+    license: GPL-2.0-or-later
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: drupal-accessibility
+  - id: react-aria-textfield
+    title: React Aria TextField
+    organization: Adobe
+    url: https://react-aria.adobe.com/TextField
+    source_type: component-documentation
+    license: Apache-2.0
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: react-aria
+  - id: govuk-error-summary
+    title: GOV.UK Design System Error summary
+    organization: GOV.UK
+    url: https://design-system.service.gov.uk/components/error-summary/
+    source_type: design-system
+    license: MIT
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: design-system-service-gov-uk
+  - id: uswds-form
+    title: USWDS Form
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/components/form/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+
+assessment_gaps:
+  - Automated rule expectations for the form label fixtures were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium; error association and recovery behavior were not exercised by those checks.
+  - No assistive-technology testing was performed for this record.
+  - Framework and design-system options were reviewed from vendor documentation only.
+  - Automated rules cannot judge whether labels and error messages are specific, understandable, or appropriately worded.
+  - Server-side validation, authentication, and multi-step data preservation require application-specific testing.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. Automated
+    fixture checks were executed on 2026-12-08 with axe-core 4.11.1 in headless
+    Chromium. No assistive-technology testing was performed, so the record is
+    not marked assistive-technology-tested. It is not marked fixture-tested
+    because only the documented rule expectations, not every interaction
+    state, were executed.

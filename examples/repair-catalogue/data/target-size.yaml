@@ -1,0 +1,394 @@
+schema_version: "1.0"
+
+id: target-size
+title: Pointer target size
+summary: >
+  A target is the area a pointer can activate. When targets are too small or too
+  close together, people with tremor, limited dexterity, magnification, or
+  touch input activate the wrong control — or cannot activate one at all.
+
+component: target
+aliases:
+  - touch target
+  - tap target
+  - click target
+  - pointer target
+  - spacing
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Buttons, links, form controls, checkboxes, radio buttons, and icon controls.
+    - Close, dismiss, and pagination controls in dense interfaces.
+    - Minimum target size and spacing under WCAG 2.2 AA, and enhanced size as a stretch goal.
+  excludes:
+    - Drag-and-drop and path-based gestures, which have separate pointer requirements.
+    - Keyboard focus appearance and focus order.
+    - Native operating-system controls outside the page.
+
+barriers:
+  - id: target-too-small
+    title: The target is smaller than the minimum
+    description: >
+      A control's clickable area is below 24 by 24 CSS pixels, or the control is
+      an icon link with only the glyph itself as the target.
+    user_impact: >
+      People with tremor, arthritis, spasticity, or low vision who use touch or
+      magnification miss the target and activate adjacent controls instead.
+    wcag:
+      - "2.5.8"
+
+  - id: target-spacing-insufficient
+    title: Targets are too close together
+    description: >
+      Small targets are packed together without enough spacing to meet the
+      criterion's spacing exception, or they overlap.
+    user_impact: >
+      Users cannot reliably choose one control among several, which is
+      especially damaging in toolbars, pagination, and dense data tables.
+    wcag:
+      - "2.5.8"
+
+  - id: target-visual-area-mismatch
+    title: The visual target is smaller than the interactive area, or the reverse
+    description: >
+      The visible icon or label is tiny while the actual hit area is large
+      enough, or the visible button looks large but only the text is clickable.
+    user_impact: >
+      Users aim at what they see. A mismatch causes missed taps or unexpected
+      activation of neighbouring content.
+    wcag:
+      - "2.5.8"
+
+  - id: target-dense-controls
+    title: Dense controls become unusable on touch or at magnification
+    description: >
+      A table row action, close button, or toolbar control is usable with a
+      mouse but not at 200% zoom or on a small touch screen.
+    user_impact: >
+      Users who magnify or use touch cannot complete the task even though the
+      same page is usable with a large monitor and a mouse.
+    wcag:
+      - "2.5.8"
+      - "1.4.10"
+
+requirements:
+  wcag:
+    - id: "2.5.8"
+      relationship: primary
+      note: >
+        WCAG 2.2 AA requires a 24 by 24 CSS-pixel minimum or sufficient spacing
+        between targets, subject to the criterion's documented exceptions.
+    - id: "1.4.10"
+      relationship: contextual
+      note: Dense controls must remain usable when content reflows at a narrow viewport.
+    - id: "2.5.5"
+      relationship: contextual
+      note: AAA Target Size (Enhanced) requires 44 by 44 CSS pixels, subject to exceptions; it is a stretch goal, not the AA requirement.
+
+  techniques:
+    - id: C42
+      title: Using min-height and min-width on target container to ensure sufficient target spacing
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C42
+    - id: C44
+      title: Using CSS to ensure targets are at least 44 by 44 CSS pixels
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C44
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: target-size
+      url: https://dequeuniversity.com/rules/axe/4.11/target-size
+      barrier_ids:
+        - target-too-small
+        - target-spacing-insufficient
+      limitations: >
+        Evaluates targets in the scanned viewport and state. It can miss targets
+        hidden behind menus, targets that only appear on hover, and
+        magnification-specific overlap. Review incomplete results manually.
+      default_enabled: true
+
+  behavioral:
+    - id: target-measure
+      description: >
+        Measure the rendered bounding box and spacing of every interactive
+        target at the default viewport and at a narrow touch viewport.
+      fixture: fixtures/target-size/tiny-targets.html
+      assertion: Each target meets the chosen size or spacing threshold, or its documented exception is recorded.
+      automation_status: documented-only
+    - id: target-zoom
+      description: >
+        At 200% zoom and a 320 CSS-pixel viewport, confirm targets remain
+        distinct and adjacent controls do not overlap.
+      fixture: fixtures/target-size/adequate-targets.html
+      assertion: Targets do not overlap and remain individually operable.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: target-touch-activation
+      description: >
+        With a touch device or touch emulation, activate the smallest and most
+        tightly spaced controls and confirm the intended control responds.
+      screen_readers:
+        - voiceover
+        - talkback
+      environment_note: >
+        Record the device, operating system, browser, and zoom level. Touch
+        accuracy cannot be established from DOM dimensions alone.
+
+  manual:
+    - Measure targets with browser developer tools at default, 200%, and 400% zoom.
+    - Test the densest areas with a finger or a stylus, not only a mouse.
+    - Confirm the visible target and the interactive area are aligned.
+    - Confirm adjacent targets do not overlap and that spacing meets the criterion or a documented exception.
+    - Confirm controls remain operable when the viewport reflows to 320 CSS pixels.
+
+repair_options:
+  - id: native-css-target-size
+    title: Increase the target with padding, min-size, and spacing
+    strategy: native-platform
+    summary: >
+      Give the interactive element a real minimum size and adequate spacing with
+      CSS, without shrinking the visible label or adding a wrapper that only
+      enlarges the hit area for one input method.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: css-sizing
+          scope: platform
+    guidance:
+      - Apply min-width and min-height to the interactive element itself, or to a wrapper that contains it, so the full target is clickable.
+      - Use padding to increase the target without stretching the icon or label.
+      - Separate adjacent small targets so the spacing exception is met, or increase the targets themselves.
+      - Do not reduce the visible label size to make the target smaller; keep the text at a readable size.
+      - "Check inline links in prose: the criterion has exceptions for inline targets, but icons and standalone actions do not."
+      - Test at 200% zoom and on a touch device; a target that passes at desktop width can overlap after reflow.
+    sources:
+      - mdn-css-sizing
+      - technique-c42
+      - technique-c44
+    compatibility:
+      status: confirmed
+      basis: CSS min-width, min-height, padding, and gap are supported by current browsers.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Increasing target size can change layout density and force design review.
+      - The WCAG spacing exceptions require judgement; a target is not automatically compliant because it is small.
+      - Touch accuracy and magnification overlap require device testing.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-target-token
+    title: Correct the project's control size or spacing tokens
+    strategy: existing-project-component
+    summary: >
+      When a shared control token makes targets too small across the product,
+      correct the token or component size scale rather than enlarging each
+      instance by hand.
+    applies_to: {}
+    guidance:
+      - Find the shared button, icon-button, table-action, and pagination styles.
+      - Identify whether the size token, padding, or gap is the source of the barrier.
+      - Correct the token and verify the densest layouts first.
+      - Keep a documented exception only where the criterion genuinely allows it.
+      - Add a visual or measured regression check for the smallest target size.
+    sources:
+      - project-internal-target
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's design tokens and components,
+        which the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the project's component scale.
+      - Increasing density can conflict with information-density requirements and needs product approval.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: established-target-technique
+    title: Apply the WCAG target-size techniques
+    strategy: established-upstream-pattern
+    summary: >
+      The published WCAG techniques describe minimum target size, spacing, and
+      the enhanced 44 by 44 CSS-pixel target.
+    applies_to:
+      platforms:
+        - web
+    guidance:
+      - Use C42 to guarantee spacing around a target container.
+      - Use C44 when the product can adopt the enhanced 44 by 44 CSS-pixel target.
+      - Apply the techniques to the interactive element, not only to its visible icon.
+      - Treat the techniques as implementation guidance, not as a conformance test.
+    sources:
+      - technique-c42
+      - technique-c44
+    compatibility:
+      status: potential
+      basis: Applies to web projects that can implement and test the CSS.
+    required_dependencies: []
+    known_limitations:
+      - The techniques are informative and do not cover every exception.
+      - Measured dimensions do not prove that a touch user can activate the control reliably.
+    licence: W3C Document License
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Making only the icon glyph clickable while the surrounding button padding is not part of the interactive element.
+  - Shrinking font size or padding to fit more controls into a dense toolbar.
+  - Adding an invisible overlay that enlarges the hit area without checking overlapping targets.
+  - Treating 24 by 24 CSS pixels as sufficient without checking whether spacing is also required.
+  - Applying the inline-link exception to a standalone icon or action.
+  - Testing only with a mouse at desktop width.
+  - Automatically applying a AAA 44-pixel target to every inline link in prose, where it can harm readability, without considering the criterion's context.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: target-size
+      note: >
+        Run at the project's supported viewports. Review incomplete results and
+        confirm the tested state includes menus and conditional controls.
+  behavioral:
+    - Measure the bounding box of each interactive target and its spacing at default and narrow viewports.
+    - At 200% zoom, assert adjacent targets do not overlap and each remains operable.
+    - At a 320 CSS-pixel viewport, assert dense controls remain distinct.
+    - Use touch emulation or a real device to activate the smallest controls.
+  assistive_technology:
+    - Verify the smallest controls can be activated with touch and a screen reader without activating a neighbour.
+    - Record the device, operating system, browser, and zoom level.
+  manual:
+    - Confirm the visible target and the interactive area are aligned.
+    - Confirm the product's densest screens have been reviewed, not only the home page.
+    - Confirm documented exceptions are genuine and recorded.
+    - Confirm the target increase did not introduce overlap or obscure content.
+  evidence:
+    - Record measured target dimensions and spacing.
+    - Record the viewport, zoom level, and input method.
+    - Record any target treated as an exception and the reason.
+
+enhancements:
+  - wcag: "2.5.5"
+    level: AAA
+    recommendation: >
+      Provide pointer targets at least 44 by 44 CSS pixels for frequently used
+      controls, accounting for the criterion's documented exceptions.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+    note: The AA requirement is 2.5.8 at 24 by 24 CSS pixels or equivalent spacing; this is an enhanced target.
+  - wcag: "2.4.13"
+    level: AAA
+    recommendation: >
+      When increasing target size, also provide a focus indicator with
+      sufficient area and contrast.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+
+upstream:
+  - id: component-target-upstream
+    opportunity: >
+      If a component library's default control is too small, contribute a size
+      or spacing fix so every consumer benefits rather than overriding the
+      control locally.
+    owner: The component library maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:2.5.8
+    strength: exact
+  - type: detected-by
+    target: axe-core:target-size
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:C42
+    strength: contextual
+  - type: informed-by
+    target: w3c-technique:C44
+    strength: contextual
+  - type: verified-by
+    target: behavioral:target-measure
+    strength: partial
+  - type: enhancement
+    target: wcag:2.5.5
+    strength: exact
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-css-sizing
+    title: CSS box sizing
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_sizing
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-c42
+    title: "C42: Using min-height and min-width on target container to ensure sufficient target spacing"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C42
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c44
+    title: "C44: Using CSS to ensure targets are at least 44 by 44 CSS pixels"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C44
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: project-internal-target
+    title: The project's existing control size and spacing tokens
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Automated target-size rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. Touch-device accuracy and magnification overlap were not exercised.
+  - No touch-device or assistive-technology testing was performed for this record.
+  - The axe target-size rule evaluates a scanned viewport and state and cannot prove touch accuracy or magnification behavior.
+  - WCAG 2.5.8 exceptions and spacing require human judgement and a recorded rationale.
+  - Dense-layout and information-density trade-offs require product and design approval.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. Automated
+    target-size fixture checks were executed on 2026-12-08 with axe-core 4.11.1
+    in headless Chromium. No touch or assistive-technology testing was
+    performed, so the record is not marked assistive-technology-tested. It is
+    not marked fixture-tested because only the automated rule expectations, not
+    touch or magnification behavior, were executed.

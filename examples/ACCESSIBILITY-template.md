@@ -347,6 +347,20 @@ Use this summary:
 
 ## 7. Implementation Guardrails
 
+### Prevention and repair context
+
+Before creating or repairing an interactive component:
+
+- Identify the technologies, dependencies, and design systems already in use, and distinguish declared, installed, detected, and unknown versions.
+- Prefer suitable native capabilities, existing project components, and established framework-specific solutions over newly generated implementations.
+- Consult the [accessibility repair catalogue](repair-catalogue/README.md), which connects barriers to WCAG requirements, detection methods, technology-specific options, verification procedures, and applicable AAA opportunities.
+- Investigate upstream fixes and supported upgrades before creating a local workaround. Record any temporary divergence and its removal condition.
+- Establish deterministic, behavioural, and assistive-technology regression checks where practical, and verify the rendered result in the affected states.
+- Consider applicable WCAG 2.2 AAA improvements without treating them as mandatory AA requirements.
+- Document the evidence, the methods that were not run, and the assessment gaps that remain.
+
+Do not add a dependency, replace an established component, or claim that a repair is verified without the evidence required by this project.
+
 ### Structure and semantics
 
 - Prefer native HTML and platform controls.

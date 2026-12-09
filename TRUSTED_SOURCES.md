@@ -172,6 +172,37 @@ Check the upstream licence, README, demos, tests, and open issues, then test the
 component in the target context. A reference is not authorization to install a
 dependency.
 
+## Repair catalogue sources
+
+The [Accessibility Repair Catalogue](./examples/repair-catalogue/README.md)
+uses this registry as its source-discovery layer. A catalogue source may carry a
+`trusted_source_id` that points to a record here. The catalogue keeps its own
+precise document URL and verification date for the claim it cites; it does not
+copy the registry record.
+
+The registry now includes curated entries for the frameworks, component
+libraries, and design systems evaluated for the repair catalogue, including
+React Aria, Radix Primitives, Ariakit, Angular CDK, Reka UI, Headless UI, Lion,
+Web Awesome, USWDS, GOV.UK, NHS, GC Design System, Carbon, Drupal, Wagtail,
+WordPress, axe-core, Guidepup, and Playwright. See
+[Component and design-system curation](./examples/repair-catalogue/curation.md)
+for the evaluation notes, versions, licences, and deliberate exclusions.
+
+Interpret these entries carefully:
+
+- `curation_status: reviewed` means documentation, licence, version, and
+  maintenance metadata were inspected on the recorded date. It is not an
+  endorsement, an independent accessibility assessment, or a WCAG result.
+- A `resource_type: component` entry is a candidate for evaluation, not
+  permission to install a dependency.
+- A framework that is not used by a catalogue pattern may still be listed as a
+  reviewed candidate.
+- A source that blocks automated access is recorded with that limitation. Do not
+  treat a bot challenge as a missing source.
+- Shoelace is archived upstream. The registry records Web Awesome as the
+  maintained successor and does not recommend adopting the archived package by
+  default.
+
 ## Upstream defects and maintenance
 
 A referenced component remains the upstream maintainer's responsibility. If it

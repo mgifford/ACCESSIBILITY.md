@@ -1,0 +1,539 @@
+schema_version: "1.0"
+
+id: focus-indicators
+title: Focus indicators
+summary: >
+  Keyboard users need to see where focus is before they act. The barrier is not
+  the absence of a pretty outline: it is an invisible, low-contrast, obscured, or
+  disappearing indicator that makes the next action a guess.
+
+component: focus-indicator
+aliases:
+  - focus ring
+  - focus outline
+  - focus visible
+  - keyboard focus
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Focus indicators on links, buttons, form controls, and custom widgets.
+    - Focus appearance, contrast against adjacent colors, and indicator area.
+    - Focus obscured by sticky headers, footers, overlays, or scroll containers.
+  excludes:
+    - Focus order and focus management inside dialogs, which have their own pattern.
+    - Hover, active, and visited styling except where it is confused with focus.
+    - Operating-system or browser-level focus indicators outside the page.
+
+barriers:
+  - id: focus-indicator-removed
+    title: The focus indicator is removed without a replacement
+    description: >
+      CSS sets outline: none, outline: 0, or an equivalent rule on interactive
+      elements and provides no other visible change on focus.
+    user_impact: >
+      Keyboard users cannot see which control will activate. People with low
+      vision, attention differences, or motor impairments are especially
+      affected because they cannot confirm their position before acting.
+    wcag:
+      - "2.4.7"
+      - "2.1.1"
+
+  - id: focus-indicator-low-contrast
+    title: The focus indicator is difficult to perceive
+    description: >
+      The indicator is thin, low-contrast against the component or surrounding
+      background, or only slightly different from the unfocused state.
+    user_impact: >
+      Users with low vision or color vision deficiency may not detect focus,
+      even though a technical indicator exists.
+    wcag:
+      - "2.4.7"
+      - "1.4.11"
+
+  - id: focus-indicator-color-only
+    title: Focus is conveyed by color change alone
+    description: >
+      The only focus cue is a background or text color change with no outline,
+      border, underline, or other shape change.
+    user_impact: >
+      Users who cannot distinguish the colors cannot tell where focus is, and
+      the change may be invisible in forced-colors mode.
+    wcag:
+      - "2.4.7"
+      - "1.4.1"
+
+  - id: focus-indicator-obscured
+    title: The focused component or indicator is hidden by other content
+    description: >
+      A sticky header, footer, cookie banner, overlay, or scroll container
+      covers the focused element or its indicator.
+    user_impact: >
+      Keyboard users can move focus to a control they cannot see and may
+      activate the wrong action or believe focus has been lost.
+    wcag:
+      - "2.4.11"
+      - "2.4.7"
+
+  - id: focus-indicator-disappears
+    title: The indicator disappears during interaction
+    description: >
+      Focus styling is applied only on mouse hover, removed when the element is
+      activated, or suppressed while a menu or animation is open.
+    user_impact: >
+      Users lose track of focus at the moment they need it, particularly during
+      multi-step keyboard interaction.
+    wcag:
+      - "2.4.7"
+
+requirements:
+  wcag:
+    - id: "2.4.7"
+      relationship: primary
+      note: Any keyboard-operable interface must have a visible focus indicator.
+    - id: "2.4.11"
+      relationship: primary
+      note: WCAG 2.2 requires that the focused component is not entirely hidden by author-created content.
+    - id: "1.4.11"
+      relationship: relevant
+      note: The focus indicator is a non-text visual indicator and needs sufficient contrast against adjacent colors.
+    - id: "1.4.1"
+      relationship: relevant
+      note: Focus must not be conveyed by color alone.
+    - id: "2.1.1"
+      relationship: contextual
+      note: A visible indicator supports keyboard operability but does not replace it.
+    - id: "2.4.13"
+      relationship: contextual
+      note: AAA Focus Appearance sets a stronger area and contrast expectation; it is an enhancement, not the AA baseline.
+
+  techniques:
+    - id: C45
+      title: Using CSS :focus-visible to provide keyboard focus indication
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C45
+    - id: C40
+      title: Creating a two-color focus indicator to ensure sufficient contrast with all components
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C40
+    - id: C41
+      title: Creating a strong focus indicator within the component
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C41
+    - id: G195
+      title: Using an author-supplied, visible focus indicator
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G195
+    - id: C43
+      title: Using CSS scroll-padding to un-obscure content
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C43
+    - id: F78
+      title: Failure of Success Criteria 1.4.11, 2.4.7, and 2.4.13 due to styling element outlines and borders in a way that removes or renders non-visible the visual focus indicator
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F78
+    - id: F55
+      title: Failure of Success Criteria 2.1.1, 2.4.7, 2.4.13, and 3.2.1 due to using script to remove focus when focus is received
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F55
+    - id: F110
+      title: Failure of Success Criterion 2.4.11 Focus Not Obscured (Minimum) due to a sticky footer or header completely hiding focused elements
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F110
+
+detection:
+  behavioral:
+    - id: focus-visible-change
+      description: >
+        Tab through the page and compare the rendered pixels before and after
+        focus on each stop. This is the repository's existing Focus Visible
+        behavioural risk check, not a conformance test.
+      fixture: ../playwright/fixtures/focus-visible/02-outline-none-no-replacement.html
+      assertion: A visible pixel change is detected on focus, or the result is reported as a risk indicator for manual review.
+      automation_status: implemented
+    - id: focus-indicator-obscured
+      description: >
+        Focus elements near sticky headers, sticky footers, and scroll
+        containers and check whether the focused component or indicator is
+        fully or partially covered.
+      fixture: ../playwright/fixtures/focus-visible/09-indicator-hidden-under-sticky.html
+      assertion: The focused element and its indicator remain visible, not merely present in the DOM.
+      automation_status: implemented
+
+  assistive_technology:
+    - id: focus-location-announced
+      description: >
+        With a supported screen reader, Tab through the page and confirm the
+        announcement identifies the focused control and its state. Visual focus
+        and screen reader focus should stay aligned.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: Each Tab stop announces the control that visibly has focus.
+    - id: focus-forced-colors
+      description: >
+        With a forced-colors or high-contrast mode enabled, Tab through the page
+        and confirm a perceivable focus indicator remains.
+      screen_readers:
+        - other
+      environment_note: >
+        Record the operating system, browser, and forced-colors mode. A screen
+        reader is not required for this visual check, but the mode must be
+        recorded.
+
+  manual:
+    - Tab through every interactive element and confirm a visible focus indicator at each stop.
+    - Confirm the indicator has sufficient contrast against both the component and the adjacent background.
+    - Confirm the indicator is not conveyed by color alone and survives forced-colors mode.
+    - Confirm sticky headers, footers, banners, and scroll containers do not cover the focused element or its indicator.
+    - Confirm focus remains visible during multi-step interactions and while overlays are open.
+    - Confirm the indicator is not removed by hover, active, or JavaScript focus handling.
+
+repair_options:
+  - id: native-focus-visible
+    title: Restore the browser's default focus indicator or replace it with :focus-visible
+    strategy: native-platform
+    summary: >
+      The browser already provides a focus indicator. Remove rules that suppress
+      it, or replace them with a deliberate :focus-visible style that is at least
+      as visible and does not affect pointer-only users.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: css-focus-visible
+          scope: platform
+    guidance:
+      - "Remove global outline: none and outline: 0 rules. If a design requires a custom indicator, scope the reset and provide a replacement."
+      - Use :focus-visible for keyboard focus styling and keep a visible indicator for browsers or contexts that do not support it.
+      - Prefer an outline or a strong border plus outline-offset so the indicator does not change layout.
+      - Make the indicator at least as visible as the browser default; do not reduce it to a 1px low-contrast line.
+      - Use a two-color indicator or a contrasting outline so it remains visible on both light and dark components.
+      - Test in forced-colors mode; use system colors or an outline that the forced-colors palette preserves.
+      - Add scroll-padding or scroll-margin to scroll containers so focus is not hidden under sticky content.
+    sources:
+      - mdn-focus-visible
+      - mdn-outline
+      - technique-c45
+      - technique-c40
+      - technique-g195
+      - govuk-focus-states
+    compatibility:
+      status: confirmed
+      basis: >
+        :focus-visible and outline are supported by current browsers. Older
+        browsers may ignore :focus-visible, so the base focus style must remain.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - A custom indicator can still fail contrast or be obscured; visual and forced-colors testing remain necessary.
+      - :focus-visible behavior differs for programmatic focus and some input types.
+      - Scroll padding must be applied to the container that actually scrolls.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-focus-token
+    title: Correct the project's shared focus style or design token
+    strategy: existing-project-component
+    summary: >
+      When a shared focus token or global stylesheet produces the barrier, fix
+      that source so every component inherits the correction instead of
+      overriding focus styles one component at a time.
+    applies_to: {}
+    guidance:
+      - Find the global focus rule, design token, or component mixin that supplies the indicator.
+      - Identify whether the indicator is removed, too low-contrast, or obscured by a layout rule.
+      - Correct the token or shared style and remove local overrides that suppress it.
+      - Check the change on links, buttons, inputs, custom controls, and dark backgrounds.
+      - Add a visual regression check or a documented manual check for the shared style.
+    sources:
+      - project-internal-focus
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing styles and tokens,
+        which the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the project's CSS architecture.
+      - A global change can affect many components and needs visual regression coverage.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: govuk-focus-style
+    title: Use the GOV.UK Design System focus state guidance
+    strategy: existing-framework-component
+    summary: >
+      GOV.UK Frontend documents a high-contrast focus state for its components
+      and provides a reference for projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: govuk
+          dependency: govuk-frontend
+    guidance:
+      - Use the design system's documented focus style rather than a local outline override.
+      - Apply the same focus treatment to custom components that are not part of the design system.
+      - Verify the focus style in forced-colors mode and against dark backgrounds if the project adds them.
+      - Do not assume the design system's focus style covers third-party widgets.
+    sources:
+      - govuk-focus-states
+    compatibility:
+      status: potential
+      basis: Applies as guidance for projects already using GOV.UK Frontend.
+    required_dependencies:
+      - name: govuk-frontend
+        scope: runtime
+        note: Only appropriate when GOV.UK Frontend is already the project's design system.
+    known_limitations:
+      - The guidance covers GOV.UK components; third-party widgets need their own focus treatment.
+      - The catalogue has not independently tested the style in a project.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: established-focus-pattern
+    title: Apply the WCAG focus appearance techniques
+    strategy: established-upstream-pattern
+    summary: >
+      The published WCAG techniques describe a two-color indicator, a strong
+      in-component indicator, and scroll padding to keep focus visible.
+    applies_to:
+      platforms:
+        - web
+    guidance:
+      - Use C40 to provide a two-color indicator that remains visible on light and dark backgrounds.
+      - Use C41 to provide a strong indicator within the component when an external outline is not suitable.
+      - Use C43 to keep focused content out from under sticky headers or scroll containers.
+      - Treat the techniques as implementation guidance, not as a conformance test.
+    sources:
+      - technique-c40
+      - technique-c41
+      - technique-c43
+    compatibility:
+      status: potential
+      basis: >
+        Applies to web projects that can implement and visually test the
+        documented CSS techniques.
+    required_dependencies: []
+    known_limitations:
+      - The techniques are informative and do not guarantee 2.4.13 conformance.
+      - Visual contrast and obscuring still require human assessment.
+    licence: W3C Document License
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - "Adding a global * { outline: none } rule."
+  - Replacing the indicator with a color change alone.
+  - Using :focus instead of :focus-visible for a style that also needs to appear on pointer interaction, or removing the base focus style because :focus-visible is supported in one browser.
+  - "Hiding focus with opacity: 0, clip-path, or a negative text-indent."
+  - Relying on a 1px dotted outline that disappears against the background.
+  - Letting a sticky header or cookie banner cover the focused element.
+  - Removing focus styling from a custom widget and relying on the browser default that the reset already removed.
+  - Treating a passing screenshot diff as proof that focus is usable in every state.
+
+verification:
+  automated: []
+  behavioral:
+    - Run the repository's existing Focus Visible behavioural risk check against a representative page, and treat its output as an indicator requiring review rather than a conformance result.
+    - Tab through every interactive element and capture before/after focus screenshots.
+    - Repeat with a narrow viewport, 200% zoom, increased text spacing, and forced-colors mode.
+    - Focus elements near sticky headers, footers, and scroll containers and confirm the element and indicator remain visible.
+  assistive_technology:
+    - Verify that the visually focused control is the control the screen reader announces.
+    - Verify focus remains perceivable during menu, dialog, and validation interactions.
+    - Record the screen reader, browser, and operating system used.
+  manual:
+    - Confirm the indicator is visible against every background it appears on.
+    - Confirm the indicator is not color-only and is perceivable in forced-colors mode.
+    - Confirm the indicator is not obscured by author-created content.
+    - Confirm the indicator remains visible during the complete interaction, not only on arrival.
+  evidence:
+    - Record the viewport, zoom level, text-spacing overrides, and color mode tested.
+    - Record screenshots or measured pixel changes where possible.
+    - Record any element that could not be reached by keyboard as untested rather than passed.
+
+enhancements:
+  - wcag: "2.4.13"
+    level: AAA
+    recommendation: >
+      Provide a focus indicator with sufficient area and contrast, not merely a
+      perceivable change, so that low-vision users can locate focus reliably.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+    note: >
+      This is the enhanced focus-appearance criterion. WCAG 2.2 AA requires the
+      minimum focus-visible and focus-not-obscured behavior, not this larger
+      indicator.
+  - wcag: "2.4.12"
+    level: AAA
+    recommendation: >
+      Ensure the focused component is fully visible, including when sticky
+      content or overlays could partially obscure it.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Where focus indicator contrast is close to the AA threshold, prefer a
+      stronger contrast so the indicator remains usable for people with low
+      vision.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: shared-focus-token-upstream
+    opportunity: >
+      If a design system removes the focus indicator or provides a low-contrast
+      token, contribute the corrected focus style upstream rather than
+      overriding it in every product.
+    owner: The design system maintainer
+    status: identified
+  - id: focus-obscured-upstream
+    opportunity: >
+      If a sticky header or layout component cannot reserve space for focused
+      content, contribute scroll padding or a layout fix to the shared component.
+    owner: The layout component maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:2.4.7
+    strength: exact
+  - type: addresses
+    target: wcag:2.4.11
+    strength: exact
+  - type: detected-by
+    target: behavioral:focus-visible-change
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:C45
+    strength: exact
+  - type: informed-by
+    target: w3c-technique:C40
+    strength: contextual
+  - type: verified-by
+    target: behavioral:focus-indicator-obscured
+    strength: partial
+  - type: enhancement
+    target: wcag:2.4.13
+    strength: exact
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-focus-visible
+    title: ":focus-visible CSS pseudo-class"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-outline
+    title: outline CSS property
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-c45
+    title: "C45: Using CSS :focus-visible to provide keyboard focus indication"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C45
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c40
+    title: "C40: Creating a two-color focus indicator to ensure sufficient contrast with all components"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C40
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c41
+    title: "C41: Creating a strong focus indicator within the component"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C41
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c43
+    title: "C43: Using CSS scroll-padding to un-obscure content"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C43
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g195
+    title: "G195: Using an author-supplied, visible focus indicator"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G195
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: govuk-focus-states
+    title: Understanding focus state styles
+    organization: GOV.UK
+    url: https://design-system.service.gov.uk/get-started/focus-states/
+    source_type: design-system
+    license: MIT
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: design-system-service-gov-uk
+  - id: project-internal-focus
+    title: The project's existing focus style or design token
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - The repository's existing Focus Visible behavioural suite was executed on 2026-12-08 and passed its fixture expectations, including the outline-removed, custom-outline, and barely-perceptible fixtures. Its results remain risk indicators, not WCAG verdicts.
+  - Focus appearance and focus-not-obscured still require human visual assessment; automated pixel checks cannot confirm usability or contrast.
+  - No assistive-technology testing was performed for this record.
+  - The existing Focus Visible behavioural module was not executed for this record at review time; its result is a risk indicator, not a WCAG verdict.
+  - Forced-colors, high-contrast, and magnification combinations require testing on supported platforms.
+  - The catalogue cannot confirm that every custom widget in a project uses the corrected shared style.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs were checked on 2026-12-08. WCAG mappings were checked
+    against the WCAG 2.2 Recommendation. This record intentionally has no
+    automated axe rule: no current axe-core rule evaluates general focus
+    visibility. The repository's existing behavioural Focus Visible module is
+    referenced rather than duplicated. The existing Focus Visible suite was
+    executed on 2026-12-08 and passed. No assistive-technology testing was
+    performed.

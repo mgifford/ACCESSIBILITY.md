@@ -1,0 +1,616 @@
+{
+  "source_url": "https://www.w3.org/TR/WCAG22/",
+  "fetched_at": "2026-12-08",
+  "criteria": [
+    {
+      "id": "1.1.1",
+      "level": "A",
+      "title": "Non-text Content",
+      "url": "https://www.w3.org/TR/WCAG22/#non-text-content",
+      "status": "active"
+    },
+    {
+      "id": "1.2.1",
+      "level": "A",
+      "title": "Audio-only and Video-only (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#audio-only-and-video-only-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.2",
+      "level": "A",
+      "title": "Captions (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#captions-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.3",
+      "level": "A",
+      "title": "Audio Description or Media Alternative (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#audio-description-or-media-alternative-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.4",
+      "level": "AA",
+      "title": "Captions (Live)",
+      "url": "https://www.w3.org/TR/WCAG22/#captions-live",
+      "status": "active"
+    },
+    {
+      "id": "1.2.5",
+      "level": "AA",
+      "title": "Audio Description (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#audio-description-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.6",
+      "level": "AAA",
+      "title": "Sign Language (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#sign-language-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.7",
+      "level": "AAA",
+      "title": "Extended Audio Description (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#extended-audio-description-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.8",
+      "level": "AAA",
+      "title": "Media Alternative (Prerecorded)",
+      "url": "https://www.w3.org/TR/WCAG22/#media-alternative-prerecorded",
+      "status": "active"
+    },
+    {
+      "id": "1.2.9",
+      "level": "AAA",
+      "title": "Audio-only (Live)",
+      "url": "https://www.w3.org/TR/WCAG22/#audio-only-live",
+      "status": "active"
+    },
+    {
+      "id": "1.3.1",
+      "level": "A",
+      "title": "Info and Relationships",
+      "url": "https://www.w3.org/TR/WCAG22/#info-and-relationships",
+      "status": "active"
+    },
+    {
+      "id": "1.3.2",
+      "level": "A",
+      "title": "Meaningful Sequence",
+      "url": "https://www.w3.org/TR/WCAG22/#meaningful-sequence",
+      "status": "active"
+    },
+    {
+      "id": "1.3.3",
+      "level": "A",
+      "title": "Sensory Characteristics",
+      "url": "https://www.w3.org/TR/WCAG22/#sensory-characteristics",
+      "status": "active"
+    },
+    {
+      "id": "1.3.4",
+      "level": "AA",
+      "title": "Orientation",
+      "url": "https://www.w3.org/TR/WCAG22/#orientation",
+      "status": "active"
+    },
+    {
+      "id": "1.3.5",
+      "level": "AA",
+      "title": "Identify Input Purpose",
+      "url": "https://www.w3.org/TR/WCAG22/#identify-input-purpose",
+      "status": "active"
+    },
+    {
+      "id": "1.3.6",
+      "level": "AAA",
+      "title": "Identify Purpose",
+      "url": "https://www.w3.org/TR/WCAG22/#identify-purpose",
+      "status": "active"
+    },
+    {
+      "id": "1.4.1",
+      "level": "A",
+      "title": "Use of Color",
+      "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+      "status": "active"
+    },
+    {
+      "id": "1.4.2",
+      "level": "A",
+      "title": "Audio Control",
+      "url": "https://www.w3.org/TR/WCAG22/#audio-control",
+      "status": "active"
+    },
+    {
+      "id": "1.4.3",
+      "level": "AA",
+      "title": "Contrast (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "status": "active"
+    },
+    {
+      "id": "1.4.4",
+      "level": "AA",
+      "title": "Resize Text",
+      "url": "https://www.w3.org/TR/WCAG22/#resize-text",
+      "status": "active"
+    },
+    {
+      "id": "1.4.5",
+      "level": "AA",
+      "title": "Images of Text",
+      "url": "https://www.w3.org/TR/WCAG22/#images-of-text",
+      "status": "active"
+    },
+    {
+      "id": "1.4.6",
+      "level": "AAA",
+      "title": "Contrast (Enhanced)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-enhanced",
+      "status": "active"
+    },
+    {
+      "id": "1.4.7",
+      "level": "AAA",
+      "title": "Low or No Background Audio",
+      "url": "https://www.w3.org/TR/WCAG22/#low-or-no-background-audio",
+      "status": "active"
+    },
+    {
+      "id": "1.4.8",
+      "level": "AAA",
+      "title": "Visual Presentation",
+      "url": "https://www.w3.org/TR/WCAG22/#visual-presentation",
+      "status": "active"
+    },
+    {
+      "id": "1.4.9",
+      "level": "AAA",
+      "title": "Images of Text (No Exception)",
+      "url": "https://www.w3.org/TR/WCAG22/#images-of-text-no-exception",
+      "status": "active"
+    },
+    {
+      "id": "1.4.10",
+      "level": "AA",
+      "title": "Reflow",
+      "url": "https://www.w3.org/TR/WCAG22/#reflow",
+      "status": "active"
+    },
+    {
+      "id": "1.4.11",
+      "level": "AA",
+      "title": "Non-text Contrast",
+      "url": "https://www.w3.org/TR/WCAG22/#non-text-contrast",
+      "status": "active"
+    },
+    {
+      "id": "1.4.12",
+      "level": "AA",
+      "title": "Text Spacing",
+      "url": "https://www.w3.org/TR/WCAG22/#text-spacing",
+      "status": "active"
+    },
+    {
+      "id": "1.4.13",
+      "level": "AA",
+      "title": "Content on Hover or Focus",
+      "url": "https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus",
+      "status": "active"
+    },
+    {
+      "id": "2.1.1",
+      "level": "A",
+      "title": "Keyboard",
+      "url": "https://www.w3.org/TR/WCAG22/#keyboard",
+      "status": "active"
+    },
+    {
+      "id": "2.1.2",
+      "level": "A",
+      "title": "No Keyboard Trap",
+      "url": "https://www.w3.org/TR/WCAG22/#no-keyboard-trap",
+      "status": "active"
+    },
+    {
+      "id": "2.1.3",
+      "level": "AAA",
+      "title": "Keyboard (No Exception)",
+      "url": "https://www.w3.org/TR/WCAG22/#keyboard-no-exception",
+      "status": "active"
+    },
+    {
+      "id": "2.1.4",
+      "level": "A",
+      "title": "Character Key Shortcuts",
+      "url": "https://www.w3.org/TR/WCAG22/#character-key-shortcuts",
+      "status": "active"
+    },
+    {
+      "id": "2.2.1",
+      "level": "A",
+      "title": "Timing Adjustable",
+      "url": "https://www.w3.org/TR/WCAG22/#timing-adjustable",
+      "status": "active"
+    },
+    {
+      "id": "2.2.2",
+      "level": "A",
+      "title": "Pause, Stop, Hide",
+      "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide",
+      "status": "active"
+    },
+    {
+      "id": "2.2.3",
+      "level": "AAA",
+      "title": "No Timing",
+      "url": "https://www.w3.org/TR/WCAG22/#no-timing",
+      "status": "active"
+    },
+    {
+      "id": "2.2.4",
+      "level": "AAA",
+      "title": "Interruptions",
+      "url": "https://www.w3.org/TR/WCAG22/#interruptions",
+      "status": "active"
+    },
+    {
+      "id": "2.2.5",
+      "level": "AAA",
+      "title": "Re-authenticating",
+      "url": "https://www.w3.org/TR/WCAG22/#re-authenticating",
+      "status": "active"
+    },
+    {
+      "id": "2.2.6",
+      "level": "AAA",
+      "title": "Timeouts",
+      "url": "https://www.w3.org/TR/WCAG22/#timeouts",
+      "status": "active"
+    },
+    {
+      "id": "2.3.1",
+      "level": "A",
+      "title": "Three Flashes or Below Threshold",
+      "url": "https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold",
+      "status": "active"
+    },
+    {
+      "id": "2.3.2",
+      "level": "AAA",
+      "title": "Three Flashes",
+      "url": "https://www.w3.org/TR/WCAG22/#three-flashes",
+      "status": "active"
+    },
+    {
+      "id": "2.3.3",
+      "level": "AAA",
+      "title": "Animation from Interactions",
+      "url": "https://www.w3.org/TR/WCAG22/#animation-from-interactions",
+      "status": "active"
+    },
+    {
+      "id": "2.4.1",
+      "level": "A",
+      "title": "Bypass Blocks",
+      "url": "https://www.w3.org/TR/WCAG22/#bypass-blocks",
+      "status": "active"
+    },
+    {
+      "id": "2.4.2",
+      "level": "A",
+      "title": "Page Titled",
+      "url": "https://www.w3.org/TR/WCAG22/#page-titled",
+      "status": "active"
+    },
+    {
+      "id": "2.4.3",
+      "level": "A",
+      "title": "Focus Order",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-order",
+      "status": "active"
+    },
+    {
+      "id": "2.4.4",
+      "level": "A",
+      "title": "Link Purpose (In Context)",
+      "url": "https://www.w3.org/TR/WCAG22/#link-purpose-in-context",
+      "status": "active"
+    },
+    {
+      "id": "2.4.5",
+      "level": "AA",
+      "title": "Multiple Ways",
+      "url": "https://www.w3.org/TR/WCAG22/#multiple-ways",
+      "status": "active"
+    },
+    {
+      "id": "2.4.6",
+      "level": "AA",
+      "title": "Headings and Labels",
+      "url": "https://www.w3.org/TR/WCAG22/#headings-and-labels",
+      "status": "active"
+    },
+    {
+      "id": "2.4.7",
+      "level": "AA",
+      "title": "Focus Visible",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-visible",
+      "status": "active"
+    },
+    {
+      "id": "2.4.8",
+      "level": "AAA",
+      "title": "Location",
+      "url": "https://www.w3.org/TR/WCAG22/#location",
+      "status": "active"
+    },
+    {
+      "id": "2.4.9",
+      "level": "AAA",
+      "title": "Link Purpose (Link Only)",
+      "url": "https://www.w3.org/TR/WCAG22/#link-purpose-link-only",
+      "status": "active"
+    },
+    {
+      "id": "2.4.10",
+      "level": "AAA",
+      "title": "Section Headings",
+      "url": "https://www.w3.org/TR/WCAG22/#section-headings",
+      "status": "active"
+    },
+    {
+      "id": "2.4.11",
+      "level": "AA",
+      "title": "Focus Not Obscured (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum",
+      "status": "active"
+    },
+    {
+      "id": "2.4.12",
+      "level": "AAA",
+      "title": "Focus Not Obscured (Enhanced)",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced",
+      "status": "active"
+    },
+    {
+      "id": "2.4.13",
+      "level": "AAA",
+      "title": "Focus Appearance",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-appearance",
+      "status": "active"
+    },
+    {
+      "id": "2.5.1",
+      "level": "A",
+      "title": "Pointer Gestures",
+      "url": "https://www.w3.org/TR/WCAG22/#pointer-gestures",
+      "status": "active"
+    },
+    {
+      "id": "2.5.2",
+      "level": "A",
+      "title": "Pointer Cancellation",
+      "url": "https://www.w3.org/TR/WCAG22/#pointer-cancellation",
+      "status": "active"
+    },
+    {
+      "id": "2.5.3",
+      "level": "A",
+      "title": "Label in Name",
+      "url": "https://www.w3.org/TR/WCAG22/#label-in-name",
+      "status": "active"
+    },
+    {
+      "id": "2.5.4",
+      "level": "A",
+      "title": "Motion Actuation",
+      "url": "https://www.w3.org/TR/WCAG22/#motion-actuation",
+      "status": "active"
+    },
+    {
+      "id": "2.5.5",
+      "level": "AAA",
+      "title": "Target Size (Enhanced)",
+      "url": "https://www.w3.org/TR/WCAG22/#target-size-enhanced",
+      "status": "active"
+    },
+    {
+      "id": "2.5.6",
+      "level": "AAA",
+      "title": "Concurrent Input Mechanisms",
+      "url": "https://www.w3.org/TR/WCAG22/#concurrent-input-mechanisms",
+      "status": "active"
+    },
+    {
+      "id": "2.5.7",
+      "level": "AA",
+      "title": "Dragging Movements",
+      "url": "https://www.w3.org/TR/WCAG22/#dragging-movements",
+      "status": "active"
+    },
+    {
+      "id": "2.5.8",
+      "level": "AA",
+      "title": "Target Size (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+      "status": "active"
+    },
+    {
+      "id": "3.1.1",
+      "level": "A",
+      "title": "Language of Page",
+      "url": "https://www.w3.org/TR/WCAG22/#language-of-page",
+      "status": "active"
+    },
+    {
+      "id": "3.1.2",
+      "level": "AA",
+      "title": "Language of Parts",
+      "url": "https://www.w3.org/TR/WCAG22/#language-of-parts",
+      "status": "active"
+    },
+    {
+      "id": "3.1.3",
+      "level": "AAA",
+      "title": "Unusual Words",
+      "url": "https://www.w3.org/TR/WCAG22/#unusual-words",
+      "status": "active"
+    },
+    {
+      "id": "3.1.4",
+      "level": "AAA",
+      "title": "Abbreviations",
+      "url": "https://www.w3.org/TR/WCAG22/#abbreviations",
+      "status": "active"
+    },
+    {
+      "id": "3.1.5",
+      "level": "AAA",
+      "title": "Reading Level",
+      "url": "https://www.w3.org/TR/WCAG22/#reading-level",
+      "status": "active"
+    },
+    {
+      "id": "3.1.6",
+      "level": "AAA",
+      "title": "Pronunciation",
+      "url": "https://www.w3.org/TR/WCAG22/#pronunciation",
+      "status": "active"
+    },
+    {
+      "id": "3.2.1",
+      "level": "A",
+      "title": "On Focus",
+      "url": "https://www.w3.org/TR/WCAG22/#on-focus",
+      "status": "active"
+    },
+    {
+      "id": "3.2.2",
+      "level": "A",
+      "title": "On Input",
+      "url": "https://www.w3.org/TR/WCAG22/#on-input",
+      "status": "active"
+    },
+    {
+      "id": "3.2.3",
+      "level": "AA",
+      "title": "Consistent Navigation",
+      "url": "https://www.w3.org/TR/WCAG22/#consistent-navigation",
+      "status": "active"
+    },
+    {
+      "id": "3.2.4",
+      "level": "AA",
+      "title": "Consistent Identification",
+      "url": "https://www.w3.org/TR/WCAG22/#consistent-identification",
+      "status": "active"
+    },
+    {
+      "id": "3.2.5",
+      "level": "AAA",
+      "title": "Change on Request",
+      "url": "https://www.w3.org/TR/WCAG22/#change-on-request",
+      "status": "active"
+    },
+    {
+      "id": "3.2.6",
+      "level": "A",
+      "title": "Consistent Help",
+      "url": "https://www.w3.org/TR/WCAG22/#consistent-help",
+      "status": "active"
+    },
+    {
+      "id": "3.3.1",
+      "level": "A",
+      "title": "Error Identification",
+      "url": "https://www.w3.org/TR/WCAG22/#error-identification",
+      "status": "active"
+    },
+    {
+      "id": "3.3.2",
+      "level": "A",
+      "title": "Labels or Instructions",
+      "url": "https://www.w3.org/TR/WCAG22/#labels-or-instructions",
+      "status": "active"
+    },
+    {
+      "id": "3.3.3",
+      "level": "AA",
+      "title": "Error Suggestion",
+      "url": "https://www.w3.org/TR/WCAG22/#error-suggestion",
+      "status": "active"
+    },
+    {
+      "id": "3.3.4",
+      "level": "AA",
+      "title": "Error Prevention (Legal, Financial, Data)",
+      "url": "https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data",
+      "status": "active"
+    },
+    {
+      "id": "3.3.5",
+      "level": "AAA",
+      "title": "Help",
+      "url": "https://www.w3.org/TR/WCAG22/#help",
+      "status": "active"
+    },
+    {
+      "id": "3.3.6",
+      "level": "AAA",
+      "title": "Error Prevention (All)",
+      "url": "https://www.w3.org/TR/WCAG22/#error-prevention-all",
+      "status": "active"
+    },
+    {
+      "id": "3.3.7",
+      "level": "A",
+      "title": "Redundant Entry",
+      "url": "https://www.w3.org/TR/WCAG22/#redundant-entry",
+      "status": "active"
+    },
+    {
+      "id": "3.3.8",
+      "level": "AA",
+      "title": "Accessible Authentication (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum",
+      "status": "active"
+    },
+    {
+      "id": "3.3.9",
+      "level": "AAA",
+      "title": "Accessible Authentication (Enhanced)",
+      "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-enhanced",
+      "status": "active"
+    },
+    {
+      "id": "4.1.1",
+      "level": "A",
+      "title": "Parsing",
+      "url": "https://www.w3.org/TR/WCAG22/#parsing",
+      "status": "removed",
+      "note": "Obsolete and removed in WCAG 2.2. The Recommendation's heading reads \"Success Criterion 4.1.1 Parsing (Obsolete and removed)\"; its note states \"This criterion no longer has utility and is removed.\" Level A is the historical WCAG 2.0/2.1 designation, retained because the WCAG 2.2 Recommendation no longer assigns a level to this removed criterion. Conformance to WCAG 2.2 does not require 4.1.1; policies citing WCAG 2.0 or 2.1 may still require it."
+    },
+    {
+      "id": "4.1.2",
+      "level": "A",
+      "title": "Name, Role, Value",
+      "url": "https://www.w3.org/TR/WCAG22/#name-role-value",
+      "status": "active"
+    },
+    {
+      "id": "4.1.3",
+      "level": "AA",
+      "title": "Status Messages",
+      "url": "https://www.w3.org/TR/WCAG22/#status-messages",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  Fixture: white text over a gradient that ranges from dark to light.
+  Intended behaviour: the hero announces a service and links to details.
+  Expected automated finding: axe-core color-contrast may return incomplete or may evaluate only part of the gradient.
+  Expected behavioural finding: contrast varies across the text; the right side fails.
+  Relevant WCAG: 1.4.3, 1.4.5.
+  Manual assessment: required. Measure the lightest region behind each glyph and add a solid surface or overlay if needed.
+  Known limitations: automated engines cannot reliably composite text over a gradient or image.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous contrast over a gradient</title>
+<style>
+  .hero { background: linear-gradient(90deg, #111111 0%, #777777 60%, #dddddd 100%); color: #ffffff; padding: 2rem; }
+  .hero a { color: #ffffff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ambiguous contrast over a gradient</h1>
+  <div class="hero">
+    <h2>Apply for a permit</h2>
+    <p>The right side of this paragraph is much lighter than the left.</p>
+    <p><a href="#apply">Start the application</a></p>
+  </div>
+</main>
+</body>
+</html>

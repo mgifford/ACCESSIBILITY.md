@@ -168,11 +168,19 @@ a {
   align-items: start;
 }
 
+/* Let hero columns shrink below their min-content width. Without this, a
+   long unbreakable title can force page-level horizontal overflow when a
+   user increases letter spacing (WCAG 1.4.12). */
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero h1 {
   margin: 0;
   font-size: clamp(2.1rem, 5vw, 3.8rem);
   line-height: 1.06;
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
 .lede {
@@ -303,13 +311,16 @@ a.card:focus-visible {
 
 .steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-top: 1rem;
 }
 
 .step {
+  min-width: 0;
   border-left: 3px solid var(--line);
   padding-left: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .step h3 {
@@ -631,7 +642,8 @@ textarea {
 @media (max-width: 700px) {
   .prose-body pre,
   .code-card pre,
-  .structure-code {
+  .structure-code,
+  .structure-code code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

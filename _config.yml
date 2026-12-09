@@ -30,6 +30,10 @@ exclude:
   - examples/schemas/package.json
   - examples/schemas/package-lock.json
   - examples/schemas/validate-accessibility-findings.mjs
+  - examples/repair-catalogue/node_modules
+  - examples/repair-catalogue/package.json
+  - examples/repair-catalogue/package-lock.json
+  - examples/repair-catalogue/scripts
 defaults:
   - scope:
       path: ""
