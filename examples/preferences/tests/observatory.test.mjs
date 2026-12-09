@@ -188,6 +188,19 @@ test('the dashboard is static, self-contained and reports outcomes in text', () 
   assert.match(html, /below 4\.5:1/);
 });
 
+test('the dashboard includes a system-colour grid for every engine and context', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'observatory/index.html'), 'utf8');
+  assert.match(html, /System colour grid/);
+  assert.match(html, /Playwright Chromium/);
+  assert.match(html, /Playwright Firefox/);
+  assert.match(html, /Playwright WebKit \(not Safari\)/);
+  assert.match(html, /Forced light/);
+  assert.match(html, /Forced dark/);
+  assert.match(html, /palette not enforced/);
+  assert.match(html, /<code>rgb/);
+  assert.ok((html.match(/class="sw"/g) ?? []).length >= 200, 'expected a swatch grid, not only pair tables');
+});
+
 test('the dashboard shows a stale state and failure list when asked', () => {
   const stale = renderDashboard({
     current: { ...current, stale: true },

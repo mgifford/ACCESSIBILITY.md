@@ -14,12 +14,28 @@ equivalent environments, and publishes a static dashboard.
 Playwright Firefox 159.0, Playwright WebKit 27.2. **Cadence:** weekly with a
 pinned Playwright version, plus a manual canary for newer releases.
 
-Dashboard: [index.html](./index.html). Compact snapshot:
-[current.json](./current.json). Full observation:
-[observations/2026-12-09.json](./observations/2026-12-09.json).
+**View the dashboard:** [index.html](./index.html) — the page with the colour
+grid, pair tables, browser differences and history. This README is
+documentation and contains no live swatches.
+
+Compact snapshot: [current.json](./current.json). Full observation:
+[observations/2026-12-09.json](./observations/2026-12-09.json). Running
+`npm run observe` rewrites these files directly in the checkout; commit them to
+publish the updated dashboard.
 
 This is evidence about browser behaviour, not a conformance claim and not a
 substitute for testing with disabled people.
+
+## Where to look
+
+| What you want | Where it is |
+| :--- | :--- |
+| Every system colour in light, dark and forced contexts | **System colour grid** on [the dashboard](./index.html). One table per engine; each cell has a swatch and the computed CSS value. |
+| Forced-colour behaviour | The **Forced light** and **Forced dark** columns, plus the “palette enforced” / “palette not enforced” note. WebKit matches the media query but does not enforce a palette. |
+| Complementary-pair contrast | **Current observations**, with one table per engine and a column per context. |
+| Cross-engine differences | **Browser differences** for the light context. |
+| Computed versus painted values | **Resolved values**, including screenshot-sampled painted values. |
+| What changed | **Changes since the previous observation**, and **Review alerts** for verified contrast decreases. |
 
 ## What is collected
 
@@ -78,7 +94,7 @@ as passing or unchanged.
 | `history.json` | Deduplicated colour-change entries. Engine or operating-system changes are classified as `environment-change`, not a browser regression. |
 | `alerts.json` | Deduplicated review alerts for a verified contrast decrease below a threshold. No issues are created. |
 | `status.json` | Last attempt, last success, stale state and collection failures. |
-| `index.html` | Generated static dashboard. |
+| `index.html` | Generated static dashboard: the system-colour grid, pair tables, browser differences, changes and alerts. |
 
 ## Run it
 
@@ -88,7 +104,16 @@ npm ci
 npx playwright install chromium firefox webkit
 npm run observe        # collect and regenerate the dashboard
 npm run observe:check  # fail if the snapshot is stale or a collection failed
+
+# Rebuild only the static dashboard from the existing snapshot, without
+# re-running the browsers. Use this after editing dashboard.mjs.
+node observatory/collect.mjs --dashboard-only
 ```
+
+Open [index.html](./index.html) directly in a browser. It has no scripts, no
+remote assets and no server requirement. On the published site, use the
+directory URL (`.../observatory/`) or `.../observatory/index.html`; the README
+page is separate.
 
 The collector refuses to overwrite `current.json`, `history.json` or
 `alerts.json` when no engine produces an observation. It updates `status.json`
