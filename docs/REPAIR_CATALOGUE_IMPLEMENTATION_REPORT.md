@@ -210,8 +210,11 @@ opportunities:
 - A 320-pixel Reflow check found no page-level overflow on 25 pages. The Reflow
   module is a risk indicator and does not prove SC 1.4.10.
 - A Focus Visible check observed 192 tab stops across 24 pages: 173 visible
-  changes, 0 confirmed missing indicators, and 19 `cantTell`. A `cantTell` result
-  is inconclusive, not a pass. A further forced-colors check observed 18 stops,
+  changes, 0 confirmed missing indicators, and 19 `cantTell`. In a sampled page,
+  the inconclusive stop was the first stop, the skip link, which moves from
+  off-screen into the viewport; the module leaves scroll-into-view handling to
+  the caller. A `cantTell` result is inconclusive, not a pass and not evidence
+  of a missing indicator. A further forced-colors check observed 18 stops,
   with 15 visible changes and 3 `cantTell`.
 - Behavioural results are in
   [docs/repair-catalogue-page-checks.json](./repair-catalogue-page-checks.json).

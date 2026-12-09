@@ -5,7 +5,7 @@
     "reflow": "examples/playwright/reflow-risk.mjs at a 320x720 viewport",
     "focus": "examples/playwright/focus-visible-risk.mjs at 1280x900, max 8 tab stops",
     "forced_colors": "same focus check with forcedColors: active, max 6 tab stops on 3 pages",
-    "note": "These are risk indicators and observed pixel changes, not WCAG conformance results. cantTell results are inconclusive and are not passes."
+    "note": "These are risk indicators and observed pixel changes, not WCAG conformance results. cantTell results are inconclusive and are not passes. In a sampled page, the first focus stop (the skip link) returned cant-tell-no-coverage because it moves from off-screen into the viewport; the module leaves scroll-into-view handling to the caller. This is inconclusive, not evidence of a missing indicator."
   },
   "results": {
     "reflow": [
