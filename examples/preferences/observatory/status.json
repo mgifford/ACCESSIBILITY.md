@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "lastAttempt": "2026-12-09T08:11:57.054Z",
+  "lastSuccess": "2026-12-09",
+  "stale": false,
+  "maxAgeDays": 14,
+  "failures": [],
+  "engines": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "contexts": 6,
+      "failures": []
+    },
+    "firefox": {
+      "version": "159.0",
+      "contexts": 6,
+      "failures": []
+    },
+    "webkit": {
+      "version": "27.2",
+      "contexts": 6,
+      "failures": []
+    }
+  }
+}

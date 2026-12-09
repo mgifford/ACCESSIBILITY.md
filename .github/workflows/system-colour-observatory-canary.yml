@@ -1,0 +1,56 @@
+name: System Colour Observatory (canary)
+
+# Manual, controlled observation of newer browser releases. Run this when a new
+# Playwright release or browser release should be examined. It installs the
+# latest Playwright in a temporary copy, so the pinned reproducible workflow and
+# its committed snapshots are never changed by this run.
+#
+# The output is an artefact for human comparison, not a new historical baseline.
+# Do not commit canary output as the pinned record.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    name: Observe latest browser releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Copy the preference tooling to a temporary directory
+        run: cp -R examples/preferences "$RUNNER_TEMP/prefs-canary"
+
+      - name: Install the latest Playwright
+        working-directory: ${{ runner.temp }}/prefs-canary
+        run: npm install --no-audit --no-fund playwright@latest
+
+      - name: Install latest browsers
+        working-directory: ${{ runner.temp }}/prefs-canary
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Collect with latest browsers
+        working-directory: ${{ runner.temp }}/prefs-canary
+        run: node observatory/collect.mjs
+
+      - name: Report the versions observed
+        working-directory: ${{ runner.temp }}/prefs-canary
+        run: node -e "const c=require('./observatory/current.json'); for (const e of c.engines) console.log(e.engine, e.version)"
+
+      - name: Upload canary snapshot
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: system-colour-observatory-canary
+          path: ${{ runner.temp }}/prefs-canary/observatory
+          if-no-files-found: error
+          retention-days: 30

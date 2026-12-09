@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>System colour probe</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: Canvas;
+        color: CanvasText;
+        font-family: system-ui, sans-serif;
+      }
+
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(4, 48px);
+        gap: 8px;
+        padding: 8px;
+        width: max-content;
+      }
+
+      .swatch {
+        inline-size: 48px;
+        block-size: 48px;
+        border: 0;
+      }
+
+      #sentinels,
+      #media-probe {
+        display: none;
+      }
+
+      /* CSS application probes. matchMedia alone is not evidence that a media
+         query applied to styles, and automation tools can disagree. */
+      #media-probe {
+        --contrast-more: 0;
+        --contrast-less: 0;
+        --forced: 0;
+        --reduced-motion: 0;
+        --reduced-transparency: 0;
+        --inverted: 0;
+      }
+
+      @media (prefers-contrast: more) {
+        #media-probe { --contrast-more: 1; }
+      }
+      @media (prefers-contrast: less) {
+        #media-probe { --contrast-less: 1; }
+      }
+      @media (forced-colors: active) {
+        #media-probe { --forced: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #media-probe { --reduced-motion: 1; }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        #media-probe { --reduced-transparency: 1; }
+      }
+      @media (inverted-colors: inverted) {
+        #media-probe { --inverted: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      A deliberately plain probe page. The collector reads computed styles and
+      samples the centre pixel of each solid swatch. Keep every swatch solid and
+      at least 48 by 48 CSS pixels with no text, gradient or border.
+    -->
+    <div id="grid">
+      <div class="swatch" data-keyword="Canvas" style="background: Canvas"></div>
+      <div class="swatch" data-keyword="CanvasText" style="background: CanvasText"></div>
+      <div class="swatch" data-keyword="Field" style="background: Field"></div>
+      <div class="swatch" data-keyword="FieldText" style="background: FieldText"></div>
+      <div class="swatch" data-keyword="ButtonFace" style="background: ButtonFace"></div>
+      <div class="swatch" data-keyword="ButtonText" style="background: ButtonText"></div>
+      <div class="swatch" data-keyword="ButtonBorder" style="background: ButtonBorder"></div>
+      <div class="swatch" data-keyword="Highlight" style="background: Highlight"></div>
+      <div class="swatch" data-keyword="HighlightText" style="background: HighlightText"></div>
+      <div class="swatch" data-keyword="Mark" style="background: Mark"></div>
+      <div class="swatch" data-keyword="MarkText" style="background: MarkText"></div>
+      <div class="swatch" data-keyword="SelectedItem" style="background: SelectedItem"></div>
+      <div class="swatch" data-keyword="SelectedItemText" style="background: SelectedItemText"></div>
+      <div class="swatch" data-keyword="AccentColor" style="background: AccentColor"></div>
+      <div class="swatch" data-keyword="AccentColorText" style="background: AccentColorText"></div>
+      <div class="swatch" data-keyword="LinkText" style="background: LinkText"></div>
+      <div class="swatch" data-keyword="VisitedText" style="background: VisitedText"></div>
+      <div class="swatch" data-keyword="ActiveText" style="background: ActiveText"></div>
+      <div class="swatch" data-keyword="GrayText" style="background: GrayText"></div>
+    </div>
+
+    <div id="sentinels" aria-hidden="true">
+      <span data-color-probe="Canvas" style="color: Canvas">Aa</span>
+      <span data-color-probe="CanvasText" style="color: CanvasText">Aa</span>
+      <span data-color-probe="Field" style="color: Field">Aa</span>
+      <span data-color-probe="FieldText" style="color: FieldText">Aa</span>
+      <span data-color-probe="ButtonFace" style="color: ButtonFace">Aa</span>
+      <span data-color-probe="ButtonText" style="color: ButtonText">Aa</span>
+      <span data-color-probe="ButtonBorder" style="color: ButtonBorder">Aa</span>
+      <span data-color-probe="Highlight" style="color: Highlight">Aa</span>
+      <span data-color-probe="HighlightText" style="color: HighlightText">Aa</span>
+      <span data-color-probe="Mark" style="color: Mark">Aa</span>
+      <span data-color-probe="MarkText" style="color: MarkText">Aa</span>
+      <span data-color-probe="SelectedItem" style="color: SelectedItem">Aa</span>
+      <span data-color-probe="SelectedItemText" style="color: SelectedItemText">Aa</span>
+      <span data-color-probe="AccentColor" style="color: AccentColor">Aa</span>
+      <span data-color-probe="AccentColorText" style="color: AccentColorText">Aa</span>
+      <span data-color-probe="LinkText" style="color: LinkText">Aa</span>
+      <span data-color-probe="VisitedText" style="color: VisitedText">Aa</span>
+      <span data-color-probe="ActiveText" style="color: ActiveText">Aa</span>
+      <span data-color-probe="GrayText" style="color: GrayText">Aa</span>
+    </div>
+
+    <div id="background-probes" style="display: none" aria-hidden="true">
+      <span data-background-probe="Canvas" style="background: Canvas"></span>
+      <span data-background-probe="CanvasText" style="background: CanvasText"></span>
+      <span data-background-probe="Field" style="background: Field"></span>
+      <span data-background-probe="FieldText" style="background: FieldText"></span>
+      <span data-background-probe="ButtonFace" style="background: ButtonFace"></span>
+      <span data-background-probe="ButtonText" style="background: ButtonText"></span>
+      <span data-background-probe="ButtonBorder" style="background: ButtonBorder"></span>
+      <span data-background-probe="Highlight" style="background: Highlight"></span>
+      <span data-background-probe="HighlightText" style="background: HighlightText"></span>
+      <span data-background-probe="Mark" style="background: Mark"></span>
+      <span data-background-probe="MarkText" style="background: MarkText"></span>
+      <span data-background-probe="SelectedItem" style="background: SelectedItem"></span>
+      <span data-background-probe="SelectedItemText" style="background: SelectedItemText"></span>
+      <span data-background-probe="AccentColor" style="background: AccentColor"></span>
+      <span data-background-probe="AccentColorText" style="background: AccentColorText"></span>
+      <span data-background-probe="LinkText" style="background: LinkText"></span>
+      <span data-background-probe="VisitedText" style="background: VisitedText"></span>
+      <span data-background-probe="ActiveText" style="background: ActiveText"></span>
+      <span data-background-probe="GrayText" style="background: GrayText"></span>
+    </div>
+
+    <div id="media-probe" aria-hidden="true"></div>
+
+    <div id="author-colour" style="position: absolute; inset-block-start: 0; inset-inline-start: 320px; inline-size: 48px; block-size: 48px; background: rgb(255, 0, 0); color: rgb(0, 255, 0); border: 2px solid rgb(0, 0, 255)"></div>
+  </body>
+</html>
