@@ -81,6 +81,38 @@ as passing or unchanged.
   user sees that palette.
 - Chromium and Firefox enforce a forced palette under emulation. This is still
   emulation, not native Windows Contrast Themes.
+- Dark contexts require an explicit `color-scheme` declaration. The collector
+  sets it on the probe root. An earlier run that relied only on emulation
+  metadata recorded light values in the dark contexts; the snapshot was
+  regenerated, and a regression test now requires dark `Canvas` to differ from
+  light `Canvas`.
+
+## Independent comparison: December 2026
+
+[Álvaro Montoro's “System Colors in CSS”](https://alvaromontoro.com/blog/68118/system-colors-in-css)
+(3 December 2026) records resolved values for Chrome, Safari, Firefox, Tor,
+Ladybird and Servo on macOS in light and dark modes. It is an independent
+reference, not a normative source.
+
+We compared our 2026-12-09 snapshot with the Chrome, Safari and Firefox columns.
+The matches are close enough to validate the measurement method, and the
+differences are why the snapshot records engine versions.
+
+| Our engine | Light | Dark | Notes |
+| :--- | :--- | :--- | :--- |
+| Chromium 159.0.8154.6 | All 19 values match Chrome | 17 of 19 match Chrome | `Highlight` and `HighlightText` differ from the article's Chrome. Record this as a build/version difference, not a regression. |
+| WebKit 27.2 | All 19 values match Safari | All 19 values match Safari | Exact agreement in both schemes. |
+| Playwright Firefox 159.0 | 16 of 19 match Firefox | 16 of 19 match Firefox | `AccentColor`, `Highlight` and `SelectedItem` match the article's **Tor** column, not Firefox. `ButtonBorder` and the remaining values match Firefox. |
+
+The Playwright Firefox result is consistent with an unbranded build that does
+not inherit the macOS accent colour, rather than evidence that branded Firefox
+changed. It is recorded as Playwright Firefox, not Firefox. The article's Tor
+column is useful here only because it explains the observed split.
+
+This project does not need to reproduce the article's full browser list.
+Ladybird, Servo and Tor are not part of the supported snapshot. Branded Chrome,
+Safari and Firefox remain a later validation step; the three engine builds here
+are enough to detect changes and to compare implementations.
 
 ## Files
 
