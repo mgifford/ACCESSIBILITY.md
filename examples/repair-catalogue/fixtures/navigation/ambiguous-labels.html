@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a navigation landmark whose name is technically present but vague.
+  Intended behaviour: the secondary navigation contains section links.
+  Expected automated finding: no axe-core landmark or link-name violation.
+  Expected behavioural finding: the landmark is announced as "Section", which does not distinguish it from other regions.
+  Relevant WCAG: 1.3.1, 2.4.1, 2.4.6.
+  Manual assessment: required. Decide whether "Section" identifies the region's purpose.
+  Known limitations: automation cannot judge landmark name quality.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous navigation label</title>
+</head>
+<body>
+<main id="main-content" tabindex="-1">
+  <h1>Ambiguous navigation label</h1>
+  <nav aria-label="Section">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#history">History</a></li>
+    </ul>
+  </nav>
+</main>
+</body>
+</html>

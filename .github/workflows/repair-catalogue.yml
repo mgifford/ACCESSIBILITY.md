@@ -1,0 +1,66 @@
+name: Repair Catalogue
+
+on:
+  pull_request:
+    paths:
+      - 'examples/repair-catalogue/**'
+      - 'examples/TRUSTED_SOURCES.yaml'
+      - 'AGENTS.md'
+      - 'examples/ACCESSIBILITY-template.md'
+      - '.github/workflows/repair-catalogue.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'examples/repair-catalogue/**'
+      - 'examples/TRUSTED_SOURCES.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repair catalogue
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Install catalogue dependencies
+        working-directory: examples/repair-catalogue
+        run: npm ci
+
+      - name: Install pinned Chromium
+        working-directory: examples/repair-catalogue
+        run: npx playwright install chromium
+
+      - name: Check generated files are current
+        working-directory: examples/repair-catalogue
+        run: npm run build:check
+
+      - name: Validate records, mappings, and fixtures
+        working-directory: examples/repair-catalogue
+        run: npm run validate
+
+      - name: Run retrieval and fixture tests
+        working-directory: examples/repair-catalogue
+        run: npm test
+
+      - name: Summarize catalogue counts
+        working-directory: examples/repair-catalogue
+        run: |
+          node --input-type=module -e "
+          import fs from 'node:fs';
+          const c = JSON.parse(fs.readFileSync('./generated/repair-patterns/catalogue.json', 'utf8'));
+          console.log('- Patterns: ' + c.count);
+          console.log('- Repair options: ' + c.patterns.reduce((n, p) => n + p.repair_options.length, 0));
+          console.log('- Sources: ' + c.patterns.reduce((n, p) => n + p.sources.length, 0));
+          " >> "$GITHUB_STEP_SUMMARY"

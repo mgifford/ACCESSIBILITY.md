@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  Fixture: text, link, and control borders with insufficient contrast.
+  Intended behaviour: the page presents a short notice and a form control.
+  Expected automated finding: axe-core color-contrast violations.
+  Expected behavioural finding: the rendered colors do not meet 4.5:1 (text) or 3:1 (UI boundary).
+  Relevant WCAG: 1.4.3, 1.4.11.
+  Manual assessment: measure the exact rendered pairs; axe may return incomplete for anti-aliased text.
+  Known limitations: browser font smoothing can affect sampled pixels, but these failures are deliberate and large.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: low contrast</title>
+<style>
+  body { background: #ffffff; color: #aaaaaa; }
+  a { color: #999999; }
+  input { border: 1px solid #dddddd; background: #ffffff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Low contrast notice</h1>
+  <p>This paragraph is intentionally hard to read.</p>
+  <p><a href="#details">Read the details</a></p>
+  <p><label for="name">Name</label> <input id="name" name="name" type="text"></p>
+</main>
+</body>
+</html>

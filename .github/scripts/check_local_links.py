@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlparse
 LINK_PATTERN = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
 SKIP_PREFIXES = ('http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:')
 DEFAULT_GLOBS = ('*.md', 'docs/**/*.md', 'examples/**/*.md', '.github/**/*.md')
+SKIP_PATH_PARTS = {'.git', '_site', '.jekyll-cache', 'node_modules', '.repair-research'}
 
 
 def find_markdown_files(root: str) -> List[str]:
@@ -27,7 +28,12 @@ def find_markdown_files(root: str) -> List[str]:
     files = []
     for pattern in DEFAULT_GLOBS:
         files.extend(glob.glob(os.path.join(root, pattern), recursive=True))
-    return sorted({os.path.normpath(path) for path in files if os.path.isfile(path)})
+    return sorted({
+        os.path.normpath(path)
+        for path in files
+        if os.path.isfile(path)
+        and not any(part in SKIP_PATH_PARTS for part in os.path.normpath(path).split(os.sep))
+    })
 
 
 def extract_targets(text: str) -> Iterable[str]:

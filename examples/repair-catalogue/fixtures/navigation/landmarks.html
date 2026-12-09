@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+  Fixture: named navigation landmarks, a skip link, and a current-page indicator.
+  Intended behaviour: the skip link is the first focusable element and moves focus to main.
+  Expected automated finding: no axe-core landmark-one-main, region, skip-link, or link-name violation.
+  Expected behavioural finding: Tab focuses the skip link; activating it focuses #main-content; the current item has aria-current="page".
+  Relevant WCAG: 2.4.1, 1.3.1, 2.4.4.
+  Manual assessment: confirm the navigation names and link text make sense out of context.
+  Known limitations: the fixture does not test cross-page consistency.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: navigation landmarks</title>
+<style>
+  .skip-link { position: absolute; left: -9999px; }
+  .skip-link:focus { left: 1rem; top: 1rem; background: #fff; color: #000; padding: 0.5rem; }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+  <h1>Navigation landmarks</h1>
+  <p>The current page is indicated with aria-current and an underline.</p>
+</main>
+<footer>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#terms">Terms</a></li>
+    </ul>
+  </nav>
+</footer>
+</body>
+</html>

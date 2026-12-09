@@ -1,0 +1,588 @@
+schema_version: "1.0"
+
+id: status-messages
+title: Status messages and live regions
+summary: >
+  A status message reports a change without taking focus: "Saved", "3 results",
+  "Item removed", or "Payment failed". The barrier is a message that exists
+  visually but never reaches assistive technology, or one that interrupts,
+  repeats, or disappears before it can be understood.
+
+component: status-message
+aliases:
+  - live region
+  - toast
+  - notification
+  - alert
+  - announcement
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Success, progress, count, loading, save, delete, and validation-summary messages.
+    - Polite status regions, assertive alerts, logs, and framework announcer APIs.
+    - Messages that appear after an asynchronous action without moving focus.
+  excludes:
+    - Field-level validation messages, which are covered by the forms pattern.
+    - Modal dialogs and alerts that take focus, which are covered by the dialogs pattern.
+    - Native operating-system notifications outside the page.
+
+barriers:
+  - id: status-not-announced
+    title: The status message is not programmatically determinable
+    description: >
+      A message is inserted or changed visually without role="status",
+      role="alert", aria-live, or an equivalent API, so assistive technology does
+      not announce it.
+    user_impact: >
+      Screen reader users do not know whether an action succeeded, failed, or is
+      still in progress, and may repeat an action or abandon the task.
+    wcag:
+      - "4.1.3"
+
+  - id: status-wrong-politeness
+    title: The message interrupts or fails to announce at the right time
+    description: >
+      A routine success message uses role="alert" and interrupts the user, or an
+      error message uses a polite region and is never announced because the user
+      has moved on.
+    user_impact: >
+      Assertive messages can cut off speech and disorient users; polite messages
+      can be missed entirely. Both undermine trust in the interface.
+    wcag:
+      - "4.1.3"
+      - "3.3.1"
+
+  - id: status-focus-stolen
+    title: The message moves focus unexpectedly
+    description: >
+      Showing a status message moves focus to the message, the top of the page,
+      or a control, interrupting the user's current task.
+    user_impact: >
+      Keyboard and screen reader users lose their place. Users who were typing
+      may enter text in the wrong field or trigger an unintended action.
+    wcag:
+      - "3.2.1"
+      - "2.4.3"
+
+  - id: status-visual-only
+    title: The message relies on color, icon, or motion alone
+    description: >
+      Success or failure is shown with a green check, a red border, a spinner,
+      or a toast animation without text that conveys the same information.
+    user_impact: >
+      Users who cannot see the color, icon, or animation miss the result. In
+      forced-colors mode the visual cue may disappear.
+    wcag:
+      - "1.4.1"
+      - "4.1.3"
+
+  - id: status-disappears
+    title: The message disappears before it can be read
+    description: >
+      A toast or banner vanishes after a short fixed delay with no way to pause,
+      extend, or retrieve it.
+    user_impact: >
+      People who read slowly, use magnification, or need more processing time
+      miss the message. Screen readers may not finish announcing it before the
+      node is removed.
+    wcag:
+      - "2.2.1"
+      - "4.1.3"
+
+  - id: status-duplicate
+    title: The same message is announced more than once
+    description: >
+      A message container combines role="alert" with aria-live="assertive", or
+      both the container and its child are live, causing repeated
+      announcements.
+    user_impact: >
+      Duplicate speech is confusing and slows navigation, especially for
+      screen reader users processing a sequence of updates.
+    wcag:
+      - "4.1.3"
+
+requirements:
+  wcag:
+    - id: "4.1.3"
+      relationship: primary
+      note: Status messages must be programmatically determinable through role or properties without receiving focus.
+    - id: "3.3.1"
+      relationship: relevant
+      note: Error messages must be identified in text and described to the user.
+    - id: "3.2.1"
+      relationship: relevant
+      note: Receiving focus must not automatically trigger a change of context.
+    - id: "2.4.3"
+      relationship: relevant
+      note: Focus order must remain meaningful when asynchronous messages appear.
+    - id: "1.4.1"
+      relationship: relevant
+      note: Status must not be conveyed by color, icon, or motion alone.
+    - id: "2.2.1"
+      relationship: contextual
+      note: A time limit on a message that removes information may need to be adjustable, unless an exception applies.
+
+  techniques:
+    - id: ARIA22
+      title: Using role=status to present status messages
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22
+    - id: ARIA23
+      title: Using role=log to identify sequential information updates
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA23
+    - id: ARIA19
+      title: Using ARIA role=alert or Live Regions to Identify Errors
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA19
+    - id: F103
+      title: Failure of Success Criterion 4.1.3 due to providing status messages that cannot be programmatically determined through role or properties
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F103
+
+detection:
+  behavioral:
+    - id: status-message-announced
+      description: >
+        Trigger an asynchronous action that produces a status message and
+        inspect the rendered live region, its text, and its role after the
+        update. Confirm focus did not move.
+      fixture: fixtures/status-messages/missing-live-region.html
+      assertion: The message exists in a live region with the intended politeness and atomicity, and focus remains on the triggering control.
+      automation_status: documented-only
+    - id: status-message-replaced
+      description: >
+        Trigger two successive updates and confirm both are announced or the
+        latest replaces the previous one as intended, without duplicate
+        announcements.
+      fixture: fixtures/status-messages/polite-status.html
+      assertion: Each intended update is announced once.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: status-announcement
+      description: >
+        With a supported screen reader, trigger a success message, a progress
+        update, and an error message, and confirm each is announced without
+        moving focus.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: The message is announced once, at the intended priority, without a focus change.
+    - id: status-log-navigation
+      description: >
+        For a log of sequential updates, navigate the log and confirm the
+        messages are available in order.
+      screen_readers:
+        - voiceover
+        - nvda
+
+  manual:
+    - Confirm the message conveys the result in text and does not rely on color, icon, or animation alone.
+    - Confirm the message remains available long enough to read and can be retrieved if it disappears.
+    - Confirm a routine success does not interrupt the user, and an urgent error is announced promptly.
+    - Confirm the message does not move focus or change context.
+    - Confirm repeated updates do not produce duplicate announcements.
+    - Confirm the message remains usable at 200% zoom and in forced-colors mode.
+
+repair_options:
+  - id: native-status-role
+    title: Use a persistent role="status" region and update its text
+    strategy: native-platform
+    summary: >
+      A role="status" region is implicitly polite and atomic. Render the region
+      before the update, then change its text so assistive technology announces
+      the new message without moving focus.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: aria-live-region
+          scope: platform
+    guidance:
+      - Render an empty role="status" element in the initial page and write the message text into it after the action completes.
+      - Use role="alert" only for urgent, time-sensitive errors; do not use it for routine success messages.
+      - Do not put role="alert" and aria-live="assertive" on the same element; choose one mechanism.
+      - Keep the message concise and include the outcome, not only an icon or color.
+      - Do not move focus to the status region. If the message requires action, provide a link or button and let the user choose.
+      - Keep the message visible long enough to read, and provide a way to review a message that disappears.
+      - Prefer <output> only for the result of a calculation; do not use it as a generic toast container.
+    sources:
+      - mdn-status-role
+      - mdn-aria-live
+      - mdn-output
+      - technique-aria22
+      - technique-f103
+    compatibility:
+      status: confirmed
+      basis: >
+        ARIA live regions are supported by current screen readers and browsers,
+        with product-specific timing and verbosity differences.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Announcement timing and phrasing vary by screen reader and browser.
+      - A region that is inserted with its text already present may not be announced; the region should exist before the update.
+      - If the message is removed too quickly, the screen reader may not finish announcing it.
+      - A live region cannot repair a message that is vague or missing.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-announcer
+    title: Use the project's existing announcer or notification helper
+    strategy: existing-project-component
+    summary: >
+      If the project already has a shared announcer, toast, or notification
+      helper, correct its live-region behavior once instead of adding a second
+      announcement mechanism.
+    applies_to: {}
+    guidance:
+      - Find the shared announcer or notification component and check whether it creates a persistent live region.
+      - Fix the politeness, atomicity, duplicate-announcement, and timeout behavior in the shared helper.
+      - Make the helper require a text message and reject icon-only notifications.
+      - Verify the shared component with a screen reader, not only with a visual test.
+      - Do not add a second toast library to fix one message.
+    sources:
+      - project-internal-status
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing notification
+        infrastructure, which the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the project's helper or its consumers.
+      - A shared change can affect many messages and needs regression coverage.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: drupal-announce
+    title: Use Drupal's existing announce API
+    strategy: existing-platform-api
+    summary: >
+      Drupal core provides Drupal.announce() to place a message in a live
+      region. Use it where the project already runs Drupal instead of adding a
+      separate announcement library.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: drupal
+          versions:
+            - "11.x"
+    guidance:
+      - Call Drupal.announce() with a concise, translated message after the asynchronous action completes.
+      - Use the documented priority only for genuinely urgent messages; keep routine updates polite.
+      - Do not remove or duplicate the core live region; inspect the rendered DOM after the update.
+      - Test the announcement with a screen reader; the API does not validate the message content.
+    sources:
+      - drupal-announce
+    compatibility:
+      status: potential
+      basis: >
+        Applies to Drupal projects that use the core announce API. The Drupal
+        11.x source was inspected, but no Drupal site was run.
+      verified_versions:
+      - "11.x source inspected"
+    required_dependencies:
+      - name: drupal
+        scope: platform
+        note: Drupal core provides the announce API; themes or contributed modules may alter it.
+    known_limitations:
+      - Drupal.announce() is a messaging helper; it does not decide whether a message is necessary or well worded.
+      - The catalogue did not run a Drupal site or verify a specific release.
+    licence: GPL-2.0-or-later
+    verification_status: proposed
+    last_verified: null
+
+  - id: angular-cdk-live-announcer
+    title: Use the Angular CDK LiveAnnouncer
+    strategy: existing-framework-component
+    summary: >
+      Angular CDK provides a LiveAnnouncer service for projects already using
+      Angular Material or the CDK.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: angular
+          dependency: "@angular/cdk"
+      dependencies:
+        - name: "@angular/cdk"
+          scope: runtime
+    guidance:
+      - Use the documented LiveAnnouncer service rather than inserting an ad hoc live region in each component.
+      - Announce a concise message after the action completes, and choose polite or assertive deliberately.
+      - Verify the announcement with a screen reader in the project's own application shell.
+      - Do not use the service to announce every keystroke or every visual change.
+    sources:
+      - angular-cdk-a11y
+    compatibility:
+      status: potential
+      basis: Applies only when Angular and the CDK are already in use.
+    required_dependencies:
+      - name: "@angular/cdk"
+        scope: runtime
+        note: Only appropriate if the project already uses Angular Material or the CDK.
+    known_limitations:
+      - Adds an Angular-specific API and requires the CDK to be an accepted dependency.
+      - The service does not choose message content or politeness for the product.
+      - The catalogue has not tested this service in an application.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: wordpress-wp-a11y-speak
+    title: Use WordPress's wp.a11y.speak()
+    strategy: existing-platform-api
+    summary: >
+      WordPress core exposes wp.a11y.speak() for accessible announcements in
+      admin and theme JavaScript. Use it where the project already runs
+      WordPress rather than adding a separate announcer.
+    applies_to:
+      platforms:
+        - web
+      frameworks:
+        - name: wordpress
+    guidance:
+      - Call wp.a11y.speak() with a concise message after the asynchronous action completes.
+      - Choose the documented politeness option deliberately; keep routine success messages polite.
+      - Confirm the message is translated and does not rely on an icon or color.
+      - Test the rendered announcement with a screen reader.
+    sources:
+      - wordpress-a11y
+    compatibility:
+      status: potential
+      basis: >
+        Applies to WordPress projects whose scripts run in an environment where
+        wp.a11y is available. The WordPress core script was inspected, but no
+        WordPress site was run.
+    required_dependencies:
+      - name: wordpress
+        scope: platform
+        note: WordPress core provides wp.a11y; the script must be enqueued.
+    known_limitations:
+      - The script may not be loaded on the front end unless the theme or plugin enqueues it.
+      - The catalogue did not run a WordPress site or verify a specific release.
+    licence: GPL-2.0-or-later
+    verification_status: proposed
+    last_verified: null
+
+avoid:
+  - Adding a toast that is only visual, with no live region and no persistent text.
+  - Using role="alert" for routine success messages.
+  - Combining role="alert" and aria-live="assertive" on the same element.
+  - Inserting a live region and its message at the same time, so the message is not announced.
+  - Moving focus to the message or to the top of the page when it appears.
+  - Removing the message after a short fixed timeout with no way to retrieve it.
+  - Announcing every keystroke or every minor visual change.
+  - Treating a visual toast test as evidence that screen reader users are informed.
+
+verification:
+  automated: []
+  behavioral:
+    - Trigger the action and assert the message text exists in a live region with the expected role and politeness.
+    - Assert focus remains on the triggering control after the message appears.
+    - Trigger two updates and assert each intended message is announced once.
+    - Assert a disappearing message remains available long enough to read or can be retrieved.
+  assistive_technology:
+    - Verify the message is announced without a focus change with at least one supported screen reader.
+    - Verify urgent errors are announced promptly and routine success messages do not interrupt.
+    - Verify a sequential log can be navigated in order.
+  manual:
+    - Confirm the message states the outcome in plain text and does not rely on color, icon, or animation.
+    - Confirm the message is timely, specific, and not duplicated.
+    - Confirm a message that disappears has a retrieval mechanism or a sufficient timeout.
+    - Confirm the message remains usable at 200% zoom and in forced-colors mode.
+  evidence:
+    - Record the action, message, role, politeness, and whether focus moved.
+    - Record the screen reader, browser, and operating system used.
+    - Record the timing between the action and the announcement.
+    - Treat a visual check as insufficient evidence for 4.1.3.
+
+enhancements:
+  - wcag: "2.2.3"
+    level: AAA
+    recommendation: >
+      Avoid fixed time limits on messages that convey information; if a message
+      must disappear, provide a way to pause, extend, or retrieve it.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "2.3.3"
+    level: AAA
+    recommendation: >
+      Respect prefers-reduced-motion for toast, slide-in, and progress
+      animations, and allow non-essential animation to be disabled.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Prefer enhanced contrast for status text and icons, especially when the
+      message is small or transient.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: announcer-upstream
+    opportunity: >
+      If a shared notification component cannot create a persistent live region
+      or cannot avoid duplicate announcements, contribute the behavior upstream
+      rather than adding an announcer per feature.
+    owner: The component maintainer
+    status: identified
+  - id: drupal-announce-upstream
+    opportunity: >
+      If Drupal.announce() or a contributed messaging module loses the live
+      region in a specific rendering path, prepare an upstream issue with the
+      rendered DOM and the expected announcement.
+    owner: Drupal core or the contributed module maintainer
+    references:
+      - https://github.com/drupal/drupal/blob/11.x/core/misc/announce.js
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:4.1.3
+    strength: exact
+  - type: informed-by
+    target: w3c-technique:ARIA22
+    strength: exact
+  - type: informed-by
+    target: w3c-technique:F103
+    strength: exact
+  - type: verified-by
+    target: behavioral:status-message-announced
+    strength: partial
+  - type: enhancement
+    target: wcag:2.2.3
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-status-role
+    title: "ARIA: status role"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-aria-live
+    title: "ARIA: aria-live attribute"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-output
+    title: "<output> HTML output element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-aria22
+    title: "ARIA22: Using role=status to present status messages"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-aria23
+    title: "ARIA23: Using role=log to identify sequential information updates"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA23
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f103
+    title: "F103: Failure of Success Criterion 4.1.3 due to providing status messages that cannot be programmatically determined through role or properties"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F103
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: drupal-announce
+    title: Drupal 11.x announce JavaScript
+    organization: Drupal
+    url: https://github.com/drupal/drupal/blob/11.x/core/misc/announce.js
+    source_type: api-documentation
+    license: GPL-2.0-or-later
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: drupal-accessibility
+  - id: angular-cdk-a11y
+    title: Angular CDK accessibility
+    organization: Angular
+    url: https://material.angular.dev/cdk/a11y/overview
+    source_type: api-documentation
+    license: MIT
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: angular-cdk
+  - id: wordpress-a11y
+    title: WordPress a11y script
+    organization: WordPress
+    url: https://github.com/WordPress/WordPress/blob/master/wp-includes/js/dist/a11y.js
+    source_type: api-documentation
+    license: GPL-2.0-or-later
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: wordpress-accessibility
+  - id: project-internal-status
+    title: The project's existing announcer or notification helper
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Structural fixture checks for live-region presence and absence were executed on 2026-12-08 in headless Chromium. They confirm markup, not announcement. No screen reader tested whether the message was spoken.
+  - No assistive-technology testing was performed for this record.
+  - Framework and platform options were reviewed from source or documentation only.
+  - Automated engines do not reliably evaluate whether a status message is announced, timely, or meaningful; no axe rule is claimed for this pattern.
+  - Announcement timing varies by screen reader and browser and requires product-specific testing.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs were checked on 2026-12-08. WCAG mappings were checked
+    against the WCAG 2.2 Recommendation. This record intentionally claims no
+    automated axe rule for status announcement. Structural fixture checks were
+    executed on 2026-12-08, but no screen reader tested whether a message was
+    spoken, so the record is not marked assistive-technology-tested. It is not
+    marked fixture-tested because announcement behavior was not executed.

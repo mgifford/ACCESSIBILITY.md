@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a form with labels, instructions, a group label, autocomplete, and an associated error.
+  Intended behaviour: the form explains requirements and associates the error with the field.
+  Expected automated finding: no axe-core label, select-name, autocomplete-valid, or form-field-multiple-labels violation.
+  Expected behavioural finding: the field is retrievable by its visible label; the error is in its accessible description.
+  Relevant WCAG: 1.3.1, 1.3.5, 3.3.1, 3.3.2, 3.3.3, 4.1.2.
+  Manual assessment: confirm the error text is actionable and the required indicator is understandable.
+  Known limitations: the fixture is static; server-side validation and error recovery are not exercised.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: accessible form</title>
+<style>
+  .error-summary { border: 2px solid #b3261e; padding: 1rem; }
+  .field-error { color: #b3261e; }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accessible form</h1>
+  <div class="error-summary" role="alert" tabindex="-1">
+    <h2>There is a problem</h2>
+    <ul>
+      <li><a href="#email">Enter an email address in the format name@example.com</a></li>
+    </ul>
+  </div>
+  <form novalidate>
+    <fieldset>
+      <legend>Contact preference</legend>
+      <p>
+        <input type="radio" id="contact-email" name="contact" value="email" checked>
+        <label for="contact-email">Email</label>
+      </p>
+      <p>
+        <input type="radio" id="contact-phone" name="contact" value="phone">
+        <label for="contact-phone">Phone</label>
+      </p>
+    </fieldset>
+    <p>
+      <label for="email">Email address</label>
+      <span id="email-hint">We use this only to send the receipt.</span>
+      <input type="email" id="email" name="email" autocomplete="email" required aria-invalid="true" aria-describedby="email-hint email-error">
+      <span class="field-error" id="email-error">Enter an email address in the format name@example.com.</span>
+    </p>
+    <p><button type="submit">Continue</button></p>
+  </form>
+</main>
+</body>
+</html>

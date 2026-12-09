@@ -1,0 +1,562 @@
+schema_version: "1.0"
+
+id: color-contrast
+title: Color contrast
+summary: >
+  Contrast barriers make text or controls disappear into their background. The
+  durable fix is a verified color token or palette decision, not a one-off
+  darker color applied to a single screen.
+
+component: color-contrast
+aliases:
+  - contrast
+  - colour contrast
+  - text contrast
+  - non-text contrast
+  - color tokens
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Body text, headings, links, labels, placeholder text, and text in components.
+    - Icons, borders, focus indicators, and other non-text visual information needed to identify controls.
+    - Light, dark, high-contrast, and forced-colors themes.
+    - Text over images, gradients, and translucent surfaces.
+  excludes:
+    - Color alone as a carrier of meaning; the use-of-color criterion is related but separate.
+    - Chart and data-visualization color encoding, which needs a dedicated review.
+    - Brand color approval and legal color requirements.
+
+barriers:
+  - id: contrast-text-insufficient
+    title: Text contrast is below the minimum
+    description: >
+      Text and its background do not meet the 4.5:1 ratio for normal text or
+      3:1 for large text, including placeholder, secondary, and disabled-looking
+      text that is still meaningful.
+    user_impact: >
+      People with low vision, color vision deficiency, or glare on a screen
+      cannot read the text reliably. Zooming does not repair insufficient
+      contrast.
+    wcag:
+      - "1.4.3"
+
+  - id: contrast-non-text-insufficient
+    title: Control boundaries and indicators have insufficient contrast
+    description: >
+      Input borders, icon-only controls, toggle states, focus indicators, or
+      graphical objects needed to understand a control do not meet 3:1 against
+      adjacent colors.
+    user_impact: >
+      Low-vision users cannot locate controls or perceive state changes, even
+      when the text label is readable.
+    wcag:
+      - "1.4.11"
+
+  - id: contrast-theme-regression
+    title: Contrast passes in one theme but fails in another
+    description: >
+      A light theme meets the threshold while the dark, increased-contrast, or
+      forced-colors theme reuses colors that no longer contrast.
+    user_impact: >
+      Users who choose a dark or high-contrast theme encounter unreadable
+      content, and the failure may be invisible to the team testing only the
+      default theme.
+    wcag:
+      - "1.4.3"
+      - "1.4.11"
+
+  - id: contrast-color-only
+    title: Color alone distinguishes meaning
+    description: >
+      Required fields, errors, links, or selected states are indicated only by
+      a color difference.
+    user_impact: >
+      Users who cannot distinguish the colors miss the meaning, particularly in
+      forced-colors mode where the distinction may disappear entirely.
+    wcag:
+      - "1.4.1"
+
+  - id: contrast-text-over-media
+    title: Text over an image or gradient is unreadable in some regions
+    description: >
+      Text is placed directly over a photograph, gradient, or translucent
+      overlay, and contrast varies with the underlying pixels.
+    user_impact: >
+      Parts of the text become unreadable depending on the image, viewport, or
+      theme, and automated tools may not evaluate the actual rendered colors.
+    wcag:
+      - "1.4.3"
+      - "1.4.5"
+
+  - id: contrast-images-of-text
+    title: Meaningful text is rendered as an image
+    description: >
+      Text is embedded in a raster image or screenshot and cannot be resized,
+      recolored, or read reliably by assistive technology.
+    user_impact: >
+      Users cannot adjust the text, and contrast may fail at some zoom levels or
+      display settings.
+    wcag:
+      - "1.4.5"
+
+requirements:
+  wcag:
+    - id: "1.4.3"
+      relationship: primary
+      note: Normal text requires 4.5:1 and large text 3:1 against its background.
+    - id: "1.4.11"
+      relationship: primary
+      note: Visual information required to identify controls and states requires 3:1 against adjacent colors.
+    - id: "1.4.1"
+      relationship: relevant
+      note: Color must not be the only visual means of conveying information.
+    - id: "1.4.5"
+      relationship: relevant
+      note: Real text is required except for logos and cases where a particular presentation is essential.
+    - id: "1.4.6"
+      relationship: contextual
+      note: AAA enhanced contrast requires 7:1 for normal text and 4.5:1 for large text; it is an opportunity, not the AA baseline.
+
+  techniques:
+    - id: G18
+      title: Ensuring that a contrast ratio of at least 4.5:1 exists between text (and images of text) and background behind the text
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G18
+    - id: G17
+      title: Ensuring that a contrast ratio of at least 7:1 exists between text (and images of text) and background behind the text
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G17
+    - id: F83
+      title: Failure of Success Criteria 1.4.3 and 1.4.6 due to using background images that do not provide sufficient contrast with foreground text (or images of text)
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F83
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: color-contrast
+      url: https://dequeuniversity.com/rules/axe/4.11/color-contrast
+      barrier_ids:
+        - contrast-text-insufficient
+      limitations: >
+        Evaluates rendered text and background colors in the scanned state. It
+        can return "incomplete" for gradients, background images, pseudo-element
+        content, overlapping elements, and text over media. It does not evaluate
+        dark mode or forced-colors mode unless those states are scanned.
+    - engine: axe-core
+      rule_id: color-contrast-enhanced
+      url: https://dequeuniversity.com/rules/axe/4.11/color-contrast-enhanced
+      barrier_ids:
+        - contrast-text-insufficient
+      limitations: >
+        AAA rule, disabled by default. Evaluates the 7:1 / 4.5:1 enhanced
+        thresholds, not the AA thresholds. A pass does not establish AAA
+        conformance.
+      default_enabled: false
+
+  behavioral:
+    - id: contrast-theme-states
+      description: >
+        Load the page in each supported theme and color mode and capture the
+        rendered result before running automated checks or manual sampling.
+      fixture: fixtures/color-contrast/ambiguous-gradient.html
+      assertion: Each theme state is scanned and manually sampled; a pass in one theme is not applied to another.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: contrast-forced-colors
+      description: >
+        Enable a forced-colors or high-contrast mode and confirm meaningful
+        text, control boundaries, and states remain distinguishable.
+      screen_readers:
+        - other
+      environment_note: >
+        This is primarily a visual check. Record the operating system, browser,
+        and forced-colors setting; a screen reader is not required but may be
+        used.
+
+  manual:
+    - Measure the contrast of every text style against its actual background, including hover, focus, disabled, and visited states.
+    - Measure non-text indicators such as input borders, toggle tracks, icon controls, and focus indicators.
+    - Check text over images and gradients at multiple viewport sizes and content states.
+    - Check every supported theme, including dark mode, increased contrast, and forced-colors mode.
+    - Confirm color is not the only indicator of required, invalid, selected, or visited state.
+
+repair_options:
+  - id: native-color-tokens
+    title: Correct the shared color tokens with CSS custom properties
+    strategy: native-platform
+    summary: >
+      Define foreground and background as tested token pairs, verify each pair,
+      and use the pairs consistently so a fix applies across components and
+      themes.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: css-custom-properties
+          scope: platform
+    guidance:
+      - Identify the token pair that fails rather than overriding the color on one component.
+      - Measure the pair with a contrast calculator using the rendered colors, including alpha compositing.
+      - Prefer a darker foreground or lighter background that meets 4.5:1 for normal text and 3:1 for large text and non-text indicators.
+      - Define separate values for light, dark, and increased-contrast themes and verify each pair.
+      - Use color-mix or opacity with care; the effective composited color is what must meet the ratio.
+      - Provide a non-color indicator for state, such as text, an icon, or an underline.
+      - Do not rely on a CSS filter or invert hack to make a failing theme pass.
+    sources:
+      - mdn-color
+      - mdn-forced-colors
+      - technique-g18
+      - technique-g17
+    compatibility:
+      status: confirmed
+      basis: >
+        CSS custom properties and standard color values are supported by
+        current browsers. The design decision still requires measurement.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - A token change can affect many components and needs visual review for brand and hierarchy.
+      - Automated checks cannot measure gradients, images, or all composited states.
+      - Forced-colors mode may override author colors, so the design must remain usable without them.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-palette
+    title: Correct the project's existing palette or theme
+    strategy: existing-project-component
+    summary: >
+      When a design token, theme file, or shared stylesheet produces the
+      contrast failure, correct that source rather than adding a local override.
+    applies_to: {}
+    guidance:
+      - Find the token, palette, or theme definition that supplies the failing pair.
+      - Check whether the failure is limited to one component or shared across the system.
+      - Correct the source token and record the before and after ratio.
+      - Search for local overrides that bypass the token and remove or correct them.
+      - Add a documented color-pair check to the design review or CI process where practical.
+    sources:
+      - project-internal-palette
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's token architecture, which the
+        catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the project's theme structure.
+      - Brand and visual-hierarchy decisions need human approval.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: uswds-color-tokens
+    title: Use the USWDS color token system
+    strategy: existing-framework-component
+    summary: >
+      USWDS provides color tokens and guidance for choosing accessible
+      foreground and background pairs in projects already using the design
+      system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented token families and pair guidance rather than hard-coded hex values.
+      - Check the pair in the project's own components; the token documentation does not know the project's composition or opacity.
+      - Verify dark and forced-colors behavior separately.
+    sources:
+      - uswds-color
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using USWDS.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - Token guidance does not guarantee the project's composited colors meet the ratio.
+      - The catalogue has not independently tested a project using these tokens.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: govuk-colour
+    title: Use the GOV.UK Design System colour guidance
+    strategy: existing-framework-component
+    summary: >
+      GOV.UK Frontend documents a constrained palette and contrast expectations
+      for projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: govuk
+          dependency: govuk-frontend
+    guidance:
+      - Use the documented palette and text/background pairings rather than introducing untested colors.
+      - Apply the palette to custom components and verify the rendered pair.
+      - Check link, focus, error, and secondary text states, not only body text.
+    sources:
+      - govuk-colour
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using GOV.UK Frontend.
+    required_dependencies:
+      - name: govuk-frontend
+        scope: runtime
+        note: Only appropriate when GOV.UK Frontend is already the project's design system.
+    known_limitations:
+      - Guidance does not cover project-specific overrides or brand colors.
+      - The catalogue has not independently tested a project using the palette.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: carbon-color
+    title: Use the Carbon Design System color tokens
+    strategy: existing-framework-component
+    summary: >
+      Carbon documents color tokens and themes for projects already using the
+      Carbon Design System.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: carbon
+          dependency: "@carbon/styles"
+    guidance:
+      - Use the documented token names and theme values rather than raw color values.
+      - Verify text, icon, border, and focus tokens in each supported theme.
+      - Check the project's own layering and opacity; token documentation assumes the design system's surfaces.
+    sources:
+      - carbon-color
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using Carbon.
+    required_dependencies:
+      - name: "@carbon/styles"
+        scope: runtime
+        note: Only appropriate when Carbon is already the project's design system.
+    known_limitations:
+      - Token documentation does not verify project-specific compositions.
+      - The catalogue has not independently tested a project using Carbon.
+    licence: Apache-2.0
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Darkening only the failing element while leaving the shared token and other uses unchanged.
+  - Treating a clean axe color-contrast result as proof that all text, states, and themes pass.
+  - Using opacity or a translucent overlay without measuring the composited color.
+  - Placing text directly over a photograph or gradient and assuming a text shadow makes it readable.
+  - Using color alone to mark required, invalid, selected, or visited states.
+  - Relying on a filter or invert hack to make a dark theme pass.
+  - Disabling the color-contrast rule to silence incomplete results.
+  - Using an image of text because the image's colors are easier to control.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: color-contrast
+      note: >
+        Run in each theme and component state. Review incomplete results rather
+        than treating them as passes.
+    - engine: axe-core
+      rule_id: color-contrast-enhanced
+      note: >
+        Optional AAA check, disabled by default. Use it only as an enhancement
+        indicator, not as an AA gate.
+  behavioral:
+    - Scan and capture the page in each supported theme and color mode.
+    - Inspect text over images and gradients at several viewport sizes and states.
+    - Inspect hover, focus, visited, disabled, and validation states, not only the default state.
+    - Inspect control borders, icons, toggle states, and focus indicators for 3:1 contrast.
+  assistive_technology:
+    - Enable forced-colors or high-contrast mode and confirm the interface remains understandable.
+    - Confirm text remains readable at 200% zoom and with increased text spacing.
+    - Record the operating system, browser, and color mode used.
+  manual:
+    - Measure each foreground/background pair with a contrast calculator using the rendered colors.
+    - Confirm that color is not the only indicator of state.
+    - Confirm real text is used instead of images of text except for logos.
+    - Confirm the visual hierarchy still works after the color change and that brand review has approved it.
+  evidence:
+    - Record the measured ratios before and after the change.
+    - Record the theme, viewport, zoom level, and state in which each measurement was taken.
+    - Mark colors that could not be measured, such as text over media, as requiring manual review.
+
+enhancements:
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Prefer 7:1 for normal text and 4.5:1 for large text instead of stopping at
+      the AA thresholds, especially for long-form content and secondary text.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+    note: Enhanced contrast is one AAA criterion; meeting it does not establish AAA conformance.
+  - wcag: "1.4.9"
+    level: AAA
+    recommendation: >
+      Use real text rather than images of text, including for logos when a
+      scalable text alternative can preserve the brand.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "1.4.8"
+    level: AAA
+    recommendation: >
+      Consider the enhanced visual presentation criterion for long-form text,
+      including line length, spacing, and user-selected foreground and background
+      colors.
+    assessment:
+      automated: none
+      manual: required
+    status: assessment-required
+
+upstream:
+  - id: design-token-contrast
+    opportunity: >
+      If an adopted design system's documented color pair fails the contrast it
+      claims to support, contribute a measured correction and the test case
+      rather than overriding the token in every product.
+    owner: The design system maintainer
+    status: identified
+  - id: component-state-contrast
+    opportunity: >
+      If a component library's hover, focus, or disabled state has insufficient
+      contrast, contribute the state fix so every consumer benefits.
+    owner: The component library maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:1.4.3
+    strength: exact
+  - type: addresses
+    target: wcag:1.4.11
+    strength: exact
+  - type: detected-by
+    target: axe-core:color-contrast
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:G18
+    strength: exact
+  - type: verified-by
+    target: behavioral:contrast-theme-states
+    strength: partial
+  - type: enhancement
+    target: wcag:1.4.6
+    strength: exact
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-color
+    title: "<color> CSS type"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-forced-colors
+    title: forced-colors CSS media feature
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-g18
+    title: "G18: Ensuring that a contrast ratio of at least 4.5:1 exists between text (and images of text) and background behind the text"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G18
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g17
+    title: "G17: Ensuring that a contrast ratio of at least 7:1 exists between text (and images of text) and background behind the text"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G17
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: uswds-color
+    title: USWDS Using color
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/design-tokens/color/overview/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+  - id: govuk-colour
+    title: GOV.UK Design System Colour
+    organization: GOV.UK
+    url: https://design-system.service.gov.uk/styles/colour/
+    source_type: design-system
+    license: MIT
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: design-system-service-gov-uk
+  - id: carbon-color
+    title: Carbon Design System Color
+    organization: IBM
+    url: https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
+    source_type: design-system
+    license: Apache-2.0
+    ai_scraping: restricted
+    last_verified: "2026-12-08"
+    trusted_source_id: carbon-design-system
+  - id: project-internal-palette
+    title: The project's existing color tokens and theme
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Automated color-contrast rule expectations for the failure, correction, and gradient fixtures were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium. The gradient fixture's limitations remain; theme states, forced-colors mode, and measured ratios were not exercised.
+  - No assistive-technology testing or forced-colors testing was performed for this record.
+  - Design-system options were reviewed from vendor documentation only.
+  - Automated rules cannot evaluate text over images or gradients reliably and may return incomplete results; those cases require manual measurement.
+  - Brand, visual hierarchy, and theme approval require human decisions outside the catalogue.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. Automated
+    color-contrast fixture checks were executed on 2026-12-08 with axe-core
+    4.11.1 in headless Chromium. No forced-colors or assistive-technology
+    testing was performed, so the record is not marked assistive-technology-tested.
+    It is not marked fixture-tested because only the automated rule expectations,
+    not the theme states, were executed.

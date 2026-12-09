@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+  Fixture: an icon-only button with no accessible name.
+  Intended behaviour: the control opens a settings panel; the icon is decorative.
+  Expected automated finding: axe-core `button-name` violation on the button.
+  Expected behavioural finding: the button is focusable and activates, but exposes an empty name.
+  Relevant WCAG: 4.1.2 (primary), 1.1.1 (contextual).
+  Manual assessment: confirm the icon is not the only carrier of meaning.
+  Known limitations: an engine may also report the inner SVG if it is not hidden.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: icon button without a name</title>
+</head>
+<body>
+<main>
+  <h1>Icon button without a name</h1>
+  <p>This button opens settings but has no text alternative.</p>
+  <button type="button" class="icon-button">
+    <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+    </svg>
+  </button>
+  <p id="button-result" role="status"></p>
+</main>
+<script>
+  document.querySelector('.icon-button').addEventListener('click', function () {
+    document.getElementById('button-result').textContent = 'Settings opened';
+  });
+</script>
+</body>
+</html>

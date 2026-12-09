@@ -4160,3 +4160,856 @@ sources:
     do not scrape for training or redistribute the content.
   local_guidance:
   - examples/BEYOND_AA_BEST_PRACTICES.md
+
+# ── Repair catalogue curated sources (added 2026-12-08) ─────────────────────
+# These entries support examples/repair-catalogue. They are candidates for
+# evaluation, not blanket endorsements. "reviewed" describes documentation,
+# licence, version, and maintenance inspection, not independent accessibility
+# testing.
+
+- id: wcag-act-rules
+  domain: W3C ACT Rules
+  url: https://www.w3.org/WAI/standards-guidelines/act/rules/
+  full_url: https://www.w3.org/WAI/standards-guidelines/act/rules/
+  best_for: testable accessibility rules that map to WCAG success criteria
+  description: >
+    The W3C Accessibility Conformance Testing (ACT) Rules catalogue. ACT Rules
+    describe how to test specific accessibility requirements and are consumed by
+    testing tools; passing a rule does not establish conformance with a whole
+    success criterion.
+  authority_level: authoritative
+  topic_tags:
+  - wcag
+  - testing
+  - rules
+  - act
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: W3C WAI
+  license: W3C Document License
+  status: active
+  ai_scraping: allowed
+  local_guidance:
+  - examples/repair-catalogue/relationships.md
+  - examples/repair-catalogue/README.md
+
+- id: inclusive-components
+  domain: Inclusive Components
+  url: https://inclusive-components.design/
+  full_url: https://inclusive-components.design/
+  best_for: component-level inclusive design patterns and progressive enhancement
+  description: >
+    Heydon Pickering's book and pattern collection on building inclusive
+    interface components. It provides design reasoning and implementation
+    patterns for common widgets, not a maintained component library or a
+    conformance test.
+  authority_level: community-expert
+  topic_tags:
+  - design
+  - components
+  - progressive-enhancement
+  - keyboard
+  jurisdiction: global
+  wcag_version:
+  - '2.1'
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Heydon Pickering
+  license: unknown
+  status: active
+  ai_scraping: restricted
+  ai_scraping_notes: >
+    Licence terms for the book content were not established in this review.
+    Cite and link; do not reproduce substantial content or train on it.
+  local_guidance:
+  - examples/repair-catalogue/data/buttons.yaml
+
+- id: accessibility-developer-guide
+  domain: Accessibility Developer Guide
+  url: https://www.accessibility-developer-guide.com/
+  full_url: https://www.accessibility-developer-guide.com/
+  best_for: practical implementation guidance for developers
+  description: >
+    A developer-oriented accessibility guide covering semantics, forms,
+    keyboard interaction, and testing, with examples for common components.
+  authority_level: community-expert
+  topic_tags:
+  - development
+  - html
+  - aria
+  - testing
+  jurisdiction: global
+  wcag_version:
+  - '2.1'
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Accessibility Developer Guide
+  license: unknown
+  status: active
+  ai_scraping: restricted
+  ai_scraping_notes: >
+    Licence terms were not established in this review. Cite and link; do not
+    reproduce substantial content.
+
+- id: deque-cauldron
+  domain: Deque Cauldron
+  url: https://github.com/dequelabs/cauldron
+  full_url: https://github.com/dequelabs/cauldron
+  best_for: accessible React component patterns and design-system evaluation
+  description: >
+    Deque's open-source React component library, with documented accessible
+    component patterns and tests. A component library is not an independent
+    accessibility assessment of a consuming product.
+  authority_level: established
+  topic_tags:
+  - components
+  - react
+  - design-system
+  - testing
+  jurisdiction: global
+  wcag_version:
+  - '2.1'
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Deque Systems
+  license: MPL-2.0
+  status: active
+  ai_scraping: restricted
+  ai_scraping_notes: >
+    MPL-2.0 applies to the code. Documentation and site content may have
+    different terms; cite and link rather than reproducing.
+  resource_type: component
+  component_name: Cauldron
+  component_type: React design system
+  repository_url: https://github.com/dequelabs/cauldron
+  documentation_url: https://cauldron.dequelabs.com/
+  intended_use: >
+    Consider only when a project has already adopted React and Cauldron, or is
+    evaluating it deliberately. Prefer native and existing project components
+    first.
+  native_alternatives: >
+    Use native HTML elements and the project's existing component library before
+    adding a new design system.
+  compatibility: >
+    React and the package versions documented by the project. The catalogue did
+    not verify a consuming application.
+  accessibility_limitations: >
+    Component documentation and tests are not evidence that every consuming
+    page is accessible. No independent assistive-technology testing was
+    performed for this registry entry.
+  test_evidence: >
+    Upstream tests are documented in the repository; they were not executed as
+    part of this review.
+  reviewed_version: "documentation-only review"
+  progressive_enhancement: "React components require JavaScript; consumers own server rendering and fallbacks."
+  authority_basis: "Maintained by Deque Systems; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Repository, licence, and maintenance metadata reviewed 2026-12-08. No
+    independent testing; reviewed is not an endorsement or a WCAG result.
+  maintenance_status: active
+  related_skills:
+  - keyboard
+  - forms
+
+- id: react-aria
+  domain: React Aria
+  url: https://react-aria.adobe.com/
+  full_url: https://react-aria.adobe.com/
+  best_for: accessible React components and hooks with documented interaction behavior
+  description: >
+    Adobe's React Aria and React Aria Components libraries provide accessible
+    primitives with documented keyboard, focus, and ARIA behavior. The libraries
+    are implementation aids; the consuming application still owns content,
+    routing, and verification.
+  authority_level: established
+  topic_tags:
+  - react
+  - components
+  - aria
+  - keyboard
+  - design-system
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Adobe
+  license: Apache-2.0
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: React Aria Components
+  component_type: React accessible component library
+  repository_url: https://github.com/adobe/react-spectrum
+  documentation_url: https://react-aria.adobe.com/
+  intended_use: >
+    Consider when React Aria Components is already installed or the project has
+    deliberately chosen it. Prefer native elements and existing project
+    components first.
+  native_alternatives: >
+    Use native HTML controls where they meet the requirement. React Aria is not
+    required for a native button, link, or dialog.
+  compatibility: >
+    React applications. react-aria-components 1.23.0 was observed on npm on
+    2026-12-08; the catalogue did not verify a specific React pairing.
+  progressive_enhancement: >
+    Components render real DOM elements; server rendering and progressive
+    enhancement depend on the application's framework and routing.
+  accessibility_limitations: >
+    Library documentation and tests do not test the consuming application's
+    labels, content, routing, or focus restoration. No independent
+    assistive-technology testing was performed for this registry entry.
+  test_evidence: >
+    Upstream test suites are documented; they were not executed as part of this
+    review.
+  authority_basis: "Maintained by Adobe; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, package version, and maintenance reviewed
+    2026-12-08. Reviewed is not a recommendation to adopt or a WCAG result.
+  reviewed_version: "1.23.0"
+  maintenance_status: active
+  related_skills:
+  - keyboard
+  - forms
+
+- id: radix-primitives
+  domain: Radix Primitives
+  url: https://www.radix-ui.com/primitives
+  full_url: https://www.radix-ui.com/primitives
+  best_for: unstyled accessible React primitives
+  description: >
+    An unstyled React primitive library with documented dialog, menu, and other
+    component behavior. Consumers own styling and content, including headings
+    and accessible names.
+  authority_level: established
+  topic_tags:
+  - react
+  - components
+  - aria
+  - design-system
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: WorkOS
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Radix Primitives
+  component_type: unstyled React component primitives
+  repository_url: https://github.com/radix-ui/primitives
+  documentation_url: https://www.radix-ui.com/primitives/docs/overview/introduction
+  intended_use: >
+    Consider only when Radix is already an accepted dependency. Prefer native
+    elements and existing project components first.
+  native_alternatives: >
+    Native dialog, button, and disclosure elements cover many cases without a
+    dependency.
+  compatibility: >
+    React applications. @radix-ui/react-dialog 1.3.4 was observed on npm on
+    2026-12-08.
+  progressive_enhancement: >
+    Primitives require JavaScript for their interaction behavior; plan a
+    no-script fallback where the task requires it.
+  accessibility_limitations: >
+    Unstyled primitives do not provide the project's content, visible labels, or
+    design-system focus treatment. No independent assistive-technology testing
+    was performed for this registry entry.
+  test_evidence: >
+    Upstream tests are documented; they were not executed as part of this
+    review.
+  authority_basis: "Maintained by WorkOS; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, package version, and maintenance reviewed
+    2026-12-08. Reviewed is not a recommendation or a WCAG result.
+  reviewed_version: "1.3.4"
+  maintenance_status: active
+  related_skills:
+  - keyboard
+  - forms
+
+- id: ariakit
+  domain: Ariakit
+  url: https://ariakit.com/
+  full_url: https://ariakit.com/
+  best_for: accessible React components and primitive patterns
+  description: >
+    An accessible React component library with documented dialog, menu, and
+    form behavior. The catalogue evaluated its dialog documentation but does not
+    currently include an Ariakit option in the first ten patterns.
+  authority_level: established
+  topic_tags:
+  - react
+  - components
+  - aria
+  - keyboard
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Ariakit
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Ariakit
+  component_type: React component library
+  repository_url: https://github.com/ariakit/ariakit
+  documentation_url: https://ariakit.com/components/dialog
+  intended_use: >
+    Consider only when Ariakit is already installed or deliberately adopted.
+  native_alternatives: >
+    Use native HTML controls and the project's existing components first.
+  compatibility: >
+    React applications. @ariakit/react 0.4.44 was observed on npm on
+    2026-12-08.
+  accessibility_limitations: >
+    No independent testing was performed for this registry entry. The component
+    library does not own the project's content or routing.
+  test_evidence: >
+    Upstream tests are documented; they were not executed as part of this
+    review.
+  progressive_enhancement: "React components require JavaScript for interaction; plan a no-script fallback where the task requires it."
+  authority_basis: "Maintained by the Ariakit project; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, package version, and maintenance reviewed
+    2026-12-08. Evaluated as a candidate; not used by a catalogue pattern yet.
+  reviewed_version: "0.4.44"
+  maintenance_status: active
+
+- id: angular-cdk
+  domain: Angular CDK
+  url: https://material.angular.dev/cdk/a11y/overview
+  full_url: https://material.angular.dev/cdk/a11y/overview
+  best_for: Angular accessibility utilities including focus management and live announcements
+  description: >
+    The Angular Component Dev Kit accessibility module provides focus
+    management, live announcement, and list-key management utilities for Angular
+    applications already using Angular Material or the CDK.
+  authority_level: established
+  topic_tags:
+  - angular
+  - components
+  - accessibility
+  - live-regions
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Angular
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Angular CDK a11y
+  component_type: Angular accessibility utilities
+  repository_url: https://github.com/angular/components
+  documentation_url: https://material.angular.dev/cdk/a11y/overview
+  intended_use: >
+    Consider when Angular and the CDK are already installed.
+  native_alternatives: >
+    Native HTML and ARIA attributes cover many cases without the CDK.
+  compatibility: >
+    Angular applications. @angular/cdk 22.3.2 was observed on npm on
+    2026-12-08.
+  accessibility_limitations: >
+    Utilities do not choose message content, announcement priority, or focus
+    targets for the product. No independent testing was performed.
+  test_evidence: >
+    Upstream tests are documented; they were not executed as part of this
+    review.
+  progressive_enhancement: "Angular utilities run in the client; server-rendered applications still need a working no-script baseline where required."
+  authority_basis: "Maintained by the Angular team; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, package version, and maintenance reviewed
+    2026-12-08. Reviewed is not an endorsement or a WCAG result.
+  reviewed_version: "22.3.2"
+  maintenance_status: active
+  related_skills:
+  - aria-live-regions
+  - keyboard
+
+- id: reka-ui
+  domain: Reka UI
+  url: https://reka-ui.com/
+  full_url: https://reka-ui.com/
+  best_for: accessible Vue component primitives
+  description: >
+    An accessible, unstyled Vue component library. The catalogue evaluated its
+    public documentation as a candidate but does not currently include a Reka UI
+    option.
+  authority_level: established
+  topic_tags:
+  - vue
+  - components
+  - aria
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Reka UI
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Reka UI
+  component_type: unstyled Vue component library
+  repository_url: https://github.com/unovue/reka-ui
+  documentation_url: https://reka-ui.com/
+  intended_use: Consider only when the project already uses Vue and Reka UI.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: Vue applications. reka-ui 2.12.0 was observed on npm on 2026-12-08.
+  accessibility_limitations: No independent testing was performed; consumers own content and styling.
+  progressive_enhancement: "Vue components require JavaScript for interaction; plan a no-script fallback where the task requires it."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by the Reka UI project; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, and version reviewed 2026-12-08. Candidate only; not
+    used by a catalogue pattern.
+  reviewed_version: "2.12.0"
+  maintenance_status: active
+
+- id: headless-ui
+  domain: Headless UI
+  url: https://headlessui.com/
+  full_url: https://headlessui.com/
+  best_for: unstyled accessible React and Vue components
+  description: >
+    Unstyled, accessible UI components for React and Vue from the Tailwind Labs
+    team. Evaluated as a candidate; not used by a catalogue pattern.
+  authority_level: established
+  topic_tags:
+  - react
+  - vue
+  - components
+  - aria
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Tailwind Labs
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Headless UI
+  component_type: unstyled React and Vue components
+  repository_url: https://github.com/tailwindlabs/headlessui
+  documentation_url: https://headlessui.com/
+  intended_use: Consider only when the project already uses Headless UI.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: React or Vue applications. @headlessui/react 2.2.10 was observed on npm on 2026-12-08.
+  accessibility_limitations: No independent testing was performed; consumers own labels, focus targets, and content.
+  progressive_enhancement: "React and Vue components require JavaScript for interaction; plan a no-script fallback where the task requires it."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by Tailwind Labs; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08. Candidate only.
+  reviewed_version: "2.2.10"
+  maintenance_status: active
+
+- id: lion-web-components
+  domain: Lion
+  url: https://lion-web.netlify.app/
+  full_url: https://lion-web.netlify.app/
+  best_for: accessible web components and design-system foundations
+  description: >
+    ING's open-source library of accessible web components and design-system
+    foundations. Evaluated as a candidate; not used by a catalogue pattern.
+  authority_level: established
+  topic_tags:
+  - web-components
+  - components
+  - design-system
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: ING
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Lion
+  component_type: web component library
+  repository_url: https://github.com/ing-bank/lion
+  documentation_url: https://lion-web.netlify.app/
+  intended_use: Consider only when the project already uses Lion or evaluates web components deliberately.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: Modern browsers with custom elements support. @lion/ui 0.28.0 was observed on npm on 2026-12-08.
+  accessibility_limitations: No independent testing was performed; shadow DOM and styling require project testing.
+  progressive_enhancement: "Web components require JavaScript; the project must provide fallback content where the task requires it."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by ING; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08. Candidate only.
+  reviewed_version: "0.28.0"
+  maintenance_status: active
+
+- id: web-awesome
+  domain: Web Awesome
+  url: https://webawesome.com/
+  full_url: https://webawesome.com/
+  best_for: maintained successor to Shoelace web components
+  description: >
+    A web component library positioned as the successor to Shoelace. Shoelace
+    was archived upstream; this entry records the successor rather than
+    recommending the archived package.
+  authority_level: established
+  topic_tags:
+  - web-components
+  - components
+  - design-system
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Font Awesome
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Web Awesome
+  component_type: web component library
+  repository_url: https://github.com/shoelace-style/webawesome
+  documentation_url: https://webawesome.com/
+  intended_use: Consider only after verifying the maintained package and migrating from Shoelace deliberately.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: Modern browsers with custom elements support. @awesome.me/webawesome 3.15.0 was observed on npm on 2026-12-08.
+  accessibility_limitations: No independent testing was performed. Migration from Shoelace requires a compatibility review.
+  progressive_enhancement: "Web components require JavaScript; migration from Shoelace must preserve fallbacks and test them."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by Font Awesome; documentation and package metadata reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, licence, version, and the archived status of Shoelace
+    reviewed 2026-12-08. Candidate only.
+  reviewed_version: "3.15.0"
+  maintenance_status: active
+
+- id: nhs-design-system
+  domain: NHS Design System
+  url: https://service-manual.nhs.uk/design-system
+  full_url: https://service-manual.nhs.uk/design-system
+  best_for: accessible UK health-service components and patterns
+  description: >
+    The NHS digital service manual design system, with components and patterns
+    for UK health services. Evaluated as a candidate for projects already using
+    NHS.UK Frontend.
+  authority_level: authoritative
+  topic_tags:
+  - design-system
+  - components
+  - government
+  - forms
+  jurisdiction: UK
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: NHS England
+  license: MIT
+  status: active
+  ai_scraping: allowed
+  resource_type: component
+  component_name: NHS.UK Frontend
+  component_type: government design system
+  repository_url: https://github.com/nhsuk/nhsuk-frontend
+  documentation_url: https://service-manual.nhs.uk/design-system/components
+  intended_use: Consider only when the project has already adopted NHS.UK Frontend.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: nhsuk-frontend 10.7.2 was observed on npm on 2026-12-08.
+  accessibility_limitations: Design-system documentation is not an independent assessment of a consuming service.
+  test_evidence: Upstream tests are documented; they were not executed for this review.
+  progressive_enhancement: "Server-rendered HTML and CSS are available; interactive components depend on the design system JavaScript."
+  authority_basis: "Maintained by NHS England; government design-system documentation reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08. Candidate only.
+  reviewed_version: "10.7.2"
+  maintenance_status: active
+
+- id: gc-design-system
+  domain: GC Design System
+  url: https://design-system.canada.ca/
+  full_url: https://design-system.canada.ca/
+  best_for: Government of Canada components and design guidance
+  description: >
+    The Government of Canada design system, providing components and patterns
+    for Canadian federal services. Evaluated as a candidate; not used by a
+    catalogue pattern yet.
+  authority_level: authoritative
+  topic_tags:
+  - design-system
+  - components
+  - government
+  jurisdiction: Canada
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Government of Canada
+  license: MIT
+  status: active
+  ai_scraping: allowed
+  resource_type: component
+  component_name: GC Design System
+  component_type: government design system
+  repository_url: https://github.com/cds-snc/gcds-components
+  documentation_url: https://design-system.canada.ca/en/
+  intended_use: Consider only when the project has already adopted the GC Design System.
+  native_alternatives: Prefer native elements and existing project components.
+  compatibility: "@gcds-core/components 1.7.1 was observed on npm on 2026-12-08."
+  accessibility_limitations: No independent testing was performed; consumer content and page structure remain the project's responsibility.
+  progressive_enhancement: "Server-rendered HTML and CSS are available; interactive components depend on the design system JavaScript."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by the Government of Canada; design-system documentation reviewed 2026-12-08, not independently tested."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08. Candidate only.
+  reviewed_version: "1.7.1"
+  maintenance_status: active
+
+- id: drupal-accessibility
+  domain: Drupal Accessibility
+  url: https://www.drupal.org/about/features/accessibility
+  full_url: https://www.drupal.org/about/features/accessibility
+  best_for: Drupal core accessibility APIs and coding standards
+  description: >
+    Drupal's accessibility documentation and core APIs, including Form API
+    labels and errors, the announce helper, and the dialog API. Drupal.org
+    documentation pages blocked automated access during the review, so the
+    catalogue used the Drupal 11.x source on GitHub as its primary source.
+  authority_level: authoritative
+  topic_tags:
+  - drupal
+  - cms
+  - forms
+  - php
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Drupal Association
+  license: GPL-2.0-or-later
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Drupal core
+  component_type: CMS and framework
+  repository_url: https://github.com/drupal/drupal
+  documentation_url: https://www.drupal.org/docs/develop/standards/accessibility-coding-standards
+  intended_use: >
+    Consider when the project is already Drupal. Correct the existing Form API,
+    announce, or dialog integration before adding another library.
+  native_alternatives: Use Drupal's Form API and native HTML controls before a parallel form or dialog library.
+  compatibility: Drupal 11.x source was inspected. No Drupal site was run for this review.
+  accessibility_limitations: >
+    Themes and contributed modules can replace core rendering. Source inspection
+    is not evidence that a Drupal site is accessible.
+  test_evidence: No Drupal site or contributed module was tested.
+  reviewed_version: "11.x source"
+  progressive_enhancement: "Drupal renders forms and dialogs server-side and enhances them with JavaScript; test the no-script and enhanced states used by the project."
+  authority_basis: "Maintained by the Drupal Association; Drupal 11.x source reviewed 2026-12-08, no site was run."
+  curation_status: reviewed
+  curation_notes: >
+    Drupal 11.x source reviewed 2026-12-08. The drupal.org documentation page
+    returned a bot challenge, so it was not used for claims. Reviewed is not an
+    endorsement or a WCAG result.
+  maintenance_status: active
+
+- id: wagtail
+  domain: Wagtail
+  url: https://docs.wagtail.org/
+  full_url: https://docs.wagtail.org/
+  best_for: Wagtail CMS development and accessibility considerations
+  description: >
+    Documentation for Wagtail, a Django content management system. Evaluated as
+    a candidate; the review did not establish a dedicated accessibility
+    component catalogue, so the catalogue does not currently include a Wagtail
+    repair option.
+  authority_level: established
+  topic_tags:
+  - cms
+  - python
+  - django
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Wagtail
+  license: BSD-3-Clause
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: Wagtail
+  component_type: CMS
+  repository_url: https://github.com/wagtail/wagtail
+  documentation_url: https://docs.wagtail.org/en/stable/
+  intended_use: Consider only when the project is already Wagtail; check the project's templates and components.
+  native_alternatives: Prefer native HTML and the project's existing templates.
+  compatibility: Wagtail 8.1.1 documentation was observed on 2026-12-08.
+  accessibility_limitations: No independent testing was performed; no dedicated accessibility component catalogue was established in this review.
+  progressive_enhancement: "Wagtail renders content server-side; editor and interactive components depend on the project templates and scripts."
+  test_evidence: "Upstream tests are documented; they were not executed for this registry review."
+  authority_basis: "Maintained by the Wagtail project; documentation reviewed 2026-12-08, no site was run."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08. Candidate only.
+  reviewed_version: "8.1.1"
+  maintenance_status: active
+
+- id: wordpress-accessibility
+  domain: WordPress Accessibility
+  url: https://developer.wordpress.org/coding-standards/wordpress-coding-standards/accessibility/
+  full_url: https://developer.wordpress.org/coding-standards/wordpress-coding-standards/accessibility/
+  best_for: WordPress accessibility coding standards and wp.a11y announcements
+  description: >
+    WordPress accessibility coding standards and the wp.a11y announcement
+    helper. The standards describe expectations for WordPress code; they do not
+    establish that a theme or plugin is accessible.
+  authority_level: authoritative
+  topic_tags:
+  - wordpress
+  - cms
+  - php
+  - javascript
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: WordPress
+  license: GPL-2.0-or-later
+  status: active
+  ai_scraping: restricted
+  resource_type: component
+  component_name: WordPress core
+  component_type: CMS
+  repository_url: https://github.com/WordPress/WordPress
+  documentation_url: https://developer.wordpress.org/coding-standards/wordpress-coding-standards/accessibility/
+  intended_use: Consider when the project is already WordPress; use the coding standards and wp.a11y rather than a parallel announcement library.
+  native_alternatives: Prefer native HTML and the theme's existing templates.
+  compatibility: WordPress core wp.a11y script was inspected; no WordPress site was run.
+  accessibility_limitations: Themes and plugins can bypass or replace core behavior. Coding standards are not a conformance test.
+  test_evidence: No WordPress site was tested.
+  reviewed_version: "core script reviewed"
+  progressive_enhancement: "WordPress renders content server-side; theme and plugin JavaScript must preserve a usable no-script baseline where required."
+  authority_basis: "Maintained by the WordPress project; coding standards and core script reviewed 2026-12-08, no site was run."
+  curation_status: reviewed
+  curation_notes: Coding standards and core script reviewed 2026-12-08. Reviewed is not an endorsement or a WCAG result.
+  maintenance_status: active
+
+- id: deque-axe-core
+  domain: Deque axe-core
+  url: https://github.com/dequelabs/axe-core
+  full_url: https://github.com/dequelabs/axe-core
+  best_for: automated accessibility rule evaluation and rule documentation
+  description: >
+    The axe-core accessibility engine and its rule documentation. axe-core finds
+    a subset of accessibility issues; a zero-violation result is not a
+    conformance result and incomplete results require review.
+  authority_level: authoritative
+  topic_tags:
+  - testing
+  - automated-testing
+  - rules
+  - wcag
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Deque Systems
+  license: MPL-2.0
+  status: active
+  ai_scraping: restricted
+  resource_type: tool
+  repository_url: https://github.com/dequelabs/axe-core
+  documentation_url: https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md
+  intended_use: Use for deterministic rule evaluation in the states that are scanned; record the version and review incomplete results.
+  compatibility: The repository pins axe-core 4.11.1 in examples/playwright; newer releases exist.
+  accessibility_limitations: Automated rules cannot judge content quality, focus order, or whether a repair is usable.
+  test_evidence: Rule identifiers are checked against the installed axe-core version during catalogue validation.
+  authority_basis: "Maintained by Deque Systems; rule documentation reviewed and rule ids validated against the installed axe-core version, not independently tested."
+  curation_status: reviewed
+  curation_notes: Rule metadata and licence reviewed 2026-12-08. A rule pass is not a WCAG conformance result.
+  reviewed_version: "4.11.1"
+
+- id: guidepup
+  domain: Guidepup
+  url: https://www.guidepup.dev/
+  full_url: https://www.guidepup.dev/
+  best_for: screen reader automation for assistive-technology testing
+  description: >
+    A screen reader automation library supporting VoiceOver, NVDA, and Orca.
+    Guidepup is platform-bound and requires a real screen reader and headed
+    browser for real-reader tests. It is not installed in ACCESSIBILITY.md.
+  authority_level: community-expert
+  topic_tags:
+  - testing
+  - assistive-technology
+  - screen-reader
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Guidepup
+  license: MIT
+  status: active
+  ai_scraping: restricted
+  resource_type: tool
+  repository_url: https://github.com/guidepup/guidepup
+  documentation_url: https://www.guidepup.dev/
+  intended_use: >
+    Use only when a real screen reader environment is available and the project
+    has deliberately upgraded to a compatible Node.js and Playwright version.
+  compatibility: >
+    @guidepup/guidepup 0.41.0 declares Node.js >=24 and @guidepup/playwright
+    0.21.0 declares @playwright/test >=1.62.1. The repository currently pins
+    Playwright 1.56.1 and declares Node.js >=20.
+  accessibility_limitations: >
+    Simulated screen readers are not real assistive technology. Real-reader
+    tests are platform-bound, serial, and headed.
+  test_evidence: No Guidepup test was run in this repository.
+  authority_basis: "Maintained by the Guidepup project; documentation and npm metadata reviewed 2026-12-08, no assistive-technology test was run."
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, package versions, and platform constraints reviewed
+    2026-12-08. Not installed; no assistive-technology evidence was produced.
+  reviewed_version: "0.41.0"
+
+- id: playwright
+  domain: Playwright
+  url: https://playwright.dev/
+  full_url: https://playwright.dev/
+  best_for: browser interaction and behavioural accessibility assertions
+  description: >
+    Playwright drives real browsers for keyboard, focus, visibility, and layout
+    assertions. It does not evaluate accessibility conformance by itself and
+    does not replace assistive-technology testing.
+  authority_level: established
+  topic_tags:
+  - testing
+  - browser
+  - behavioural-testing
+  jurisdiction: global
+  wcag_version:
+  - '2.2'
+  last_reviewed: '2026-12-08'
+  owner: Microsoft
+  license: Apache-2.0
+  status: active
+  ai_scraping: restricted
+  resource_type: tool
+  repository_url: https://github.com/microsoft/playwright
+  documentation_url: https://playwright.dev/docs/
+  intended_use: Use to reproduce keyboard and rendered-state behaviour, not to claim conformance.
+  compatibility: The repository pins Playwright 1.56.1 in examples/playwright and examples/repair-catalogue.
+  accessibility_limitations: Behavioural checks are environment-specific and can be flaky; record the browser, viewport, and state.
+  test_evidence: The existing Reflow and Focus Visible suites and the repair-catalogue fixture suite are executed in this repository.
+  authority_basis: "Maintained by Microsoft; API documentation and the repository test runs were reviewed 2026-12-08."
+  curation_status: reviewed
+  curation_notes: Documentation, licence, and version reviewed 2026-12-08.
+  reviewed_version: "1.56.1"

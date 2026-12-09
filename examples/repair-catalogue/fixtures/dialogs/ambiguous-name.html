@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a dialog named "Information", which is technically present but not meaningful.
+  Intended behaviour: the dialog explains a session timeout and offers a way to stay signed in.
+  Expected automated finding: no axe-core aria-dialog-name violation.
+  Expected behavioural finding: the dialog is named and focus moves into it, but the name does not state the purpose.
+  Relevant WCAG: 4.1.2, 2.4.6.
+  Manual assessment: required. Decide whether "Information" helps a user understand the dialog.
+  Known limitations: automation cannot judge whether an accessible name is meaningful.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous dialog name</title>
+</head>
+<body>
+<main>
+  <h1>Ambiguous dialog name</h1>
+  <button type="button" id="open">Show session notice</button>
+  <dialog id="notice" aria-labelledby="notice-title">
+    <h2 id="notice-title">Information</h2>
+    <p>Your session will end in two minutes.</p>
+    <button type="button" id="stay">Stay signed in</button>
+    <button type="button" id="close">Sign out</button>
+  </dialog>
+</main>
+<script>
+  var dialog = document.getElementById('notice');
+  document.getElementById('open').addEventListener('click', function () { dialog.showModal(); });
+  document.getElementById('close').addEventListener('click', function () { dialog.close(); });
+  document.getElementById('stay').addEventListener('click', function () { dialog.close(); });
+</script>
+</body>
+</html>

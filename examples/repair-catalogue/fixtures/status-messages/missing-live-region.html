@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a visual success message with no live region or status role.
+  Intended behaviour: saving updates a message without moving focus.
+  Expected automated finding: none. No current axe-core rule evaluates this status message.
+  Expected behavioural finding: the message text changes, but the container has no role or live property.
+  Relevant WCAG: 4.1.3.
+  Manual assessment: use a screen reader to confirm the update is silent.
+  Known limitations: automated markup scans cannot establish whether an announcement occurred.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: status message without a live region</title>
+</head>
+<body>
+<main>
+  <h1>Status message without a live region</h1>
+  <button type="button" id="save">Save draft</button>
+  <p id="message">Not saved yet.</p>
+</main>
+<script>
+  document.getElementById('save').addEventListener('click', function () {
+    document.getElementById('message').textContent = 'Draft saved';
+  });
+</script>
+</body>
+</html>

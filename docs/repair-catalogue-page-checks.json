@@ -1,0 +1,729 @@
+{
+  "measured_on": "2026-12-08",
+  "method": {
+    "tool": "Playwright 1.56.1 (headless Chromium)",
+    "reflow": "examples/playwright/reflow-risk.mjs at a 320x720 viewport",
+    "focus": "examples/playwright/focus-visible-risk.mjs at 1280x900, max 8 tab stops",
+    "forced_colors": "same focus check with forcedColors: active, max 6 tab stops on 3 pages",
+    "note": "These are risk indicators and observed pixel changes, not WCAG conformance results. cantTell results are inconclusive and are not passes."
+  },
+  "results": {
+    "reflow": [
+      {
+        "page": "/examples/repair-catalogue/README.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/AGENT_BRIEF.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/browse.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/technology-context.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/verification.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/retrieval.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/mcp-contract.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/relationships.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/governance.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/evaluation.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/atag-mapping.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/curation.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/index.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/buttons.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/forms.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/dialogs.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/navigation.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/focus-indicators.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/color-contrast.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/status-messages.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/target-size.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/responsive-layouts.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/images-and-svg.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/docs/INFORMATION_EFFICIENCY.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      },
+      {
+        "page": "/docs/REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.html",
+        "verdict": "no-overflow-detected",
+        "overflow": false,
+        "elements": 0
+      }
+    ],
+    "focus": [
+      {
+        "page": "/examples/repair-catalogue/README.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 8,
+          "cantTell": 0,
+          "skipped": 0
+        },
+        "verdicts": [
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/AGENT_BRIEF.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/browse.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/technology-context.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/verification.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/retrieval.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/mcp-contract.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/relationships.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 8,
+          "cantTell": 0,
+          "skipped": 0
+        },
+        "verdicts": [
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/governance.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/evaluation.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/atag-mapping.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/curation.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/buttons.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/forms.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 8,
+          "cantTell": 0,
+          "skipped": 0
+        },
+        "verdicts": [
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/dialogs.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/navigation.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 8,
+          "cantTell": 0,
+          "skipped": 0
+        },
+        "verdicts": [
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/focus-indicators.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/color-contrast.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 8,
+          "cantTell": 0,
+          "skipped": 0
+        },
+        "verdicts": [
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/status-messages.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/target-size.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/responsive-layouts.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/images-and-svg.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/docs/INFORMATION_EFFICIENCY.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/docs/REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.html",
+        "summary": {
+          "total": 8,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 7,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      }
+    ],
+    "forced": [
+      {
+        "page": "/examples/repair-catalogue/patterns/dialogs.html",
+        "summary": {
+          "total": 6,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 5,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/patterns/forms.html",
+        "summary": {
+          "total": 6,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 5,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      },
+      {
+        "page": "/examples/repair-catalogue/browse.html",
+        "summary": {
+          "total": 6,
+          "confirmedNoVisibleChange": 0,
+          "potentialMissingIndicator": 0,
+          "visibleChangeDetected": 5,
+          "cantTell": 1,
+          "skipped": 0
+        },
+        "verdicts": [
+          "cant-tell-no-coverage",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected",
+          "visible-change-detected"
+        ]
+      }
+    ]
+  }
+}

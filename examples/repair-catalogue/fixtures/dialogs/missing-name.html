@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a modal dialog with no accessible name.
+  Intended behaviour: the dialog asks for confirmation and should expose its purpose.
+  Expected automated finding: axe-core `aria-dialog-name` violation.
+  Expected behavioural finding: the dialog is exposed, but its name is empty.
+  Relevant WCAG: 4.1.2, 1.3.1, 2.4.3.
+  Manual assessment: confirm the visible heading and the dialog name communicate the purpose.
+  Known limitations: the fixture does not move focus or hide the background, which are separate barriers.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: dialog without a name</title>
+</head>
+<body>
+<main>
+  <h1>Dialog without a name</h1>
+  <p>The overlay below is visible for inspection.</p>
+  <div role="dialog" aria-modal="true" class="overlay">
+    <h2>Delete this item?</h2>
+    <p>This cannot be undone.</p>
+    <button type="button">Delete</button>
+    <button type="button">Cancel</button>
+  </div>
+</main>
+</body>
+</html>

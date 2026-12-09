@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a complex chart with a non-empty but insufficient alternative.
+  Intended behaviour: the chart compares inspection findings across four months.
+  Expected automated finding: no axe-core image-alt violation.
+  Expected behavioural finding: the image has a name, but the name does not convey the trend or the values.
+  Relevant WCAG: 1.1.1.
+  Manual assessment: required. Decide whether the alt and the linked data table convey the same information.
+  Known limitations: automation cannot judge whether a text alternative conveys the chart's meaning.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous chart alternative</title>
+</head>
+<body>
+<main>
+  <h1>Ambiguous chart alternative</h1>
+  <img src="chart.png" width="480" height="240" alt="Chart">
+  <p><a href="#data">Data</a></p>
+</main>
+</body>
+</html>

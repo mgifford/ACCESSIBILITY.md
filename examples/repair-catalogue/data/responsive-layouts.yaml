@@ -1,0 +1,572 @@
+schema_version: "1.0"
+
+id: responsive-layouts
+title: Responsive layouts, zoom, and reflow
+summary: >
+  A layout barrier appears when the page only works at one width, zoom level,
+  text size, or orientation. Content that clips, overlaps, disappears, or forces
+  two-dimensional scrolling turns a usable task into a guessing game.
+
+component: layout
+aliases:
+  - reflow
+  - responsive design
+  - zoom
+  - text spacing
+  - viewport
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Page and component layouts at narrow viewports and at 200% and 400% zoom.
+    - Text resizing, text spacing overrides, and orientation changes.
+    - Sticky headers, fixed panels, data tables, and long unbroken content.
+  excludes:
+    - Target size and spacing between controls, which have their own pattern.
+    - Print layout, which is covered by the print guidance.
+    - Native application layouts outside the browser.
+
+barriers:
+  - id: reflow-horizontal-scroll
+    title: The page requires horizontal scrolling at a narrow viewport
+    description: >
+      At a 320 CSS-pixel-wide viewport, the page is wider than the viewport and
+      requires two-dimensional scrolling for ordinary content.
+    user_impact: >
+      People who magnify content, use a narrow window, or use a small screen
+      must scroll horizontally to read each line, which makes long content
+      effectively unusable.
+    wcag:
+      - "1.4.10"
+
+  - id: reflow-content-clipped
+    title: Content is clipped or disappears instead of reflowing
+    description: >
+      A fixed-height container, overflow: hidden, or absolute positioning hides
+      text when the viewport narrows or content grows.
+    user_impact: >
+      Users cannot read or operate content that is present in the DOM but
+      visually removed, often without any indication that content is missing.
+    wcag:
+      - "1.4.10"
+      - "1.4.4"
+
+  - id: reflow-zoom-blocked
+    title: Zoom or text resizing is blocked
+    description: >
+      The viewport meta tag disables user scaling, fixes a maximum scale, or the
+      layout uses viewport units in a way that prevents text from resizing.
+    user_impact: >
+      Low-vision users cannot enlarge content to a readable size, which may
+      make the entire page inaccessible regardless of other fixes.
+    wcag:
+      - "1.4.4"
+
+  - id: reflow-text-spacing
+    title: Content breaks when text spacing is increased
+    description: >
+      Increasing line height, paragraph spacing, letter spacing, and word
+      spacing causes text to clip, overlap, or disappear.
+    user_impact: >
+      People with dyslexia, low vision, or cognitive disabilities who apply
+      their own spacing preferences lose content or cannot read it.
+    wcag:
+      - "1.4.12"
+
+  - id: reflow-orientation-locked
+    title: The interface is locked to one orientation
+    description: >
+      The layout or a script requires portrait or landscape orientation even
+      though the content does not inherently need it.
+    user_impact: >
+      People who mount a device in a fixed orientation cannot use the interface.
+    wcag:
+      - "1.3.4"
+
+  - id: reflow-sticky-obscures
+    title: Sticky content covers the focused or required content
+    description: >
+      A sticky header, footer, cookie banner, or chat widget covers content when
+      the viewport is narrow or zoomed.
+    user_impact: >
+      Keyboard users lose the focused control, and readers lose the beginning or
+      end of the content they are trying to reach.
+    wcag:
+      - "2.4.11"
+      - "1.4.10"
+
+requirements:
+  wcag:
+    - id: "1.4.10"
+      relationship: primary
+      note: Content must reflow to a 320 CSS-pixel equivalent width without two-dimensional scrolling, except for content that requires it.
+    - id: "1.4.4"
+      relationship: primary
+      note: Text must resize up to 200% without loss of content or functionality.
+    - id: "1.4.12"
+      relationship: primary
+      note: Content must not be lost when the specified text spacing overrides are applied.
+    - id: "1.3.4"
+      relationship: relevant
+      note: Content must not restrict its view and operation to a single display orientation unless essential.
+    - id: "2.4.11"
+      relationship: relevant
+      note: Focused content must not be entirely hidden by author-created sticky or fixed content.
+    - id: "1.4.8"
+      relationship: contextual
+      note: AAA Visual Presentation includes line length, alignment, and user-selected colors; it is an opportunity, not the AA baseline.
+
+  techniques:
+    - id: C31
+      title: Using CSS Flexbox to reflow content
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C31
+    - id: C32
+      title: Using media queries and grid CSS to reflow columns
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C32
+    - id: C33
+      title: Allowing for Reflow with Long URLs and Strings of Text
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C33
+    - id: C34
+      title: Using media queries to un-fixing sticky headers / footers
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C34
+    - id: C36
+      title: Allowing for text spacing override
+      url: https://www.w3.org/WAI/WCAG22/Techniques/css/C36
+    - id: F102
+      title: Failure of Success Criterion 1.4.10 due to content disappearing and not being available when content has reflowed
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F102
+    - id: F104
+      title: Failure of Success Criterion 1.4.12 due to clipped or overlapped content when text spacing is adjusted
+      url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F104
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: meta-viewport
+      url: https://dequeuniversity.com/rules/axe/4.11/meta-viewport
+      barrier_ids:
+        - reflow-zoom-blocked
+      limitations: >
+        Detects a viewport meta tag that disables zoom or limits scale. It does
+        not detect CSS or script that prevents text resizing.
+    - engine: axe-core
+      rule_id: scrollable-region-focusable
+      url: https://dequeuniversity.com/rules/axe/4.11/scrollable-region-focusable
+      barrier_ids:
+        - reflow-content-clipped
+      limitations: >
+        Detects scrollable regions that keyboard users cannot reach. It does not
+        detect clipped content with no scrollbar at all.
+
+  behavioral:
+    - id: reflow-narrow-viewport
+      description: >
+        Resize the page to a 320 CSS-pixel equivalent viewport and measure
+        horizontal overflow. This is the repository's existing Reflow
+        behavioural risk check, not a conformance test.
+      fixture: ../playwright/fixtures/reflow/02-fixed-width-layout.html
+      assertion: No document-level horizontal overflow is detected, or the result is reported as a risk indicator for manual review.
+      automation_status: implemented
+    - id: reflow-text-spacing
+      description: >
+        Apply the WCAG text-spacing overrides and confirm content is not clipped
+        or overlapped.
+      fixture: fixtures/responsive-layouts/text-spacing.html
+      assertion: No content is clipped or overlapped after the spacing overrides.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: reflow-magnification
+      description: >
+        With a screen magnifier or browser zoom, read and operate the page at
+        200% and 400% and confirm content remains reachable without horizontal
+        scrolling.
+      screen_readers:
+        - other
+      environment_note: >
+        Record the magnification product, zoom level, viewport, and browser. This
+        is primarily a visual and interaction check.
+    - id: reflow-reading-order
+      description: >
+        With a supported screen reader, resize or zoom the page and confirm the
+        reading order still matches the visual order.
+      screen_readers:
+        - voiceover
+        - nvda
+
+  manual:
+    - Test at a 320 CSS-pixel-wide viewport and at 400% zoom on a 1280-pixel-wide window.
+    - Apply the WCAG text-spacing overrides and confirm no content is clipped or overlapped.
+    - Resize text to 200% and confirm no content or functionality is lost.
+    - Rotate the device or change orientation and confirm the interface remains usable unless orientation is essential.
+    - Check long URLs, code blocks, tables, and unbroken strings.
+    - Check sticky headers, footers, banners, and chat widgets at narrow widths and high zoom.
+
+repair_options:
+  - id: native-responsive-css
+    title: Use fluid layout, wrapping, and overflow controls in CSS
+    strategy: native-platform
+    summary: >
+      Replace fixed widths and heights with content-driven sizing, allow
+      wrapping, and give genuinely scrollable regions their own keyboard-
+      accessible container so the page itself does not overflow.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: css-layout
+          scope: platform
+    guidance:
+      - "Remove fixed pixel widths from page containers and use max-width with width: 100%."
+      - "Allow text and flex items to wrap; avoid white-space: nowrap on ordinary prose."
+      - Use min-height instead of fixed height for containers that hold text.
+      - "Give long URLs and unbroken strings a wrapping strategy such as overflow-wrap: anywhere where appropriate."
+      - Keep data tables scrollable inside their own labelled, keyboard-focusable container rather than making the whole page scroll horizontally.
+      - Remove or reduce sticky positioning at narrow viewports, and reserve space so focused content is not obscured.
+      - Do not disable zoom with user-scalable=no or maximum-scale=1.
+      - Test with the text-spacing overrides, not only at the default browser settings.
+    sources:
+      - mdn-responsive-design
+      - mdn-grid
+      - technique-c31
+      - technique-c32
+      - technique-c33
+      - technique-c36
+      - technique-f102
+      - technique-f104
+    compatibility:
+      status: confirmed
+      basis: Responsive CSS layout, media queries, and overflow are supported by current browsers.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Some content, such as a wide data table or a map, genuinely requires two-dimensional layout; the exception must be documented and usable.
+      - A responsive fix can change information density and needs design review.
+      - Browser zoom and text-only zoom behave differently and both need testing.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-layout
+    title: Correct the project's layout container or breakpoints
+    strategy: existing-project-component
+    summary: >
+      When a shared layout, grid, or page shell causes the overflow, correct the
+      shared container instead of adding a one-off media query to each page.
+    applies_to: {}
+    guidance:
+      - Find the shared page shell, grid, card, and table wrappers that set width or overflow.
+      - Identify the narrowest supported viewport and the zoom level at which the layout fails.
+      - Correct the shared container and its breakpoints, then re-test the densest pages.
+      - Remove local overrides that reintroduce fixed widths.
+      - Add a narrow-viewport check to the project's visual regression or review process.
+    sources:
+      - project-internal-layout
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's layout architecture, which the
+        catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - A shared layout change can affect every page and needs broad regression coverage.
+      - The catalogue cannot verify the project's breakpoints or components.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: uswds-layout-grid
+    title: Use the USWDS layout grid
+    strategy: existing-framework-component
+    summary: >
+      USWDS provides a responsive layout grid with documented breakpoints for
+      projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented grid utilities instead of fixed-width containers.
+      - Verify the project's own content and tables at the narrowest breakpoint; the grid does not fix oversized content.
+      - Keep sticky and fixed elements from obscuring content when the grid collapses.
+    sources:
+      - uswds-layout-grid
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using USWDS.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - Grid utilities do not guarantee that tables, media, or long strings reflow.
+      - The catalogue has not independently tested a project using the grid.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: established-reflow-technique
+    title: Apply the WCAG reflow and text-spacing techniques
+    strategy: established-upstream-pattern
+    summary: >
+      The published WCAG techniques describe flexbox and grid reflow, long-string
+      wrapping, sticky-header removal, and text-spacing overrides.
+    applies_to:
+      platforms:
+        - web
+    guidance:
+      - Use C31 or C32 to reflow columns rather than forcing a fixed multi-column layout.
+      - Use C33 for long URLs and unbroken strings.
+      - Use C34 to un-fix sticky headers and footers at narrow viewports.
+      - Use C36 to support text-spacing overrides.
+      - Treat the techniques as implementation guidance, not as a conformance test.
+    sources:
+      - technique-c31
+      - technique-c32
+      - technique-c33
+      - technique-c34
+      - technique-c36
+    compatibility:
+      status: potential
+      basis: Applies to web projects that can implement and test the CSS.
+    required_dependencies: []
+    known_limitations:
+      - The techniques are informative and do not cover every content type.
+      - Reflow and text spacing still require rendered testing at multiple widths and zoom levels.
+    licence: W3C Document License
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Adding user-scalable=no or maximum-scale=1 to the viewport meta tag.
+  - Using fixed pixel widths and heights for page containers that hold text.
+  - "Hiding overflowing content with overflow: hidden instead of letting it reflow."
+  - Making the whole page scroll horizontally because one data table is wide.
+  - Keeping sticky headers and footers fixed at every viewport.
+  - Using viewport units for font sizes that do not respond to user text settings.
+  - Testing only at desktop width or only with browser zoom, not both zoom and text spacing.
+  - Treating a clean reflow risk indicator as proof that all content passes.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: meta-viewport
+      note: Run on every page template to detect zoom blocking.
+    - engine: axe-core
+      rule_id: scrollable-region-focusable
+      note: Run where tables or code blocks have their own scroll containers.
+  behavioral:
+    - Run the repository's existing Reflow behavioural risk check at a 320 CSS-pixel viewport and treat the result as an indicator requiring review.
+    - Apply the WCAG text-spacing overrides and assert no content is clipped or overlapped.
+    - Resize text to 200% and assert no content or functionality is lost.
+    - Rotate the viewport and assert the interface remains usable unless orientation is essential.
+    - Check sticky content at narrow widths and high zoom.
+  assistive_technology:
+    - At 200% and 400% zoom, read and operate the page with a screen magnifier or browser zoom.
+    - Confirm reading order still matches visual order after reflow with a screen reader.
+  manual:
+    - Confirm long content, tables, code, and media have a usable strategy at narrow widths.
+    - Confirm no content disappears at any supported zoom level.
+    - Confirm the layout remains usable with a small viewport and a large text setting at the same time.
+    - Confirm any two-dimensional exception is documented and genuinely necessary.
+  evidence:
+    - Record the viewport width, zoom level, text-spacing overrides, and orientation tested.
+    - Record the pages and components tested, including the densest tables and forms.
+    - Record any content treated as an exception and the reason.
+
+enhancements:
+  - wcag: "1.4.8"
+    level: AAA
+    recommendation: >
+      Consider enhanced visual presentation for long-form text, including line
+      length, spacing, alignment, and user-selected foreground and background
+      colors.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "2.4.12"
+    level: AAA
+    recommendation: >
+      Ensure focused content is fully visible at every supported viewport and
+      zoom level, including when sticky content is present.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "1.4.6"
+    level: AAA
+    recommendation: >
+      Prefer enhanced text contrast when reflow or zoom changes the effective
+      size and background of text.
+    assessment:
+      automated: partial
+      manual: recommended
+    status: opportunity
+
+upstream:
+  - id: layout-component-upstream
+    opportunity: >
+      If a shared layout component or grid forces horizontal overflow at narrow
+      widths, contribute the reflow fix upstream rather than adding local
+      overrides to every page.
+    owner: The layout component maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:1.4.10
+    strength: exact
+  - type: addresses
+    target: wcag:1.4.4
+    strength: exact
+  - type: detected-by
+    target: axe-core:meta-viewport
+    strength: partial
+  - type: detected-by
+    target: behavioral:reflow-narrow-viewport
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:C32
+    strength: contextual
+  - type: informed-by
+    target: w3c-technique:C36
+    strength: contextual
+  - type: enhancement
+    target: wcag:1.4.8
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-responsive-design
+    title: Responsive web design
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: mdn-grid
+    title: CSS grid layout
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-c31
+    title: "C31: Using CSS Flexbox to reflow content"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C31
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c32
+    title: "C32: Using media queries and grid CSS to reflow columns"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C32
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c33
+    title: "C33: Allowing for Reflow with Long URLs and Strings of Text"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C33
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c34
+    title: "C34: Using media queries to un-fixing sticky headers / footers"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C34
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-c36
+    title: "C36: Allowing for text spacing override"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/css/C36
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f102
+    title: "F102: Failure of Success Criterion 1.4.10 due to content disappearing and not being available when content has reflowed"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F102
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-f104
+    title: "F104: Failure of Success Criterion 1.4.12 due to clipped or overlapped content when text spacing is adjusted"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/failures/F104
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: uswds-layout-grid
+    title: USWDS Layout grid
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/utilities/layout-grid/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+  - id: project-internal-layout
+    title: The project's existing layout containers and breakpoints
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - The existing Reflow behavioural suite and the text-spacing fixture check were executed on 2026-12-08 in headless Chromium; the text-spacing fixture clipped as documented. The Reflow results remain risk indicators, and magnification behavior was not exercised.
+  - No magnification or assistive-technology testing was performed for this record.
+  - The existing Reflow behavioural module was not executed for this record at review time; its result is a risk indicator, not a WCAG verdict.
+  - Text-spacing overlays, orientation, and 400% zoom require rendered testing in supported browsers.
+  - Some content genuinely requires two-dimensional layout; exception decisions need human review.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. The
+    repository's existing behavioural Reflow module is referenced rather than
+    duplicated. The existing Reflow suite and the text-spacing fixture check
+    were executed on 2026-12-08. No magnification or assistive-technology
+    testing was performed.

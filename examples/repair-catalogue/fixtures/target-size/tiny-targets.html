@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  Fixture: three 16 by 16 CSS-pixel icon buttons with no spacing.
+  Intended behaviour: each button performs a different row action.
+  Expected automated finding: axe-core target-size violations.
+  Expected behavioural finding: the rendered targets are too small and too close for reliable pointing.
+  Relevant WCAG: 2.5.8.
+  Manual assessment: measure the targets and test with touch.
+  Known limitations: the rule's result depends on the viewport and may report incomplete for some overlaps.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: tiny targets</title>
+<style>
+  .row-actions { display: flex; gap: 0; }
+  .row-actions button { width: 16px; height: 16px; padding: 0; border: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tiny targets</h1>
+  <div class="row-actions">
+    <button type="button" aria-label="Edit"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><path d="M3 21l3.75-.75L21 6l-3-3L3.75 17.25z"></path></svg></button>
+    <button type="button" aria-label="Duplicate"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"></rect><path d="M4 16V4h12"></path></svg></button>
+    <button type="button" aria-label="Delete"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+  </div>
+</main>
+</body>
+</html>

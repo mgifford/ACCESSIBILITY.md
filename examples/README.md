@@ -17,6 +17,18 @@ not a vetted list or an endorsement.
 - [BEYOND_AA_BEST_PRACTICES](./BEYOND_AA_BEST_PRACTICES.md) - Canonical guide to the 31 WCAG 2.2 Level AAA success criteria, preferred implementation defaults, contextual decisions, specialist investments, exceptions, regression prevention, and reporting
 - [BEYOND_AA_EVALUATION_SCENARIOS](./BEYOND_AA_EVALUATION_SCENARIOS.md) - Review scenarios and expected outcomes for enhanced accessibility decisions, regressions, and negative cases
 
+## Repair and Prevention
+
+- [repair-catalogue/README](./repair-catalogue/README.md) — Context-aware repair patterns connecting barriers to WCAG requirements, detection methods, technology-specific options, verification contracts, AAA opportunities, provenance, and explicit assessment gaps
+- [Browse the repair catalogue](./repair-catalogue/browse.md) - Browse by component, WCAG criterion, engine rule, technology, repair strategy, review status, and AAA opportunity
+- [Technology context model](./repair-catalogue/technology-context.md) - How agents describe declared, installed, detected, and unknown technology versions
+- [Verification and evidence](./repair-catalogue/verification.md) - axe-core, Playwright, Guidepup, and human evaluation, with what each layer can and cannot establish
+- [Deterministic retrieval](./repair-catalogue/retrieval.md) - Reference implementation with explicit compatibility states and transparent ranking
+- [Catalogue governance](./repair-catalogue/governance.md) - Adding, reviewing, updating, and deprecating records
+- [Repair-pattern schema](./repair-catalogue/schemas/repair-pattern.schema.json) and [technology-context schema](./repair-catalogue/schemas/technology-context.schema.json)
+- [Generated JSON](./repair-catalogue/generated/repair-patterns/index.json) - Compact index, facets, and full catalogue for tools; static and usable without an LLM
+- [Fixture manifest](./repair-catalogue/fixtures/manifest.json) - Failure, correction, and ambiguous fixtures for the ten patterns
+
 ## Testing and Automation
 
 - [CI_CD_ACCESSIBILITY_BEST_PRACTICES](./CI_CD_ACCESSIBILITY_BEST_PRACTICES.md)

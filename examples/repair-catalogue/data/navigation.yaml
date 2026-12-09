@@ -1,0 +1,659 @@
+schema_version: "1.0"
+
+id: navigation
+title: Navigation and landmarks
+summary: >
+  Navigation barriers are about orientation and escape: can a keyboard or
+  screen reader user find the navigation, skip repeated content, tell where
+  they are, understand where a link goes, and operate a collapsed menu without
+  a pointer?
+
+component: navigation
+aliases:
+  - nav
+  - menu
+  - landmark
+  - skip link
+  - breadcrumb
+
+platform:
+  - web
+
+scope:
+  includes:
+    - Primary, secondary, footer, breadcrumb, and in-page navigation regions.
+    - Landmark structure, skip links, current-page indication, and mobile disclosure menus.
+    - Link purpose for navigational links.
+  excludes:
+    - Application menu bars and complex composite widgets; those need a dedicated pattern.
+    - Page titles and heading quality beyond the navigation region.
+    - In-page anchor links, which have their own guidance.
+
+barriers:
+  - id: nav-no-landmark
+    title: Navigation is not exposed as a landmark
+    description: >
+      A navigation region is built from divs and list items without a <nav>
+      landmark or an equivalent named navigation role, or multiple navigation
+      regions have no distinguishable names.
+    user_impact: >
+      Screen reader users cannot jump to navigation or tell one navigation
+      region from another, so they must traverse the page linearly.
+    wcag:
+      - "1.3.1"
+      - "2.4.1"
+
+  - id: nav-no-bypass
+    title: There is no way to bypass repeated navigation
+    description: >
+      Every page repeats a long navigation block and provides no skip link,
+      heading structure, or landmark shortcut to the main content.
+    user_impact: >
+      Keyboard and screen reader users must pass the same links on every page,
+      which is slow and fatiguing and can make the main content hard to reach.
+    wcag:
+      - "2.4.1"
+
+  - id: nav-current-not-exposed
+    title: The current page or section is not programmatically indicated
+    description: >
+      The current item is styled differently but has no aria-current, or the
+      visual state is the only indication.
+    user_impact: >
+      Users who cannot see the styling cannot tell where they are within the
+      site, increasing disorientation.
+    wcag:
+      - "1.3.1"
+      - "2.4.8"
+
+  - id: nav-link-purpose-unclear
+    title: Link purpose is unclear out of context
+    description: >
+      Navigation links use generic text such as "More", "Read more", or "Click
+      here", or an icon link has no accessible name.
+    user_impact: >
+      Screen reader users who list links, and speech input users who select by
+      name, cannot distinguish destinations.
+    wcag:
+      - "2.4.4"
+      - "4.1.2"
+
+  - id: nav-inconsistent
+    title: Navigation order or labeling changes between pages
+    description: >
+      The same navigation appears in a different order, with different labels,
+      or in a different location across a set of pages.
+    user_impact: >
+      Users must re-learn the navigation on every page, which is especially
+      costly for people with cognitive disabilities and for keyboard users who
+      rely on consistent tab order.
+    wcag:
+      - "3.2.3"
+
+  - id: nav-mobile-menu-inoperable
+    title: A collapsed navigation menu cannot be operated by keyboard
+    description: >
+      A hamburger button opens a menu only on click, does not expose
+      aria-expanded, does not move focus into the menu, or cannot be closed with
+      the keyboard.
+    user_impact: >
+      Keyboard and switch users cannot reach the site's navigation on narrow
+      screens, effectively locking them out of the site.
+    wcag:
+      - "2.1.1"
+      - "4.1.2"
+
+requirements:
+  wcag:
+    - id: "2.4.1"
+      relationship: primary
+      note: A mechanism must be available to bypass repeated blocks of content.
+    - id: "1.3.1"
+      relationship: primary
+      note: Navigation regions, lists, and current state must be programmatically determinable.
+    - id: "2.4.4"
+      relationship: primary
+      note: Link purpose must be determinable from the link text or its programmatic context.
+    - id: "4.1.2"
+      relationship: relevant
+      note: Navigation controls must expose name, role, and state, including expanded state.
+    - id: "2.1.1"
+      relationship: relevant
+      note: Navigation and its disclosure controls must be keyboard operable.
+    - id: "3.2.3"
+      relationship: relevant
+      note: Repeated navigation must appear in the same relative order across pages.
+    - id: "2.4.7"
+      relationship: relevant
+      note: Focus in navigation must be visible.
+    - id: "2.4.8"
+      relationship: contextual
+      note: Location within a set of pages should be available; this is AAA but strongly related to current-state handling.
+
+  techniques:
+    - id: G1
+      title: Adding a link at the top of each page that goes directly to the main content area
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G1
+    - id: G123
+      title: Adding a link at the beginning of a block of repeated content to go to the end of the block
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G123
+    - id: ARIA11
+      title: Using ARIA landmarks to identify regions of a page
+      url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11
+    - id: G141
+      title: Organizing a page using headings
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G141
+    - id: G130
+      title: Providing descriptive headings
+      url: https://www.w3.org/WAI/WCAG22/Techniques/general/G130
+
+detection:
+  automated_rules:
+    - engine: axe-core
+      rule_id: landmark-one-main
+      url: https://dequeuniversity.com/rules/axe/4.11/landmark-one-main
+      barrier_ids:
+        - nav-no-landmark
+      limitations: >
+        Best-practice rule: checks for a main landmark. It does not check that
+        navigation regions are named or that the landmark structure matches the
+        visual layout.
+      default_enabled: true
+    - engine: axe-core
+      rule_id: region
+      url: https://dequeuniversity.com/rules/axe/4.11/region
+      barrier_ids:
+        - nav-no-landmark
+      limitations: >
+        Best-practice rule: checks that page content is contained by landmarks.
+        It does not evaluate whether the region is the right one.
+      default_enabled: true
+    - engine: axe-core
+      rule_id: landmark-unique
+      url: https://dequeuniversity.com/rules/axe/4.11/landmark-unique
+      barrier_ids:
+        - nav-no-landmark
+      limitations: >
+        Detects landmarks of the same type without distinguishing names. It does
+        not require a navigation landmark to exist.
+      default_enabled: true
+    - engine: axe-core
+      rule_id: skip-link
+      url: https://dequeuniversity.com/rules/axe/4.11/skip-link
+      barrier_ids:
+        - nav-no-bypass
+      limitations: >
+        Checks that a skip link's target exists and is focusable. It cannot
+        confirm that the target is the start of the main content or that the
+        link is usable.
+      default_enabled: true
+    - engine: axe-core
+      rule_id: link-name
+      url: https://dequeuniversity.com/rules/axe/4.11/link-name
+      barrier_ids:
+        - nav-link-purpose-unclear
+      limitations: >
+        Detects links with no discernible text. It cannot judge whether the text
+        is descriptive or whether repeated link names have different purposes.
+    - engine: axe-core
+      rule_id: heading-order
+      url: https://dequeuniversity.com/rules/axe/4.11/heading-order
+      barrier_ids:
+        - nav-no-bypass
+      limitations: >
+        Best-practice rule: detects skipped heading levels. It does not check
+        whether headings describe the navigation or content.
+      default_enabled: false
+
+  behavioral:
+    - id: nav-skip-link
+      description: >
+        Load a page, press Tab once, and confirm a skip link becomes visible and
+        moves focus to the main content when activated.
+      fixture: fixtures/navigation/landmarks.html
+      assertion: The skip link is the first focusable element and moves focus to the main landmark.
+      automation_status: documented-only
+    - id: nav-mobile-disclosure
+      description: >
+        At a narrow viewport, open the navigation disclosure with the keyboard,
+        confirm aria-expanded changes, move through the links, and close it with
+        the documented key.
+      fixture: fixtures/navigation/mobile-disclosure.html
+      assertion: The disclosure is keyboard operable and its expanded state is exposed.
+      automation_status: documented-only
+    - id: nav-current-state
+      description: >
+        Confirm the current page's navigation item exposes aria-current and is
+        distinguishable without color.
+      fixture: fixtures/navigation/landmarks.html
+      assertion: The current item has aria-current="page" and a non-color indicator.
+      automation_status: documented-only
+
+  assistive_technology:
+    - id: nav-landmark-navigation
+      description: >
+        With a supported screen reader, list the landmarks and confirm each
+        navigation region has a distinct, meaningful name and that main content
+        is reachable.
+      screen_readers:
+        - voiceover
+        - nvda
+      expected: Navigation landmarks are listed by name and the main landmark is available.
+    - id: nav-heading-navigation
+      description: >
+        Navigate by headings through a page and confirm the navigation and main
+        content have a usable heading structure.
+      screen_readers:
+        - voiceover
+        - nvda
+
+  manual:
+    - Confirm the skip link is visible on focus and moves focus, not just the viewport, to the main content.
+    - Confirm multiple navigation regions have distinct names that describe their purpose.
+    - Confirm the current page is indicated by more than color.
+    - Confirm link text makes sense when read out of context.
+    - Confirm the navigation order is consistent across a representative set of pages.
+    - Confirm the mobile menu can be opened, traversed, and closed with the keyboard.
+
+repair_options:
+  - id: native-navigation-landmarks
+    title: Use native navigation landmarks and a real skip link
+    strategy: native-platform
+    summary: >
+      A <nav> element with a distinct aria-label, a <main> target, and a
+      first-focusable skip link provide the required structure without a
+      dependency.
+    applies_to:
+      platforms:
+        - web
+      dependencies:
+        - name: html-navigation-elements
+          scope: platform
+    guidance:
+      - Wrap each navigation region in <nav> and give each one a short aria-label that distinguishes it, such as "Primary" and "Footer".
+      - Use a real <a href="#main-content"> skip link as the first focusable element; make the target a <main id="main-content" tabindex="-1">.
+      - Make the skip link visible on focus, not permanently hidden or revealed only by pointer hover.
+      - Use a list for a set of navigation links when the list semantics help; do not add list roles to divs.
+      - Use aria-current="page" for the current page and a matching non-color visual indicator.
+      - Use a native <button> with aria-expanded and aria-controls for a collapsed mobile menu; do not use role="menu" for site navigation.
+      - Keep repeated navigation in the same relative order across pages.
+    sources:
+      - mdn-nav
+      - technique-g1
+      - technique-g123
+      - technique-aria11
+      - apg-disclosure
+    compatibility:
+      status: confirmed
+      basis: >
+        Native navigation elements, skip links, and aria-current are supported
+        by current browsers and assistive technologies.
+      verified_versions:
+        - current Chromium
+        - current Firefox
+        - current Safari
+    required_dependencies: []
+    known_limitations:
+      - Landmark names and link text are content decisions that require human review.
+      - A skip link must be tested in the rendered page; a correct-looking link can fail if the target is not focusable.
+      - Mobile disclosure behavior needs its own keyboard and screen reader testing.
+    licence: null
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: existing-project-navigation
+    title: Repair the navigation component the project already uses
+    strategy: existing-project-component
+    summary: >
+      Correct the shared header or navigation component so every page inherits
+      the landmark names, skip link, current state, and disclosure behavior.
+    applies_to: {}
+    guidance:
+      - Find the shared header, navigation, breadcrumb, and footer components.
+      - Add or correct the landmark names in the shared component rather than on individual pages.
+      - Make the skip link and current-state handling part of the component contract.
+      - Test the mobile disclosure once in the shared component and once in a representative page.
+      - Record any temporary divergence if the component is maintained outside the project.
+    sources:
+      - project-internal-navigation
+    compatibility:
+      status: potential
+      basis: >
+        Applicability depends on the project's existing navigation components,
+        which the catalogue cannot inspect.
+    required_dependencies: []
+    known_limitations:
+      - The catalogue cannot verify the component structure or its callers.
+      - A shared navigation change can affect every page and needs broad regression coverage.
+    licence: null
+    verification_status: proposed
+    last_verified: null
+
+  - id: govuk-header
+    title: Use the GOV.UK Design System header and skip link
+    strategy: existing-framework-component
+    summary: >
+      GOV.UK Frontend documents a header, service navigation, and skip link with
+      established markup and keyboard behavior for projects already using the
+      design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: govuk
+          dependency: govuk-frontend
+    guidance:
+      - Use the documented header and skip link components rather than rebuilding their markup.
+      - Keep the skip link as the first focusable element and point it at the main content container.
+      - Use the documented navigation item current-state handling, or add aria-current="page" where the product supplies it.
+      - Confirm the mobile menu behavior in the project's own responsive layout.
+    sources:
+      - govuk-header
+      - govuk-skip-link
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using GOV.UK Frontend.
+    required_dependencies:
+      - name: govuk-frontend
+        scope: runtime
+        note: Only appropriate when GOV.UK Frontend is already the project's design system.
+    known_limitations:
+      - The component documents structure and behavior but not the project's navigation labels or information architecture.
+      - The catalogue has not independently tested the component.
+    licence: MIT
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: uswds-header
+    title: Use the USWDS header component
+    strategy: existing-framework-component
+    summary: >
+      USWDS documents a header with navigation and mobile menu behavior for
+      projects already using the design system.
+    applies_to:
+      platforms:
+        - web
+      design_systems:
+        - name: uswds
+          dependency: "@uswds/uswds"
+    guidance:
+      - Use the documented header markup and initialization rather than recreating the menu behavior.
+      - Provide meaningful navigation landmark names and current-page state where the component supports them.
+      - Test the mobile menu open, traverse, and close behavior with a keyboard.
+      - Keep the skip link or bypass mechanism available even if the header component does not provide one.
+    sources:
+      - uswds-header
+    compatibility:
+      status: potential
+      basis: Applies only to projects already using USWDS.
+    required_dependencies:
+      - name: "@uswds/uswds"
+        scope: runtime
+        note: Only appropriate when USWDS is already the project's design system.
+    known_limitations:
+      - The header component does not decide the project's navigation labels or current-page logic.
+      - The catalogue has not independently tested the component.
+    licence: SEE LICENSE IN LICENSE.md
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+  - id: apg-disclosure-navigation
+    title: Use the APG disclosure pattern for a collapsed navigation menu
+    strategy: established-upstream-pattern
+    summary: >
+      The APG disclosure pattern documents the button, expanded state, and
+      show/hide behavior for a mobile navigation menu without misusing an
+      application menu role.
+    applies_to:
+      platforms:
+        - web
+    guidance:
+      - Use a button with aria-expanded and aria-controls for the trigger.
+      - Keep the navigation links as ordinary links; do not apply role="menu" or role="menuitem" to site navigation.
+      - Ensure the menu can be opened, traversed, and closed with the keyboard.
+      - Prefer a native button and CSS/HTML disclosure when the platform can provide it.
+    sources:
+      - apg-disclosure
+    compatibility:
+      status: potential
+      basis: >
+        Applies when a custom collapsed navigation menu is required and can be
+        implemented and tested.
+    required_dependencies: []
+    known_limitations:
+      - The APG is informative guidance, not a component or a conformance test.
+      - Disclosure behavior must be maintained and tested across viewports.
+    licence: W3C Document License
+    verification_status: source-reviewed
+    last_verified: "2026-12-08"
+
+avoid:
+  - Using role="menu" and role="menuitem" for ordinary site navigation.
+  - Hiding the skip link with display:none or visibility:hidden so it can never receive focus.
+  - Pointing the skip link at a container that is not focusable, so only the viewport moves.
+  - Adding tabindex="1" or other positive tabindex values to bring navigation first.
+  - Indicating the current page only with color or a background change.
+  - Using an icon-only hamburger button with no accessible name.
+  - Rebuilding the same navigation component separately on each page.
+  - Removing navigation links on mobile instead of providing a disclosure.
+
+verification:
+  automated:
+    - engine: axe-core
+      rule_id: landmark-one-main
+      note: Run on each distinct page template, not only the home page.
+    - engine: axe-core
+      rule_id: region
+      note: Run to detect content outside landmarks.
+    - engine: axe-core
+      rule_id: skip-link
+      note: Run with the skip link present in the rendered page.
+    - engine: axe-core
+      rule_id: link-name
+      note: Run on navigation and icon links.
+  behavioral:
+    - Press Tab once and assert the skip link is focused and visible.
+    - Activate the skip link and assert focus, not only scroll position, reaches the main content.
+    - At a narrow viewport, open and close the navigation disclosure with the keyboard and assert aria-expanded changes.
+    - Assert the current page item exposes aria-current and is not distinguished by color alone.
+    - Compare navigation order across two representative page templates.
+  assistive_technology:
+    - Verify the landmarks list and navigation names with at least one supported screen reader.
+    - Verify heading navigation reaches the main content and distinguishes navigation regions.
+    - Verify the mobile disclosure announces its name and expanded state.
+  manual:
+    - Confirm link text is meaningful when read out of context.
+    - Confirm the navigation labels reflect the site's information architecture.
+    - Confirm the skip link target is the start of the main content, not a wrapper that includes navigation.
+    - Confirm the navigation remains usable at 200% zoom, with increased text spacing, and at a 320 CSS-pixel viewport.
+  evidence:
+    - Record the page templates tested and their viewport widths.
+    - Record the screen reader, browser, and operating system for assistive-technology checks.
+    - Record whether the skip link was tested by keyboard activation, not only by inspecting the markup.
+
+enhancements:
+  - wcag: "2.4.8"
+    level: AAA
+    recommendation: >
+      Provide a clear indication of the user's location within the site, such
+      as a current-page indicator and breadcrumb, not only a page title.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "2.4.9"
+    level: AAA
+    recommendation: >
+      Make link purpose determinable from the link text alone, without relying
+      on surrounding context.
+    assessment:
+      automated: partial
+      manual: required
+    status: opportunity
+  - wcag: "2.4.12"
+    level: AAA
+    recommendation: >
+      Keep the focused navigation item fully visible when sticky headers or
+      footers could obscure it.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+  - wcag: "2.4.13"
+    level: AAA
+    recommendation: >
+      Provide a strong focus indicator for navigation links and the disclosure
+      button.
+    assessment:
+      automated: none
+      manual: required
+    status: opportunity
+
+upstream:
+  - id: navigation-component-upstream
+    opportunity: >
+      If a shared or vendor navigation component cannot expose a named
+      landmark, a skip link, or current-page state, contribute the capability
+      upstream rather than patching every page.
+    owner: The component maintainer
+    status: identified
+
+relationships:
+  - type: addresses
+    target: wcag:2.4.1
+    strength: exact
+  - type: addresses
+    target: wcag:1.3.1
+    strength: exact
+  - type: addresses
+    target: wcag:2.4.4
+    strength: exact
+  - type: detected-by
+    target: axe-core:landmark-one-main
+    strength: partial
+  - type: detected-by
+    target: axe-core:skip-link
+    strength: partial
+  - type: informed-by
+    target: w3c-technique:G1
+    strength: exact
+  - type: informed-by
+    target: w3c-apg:disclosure
+    strength: contextual
+  - type: verified-by
+    target: behavioral:nav-skip-link
+    strength: exact
+  - type: enhancement
+    target: wcag:2.4.8
+    strength: contextual
+
+sources:
+  - id: wcag22
+    title: Web Content Accessibility Guidelines (WCAG) 2.2
+    organization: W3C
+    url: https://www.w3.org/TR/WCAG22/
+    source_type: standard
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-guidelines
+  - id: mdn-nav
+    title: "<nav> HTML navigation section element"
+    organization: MDN Web Docs
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav
+    source_type: specification
+    license: CC BY-SA 2.5
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: developer-mozilla-org
+  - id: technique-g1
+    title: "G1: Adding a link at the top of each page that goes directly to the main content area"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G1
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-g123
+    title: "G123: Adding a link at the beginning of a block of repeated content to go to the end of the block"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/general/G123
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: technique-aria11
+    title: "ARIA11: Using ARIA landmarks to identify regions of a page"
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11
+    source_type: technique
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wcag-techniques-docs
+  - id: apg-disclosure
+    title: Disclosure (Show/Hide) Pattern
+    organization: W3C WAI
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+    source_type: authoring-practice
+    license: W3C Document License
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: wai-aria-authoring-practices
+  - id: govuk-header
+    title: GOV.UK Design System Header
+    organization: GOV.UK
+    url: https://design-system.service.gov.uk/components/header/
+    source_type: design-system
+    license: MIT
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: design-system-service-gov-uk
+  - id: govuk-skip-link
+    title: GOV.UK Design System Skip link
+    organization: GOV.UK
+    url: https://design-system.service.gov.uk/components/skip-link/
+    source_type: design-system
+    license: MIT
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: design-system-service-gov-uk
+  - id: uswds-header
+    title: USWDS Header
+    organization: U.S. Web Design System
+    url: https://designsystem.digital.gov/components/header/
+    source_type: design-system
+    license: SEE LICENSE IN LICENSE.md
+    ai_scraping: allowed
+    last_verified: "2026-12-08"
+    trusted_source_id: designsystem-digital-gov
+  - id: project-internal-navigation
+    title: The project's existing navigation component
+    organization: This project
+    url: null
+    source_type: project-internal
+    license: null
+    ai_scraping: not-recorded
+    last_verified: null
+    trusted_source_id: null
+
+assessment_gaps:
+  - Automated landmark, skip-link, and link-name rule expectations were executed on 2026-12-08 with axe-core 4.11.1 in headless Chromium; the mobile disclosure open state was exercised, but skip-link activation and cross-page consistency were not.
+  - No assistive-technology testing was performed for this record.
+  - Design-system options were reviewed from vendor documentation only.
+  - Automated rules cannot judge whether landmarks are meaningfully named, whether link text is descriptive, or whether the navigation order is consistent.
+  - Information architecture and current-page logic require project-specific review.
+
+review:
+  status: source-reviewed
+  last_verified: "2026-12-08"
+  notes: >
+    External source URLs and axe rule identifiers were checked on 2026-12-08.
+    WCAG mappings were checked against the WCAG 2.2 Recommendation. Automated
+    fixture checks were executed on 2026-12-08 with axe-core 4.11.1 in headless
+    Chromium. No assistive-technology testing was performed, so the record is
+    not marked assistive-technology-tested. It is not marked fixture-tested
+    because only the documented rule expectations, not every interaction
+    state, were executed.

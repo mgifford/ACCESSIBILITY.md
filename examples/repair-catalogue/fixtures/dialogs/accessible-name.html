@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a native modal dialog with a visible heading as its accessible name.
+  Intended behaviour: opening moves focus into the dialog; Escape closes it; focus returns to the trigger.
+  Expected automated finding: no axe-core aria-dialog-name or aria-hidden-focus violation while open.
+  Expected behavioural finding: the dialog is visible with the name "Preferences"; focus is inside; Escape closes; the trigger regains focus.
+  Relevant WCAG: 4.1.2, 2.4.3, 2.1.1, 2.1.2.
+  Manual assessment: confirm the heading and name explain the dialog and initial focus is appropriate.
+  Known limitations: native dialog focus restoration differs in older browsers; this fixture assumes a current browser.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: accessible dialog</title>
+<style>
+  dialog { max-width: 32rem; }
+  ::backdrop { background: rgb(0 0 0 / 0.5); }
+  :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accessible dialog</h1>
+  <button type="button" id="open">Open preferences</button>
+  <dialog id="prefs" aria-labelledby="prefs-title">
+    <h2 id="prefs-title">Preferences</h2>
+    <p>Choose whether to receive email updates.</p>
+    <p>
+      <label for="updates">Email updates</label>
+      <input type="checkbox" id="updates" name="updates">
+    </p>
+    <button type="button" id="close">Close</button>
+  </dialog>
+</main>
+<script>
+  var dialog = document.getElementById('prefs');
+  var open = document.getElementById('open');
+  var close = document.getElementById('close');
+  open.addEventListener('click', function () { dialog.showModal(); });
+  close.addEventListener('click', function () { dialog.close(); });
+</script>
+</body>
+</html>

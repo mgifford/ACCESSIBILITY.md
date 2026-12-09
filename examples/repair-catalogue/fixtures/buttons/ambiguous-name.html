@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  Fixture: a button whose accessible name does not contain its visible tooltip text.
+  Intended behaviour: the button exports the current report.
+  Expected automated finding: no axe-core button-name violation.
+  Expected behavioural finding: the name is non-empty and the button activates.
+  Relevant WCAG: 4.1.2, 2.5.3.
+  Manual assessment: required. "Download" and the tooltip "Export report" disagree; decide the canonical label.
+  Known limitations: automation cannot detect label-in-name mismatches when both names are non-empty.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: ambiguous button name</title>
+</head>
+<body>
+<main>
+  <h1>Ambiguous button name</h1>
+  <p title="Export the current report">
+    <button type="button" aria-label="Download">Export report</button>
+  </p>
+  <p>The visible text says "Export report" while the accessible name says "Download".</p>
+</main>
+</body>
+</html>

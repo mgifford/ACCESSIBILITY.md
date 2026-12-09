@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/ACCESSIBILITY.md/examples/repair-catalogue/schemas/technology-context.schema.json",
+  "title": "Technology Context",
+  "description": "A small, extensible description of the application being assessed or developed, used to evaluate repair-option applicability. Partial context and explicit unknowns are valid. A dependency mentioned in documentation or an example is not evidence that it is installed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "completeness"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "platform": {
+      "type": "string",
+      "enum": ["web", "ios", "android", "windows", "macos", "linux", "cross-platform", "unknown"]
+    },
+    "completeness": {
+      "type": "string",
+      "enum": ["complete", "partial", "minimal", "unknown"],
+      "description": "complete: manifests, lockfiles, and imports were inspected for the scoped application. partial: some evidence was inspected. minimal: only user-supplied constraints. unknown: no reliable evidence. Retrieval must not treat an absent technology as incompatible when completeness is minimal or unknown."
+    },
+    "frameworks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/technology" }
+    },
+    "component_libraries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/technology" }
+    },
+    "design_systems": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/technology" }
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version_status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": ["string", "null"] },
+          "version_status": { "$ref": "#/$defs/versionStatus" },
+          "scope": { "type": "string", "enum": ["runtime", "development", "peer", "platform", "unknown"] },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Repository-relative paths or file names inspected, such as package.json or composer.lock."
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prefer_native_html": { "type": "boolean" },
+        "prefer_existing_dependencies": { "type": "boolean" },
+        "upstream_first": { "type": "boolean" },
+        "avoid_unnecessary_dependencies": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string", "minLength": 5 } }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conformance_target": {
+          "type": "string",
+          "enum": ["WCAG-2.2-AA", "WCAG-2.2-A", "WCAG-2.1-AA", "WCAG-2.2-AAA", "other", "unknown"]
+        },
+        "consider_applicable_aaa": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string", "minLength": 5 } }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 5 },
+      "description": "Explicitly unresolved context questions. Empty means no known unknowns, not that the context is complete."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "manifest",
+              "lockfile",
+              "framework-config",
+              "import-graph",
+              "component-manifest",
+              "storybook",
+              "design-tokens",
+              "test-suite",
+              "documentation",
+              "user-supplied"
+            ]
+          },
+          "note": { "type": "string", "minLength": 5 }
+        }
+      },
+      "description": "Where the context came from. Documentation evidence describes a claim; it is not proof of installation."
+    }
+  },
+  "$defs": {
+    "versionStatus": {
+      "type": "string",
+      "enum": ["declared", "installed", "detected", "unknown"],
+      "description": "declared: named in a manifest or constraint. installed: resolved in a lockfile or installed tree. detected: observed in imports, configuration, or rendered output. unknown: the technology is present but its version is not established."
+    },
+    "technology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version_status"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.+_-]*$" },
+        "version": { "type": ["string", "null"] },
+        "version_status": { "$ref": "#/$defs/versionStatus" },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "note": { "type": "string", "minLength": 5 }
+      }
+    }
+  }
+}
