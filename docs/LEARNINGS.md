@@ -126,6 +126,10 @@ The repair-catalogue work produced lessons that apply beyond the ten patterns:
   need curation fields such as `progressive_enhancement`, `test_evidence`,
   `reviewed_version`, and `authority_basis`. The structure validator caught
   missing fields that a YAML syntax check would not.
+- **A pinned browser toolchain also pins the runner OS.** Playwright 1.56.1 does
+  not support the `ubuntu26.04` image behind `ubuntu-latest`; the catalogue
+  workflow uses `ubuntu-24.04`, matching the existing behavioural workflow. A
+  browser install that works locally can still fail in CI for this reason.
 - **Metrics are snapshots.** Byte and word counts change whenever the report is
   edited. Record the method and date; do not present a self-referential count as
   a permanent fact.
