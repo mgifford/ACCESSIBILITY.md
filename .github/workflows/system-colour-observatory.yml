@@ -17,10 +17,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'examples/preferences/package.json'
-      - 'examples/preferences/package-lock.json'
-      - 'examples/preferences/lib/**'
-      - 'examples/preferences/observatory/**'
+      - 'examples/preferences/**'
       - '.github/workflows/system-colour-observatory.yml'
 
 permissions:
