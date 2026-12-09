@@ -107,6 +107,7 @@ The full inventory, including known gaps, is in the
 - `TRUSTED_SOURCES.md` — catalogue source integration.
 - `CONTRIBUTING.md` — canonical-source and information-efficiency rules.
 - `docs/README.md` — links to the efficiency review and this report.
+- `docs/LEARNINGS.md` — durable lessons from the catalogue and verification work.
 - `_config.yml` — Jekyll exclusions for dependencies and build scripts.
 - `.github/scripts/check_local_links.py` and its tests — exclude `node_modules`,
   `_site`, and cache directories from link discovery.

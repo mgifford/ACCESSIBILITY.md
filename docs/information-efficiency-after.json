@@ -19,8 +19,8 @@
     "structured_files": 58,
     "canonical_docs": {
       "files": 97,
-      "bytes": 1864178,
-      "words": 228777
+      "bytes": 1868915,
+      "words": 229435
     },
     "generated_docs": {
       "files": 12,
@@ -44,8 +44,8 @@
     },
     "structured": {
       "files": 58,
-      "bytes": 1199946,
-      "words": 107912
+      "bytes": 1212882,
+      "words": 108711
     }
   },
   "largest_canonical_docs": [

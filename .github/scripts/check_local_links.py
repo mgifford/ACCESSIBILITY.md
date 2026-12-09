@@ -19,7 +19,7 @@ from urllib.parse import unquote, urlparse
 LINK_PATTERN = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
 SKIP_PREFIXES = ('http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:')
 DEFAULT_GLOBS = ('*.md', 'docs/**/*.md', 'examples/**/*.md', '.github/**/*.md')
-SKIP_PATH_PARTS = {'.git', '_site', '.jekyll-cache', 'node_modules', '.repair-research'}
+SKIP_PATH_PARTS = {'.git', '_site', '.jekyll-cache', 'node_modules'}
 
 
 def find_markdown_files(root: str) -> List[str]:

@@ -47,7 +47,7 @@ Findings are review candidates, not deletion instructions.
 
 | Metric | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| Canonical documentation | 94 files, 1,805,316 bytes, 221,719 words | 97 files, 1,864,178 bytes, 228,777 words | +3 files, +58,862 bytes, +7,058 words |
+| Canonical documentation | 94 files, 1,805,316 bytes, 221,719 words | 97 files, 1,868,915 bytes, 229,435 words | +3 files, +63,599 bytes, +7,716 words |
 | Generated documentation | 12 files, 279,452 bytes, 35,027 words | 12 files, 280,122 bytes, 35,127 words | +670 bytes, +100 words |
 | Default agent-facing files | 3 files, 48,075 bytes, 5,927 words | 3 files, 47,521 bytes, 5,852 words | −554 bytes, −75 words (−1.3%) |
 | Optional agent task brief | none | 1 file, 3,150 bytes, 392 words | new |
