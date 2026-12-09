@@ -178,7 +178,7 @@ export function renderDashboard({ current, history, alerts, status, observation 
         .join(' · ');
       return `
         <section aria-labelledby="grid-${escapeHtml(engine.engine)}">
-          <h3 id="grid-${escapeHtml(engine.engine)}">${escapeHtml(engine.product)}</h3>
+          <h3 id="grid-${escapeHtml(engine.engine)}">${escapeHtml(engine.product)}: system colour grid</h3>
           <p class="meta">Version ${escapeHtml(engine.version)} · ${escapeHtml(engine.os.platform)} ${escapeHtml(engine.os.release)}${forcedNotes ? ` · ${escapeHtml(forcedNotes)}` : ''}</p>
           <div class="table-wrap" role="region" aria-label="${escapeHtml(engine.product)} resolved system colour grid" tabindex="0">
             <table>
