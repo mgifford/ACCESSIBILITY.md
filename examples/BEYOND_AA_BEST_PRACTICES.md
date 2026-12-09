@@ -190,15 +190,22 @@ separate accessibility decision, then report the result.
 | Normal text | 4.5:1 | 7:1 |
 | Large text | 3:1 | 4.5:1 |
 
+- **Preference condition:** `prefers-contrast: more` is the natural trigger for
+  this target. The default presentation must already meet AA; the enhanced
+  target is not a reason to make the default worse. See
+  [Preference Policy](./preferences/PREFERENCE_POLICY.md).
 - **Exceptions and limits:** WCAG 1.4.6 defines exceptions for incidental
   text and logotypes. The exception is not a design target. Inactive controls
   are covered by the incidental exception, but disabled content that carries
-  essential information still needs another way to be understood.
+  essential information still needs another way to be understood. There is no
+  Level AAA counterpart to SC 1.4.11: non-text contrast remains 3:1. Do not
+  describe a 4.5:1 non-text target as a normative AAA requirement.
 - **Automation and manual assessment:** Axe-core `color-contrast-enhanced` can
   find some failures; it cannot resolve every background, image, or overlay.
   Manual measurement and theme-by-theme review remain necessary.
 - **Related guidance:** [Color Contrast](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md),
-  [Light and Dark Mode](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md).
+  [Light and Dark Mode](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md),
+  [Preference laboratory](./preferences/lab/index.html).
 
 ### 5.3 1.4.9 Images of Text (No Exception)
 

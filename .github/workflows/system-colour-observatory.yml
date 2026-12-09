@@ -1,0 +1,89 @@
+name: System Colour Observatory
+
+# Weekly collection with the repository's pinned Playwright version. This is the
+# reproducible regression record. A separate, manually dispatched canary
+# workflow observes newer browser releases without changing the pin.
+#
+# Collection failures fail the job. Colour changes do not: they are recorded and
+# compared, and only a verified contrast decrease below a threshold creates a
+# deduplicated review alert. This workflow never creates issues and never commits
+# a snapshot. A maintainer reviews the uploaded artefact and commits the updated
+# observations.
+
+on:
+  schedule:
+    # Mondays at 06:17 UTC.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'examples/preferences/**'
+      - '.github/workflows/system-colour-observatory.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: system-colour-observatory
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    name: Collect and verify system colours
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Install preference tooling
+        working-directory: examples/preferences
+        run: npm ci
+
+      - name: Install pinned browsers
+        working-directory: examples/preferences
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Check generated artefacts
+        working-directory: examples/preferences
+        run: npm run build:check
+
+      - name: Run deterministic unit tests
+        working-directory: examples/preferences
+        run: npm test
+
+      - name: Run the browser preference matrix
+        working-directory: examples/preferences
+        run: npm run test:browser
+
+      - name: Collect system colours
+        working-directory: examples/preferences
+        run: npm run observe
+
+      - name: Check the snapshot is current
+        working-directory: examples/preferences
+        run: npm run observe:check
+
+      - name: Show snapshot changes for review
+        run: git diff --stat -- examples/preferences/observatory examples/preferences/tests/results.json
+
+      - name: Upload observatory snapshot
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: system-colour-observatory
+          path: examples/preferences/observatory
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload browser test results
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: preference-browser-results
+          path: examples/preferences/tests/results.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,351 @@
+/*
+ * ACCESSIBILITY.md shared preference theme
+ * ---------------------------------------
+ * Semantic tokens and preference adaptation for one lightweight reference
+ * implementation. Component layout lives in the laboratory stylesheet; this
+ * file is the reusable part.
+ *
+ * Generated token blocks come from palettes.json. Do not edit the declarations
+ * between @tokens markers by hand; run `npm run build`.
+ *
+ * Policy implemented here:
+ * - AA is the floor. The default light and dark themes exceed 7:1 for normal
+ *   text, and the reduced-contrast themes keep AA rather than dropping below it.
+ * - `prefers-contrast: more` targets enhanced text contrast and stronger cues.
+ * - `prefers-contrast: custom` stops imposing the author palette and falls back
+ *   to user-agent system colours, which is the closest observable approximation.
+ * - Forced colours take precedence over every author and site-level choice.
+ * - Preference dimensions stay independent: contrast never switches colour
+ *   scheme, motion never changes colour, and colour never carries the only cue.
+ *
+ * Evaluated modern CSS:
+ * - `currentColor` is used for SVG strokes and focus/borders where the colour
+ *   should follow the text.
+ * - `color-mix()` is used for decorative tints only, with a solid fallback.
+ * - `oklch()` is not used for the enforced palette: its lightness is not WCAG
+ *   relative luminance and would make the measurement contract harder to audit.
+ * - `light-dark()` is not the primary mechanism because this theme must express
+ *   the contrast × colour-scheme matrix and be testable per resolved state.
+ * - `contrast-color()` is not used to choose text colours; it cannot guarantee
+ *   an enhanced ratio against arbitrary backgrounds.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* @tokens:light */
+
+  /* Visual affordances are separate from colour tokens. */
+  --control-border-width: 1px;
+  --boundary-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --underline-width: 0.08em;
+  --underline-offset: 0.18em;
+  --selected-weight: 600;
+  --icon-stroke: 2;
+  --target-size: 44px;
+  --reading-measure: 68ch;
+  --radius: 6px;
+
+  /* Motion and transparency are opt-in dimensions, not theme side effects. */
+  --motion-duration: 180ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-distance: 0.5rem;
+  --overlay: rgb(13 17 23 / 55%);
+  --backdrop-filter: blur(8px);
+  --decorative-opacity: 1;
+  --shadow: 0 1px 2px rgb(13 17 23 / 18%);
+}
+
+/* Site-level colour scheme. System means no data-theme attribute. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* @tokens:dark */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* @tokens:dark */
+  }
+}
+
+/* Site-level contrast choice. System means no data-contrast attribute. */
+:root[data-contrast="more"] {
+  /* @tokens:light-more */
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.12em;
+  --selected-weight: 700;
+  --icon-stroke: 2.5;
+  --shadow: none;
+}
+
+:root[data-theme="dark"][data-contrast="more"] {
+  /* @tokens:dark-more */
+}
+
+:root[data-contrast="less"] {
+  /* @tokens:light-less */
+  --decorative-opacity: 0.55;
+  --shadow: none;
+  --underline-width: 0.1em;
+}
+
+:root[data-theme="dark"][data-contrast="less"] {
+  /* @tokens:dark-less */
+}
+
+/* A site-level contrast choice must not change colour scheme, so the operating
+   system's dark preference still resolves the dark variant of that choice. */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="more"]:not([data-theme]) {
+    /* @tokens:dark-more */
+  }
+
+  :root[data-contrast="less"]:not([data-theme]) {
+    /* @tokens:dark-less */
+  }
+}
+
+/* Operating-system contrast preference, when the site has no explicit choice. */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]) {
+    /* @tokens:light-more */
+    --control-border-width: 2px;
+    --boundary-width: 2px;
+    --focus-width: 4px;
+    --underline-width: 0.12em;
+    --selected-weight: 700;
+    --icon-stroke: 2.5;
+    --shadow: none;
+  }
+
+  :root[data-theme="dark"]:not([data-contrast]) {
+    /* @tokens:dark-more */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast]) {
+      /* @tokens:dark-more */
+    }
+  }
+}
+
+@media (prefers-contrast: less) {
+  :root:not([data-contrast]) {
+    /* @tokens:light-less */
+    --decorative-opacity: 0.55;
+    --shadow: none;
+    --underline-width: 0.1em;
+  }
+
+  :root[data-theme="dark"]:not([data-contrast]) {
+    /* @tokens:dark-less */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast]) {
+      /* @tokens:dark-less */
+    }
+  }
+}
+
+/*
+ * A custom contrast preference means the user has chosen colours the author
+ * cannot read. Do not impose an unrelated palette: use the user agent's system
+ * colours and keep meaning in text, borders, patterns and labels.
+ *
+ * A site-level choice still wins, because an explicit choice is more specific
+ * than this fallback.
+ */
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --surface-page: Canvas;
+    --surface: Canvas;
+    --surface-subtle: Canvas;
+    --text: CanvasText;
+    --text-secondary: CanvasText;
+    --text-disabled: GrayText;
+    --link: LinkText;
+    --link-visited: VisitedText;
+    --field: Field;
+    --field-text: FieldText;
+    --field-border: CanvasText;
+    --button: ButtonFace;
+    --button-text: ButtonText;
+    --button-border: CanvasText;
+    --boundary: CanvasText;
+    --focus: Highlight;
+    --selected: Highlight;
+    --selected-text: HighlightText;
+    --current: Highlight;
+    --error: CanvasText;
+    --error-surface: Canvas;
+    --warning: CanvasText;
+    --warning-surface: Canvas;
+    --success: CanvasText;
+    --success-surface: Canvas;
+    --disabled-surface: Canvas;
+    --graphic: CanvasText;
+    --chart-grid: CanvasText;
+    --decorative: Canvas;
+    --chart-1: LinkText;
+    --chart-2: CanvasText;
+    --chart-3: VisitedText;
+    --chart-4: CanvasText;
+    --chart-5: LinkText;
+  }
+}
+
+/*
+ * Forced colours are browser-enforced and outrank author and site choices.
+ * The selector list raises specificity so these values win over the attribute
+ * selectors above without opting out of forced-colour adjustment.
+ */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme],
+  :root[data-contrast],
+  :root[data-theme][data-contrast] {
+    --surface-page: Canvas;
+    --surface: Canvas;
+    --surface-subtle: Canvas;
+    --text: CanvasText;
+    --text-secondary: CanvasText;
+    --text-disabled: GrayText;
+    --link: LinkText;
+    --link-visited: VisitedText;
+    --field: Field;
+    --field-text: FieldText;
+    --field-border: CanvasText;
+    --button: ButtonFace;
+    --button-text: ButtonText;
+    --button-border: CanvasText;
+    --boundary: CanvasText;
+    --focus: Highlight;
+    --selected: Highlight;
+    --selected-text: HighlightText;
+    --current: Highlight;
+    --error: CanvasText;
+    --error-surface: Canvas;
+    --warning: CanvasText;
+    --warning-surface: Canvas;
+    --success: CanvasText;
+    --success-surface: Canvas;
+    --disabled-surface: Canvas;
+    --graphic: CanvasText;
+    --chart-grid: CanvasText;
+    --decorative: Canvas;
+    --chart-1: LinkText;
+    --chart-2: CanvasText;
+    --chart-3: VisitedText;
+    --chart-4: CanvasText;
+    --chart-5: LinkText;
+    --shadow: none;
+    --backdrop-filter: none;
+  }
+
+  /* Keep the ring visible when browser substitution removes author outlines. */
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  /* Preserve boundaries that a background fill or shadow used to provide. */
+  .p-card,
+  .p-dialog,
+  .p-panel {
+    border: 1px solid CanvasText;
+  }
+
+  /* Preserve state without relying on author fill colours. */
+  [aria-current="page"],
+  [aria-selected="true"],
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  /* Meaningful SVG follows the user's chosen text colour. */
+  svg[data-graphic],
+  .p-chart svg {
+    fill: none;
+    stroke: currentColor;
+  }
+}
+
+/* Enhanced visual distinctions: an optional author presentation, independent
+   of colour scheme and contrast. It strengthens cues that already exist. */
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+  --icon-stroke: 2.5;
+}
+
+/* Reduced motion: remove non-essential movement, keep state changes. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --motion-duration: 0ms;
+    --motion-distance: 0;
+  }
+}
+
+:root[data-motion="reduce"] {
+  --motion-duration: 0ms;
+  --motion-distance: 0;
+}
+
+:root[data-motion="full"] {
+  --motion-duration: 180ms;
+  --motion-distance: 0.5rem;
+}
+
+/* Reduced transparency: opaque replacements, never a removal of boundaries. */
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency]) {
+    --overlay: var(--surface-page);
+    --backdrop-filter: none;
+  }
+}
+
+:root[data-transparency="reduce"] {
+  --overlay: var(--surface-page);
+  --backdrop-filter: none;
+}
+
+/*
+ * Inverted colours: no author CSS is applied. The user's inversion is respected
+ * and the interface must survive it. Counter-inverting globally would override
+ * the user's choice, and no targeted exception has been validated in this
+ * environment. See PREFERENCE_POLICY.md for the manual review procedure.
+ */
+
+/* Base behaviours that consume the affordance tokens. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+/* Keep decorative effects from carrying meaning or contrast. */
+.p-decorative {
+  opacity: var(--decorative-opacity);
+}

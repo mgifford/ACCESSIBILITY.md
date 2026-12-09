@@ -404,6 +404,43 @@ verification:
     - Record the timing between the action and the announcement.
     - Treat a visual check as insufficient evidence for 4.1.3.
 
+preferences:
+  status: implemented
+  summary: >
+    Status meaning must survive every colour scheme, contrast level and forced
+    palette. Text prefixes, icons and roles carry the meaning; colour is
+    supplementary.
+  mediaFeatures:
+    - prefers-color-scheme
+    - prefers-contrast
+    - forced-colors
+  semanticTokens:
+    - --error
+    - --error-surface
+    - --warning
+    - --warning-surface
+    - --success
+    - --success-surface
+    - --text
+  policy:
+    - Name the state in text, for example Error or Success, and do not rely on the colour name.
+    - Keep status text and boundaries visible in forced colours.
+    - Do not use GrayText as a generic muted status colour.
+  verification:
+    - Confirm the status remains understandable with colour removed.
+    - Confirm the status remains visible in both light and dark forced palettes.
+    - Confirm a live region announces the change without moving focus.
+  limitations:
+    - Colour vision simulation is supplementary and cannot represent every person's perception.
+    - Automated checks do not establish that the message is understandable.
+  aaaOpportunities:
+    - Provide explicit guidance on the next step and preserve the message until it is no longer relevant.
+  colourIndependentCues:
+    - Error, Warning and Success text prefixes.
+    - Distinct status icons.
+    - role alert or role status where appropriate.
+  labReference: ../../preferences/lab/index.html
+
 enhancements:
   - wcag: "2.2.3"
     level: AAA

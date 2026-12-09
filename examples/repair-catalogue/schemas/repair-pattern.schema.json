@@ -134,6 +134,7 @@
       "description": "Common incorrect repairs and incentives that produce new barriers."
     },
     "verification": { "$ref": "#/$defs/verification" },
+    "preferences": { "$ref": "#/$defs/preferenceApplicability" },
     "enhancements": {
       "type": "array",
       "items": { "$ref": "#/$defs/enhancement" },
@@ -168,6 +169,80 @@
     }
   },
   "$defs": {
+    "preferenceApplicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "summary"],
+      "description": "How user preferences and colour-independent design affect this barrier. Optional and additive: a record without it is still valid under schema 1.0.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["implemented", "documented", "not-applicable"],
+          "description": "Evidence level for the preference guidance, not a conformance result."
+        },
+        "summary": { "type": "string", "minLength": 20, "maxLength": 600 },
+        "mediaFeatures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "prefers-color-scheme",
+              "prefers-contrast",
+              "forced-colors",
+              "prefers-reduced-motion",
+              "prefers-reduced-transparency",
+              "inverted-colors",
+              "prefers-reduced-data",
+              "pointer",
+              "any-pointer",
+              "hover",
+              "any-hover",
+              "color-gamut",
+              "dynamic-range",
+              "user-selected-colours",
+              "zoom",
+              "text-spacing",
+              "custom-style-sheets"
+            ]
+          }
+        },
+        "semanticTokens": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^--[a-z0-9-]+$" },
+          "description": "Shared semantic token relationships relevant to the barrier."
+        },
+        "policy": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 },
+          "description": "Project policy that is stronger than, or distinct from, the normative requirement."
+        },
+        "verification": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 },
+          "description": "Additional preference-specific verification steps."
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 }
+        },
+        "aaaOpportunities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 10 },
+          "description": "Applicable AAA opportunities connected to the preference. Not AA requirements."
+        },
+        "colourIndependentCues": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 },
+          "description": "Non-colour cues that must remain available."
+        },
+        "labReference": {
+          "type": "string",
+          "description": "Relative link to a laboratory example. Do not embed the demonstration in the record."
+        }
+      }
+    },
     "stableId": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",

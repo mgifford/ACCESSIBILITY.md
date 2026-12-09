@@ -1,0 +1,27 @@
+{
+  "name": "accessibility-md-preference-tooling",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Semantic preference theme, palette contracts, accessible preference laboratory and system-colour observatory for ACCESSIBILITY.md",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/verify.mjs && node scripts/build-theme.mjs && node scripts/build-lab.mjs && node scripts/analyze-palette.mjs",
+    "build:check": "node scripts/build-theme.mjs --check && node scripts/build-lab.mjs --check && node scripts/verify.mjs --check && node scripts/analyze-palette.mjs --check",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser/*.test.mjs",
+    "observe": "node observatory/collect.mjs",
+    "observe:check": "node observatory/collect.mjs --check",
+    "analyze": "node scripts/analyze-palette.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.65.1"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

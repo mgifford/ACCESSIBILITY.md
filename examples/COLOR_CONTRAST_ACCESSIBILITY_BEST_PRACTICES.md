@@ -460,36 +460,98 @@ Inactive user interface components are excepted from the specific contrast requi
 
 ---
 
-## 11. User Contrast Preferences
+<a id="11-user-contrast-preferences"></a>
 
-`prefers-contrast` and `forced-colors` address different situations. Do not treat either as a light/dark theme selector.
+## 11. User contrast preferences, custom colours and precedence
 
-### `prefers-contrast`
+`prefers-contrast`, `forced-colors` and a user-selected palette are different
+situations. Do not treat any of them as a light/dark theme selector, and keep
+the dimensions independent. The canonical policy, with sources and evidence
+status, is [Preference Policy](./preferences/PREFERENCE_POLICY.md).
 
-Use `prefers-contrast: more` as an enhancement. The default presentation must already meet the project's conformance target.
+Apply this precedence, highest first:
+
+1. Browser-enforced user colours and applicable user styles.
+2. An explicit site-level choice for this dimension.
+3. The browser or operating-system preference.
+4. The accessible project default.
+
+| Preference | Required behaviour |
+| :--- | :--- |
+| `no-preference` | Accessible default meeting AA. |
+| `more` | Target SC 1.4.6 text contrast and strengthen boundaries, focus and underlines. |
+| `less` | Reduce decoration and surface intensity; retain AA. |
+| `custom` | Preserve user-selected colours; do not impose an unrelated author palette. |
+| `forced-colors: active` | Respect the browser palette; preserve meaning, visibility and operability. |
+
+### `prefers-contrast: more`
+
+Use it as an enhancement. The default presentation must already meet the
+project's conformance target.
 
 ```css
 @media (prefers-contrast: more) {
-  :root {
-    --text-muted: var(--text);
-    --control-border: currentColor;
-  }
-
-  a {
-    text-decoration-thickness: 0.15em;
-  }
-
-  :focus-visible {
-    outline-width: 4px;
+  :root:not([data-contrast]) {
+    --text-secondary: var(--text);
+    --field-border: currentColor;
+    --control-border-width: 2px;
+    --focus-width: 4px;
+    --underline-width: 0.12em;
   }
 }
 ```
 
+The 7:1 normal-text and 4.5:1 large-text values are SC 1.4.6 targets. There is no
+normative 4.5:1 Level AAA target for non-text information; SC 1.4.11 remains the
+3:1 requirement. Meeting these values does not establish Level AAA conformance.
+
+### `prefers-contrast: less`
+
+Reduce unnecessary visual intensity without reducing text below AA.
+
+```css
+@media (prefers-contrast: less) {
+  :root:not([data-contrast]) {
+    --surface-page: #f6f3ec;
+    --decorative-opacity: 0.55;
+    --shadow: none;
+  }
+}
+```
+
+Do not respond to `less` by switching to dark mode, lowering text below 4.5:1,
+removing focus indicators, or removing the non-colour cues that distinguish
+links and states. Off-white surfaces, quieter dividers and fewer saturated
+accents provide the softer presentation.
+
+### `prefers-contrast: custom`
+
+A custom preference means the user has chosen colours the author cannot read.
+Do not impose the author palette. Fall back to system colours and keep meaning
+in text, borders, patterns and labels.
+
+```css
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --surface-page: Canvas;
+    --text: CanvasText;
+    --link: LinkText;
+    --field-border: ButtonBorder;
+  }
+}
+```
+
+This is a best-effort fallback: browsers do not expose the user's custom colour
+values. Record it as a limitation rather than claiming the user palette was
+detected.
+
 ### Forced colors
 
-In forced-colors mode, the user agent maps author colors to a limited system palette. Authors remain responsible for preserving meaning, state, and operability.
+In forced-colours mode, the user agent enforces a limited palette. Authors
+remain responsible for preserving meaning, state and operability.
 
-Use native controls and semantic HTML first. Add targeted corrections only where testing shows that information disappears.
+Use native controls and semantic HTML first. Add targeted corrections only where
+testing shows that information disappears.
 
 ```css
 @media (forced-colors: active) {
@@ -509,7 +571,30 @@ Use native controls and semantic HTML first. Add targeted corrections only where
 }
 ```
 
-Avoid `forced-color-adjust: none` unless preserving author colors is essential and the result has been tested with multiple user-selected system palettes. It opts the element out of protections the mode is intended to provide.
+Keep `forced-color-adjust: auto` by default. Avoid `forced-color-adjust: none`
+unless preserving author colours is essential and the result has been tested
+with multiple user-selected palettes. Do not emulate forced colours with a CSS
+filter, and test light and dark forced palettes where available. Forced colours
+can represent increased, reduced or custom contrast; do not call every forced
+palette "high contrast".
+
+### User-selected colours and the return path
+
+WCAG's informative Understanding document for SC 1.4.3 allows an author to
+provide a mechanism for users to choose foreground and background combinations.
+Some resulting combinations may fall below the ordinary thresholds. This is not
+a violation when there is a mechanism to return to the required values. G174
+describes the same sufficient technique.
+
+The conditions are: the low-contrast combination is chosen by the user; a
+mechanism returns to a presentation meeting the required ratio; and a conforming
+presentation remains available. This is an informative interpretation, not a
+blanket exemption.
+
+Project policy is more conservative: do not automatically reduce text below AA
+merely because `prefers-contrast: less` matches. If the site offers a real
+user-selected palette, provide a labelled way back to the accessible default and
+do not store the low-contrast choice as the only state.
 
 ---
 
@@ -526,6 +611,13 @@ Avoid `forced-color-adjust: none` unless preserving author colors is essential a
 7. Test Windows High Contrast or browser forced-colors emulation.
 8. Inspect gradients, images, opacity, overlays, sticky content, and text selection manually.
 9. Use a grayscale or color-vision simulation as a review aid, then verify that meaning does not depend on color alone.
+
+Run the same measurements in each preference state that the project supports:
+light, dark, increased contrast, reduced contrast, a user-selected palette, and
+forced colours. The reusable matrix and recorded outcomes are in the
+[preference laboratory](./preferences/lab/index.html) and its
+[browser checks](./preferences/tests/results.json). Emulation is not the same as
+native operating-system testing; record which one produced a result.
 
 Simulations do not reproduce a person's lived experience and do not replace standards-based testing.
 
@@ -581,7 +673,14 @@ Maintain an explicit list of approved token pairings and test those pairs whenev
 ]
 ```
 
-Runtime tests are still required because component CSS can introduce opacity, overlays, and combinations that token tests do not cover.
+The canonical, machine-readable version of this list is
+[`palettes.json`](./preferences/palettes.json). Its measured output is
+[`palette-contracts.json`](./preferences/palette-contracts.json), generated by
+`node scripts/verify.mjs` in `examples/preferences/`. Do not maintain a second
+hand-copied threshold table.
+
+Runtime tests are still required because component CSS can introduce opacity, overlays, and combinations that token tests do not cover. A missing or
+browser-managed value is reported as unresolved, never as a pass.
 
 ---
 
@@ -662,6 +761,9 @@ See the [current WCAG 3 Working Draft](https://www.w3.org/TR/wcag-3.0/) for its 
 - [User Personalization Accessibility Best Practices](./USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Print Accessibility Best Practices](./PRINT_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Beyond AA: Accessibility Best Practices](./BEYOND_AA_BEST_PRACTICES.md)
+- [Preference Policy and Preference-Aware Accessibility](./preferences/PREFERENCE_POLICY.md)
+- [Preference laboratory](./preferences/lab/index.html)
+- [System Colour Observatory](./preferences/observatory/index.html)
 
 ---
 

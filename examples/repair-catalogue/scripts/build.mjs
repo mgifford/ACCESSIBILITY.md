@@ -183,6 +183,7 @@ export function buildIndex(patterns) {
     verification_capability: {},
     review_status: {},
     aaa: {},
+    preferences: {},
   };
   const add = (facet, key, id) => {
     if (key === undefined || key === null || key === '') return;
@@ -206,6 +207,7 @@ export function buildIndex(patterns) {
     for (const capability of verificationCapabilities(pattern)) add('verification_capability', capability, pattern.id);
     add('review_status', pattern.review.status, pattern.id);
     for (const criterion of aaa) add('aaa', criterion, pattern.id);
+    for (const feature of pattern.preferences?.mediaFeatures ?? []) add('preferences', feature, pattern.id);
 
     return {
       id: pattern.id,
@@ -235,6 +237,14 @@ export function buildIndex(patterns) {
       })),
       review_status: pattern.review.status,
       last_verified: pattern.review.last_verified,
+      preferences: pattern.preferences
+        ? {
+            status: pattern.preferences.status,
+            media_features: pattern.preferences.mediaFeatures ?? [],
+            semantic_tokens: pattern.preferences.semanticTokens ?? [],
+            lab_reference: pattern.preferences.labReference ?? null,
+          }
+        : null,
       record_url: `patterns/${pattern.id}.html`,
       json_url: `generated/repair-patterns/catalogue.json#${pattern.id}`,
     };
@@ -556,6 +566,49 @@ function renderSources(pattern) {
   return lines;
 }
 
+function renderPreferences(pattern) {
+  const preferences = pattern.preferences;
+  if (!preferences) return [];
+  const lines = ['## Preference applicability', ''];
+  lines.push(esc(preferences.summary), '');
+  lines.push(`**Evidence level:** ${esc(preferences.status)}. This is not a conformance result.`, '');
+  if ((preferences.mediaFeatures ?? []).length > 0) {
+    lines.push(`**Media features and user mechanisms:** ${preferences.mediaFeatures.map((feature) => `\`${esc(feature)}\``).join(', ')}`, '');
+  }
+  if ((preferences.semanticTokens ?? []).length > 0) {
+    lines.push(`**Semantic token relationships:** ${preferences.semanticTokens.map((token) => `\`${esc(token)}\``).join(', ')}`, '');
+  }
+  if ((preferences.policy ?? []).length > 0) {
+    lines.push('### Project policy', '');
+    for (const item of preferences.policy) lines.push(`- ${esc(item)}`);
+    lines.push('');
+  }
+  if ((preferences.colourIndependentCues ?? []).length > 0) {
+    lines.push('### Non-colour cues that must remain', '');
+    for (const item of preferences.colourIndependentCues) lines.push(`- ${esc(item)}`);
+    lines.push('');
+  }
+  if ((preferences.verification ?? []).length > 0) {
+    lines.push('### Preference-specific verification', '');
+    for (const item of preferences.verification) lines.push(`- ${esc(item)}`);
+    lines.push('');
+  }
+  if ((preferences.aaaOpportunities ?? []).length > 0) {
+    lines.push('### Applicable AAA opportunities (not AA requirements)', '');
+    for (const item of preferences.aaaOpportunities) lines.push(`- ${esc(item)}`);
+    lines.push('');
+  }
+  if ((preferences.limitations ?? []).length > 0) {
+    lines.push('### Limitations', '');
+    for (const item of preferences.limitations) lines.push(`- ${esc(item)}`);
+    lines.push('');
+  }
+  if (preferences.labReference) {
+    lines.push(`**Laboratory example:** [Preference laboratory](${preferences.labReference})`, '');
+  }
+  return lines;
+}
+
 export function buildPatternPage(pattern, wcagById, sourcesById) {
   const lines = [
     frontMatter(`Repair pattern: ${pattern.title}`, pattern.summary),
@@ -576,6 +629,7 @@ export function buildPatternPage(pattern, wcagById, sourcesById) {
     '',
     ...pattern.avoid.map((item) => `- ${esc(item)}`),
     '',
+    ...renderPreferences(pattern),
     ...renderVerification(pattern),
     ...renderEnhancements(pattern, wcagById),
     ...renderUpstream(pattern),
@@ -669,6 +723,12 @@ export function buildBrowsePage(patterns, index, wcagById) {
   }
   lines.push('');
 
+  lines.push('## By user preference or user mechanism', '');
+  for (const feature of Object.keys(index.facets.preferences ?? {}).sort()) {
+    lines.push(`- **${esc(feature)}**: ${index.facets.preferences[feature].map(label).join(', ')}`);
+  }
+  lines.push('');
+  lines.push('Preference applicability is project guidance. It is not a conformance level and does not replace the normative requirement.', '');
   lines.push('## Machine-readable access', '');
   lines.push('- [Compact index](generated/repair-patterns/index.json) — patterns and facets for filtering.');
   lines.push('- [Full catalogue](generated/repair-patterns/catalogue.json) — complete canonical records as JSON.');

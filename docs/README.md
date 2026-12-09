@@ -26,6 +26,14 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
   optimization report
 - [Repair catalogue implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md)
   — inventory, decisions, files, evidence, gaps, and downstream recommendations
+- [Preference implementation report](./PREFERENCE_IMPLEMENTATION_REPORT.md)
+  — policy corrections, preference support, browser evidence, resource
+  measurements, limitations and downstream requirements
+- [Preference resource measurements](./preference-measurements.json) — measured
+  bytes, requests, DOM size and Chromium script duration
+- [Preference information-efficiency audit](./preference-information-efficiency.json)
+  — documentation, duplication and retrieval-payload measurement after the
+  preference implementation
 - [Design and content standards](./STYLES.md)
 - [Comparison with KreerC/ACCESSIBILITY.md](./COMPARISON_WITH_KREERC.md) —
   legacy redirect to the current [comparison page](../COMPARISONS.md)

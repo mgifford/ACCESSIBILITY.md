@@ -269,6 +269,45 @@ The published WCAG techniques describe flexbox and grid reflow, long-string wrap
 - Testing only at desktop width or only with browser zoom, not both zoom and text spacing.
 - Treating a clean reflow risk indicator as proof that all content passes.
 
+## Preference applicability
+
+Reflow, zoom and text-spacing adaptation are user-agent mechanisms, not site media queries. Pointer and hover capabilities describe the environment and must not remove keyboard access.
+
+**Evidence level:** documented. This is not a conformance result.
+
+**Media features and user mechanisms:** `zoom`, `text-spacing`, `pointer`, `any-pointer`, `hover`, `any-hover`, `custom-style-sheets`
+
+**Semantic token relationships:** `--target-size`, `--reading-measure`
+
+### Project policy
+
+- Do not use pointer capability to infer a disability or a device class.
+- Keep content operable at 320 CSS pixels and with increased text spacing.
+- Do not hide essential content behind hover.
+
+### Non-colour cues that must remain
+
+- Visible labels.
+- Reflow instead of truncation.
+- Persistent controls.
+
+### Preference-specific verification
+
+- Test at 320 CSS pixels and at 200 percent zoom.
+- Apply the WCAG text-spacing overrides and re-check overflow and clipping.
+- Test keyboard and touch input independently of hover.
+
+### Applicable AAA opportunities (not AA requirements)
+
+- Preserve comfortable target sizes and reading measures when the layout adapts.
+
+### Limitations
+
+- Browser zoom is not the same as viewport resizing; record which was used.
+- Playwright does not emulate native zoom or custom style sheets.
+
+**Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
+
 ## How to verify a repair
 
 Verification is layered. A passing automated result is evidence about the rules that ran; it is not a conformance result. Record what was not tested.

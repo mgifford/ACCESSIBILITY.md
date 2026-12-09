@@ -34,6 +34,7 @@ const results = findRepairPatterns(catalogue, {
   verificationStatus: 'source-reviewed',
   reviewStatus: 'source-reviewed',
   aaa: true,
+  preference: 'prefers-contrast',
   profile: 'repair',
   context: {
     schema_version: '1.0',
@@ -72,6 +73,7 @@ absent field does not constrain the result. `profile` defaults to `full`.
 | `verificationStatus` | The record review status or any option verification status |
 | `reviewStatus` | The record review status only |
 | `aaa` | At least one recorded AAA opportunity |
+| `preference` | A media feature or user mechanism in the record's preference applicability, such as `prefers-contrast`, `forced-colors` or `zoom` |
 | `profile` | Response profile: `summary`, `repair`, `evidence`, or `full` |
 | `context` | Technology context used to annotate each option |
 

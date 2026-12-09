@@ -50,6 +50,10 @@ Provide three mutually exclusive choices:
 - **Light:** always use the light theme.
 - **Dark:** always use the dark theme.
 
+The browser preference is the default. The selector is the user's override for
+this site; it does not reinterpret the preference outside the site. Keep System
+available so the user can return to the default.
+
 The selector can be permanently visible where space permits. In a constrained header, use one labelled button that opens a single-choice group. Do not use a binary toggle when System is a supported state.
 
 ### Pattern C: Use a reviewed web component
@@ -593,32 +597,88 @@ Requirements:
 - Do not rely exclusively on box-shadow or background colour for boundaries and states.
 - Avoid `forced-color-adjust: none` unless retaining author colours is essential and separately tested.
 - Verify icons, focus indicators, selected states, form controls, and data visualizations.
+- Test both a light and a dark forced palette where available. Forced colours
+  can represent increased, reduced or custom contrast; do not label every
+  forced palette "high contrast".
+- Do not emulate forced colours with a global CSS filter. The browser's
+  substitution is the behaviour under test.
 
 ---
 
-## 6. Increased and reduced contrast preferences
+<a id="6-increased-and-reduced-contrast-preferences"></a>
 
-`prefers-contrast` is separate from `prefers-color-scheme`. A user may request more or less contrast while using either a light or dark theme.
+## 6. Increased, reduced and custom contrast preferences
+
+`prefers-contrast` is separate from `prefers-color-scheme`. A user may request
+more or less contrast while using either a light or dark theme. The canonical
+policy and evidence status are in
+[Preference Policy](./preferences/PREFERENCE_POLICY.md).
 
 ```css
 @media (prefers-contrast: more) {
-  :root {
+  :root:not([data-contrast]) {
     --border-width: 2px;
-  }
-
-  .secondary-text {
-    color: var(--text);
+    --focus-width: 4px;
+    --text-secondary: var(--text);
   }
 }
 
 @media (prefers-contrast: less) {
-  .decorative-divider {
-    opacity: 0.65;
+  :root:not([data-contrast]) {
+    --surface-page: #f6f3ec;
+    --decorative-opacity: 0.55;
+    --shadow: none;
+  }
+}
+
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --surface-page: Canvas;
+    --text: CanvasText;
+    --link: LinkText;
+    --field-border: ButtonBorder;
   }
 }
 ```
 
-Do not automatically change between light and dark mode because a contrast preference is present. Do not reduce required text, component, or focus contrast in response to `prefers-contrast: less`.
+Requirements:
+
+- Do not automatically change between light and dark mode because a contrast
+  preference is present.
+- Do not reduce required text, component, or focus contrast in response to
+  `prefers-contrast: less`. Use off-white or charcoal surfaces and quieter
+  decoration instead.
+- `more` targets SC 1.4.6 text contrast (7:1 normal, 4.5:1 large) and stronger
+  boundaries, focus and underlines. It is not a claim of Level AAA conformance.
+- `custom` means the user has chosen colours the author cannot read. Do not
+  impose the author palette; fall back to system colours and keep meaning in
+  text, borders, patterns and labels.
+- Keep each dimension independent. More contrast must not select light mode,
+  less contrast must not select dark mode, and reduced motion must not change
+  colours.
+
+When a site provides its own Light/Dark, More/Less contrast, or "System"
+control, an explicit site choice outranks the operating-system preference, but
+it must never defeat genuine forced colours. A System choice must remove the
+override rather than storing the resolved value.
+
+### System colours as a design option
+
+System colours are not only a forced-colours workaround. Standardised keywords
+include `Canvas`/`CanvasText`, `Field`/`FieldText`,
+`ButtonFace`/`ButtonText`/`ButtonBorder`, `Highlight`/`HighlightText`,
+`Mark`/`MarkText`, `SelectedItem`/`SelectedItemText`,
+`AccentColor`/`AccentColorText`, `LinkText`, `VisitedText`, `ActiveText` and
+`GrayText`.
+
+- Use complementary pairs, not arbitrary combinations.
+- Do not assume fixed hexadecimal values or guaranteed AAA contrast. This
+  project's [observatory](./preferences/observatory/index.html) has measured
+  system-colour pairs below AA in real engines.
+- Do not use `GrayText` as a generic muted-text token. It describes a disabled
+  item, and the disabled exception is not a design target.
+- Use native elements and `currentColor` for suitable SVG.
+- Read values on demand; do not poll and do not transmit environment details.
 
 ---
 
@@ -664,6 +724,30 @@ Do not convey information using colour alone.
 ```
 
 Use text, icons, patterns, borders, shape, or position as supplementary cues. Ensure each cue remains available in light, dark, and forced-colours modes.
+
+Colour is also not the only way to distinguish categorical series. Combine
+labels, marker shapes, line styles and patterns. Apply the same rule to
+charts, maps, navigation, validation, selected states and status indicators.
+
+### Enhanced visual distinctions
+
+An optional author presentation can strengthen cues without changing colour:
+link underlines, focus width, control boundaries, selected-state typography,
+checkmarks, status icons, chart patterns and explicit state labels. It is not a
+medical condition and it is not a substitute for an accessible default.
+
+```css
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+}
+```
+
+Keep this independent of colour scheme and contrast. The values are
+illustrative and must be validated in the rendered result. See the
+[preference laboratory](./preferences/lab/index.html).
 
 ---
 
@@ -862,6 +946,9 @@ Testing and evidence:
 - Measure each text pair, focus indicator, and non-text boundary in the resolved light and dark themes.
 - Test 200% text resize, text-spacing overrides, and the colour mechanism while the theme selector is in each state.
 - Confirm that theme-specific images and logos remain readable without presenting content as an image of text.
+- Run the [preference test matrix](./preferences/README.md#deterministic-testing)
+  for light, dark, increased contrast, reduced contrast, custom and forced
+  colours rather than testing one theme.
 - These practices improve the user experience but do not establish Level AAA
   conformance. Record which criteria were tested, not tested, or found not
   applicable.
@@ -888,10 +975,15 @@ An implementation is complete when:
 - Applicable enhanced (AAA) opportunities were considered, and practical improvements implemented or documented.
 - Existing enhanced accessibility, such as contrast ratios, reading measure, and focus indicator contrast, was preserved or a regression documented.
 - Enhanced criteria were recorded as tested, not tested, or not applicable, without claiming Level AAA conformance.
+- A System option continues to respond to later preference changes rather than snapshotting the resolved value.
+- Preference dimensions remain independent, and no disability is inferred from a browser setting.
 
 ---
 
 ## References
+
+- [Preference Policy and Preference-Aware Accessibility](./preferences/PREFERENCE_POLICY.md)
+- [Preference laboratory](./preferences/lab/index.html)
 
 ### W3C specifications and guidance
 

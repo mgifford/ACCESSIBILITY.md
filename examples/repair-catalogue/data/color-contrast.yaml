@@ -393,6 +393,47 @@ verification:
     - Record the theme, viewport, zoom level, and state in which each measurement was taken.
     - Mark colors that could not be measured, such as text over media, as requiring manual review.
 
+preferences:
+  status: implemented
+  summary: >
+    Contrast requirements hold in every colour scheme and preference state.
+    Increased contrast targets the enhanced text ratio; reduced contrast keeps
+    AA; a custom user palette is preserved; forced colours must keep meaning and
+    boundaries.
+  mediaFeatures:
+    - prefers-color-scheme
+    - prefers-contrast
+    - forced-colors
+    - user-selected-colours
+  semanticTokens:
+    - --text
+    - --text-secondary
+    - --surface
+    - --surface-page
+    - --field-border
+    - --focus
+    - --selected-text
+    - --chart-1
+  policy:
+    - Do not reduce text below AA because prefers-contrast less matches.
+    - An explicit site theme or contrast choice must not change the other preference dimension.
+    - Browser-enforced colours outrank author and site choices.
+  verification:
+    - Measure the same pair in light, dark, more, less and forced colours.
+    - Test a user-selected palette with a labelled path back to the accessible default.
+    - Record unresolved ratios for gradients, images and overlays.
+  limitations:
+    - Automated contrast checks cannot resolve composited or browser-managed colours.
+    - Playwright emulates prefers-contrast more but not less or custom.
+  aaaOpportunities:
+    - Target 7 to 1 for normal text and 4.5 to 1 for large text in the increased-contrast presentation.
+    - Preserve enhanced contrast that already exceeds AA.
+  colourIndependentCues:
+    - Explicit error and status text.
+    - Link underlines.
+    - Icons with text labels.
+  labReference: ../../preferences/lab/index.html
+
 enhancements:
   - wcag: "1.4.6"
     level: AAA

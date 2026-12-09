@@ -175,6 +175,26 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": {
+        "status": "implemented",
+        "media_features": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "pointer",
+          "any-pointer",
+          "hover",
+          "any-hover"
+        ],
+        "semantic_tokens": [
+          "--button",
+          "--button-text",
+          "--button-border",
+          "--target-size",
+          "--selected-weight"
+        ],
+        "lab_reference": "../../preferences/lab/index.html"
+      },
       "record_url": "patterns/buttons.html",
       "json_url": "generated/repair-patterns/catalogue.json#buttons"
     },
@@ -398,6 +418,7 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": null,
       "record_url": "patterns/forms.html",
       "json_url": "generated/repair-patterns/catalogue.json#forms"
     },
@@ -564,6 +585,7 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": null,
       "record_url": "patterns/dialogs.html",
       "json_url": "generated/repair-patterns/catalogue.json#dialogs"
     },
@@ -746,6 +768,7 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": null,
       "record_url": "patterns/navigation.html",
       "json_url": "generated/repair-patterns/catalogue.json#navigation"
     },
@@ -877,6 +900,22 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": {
+        "status": "implemented",
+        "media_features": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "prefers-reduced-motion"
+        ],
+        "semantic_tokens": [
+          "--focus",
+          "--boundary",
+          "--focus-width",
+          "--focus-offset"
+        ],
+        "lab_reference": "../../preferences/lab/index.html"
+      },
       "record_url": "patterns/focus-indicators.html",
       "json_url": "generated/repair-patterns/catalogue.json#focus-indicators"
     },
@@ -1021,6 +1060,26 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": {
+        "status": "implemented",
+        "media_features": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "user-selected-colours"
+        ],
+        "semantic_tokens": [
+          "--text",
+          "--text-secondary",
+          "--surface",
+          "--surface-page",
+          "--field-border",
+          "--focus",
+          "--selected-text",
+          "--chart-1"
+        ],
+        "lab_reference": "../../preferences/lab/index.html"
+      },
       "record_url": "patterns/color-contrast.html",
       "json_url": "generated/repair-patterns/catalogue.json#color-contrast"
     },
@@ -1162,6 +1221,24 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": {
+        "status": "implemented",
+        "media_features": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors"
+        ],
+        "semantic_tokens": [
+          "--error",
+          "--error-surface",
+          "--warning",
+          "--warning-surface",
+          "--success",
+          "--success-surface",
+          "--text"
+        ],
+        "lab_reference": "../../preferences/lab/index.html"
+      },
       "record_url": "patterns/status-messages.html",
       "json_url": "generated/repair-patterns/catalogue.json#status-messages"
     },
@@ -1271,6 +1348,7 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": null,
       "record_url": "patterns/target-size.html",
       "json_url": "generated/repair-patterns/catalogue.json#target-size"
     },
@@ -1420,6 +1498,23 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": {
+        "status": "documented",
+        "media_features": [
+          "zoom",
+          "text-spacing",
+          "pointer",
+          "any-pointer",
+          "hover",
+          "any-hover",
+          "custom-style-sheets"
+        ],
+        "semantic_tokens": [
+          "--target-size",
+          "--reading-measure"
+        ],
+        "lab_reference": "../../preferences/lab/index.html"
+      },
       "record_url": "patterns/responsive-layouts.html",
       "json_url": "generated/repair-patterns/catalogue.json#responsive-layouts"
     },
@@ -1594,6 +1689,7 @@
       ],
       "review_status": "source-reviewed",
       "last_verified": "2026-12-08",
+      "preferences": null,
       "record_url": "patterns/images-and-svg.html",
       "json_url": "generated/repair-patterns/catalogue.json#images-and-svg"
     }
@@ -2088,6 +2184,57 @@
       ],
       "2.2.3": [
         "status-messages"
+      ]
+    },
+    "preferences": {
+      "prefers-color-scheme": [
+        "buttons",
+        "color-contrast",
+        "focus-indicators",
+        "status-messages"
+      ],
+      "prefers-contrast": [
+        "buttons",
+        "color-contrast",
+        "focus-indicators",
+        "status-messages"
+      ],
+      "forced-colors": [
+        "buttons",
+        "color-contrast",
+        "focus-indicators",
+        "status-messages"
+      ],
+      "pointer": [
+        "buttons",
+        "responsive-layouts"
+      ],
+      "any-pointer": [
+        "buttons",
+        "responsive-layouts"
+      ],
+      "hover": [
+        "buttons",
+        "responsive-layouts"
+      ],
+      "any-hover": [
+        "buttons",
+        "responsive-layouts"
+      ],
+      "prefers-reduced-motion": [
+        "focus-indicators"
+      ],
+      "user-selected-colours": [
+        "color-contrast"
+      ],
+      "zoom": [
+        "responsive-layouts"
+      ],
+      "text-spacing": [
+        "responsive-layouts"
+      ],
+      "custom-style-sheets": [
+        "responsive-layouts"
       ]
     }
   }

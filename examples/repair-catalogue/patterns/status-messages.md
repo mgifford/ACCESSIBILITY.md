@@ -293,6 +293,45 @@ WordPress core exposes wp.a11y.speak() for accessible announcements in admin and
 - Announcing every keystroke or every minor visual change.
 - Treating a visual toast test as evidence that screen reader users are informed.
 
+## Preference applicability
+
+Status meaning must survive every colour scheme, contrast level and forced palette. Text prefixes, icons and roles carry the meaning; colour is supplementary.
+
+**Evidence level:** implemented. This is not a conformance result.
+
+**Media features and user mechanisms:** `prefers-color-scheme`, `prefers-contrast`, `forced-colors`
+
+**Semantic token relationships:** `--error`, `--error-surface`, `--warning`, `--warning-surface`, `--success`, `--success-surface`, `--text`
+
+### Project policy
+
+- Name the state in text, for example Error or Success, and do not rely on the colour name.
+- Keep status text and boundaries visible in forced colours.
+- Do not use GrayText as a generic muted status colour.
+
+### Non-colour cues that must remain
+
+- Error, Warning and Success text prefixes.
+- Distinct status icons.
+- role alert or role status where appropriate.
+
+### Preference-specific verification
+
+- Confirm the status remains understandable with colour removed.
+- Confirm the status remains visible in both light and dark forced palettes.
+- Confirm a live region announces the change without moving focus.
+
+### Applicable AAA opportunities (not AA requirements)
+
+- Provide explicit guidance on the next step and preserve the message until it is no longer relevant.
+
+### Limitations
+
+- Colour vision simulation is supplementary and cannot represent every person's perception.
+- Automated checks do not establish that the message is understandable.
+
+**Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
+
 ## How to verify a repair
 
 Verification is layered. A passing automated result is evidence about the rules that ran; it is not a conformance result. Record what was not tested.

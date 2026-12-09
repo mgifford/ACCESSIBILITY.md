@@ -287,6 +287,10 @@ Start with the cross-cutting target:
 
 - [Color Contrast](examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Light and Dark Mode](examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Preference Policy](examples/preferences/PREFERENCE_POLICY.md) — canonical contrast, precedence, system-colour, colour-vision and privacy policy; read before changing preference behaviour or colour tokens
+- [Preference Laboratory](examples/preferences/lab/index.html) — reusable accessible implementation; keep it the single comparative laboratory
+- [Preference Toolkit](examples/preferences/README.md) — palette contracts, browser inventory, deterministic tests and observatory; run `cd examples/preferences && npm run build:check && npm test` after changing tokens, lab markup or observatory data
+- [AI Repair Context](examples/preferences/AGENT_CONTEXT.md) — compact deterministic context contract for coding agents; no runtime AI or MCP server
 - [Charts and Graphs](examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Maps](examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Print](examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md)
@@ -331,8 +335,10 @@ results rather than treating a clean automated result as conformance.
 
 Apply these by default where relevant, then test the rendered result:
 
-- Prefer 7:1 contrast for normal text and 4.5:1 for large text, across light,
-  dark, increased-contrast, and forced-color presentation.
+- Prefer 7:1 contrast for normal text and 4.5:1 for large text in
+  author-controlled light, dark and increased-contrast presentations. In forced
+  colours, preserve the browser palette and verify meaning, visibility and
+  operability rather than assuming a ratio the author cannot control.
 - Prefer pointer targets of at least 44 by 44 CSS pixels, particularly for
   frequently used controls, while respecting the WCAG 2.5.5 and 2.5.8
   exceptions.
