@@ -56,6 +56,63 @@ available so the user can return to the default.
 
 The selector can be permanently visible where space permits. In a constrained header, use one labelled button that opens a single-choice group. Do not use a binary toggle when System is a supported state.
 
+Prefer a persistent single-choice control: native radio buttons in a fieldset
+with a legend, or a native `select`. Keep all three options present and expose
+the stored preference through the checked option. Do not implement the
+three-option selector as three independent toggle buttons with `aria-pressed`;
+`aria-pressed` is a two-state property per button and does not express mutual
+exclusion.
+
+### Theme-selection models
+
+Treat the stored preference and the resolved appearance as separate values.
+There are three preferences (System, Light override, Dark override) and two
+resolved appearances (Light, Dark). In System mode, communicate both, for
+example “Theme preference: System. Current appearance: Dark.”
+
+**Persistent single-choice control (preferred).** Use native radios in a
+fieldset with a legend, or a native `select`. All options remain present, the
+checked option exposes the stored preference, and native arrow-key behaviour
+applies. This is the pattern used by the compact selector in section 4.
+
+**Available-action buttons (alternative).** Show only the two changes that are
+currently available, with labels such as “Use system setting”, “Use light
+theme” and “Use dark theme”. The active preference is not represented by a
+button. If this model is used:
+
+- do not use `aria-pressed`, radio roles, or selected-state styling;
+- keep persistent visible text identifying the preference and the resolved
+  appearance;
+- define focus placement when the activated button disappears: replace it in
+  the same DOM position with the newly available action and move focus there,
+  or keep a stable container and focus a predictable remaining command;
+- do not move focus to status text merely to make it announce;
+- announce user-triggered changes concisely in a polite status region; do not
+  announce on page load or on every operating-system change without testing the
+  result;
+- use native `<button type="button">` elements and keep visible labels in the
+  accessible names.
+
+Do not call a three-option selector a “tri-state toggle”. Use “three-option
+theme selector” or “theme commands”.
+
+Storage and first paint:
+
+- persist the stored preference, not the resolved appearance;
+- treat blocked, cleared, unavailable or throwing storage as System;
+- apply the stored preference before first paint where practical, without
+  hiding content;
+- keep `color-scheme` aligned with the resolved appearance; and
+- keep a working no-script fallback.
+
+Test System with light and dark operating-system settings, Light and Dark
+overrides, changing the operating-system setting while in System and while
+overridden, reload persistence, storage failure, keyboard focus after every
+change (especially with action buttons), forced colours, zoom, text spacing,
+embedded content, icons and transitions. See the compact selector in section 4,
+focus and states in section 7, images and embedded content in section 9, motion
+in section 11, and testing in section 13.
+
 ### Pattern C: Use a reviewed web component
 
 A custom element can encapsulate the selector, persistence, and the state signal
@@ -460,7 +517,9 @@ Do not place the component inside an ancestor that clips it with `overflow: hidd
     });
 
     triggerLabel.textContent =
-      'Theme: ' + modeLabel(mode) + '. Choose light or dark mode.';
+      'Theme: ' + modeLabel(mode) +
+      (mode === 'system' ? ', currently ' + resolveTheme(mode) : '') +
+      '. Choose light or dark mode.';
   }
 
   function openPanel() {

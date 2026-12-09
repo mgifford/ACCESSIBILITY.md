@@ -679,7 +679,7 @@ textarea {
   padding: 0.4rem 0;
 }
 
-/* ── Three-option theme selector (group with native buttons) ── */
+/* ── Three-option theme selector (native radios styled as buttons) ── */
 
 @property --btn-contrast {
   syntax: "<color>";
@@ -687,9 +687,15 @@ textarea {
   inherits: true;
 }
 
+#theme-selector[hidden] {
+  display: none;
+}
+
 #theme-selector {
   display: inline-flex;
   gap: 2px;
+  margin: 0;
+  min-inline-size: 0;
   border: 1px solid var(--control-border);
   border-radius: 6px;
   padding: 2px;
@@ -697,6 +703,7 @@ textarea {
 }
 
 .theme-mode-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -720,19 +727,28 @@ textarea {
   }
 }
 
+.theme-mode-btn input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .theme-mode-btn:hover {
   background: var(--bg-soft);
   border-color: var(--text);
   color: var(--text);
 }
 
-.theme-mode-btn:focus-visible {
+.theme-mode-btn:focus-within {
   outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
   outline-offset: var(--focus-indicator-offset);
 }
 
 /* Selected state — icon gets vibrant colour, text stays readable */
-.theme-mode-btn[aria-pressed="true"] {
+.theme-mode-btn.is-active {
   border-color: var(--text);
   font-weight: 600;
   background: var(--bg-soft);
@@ -740,17 +756,17 @@ textarea {
 }
 
 /* Sun → warm amber */
-.theme-mode-btn[data-theme-value="light"][aria-pressed="true"] svg {
+.theme-mode-btn.is-active[data-theme-value="light"] svg {
   color: #d97706;
 }
 
 /* Moon → cool blue */
-.theme-mode-btn[data-theme-value="dark"][aria-pressed="true"] svg {
+.theme-mode-btn.is-active[data-theme-value="dark"] svg {
   color: #2563eb;
 }
 
 /* Monitor → green */
-.theme-mode-btn[data-theme-value="system"][aria-pressed="true"] svg {
+.theme-mode-btn.is-active[data-theme-value="system"] svg {
   color: #059669;
 }
 
@@ -997,8 +1013,8 @@ textarea {
     border: 1px solid CanvasText;
   }
 
-  /* Restore selected button appearance */
-  .theme-mode-btn[aria-pressed="true"] {
+  /* Restore selected radio appearance */
+  .theme-mode-btn.is-active {
     border: 2px solid Highlight;
     background: Highlight;
     color: HighlightText;
