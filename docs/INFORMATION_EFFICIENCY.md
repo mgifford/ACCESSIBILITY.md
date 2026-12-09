@@ -274,3 +274,26 @@ node .github/scripts/audit-information-efficiency.mjs \
 
 The script excludes vendored and built content. It writes deterministic JSON
 except for the date supplied on the command line.
+
+## Preference implementation follow-up (2026-12-09)
+
+A second audit after the preference work is recorded in
+[preference-information-efficiency.json](./preference-information-efficiency.json).
+It added the preference policy, laboratory documentation, observatory
+documentation and this report to canonical documentation.
+
+| Metric | After repair catalogue (2026-12-08) | After preference work (2026-12-09) |
+| :--- | ---: | ---: |
+| Canonical documentation | 97 files, 1,868,915 bytes, 229,435 words | 103 files, 1,964,158 bytes, 240,915 words |
+| Generated documentation | 12 files, 280,122 bytes, 35,127 words | 12 files, 288,912 bytes |
+| Default agent-facing files | 3 files, 47,521 bytes, 5,852 words | 3 files, 48,433 bytes, 5,950 words |
+| Duplicate paragraph candidates | 5 | 5 |
+| Median retrieval payload, `full` | 33,477 bytes | 33,576 bytes |
+| Median retrieval payload, `repair` | 25,067 bytes | 25,172 bytes |
+| Median retrieval payload, `summary` | 4,013 bytes | 4,013 bytes |
+
+These are point-in-time figures; editing this section changes the canonical
+total. The canonical total grew by 95,243 bytes because six additional Markdown files (including the generated palette
+contracts page) and the preference sections were added. The always-loaded agent set grew by 912
+bytes. Duplicate candidates did not increase, and the summary retrieval payload
+did not change. Token counts still were not measured.

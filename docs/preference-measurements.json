@@ -1,0 +1,227 @@
+{
+  "measuredOn": "2026-12-09",
+  "baselineCommit": "f2371e5",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "darwin",
+    "playwright": "1.65.1"
+  },
+  "notes": [
+    "Bytes are measured from files. Gzip is zlib level 9 on each file separately, not a transfer measurement.",
+    "Chromium metric names come from the Chrome DevTools Protocol Performance domain.",
+    "Token counts were not measured: no tokenizer is installed in this environment. Do not infer tokens from bytes.",
+    "Transfer sizes for local HTTP files may be reported as zero by the browser; encodedBodySize is reported where available."
+  ],
+  "static": {
+    "theme.css": {
+      "bytes": 21971,
+      "gzip": 4285
+    },
+    "lab/lab.css": {
+      "bytes": 12164,
+      "gzip": 2828
+    },
+    "lab/lab-tokens.css": {
+      "bytes": 7371,
+      "gzip": 1802
+    },
+    "lab/lab.js": {
+      "bytes": 21821,
+      "gzip": 5953
+    },
+    "lab/simulate.js": {
+      "bytes": 945,
+      "gzip": 478
+    },
+    "lib/cvd.mjs": {
+      "bytes": 7358,
+      "gzip": 3202
+    },
+    "lib/contrast.mjs": {
+      "bytes": 6052,
+      "gzip": 2366
+    },
+    "lib/analysis.mjs": {
+      "bytes": 4945,
+      "gzip": 1934
+    },
+    "lab/index.html": {
+      "bytes": 81699,
+      "gzip": 12022
+    },
+    "palettes.json": {
+      "bytes": 30651,
+      "gzip": 4625
+    },
+    "palette-contracts.json": {
+      "bytes": 95918,
+      "gzip": 5936
+    },
+    "palette-contracts.md": {
+      "bytes": 3617,
+      "gzip": 1485
+    },
+    "palette-analysis.json": {
+      "bytes": 87320,
+      "gzip": 6683
+    },
+    "browser-preferences.json": {
+      "bytes": 21333,
+      "gzip": 5616
+    },
+    "PREFERENCE_POLICY.md": {
+      "bytes": 22781,
+      "gzip": 8689
+    },
+    "README.md": {
+      "bytes": 9254,
+      "gzip": 3815
+    },
+    "observatory/index.html": {
+      "bytes": 74222,
+      "gzip": 4616
+    },
+    "observatory/current.json": {
+      "bytes": 103999,
+      "gzip": 2707
+    },
+    "observatory/history.json": {
+      "bytes": 46,
+      "gzip": 64
+    },
+    "observatory/alerts.json": {
+      "bytes": 45,
+      "gzip": 63
+    },
+    "observatory/observations/2026-12-09.json": {
+      "bytes": 232628,
+      "gzip": 5231
+    }
+  },
+  "documentation": [
+    {
+      "file": "AGENTS.md",
+      "beforeBytes": 41703,
+      "afterBytes": 42615,
+      "deltaBytes": 912
+    },
+    {
+      "file": "BROWSER_SUPPORT.md",
+      "beforeBytes": 26427,
+      "afterBytes": 27602,
+      "deltaBytes": 1175
+    },
+    {
+      "file": "README.md",
+      "beforeBytes": 32098,
+      "afterBytes": 32098,
+      "deltaBytes": 0
+    },
+    {
+      "file": "examples/README.md",
+      "beforeBytes": 9418,
+      "afterBytes": 10307,
+      "deltaBytes": 889
+    },
+    {
+      "file": "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+      "beforeBytes": 28040,
+      "afterBytes": 32519,
+      "deltaBytes": 4479
+    },
+    {
+      "file": "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "beforeBytes": 32772,
+      "afterBytes": 37013,
+      "deltaBytes": 4241
+    },
+    {
+      "file": "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "beforeBytes": 41869,
+      "afterBytes": 46130,
+      "deltaBytes": 4261
+    },
+    {
+      "file": "examples/MODERN_CSS_THEME_ARCHITECTURE.md",
+      "beforeBytes": 7325,
+      "afterBytes": 11795,
+      "deltaBytes": 4470
+    },
+    {
+      "file": "examples/BEYOND_AA_BEST_PRACTICES.md",
+      "beforeBytes": 56729,
+      "afterBytes": 57211,
+      "deltaBytes": 482
+    },
+    {
+      "file": "docs/INFORMATION_EFFICIENCY.md",
+      "beforeBytes": 13363,
+      "afterBytes": 14782,
+      "deltaBytes": 1419
+    }
+  ],
+  "runtime": {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "initialRequestCount": 6,
+    "initialRequests": [
+      {
+        "name": "127.0.0.1:54866/theme.css",
+        "transferSize": 22271,
+        "encodedBodySize": 21971,
+        "decodedBodySize": 21971
+      },
+      {
+        "name": "lab/lab-tokens.css",
+        "transferSize": 7671,
+        "encodedBodySize": 7371,
+        "decodedBodySize": 7371
+      },
+      {
+        "name": "lab/lab.css",
+        "transferSize": 12464,
+        "encodedBodySize": 12164,
+        "decodedBodySize": 12164
+      },
+      {
+        "name": "lab/lab.js",
+        "transferSize": 22121,
+        "encodedBodySize": 21821,
+        "decodedBodySize": 21821
+      },
+      {
+        "name": "lib/contrast.mjs",
+        "transferSize": 6352,
+        "encodedBodySize": 6052,
+        "decodedBodySize": 6052
+      }
+    ],
+    "optionalSimulationRequests": [
+      "lab/simulate.js",
+      "lib/cvd.mjs",
+      "lib/analysis.mjs"
+    ],
+    "dom": {
+      "elements": 1158,
+      "documents": 1158,
+      "htmlBytes": 79807,
+      "innerHeight": 900
+    },
+    "initial": {
+      "ScriptDuration": 0.015813,
+      "TaskDuration": 0.126655,
+      "LayoutCount": 2,
+      "RecalcStyleCount": 4,
+      "JSHeapUsedSize": 2020504,
+      "Nodes": 3648
+    },
+    "simulation": {
+      "ScriptDuration": 0.002819,
+      "TaskDuration": 0.054207,
+      "LayoutCount": 2,
+      "RecalcStyleCount": 3,
+      "JSHeapUsedSize": 415940,
+      "Nodes": 48
+    }
+  }
+}

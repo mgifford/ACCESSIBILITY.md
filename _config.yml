@@ -34,6 +34,18 @@ exclude:
   - examples/repair-catalogue/package.json
   - examples/repair-catalogue/package-lock.json
   - examples/repair-catalogue/scripts
+  - examples/preferences/node_modules
+  - examples/preferences/.npm-cache
+  - examples/preferences/scripts
+  - examples/preferences/tests
+  - examples/preferences/package.json
+  - examples/preferences/package-lock.json
+  - examples/preferences/theme.template.css
+  - examples/preferences/observatory/collect.mjs
+  - examples/preferences/observatory/dashboard.mjs
+  - examples/preferences/observatory/probe
+  - examples/preferences/lab/index.template.html
+  - examples/preferences/lab/specimen.template.html
 defaults:
   - scope:
       path: ""

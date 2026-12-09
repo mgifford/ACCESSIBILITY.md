@@ -1,0 +1,885 @@
+{
+  "measured_on": "2026-12-09",
+  "scope": {
+    "excludes": [
+      ".git",
+      "_site",
+      ".jekyll-cache",
+      ".repair-research",
+      ".bundle",
+      "node_modules",
+      "vendor",
+      "screenshots",
+      "coverage"
+    ],
+    "note": "Vendored dependencies, lockfiles, the built site, and third-party content are excluded. Generated catalogue documentation is reported separately from canonical source content."
+  },
+  "totals": {
+    "markdown_files": 120,
+    "structured_files": 73,
+    "canonical_docs": {
+      "files": 103,
+      "bytes": 1964158,
+      "words": 240915
+    },
+    "generated_docs": {
+      "files": 12,
+      "bytes": 288912,
+      "words": 36192
+    },
+    "agent_facing": {
+      "files": 3,
+      "bytes": 48433,
+      "words": 5950
+    },
+    "agent_task_briefs": {
+      "files": 1,
+      "bytes": 3150,
+      "words": 392
+    },
+    "templates": {
+      "files": 1,
+      "bytes": 37711,
+      "words": 4415
+    },
+    "structured": {
+      "files": 73,
+      "bytes": 1865922,
+      "words": 150327
+    }
+  },
+  "largest_canonical_docs": [
+    {
+      "path": "examples/ACCESSIBILITY_FINDING_EVIDENCE.md",
+      "bytes": 59540,
+      "words": 7453,
+      "lines": 1511
+    },
+    {
+      "path": "examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md",
+      "bytes": 58829,
+      "words": 7669,
+      "lines": 1042
+    },
+    {
+      "path": "examples/BEYOND_AA_BEST_PRACTICES.md",
+      "bytes": 57211,
+      "words": 6702,
+      "lines": 1086
+    },
+    {
+      "path": "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+      "bytes": 48552,
+      "words": 6231,
+      "lines": 787
+    },
+    {
+      "path": "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+      "bytes": 46579,
+      "words": 5892,
+      "lines": 1028
+    },
+    {
+      "path": "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 46213,
+      "words": 5858,
+      "lines": 1016
+    },
+    {
+      "path": "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 45774,
+      "words": 5509,
+      "lines": 994
+    },
+    {
+      "path": "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 44629,
+      "words": 5756,
+      "lines": 976
+    },
+    {
+      "path": "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 44618,
+      "words": 5439,
+      "lines": 978
+    },
+    {
+      "path": "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 44520,
+      "words": 5660,
+      "lines": 1012
+    },
+    {
+      "path": "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 41923,
+      "words": 5200,
+      "lines": 907
+    },
+    {
+      "path": "examples/ACCESSIBILITY_FINDING_TRACKING.md",
+      "bytes": 40358,
+      "words": 5247,
+      "lines": 567
+    },
+    {
+      "path": "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+      "bytes": 38004,
+      "words": 4755,
+      "lines": 817
+    },
+    {
+      "path": "ACCESSIBILITY.md",
+      "bytes": 37041,
+      "words": 4518,
+      "lines": 795
+    },
+    {
+      "path": "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+      "bytes": 36745,
+      "words": 4375,
+      "lines": 1010
+    }
+  ],
+  "agent_facing_files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 42615,
+      "words": 5182,
+      "lines": 873
+    },
+    {
+      "path": "examples/ACCESSIBILITY_PROMPT_STARTER.md",
+      "bytes": 3273,
+      "words": 447,
+      "lines": 60
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "bytes": 2545,
+      "words": 321,
+      "lines": 55
+    }
+  ],
+  "agent_task_briefs": [
+    {
+      "path": "examples/repair-catalogue/AGENT_BRIEF.md",
+      "bytes": 3150,
+      "words": 392,
+      "lines": 87
+    }
+  ],
+  "duplicate_paragraph_candidates": [
+    {
+      "hash": "11742d25b52f3691",
+      "count": 8,
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "excerpt": "The requirements in this guide are the WCAG 2.2 Level AA baseline. The following Level AAA criteria commonly apply to this topic. They are preferred goals, not a conformance requirement. See [Beyond AA: Accessibility Bes"
+    },
+    {
+      "hash": "55a198f739ed8ad3",
+      "count": 5,
+      "files": [
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "excerpt": "- [WCAG 2.2 normative content in YAML](https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/wcag-2.2-normative.yaml) - [ARIA informative catalog in YAML](https://gith"
+    },
+    {
+      "hash": "522e23989eea4c22",
+      "count": 5,
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "excerpt": "Use the project's [Accessibility Bug Reporting Best Practices](./ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md) to assign severity and priority. This guide does not define a universal severity scale."
+    },
+    {
+      "hash": "f6df2c18051aebd9",
+      "count": 2,
+      "files": [
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "excerpt": "- [1.1.1 Non-text Content (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) - [1.3.1 Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) "
+    },
+    {
+      "hash": "ddd14921d07216ef",
+      "count": 2,
+      "files": [
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md"
+      ],
+      "excerpt": "The diagram below reports the Mermaid version supplied by the current Markdown hosting platform. It may differ from the version used by GitHub Pages, local builds, GitHub Enterprise Server, exported diagrams, or other re"
+    }
+  ],
+  "repeated_source_urls": [
+    {
+      "url": "https://github.com/mgifford/wai-yaml-ld",
+      "files": [
+        ".github/issue-proposals/003-agents-md-copilot-agent-mode-guide.md",
+        "ACCESSIBILITY.md",
+        "README.md",
+        "examples/ACCESSIBILITY_PROMPT_STARTER.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/BEYOND_AA_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md",
+        "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/RULES_SUMMARY.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TEST_COVERAGE.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "index.md"
+      ],
+      "count": 25
+    },
+    {
+      "url": "https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/wcag-2.2-normative.yaml",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/RULES_SUMMARY.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TEST_COVERAGE.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 21
+    },
+    {
+      "url": "https://github.com/mgifford/accessibility-skills",
+      "files": [
+        "ACCESSIBILITY.md",
+        "AGENTS.md",
+        "COMPARISONS.md",
+        "README.md",
+        "TRUSTED_SOURCES.md",
+        "docs/BEYOND_AA_SYNC_INVENTORY.md",
+        "docs/PREFERENCE_IMPLEMENTATION_REPORT.md",
+        "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+        "examples/BEYOND_AA_EVALUATION_SCENARIOS.md",
+        "examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COPILOT_REMEDIATION_AGENT_PROMPT.md",
+        "examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md",
+        "examples/README.md",
+        "examples/SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md",
+        "examples/preferences/PREFERENCE_POLICY.md",
+        "examples/preferences/README.md",
+        "examples/repair-catalogue/README.md",
+        "examples/shared-fixtures/README.md",
+        "index.md"
+      ],
+      "count": 19
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "files": [
+        "ACCESSIBILITY.md",
+        "AGENTS.md",
+        "COMPARISONS.md",
+        "TRUSTED_SOURCES.md",
+        "examples/ACCESSIBILITY-template.md",
+        "examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md",
+        "examples/BEYOND_AA_BEST_PRACTICES.md",
+        "examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COPILOT_AGENT_MODE_GUIDE.md",
+        "examples/GITHUB_ACCESSIBILITY_SCANNER_INTEGRATION.md",
+        "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/OPQUAST_DIGITAL_QUALITY_BEST_PRACTICES.md",
+        "examples/SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/preferences/PREFERENCE_POLICY.md",
+        "examples/repair-catalogue/curation.md"
+      ],
+      "count": 19
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 16
+    },
+    {
+      "url": "https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/html-living-standard-accessibility.yaml",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/FORMS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 15
+    },
+    {
+      "url": "https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/standards-link-graph.yaml",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/RULES_SUMMARY.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 15
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_DIAGRAM_TYPES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/preferences/PREFERENCE_POLICY.md"
+      ],
+      "count": 15
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_DIAGRAM_TYPES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/preferences/PREFERENCE_POLICY.md"
+      ],
+      "count": 14
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 13
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 13
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 13
+    },
+    {
+      "url": "https://github.com/mgifford/wai-yaml-ld/blob/main/kitty-specs/001-wai-standards-yaml-ld-ingestion/research/wai-aria-informative.yaml",
+      "files": [
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 12
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 12
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_DIAGRAM_TYPES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 12
+    },
+    {
+      "url": "https://github.com/mgifford/upstream-first",
+      "files": [
+        "AGENTS.md",
+        "README.md",
+        "TRUSTED_SOURCES.md",
+        "docs/REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md",
+        "examples/ACCESSIBILITY-template.md",
+        "examples/ACCESSIBILITY_FINDING_TRACKING.md",
+        "examples/README.md",
+        "examples/repair-catalogue/README.md",
+        "examples/repair-catalogue/governance.md",
+        "index.md"
+      ],
+      "count": 10
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 10
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 10
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 9
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "files": [
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_DIAGRAM_TYPES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/preferences/PREFERENCE_POLICY.md"
+      ],
+      "count": 9
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+      "files": [
+        "contributions/keyboard-accessibility.instructions.md",
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md",
+        "examples/BEYOND_AA_BEST_PRACTICES.md",
+        "examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 8
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "files": [
+        "examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 8
+    },
+    {
+      "url": "https://github.com/mgifford/ACCESSIBILITY.md",
+      "files": [
+        "404.md",
+        "ACCESSIBILITY.md",
+        "COMPARISONS.md",
+        "SUSTAINABILITY.md",
+        "action-playbook.md",
+        "examples/ACCESSIBILITY_PROMPT_STARTER.md",
+        "index.md"
+      ],
+      "count": 7
+    },
+    {
+      "url": "https://www.w3.org/WAI/test-evaluate/",
+      "files": [
+        "ACCESSIBILITY.md",
+        "AGENTS.md",
+        "BROWSER_SUPPORT.md",
+        "COMPARISONS.md",
+        "TRUSTED_SOURCES.md",
+        "examples/ACCESSIBILITY-template.md",
+        "examples/BEYOND_AA_BEST_PRACTICES.md"
+      ],
+      "count": 7
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
+      "files": [
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 7
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html",
+      "files": [
+        "examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 7
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md",
+        "examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 7
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "files": [
+        "examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/IMAGE_ALT_TEXT_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_DIAGRAM_TYPES.md",
+        "examples/MERMAID_TRANSFORMATION_BEST_PRACTICES.md"
+      ],
+      "count": 6
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "files": [
+        "TRUSTED_SOURCES.md",
+        "examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/MERMAID_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md",
+        "examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md"
+      ],
+      "count": 6
+    },
+    {
+      "url": "https://github.com/mgifford/open-scans",
+      "files": [
+        "README.md",
+        "docs/PREFERENCE_IMPLEMENTATION_REPORT.md",
+        "examples/preferences/PREFERENCE_POLICY.md",
+        "examples/preferences/README.md",
+        "examples/repair-catalogue/README.md"
+      ],
+      "count": 5
+    }
+  ],
+  "catalogue_sources": {
+    "total": 106,
+    "external_records": 96,
+    "project_internal_records": 10,
+    "unique_external_urls": 87,
+    "repeated_external_records": 9,
+    "duplicate_urls": [
+      {
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "records": [
+          "buttons:wcag22",
+          "color-contrast:wcag22",
+          "dialogs:wcag22",
+          "focus-indicators:wcag22",
+          "forms:wcag22",
+          "images-and-svg:wcag22",
+          "navigation:wcag22",
+          "responsive-layouts:wcag22",
+          "status-messages:wcag22",
+          "target-size:wcag22"
+        ],
+        "count": 10
+      }
+    ]
+  },
+  "representative_retrieval": [
+    {
+      "task": "unnamed-drupal-dialog",
+      "patterns": 1,
+      "options": 7,
+      "bytes": 33576,
+      "full_bytes": 33576,
+      "repair_bytes": 27236,
+      "summary_bytes": 4019
+    },
+    {
+      "task": "react-form-validation",
+      "patterns": 1,
+      "options": 6,
+      "bytes": 34692,
+      "full_bytes": 34692,
+      "repair_bytes": 25172,
+      "summary_bytes": 4407
+    },
+    {
+      "task": "focus-appearance-aaa",
+      "patterns": 1,
+      "options": 4,
+      "bytes": 25052,
+      "full_bytes": 25052,
+      "repair_bytes": 17188,
+      "summary_bytes": 3062
+    },
+    {
+      "task": "uswds-navigation",
+      "patterns": 1,
+      "options": 5,
+      "bytes": 26661,
+      "full_bytes": 26661,
+      "repair_bytes": 20707,
+      "summary_bytes": 3550
+    },
+    {
+      "task": "guidepup-status-message",
+      "patterns": 1,
+      "options": 5,
+      "bytes": 26373,
+      "full_bytes": 26373,
+      "repair_bytes": 18717,
+      "summary_bytes": 3272
+    },
+    {
+      "task": "contrast-light-dark",
+      "patterns": 1,
+      "options": 5,
+      "bytes": 25401,
+      "full_bytes": 25401,
+      "repair_bytes": 18234,
+      "summary_bytes": 3169
+    },
+    {
+      "task": "upstream-component-defect",
+      "patterns": 1,
+      "options": 7,
+      "bytes": 33601,
+      "full_bytes": 33601,
+      "repair_bytes": 27261,
+      "summary_bytes": 4034
+    },
+    {
+      "task": "interpret-axe-finding",
+      "patterns": 1,
+      "options": 7,
+      "bytes": 33886,
+      "full_bytes": 33886,
+      "repair_bytes": 27546,
+      "summary_bytes": 4013
+    },
+    {
+      "task": "native-html-component",
+      "patterns": 1,
+      "options": 6,
+      "bytes": 28489,
+      "full_bytes": 28489,
+      "repair_bytes": 21677,
+      "summary_bytes": 3424
+    },
+    {
+      "task": "untested-requirements",
+      "patterns": 1,
+      "options": 7,
+      "bytes": 33886,
+      "full_bytes": 33886,
+      "repair_bytes": 27546,
+      "summary_bytes": 4013
+    }
+  ],
+  "limitations": [
+    "Token counts were not measured. Word and UTF-8 byte counts are reported separately; token counts vary by model and tokenizer.",
+    "Duplicate paragraph detection is lexical after normalization. It does not detect paraphrased duplication or intentional repetition in different contexts.",
+    "Retrieval payloads measure serialized JSON for the reference implementation. They are not model context sizes and do not include the prompt or tool schema.",
+    "The audit does not evaluate correctness, accessibility, or source accuracy."
+  ]
+}
