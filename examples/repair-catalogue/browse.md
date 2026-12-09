@@ -147,6 +147,23 @@ Review status is an evidence level. It is not an accessibility score, and `sourc
 - **3.3.6 Error Prevention (All)**: Forms and validation
 - **3.3.9 Accessible Authentication (Enhanced)**: Forms and validation
 
+## By user preference or user mechanism
+
+- **any-hover**: Buttons, Responsive layouts, zoom, and reflow
+- **any-pointer**: Buttons, Responsive layouts, zoom, and reflow
+- **custom-style-sheets**: Responsive layouts, zoom, and reflow
+- **forced-colors**: Buttons, Color contrast, Focus indicators, Status messages and live regions
+- **hover**: Buttons, Responsive layouts, zoom, and reflow
+- **pointer**: Buttons, Responsive layouts, zoom, and reflow
+- **prefers-color-scheme**: Buttons, Color contrast, Focus indicators, Status messages and live regions
+- **prefers-contrast**: Buttons, Color contrast, Focus indicators, Status messages and live regions
+- **prefers-reduced-motion**: Focus indicators
+- **text-spacing**: Responsive layouts, zoom, and reflow
+- **user-selected-colours**: Color contrast
+- **zoom**: Responsive layouts, zoom, and reflow
+
+Preference applicability is project guidance. It is not a conformance level and does not replace the normative requirement.
+
 ## Machine-readable access
 
 - [Compact index](generated/repair-patterns/index.json) — patterns and facets for filtering.

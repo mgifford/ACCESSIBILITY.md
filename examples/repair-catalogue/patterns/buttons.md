@@ -338,6 +338,44 @@ The APG button pattern documents the expected role, name, keyboard activation, a
 - Removing the focus outline without providing an equally visible indicator.
 - Disabling a submit button with no explanation of the missing requirement.
 
+## Preference applicability
+
+Button meaning must survive colour scheme, contrast, forced colours and pointer capability. Labels, pressed state and a visible boundary carry the meaning; colour and hover are supplementary.
+
+**Evidence level:** implemented. This is not a conformance result.
+
+**Media features and user mechanisms:** `prefers-color-scheme`, `prefers-contrast`, `forced-colors`, `pointer`, `any-pointer`, `hover`, `any-hover`
+
+**Semantic token relationships:** `--button`, `--button-text`, `--button-border`, `--target-size`, `--selected-weight`
+
+### Project policy
+
+- Keep a 44 pixel target for new or frequently used buttons where practical.
+- Do not remove the visible boundary or label when contrast preferences change.
+- Explain why a button is disabled rather than relying on a faded appearance.
+
+### Non-colour cues that must remain
+
+- Visible text label.
+- aria-pressed state.
+- Border and shape.
+
+### Preference-specific verification
+
+- Test default, hover, focus, active, pressed and disabled states in each theme.
+- Confirm the button remains operable without hover and in forced colours.
+- Confirm the accessible name matches the visible label.
+
+### Applicable AAA opportunities (not AA requirements)
+
+- Meet SC 2.5.5 target size and strengthen pressed-state typography through shared affordance tokens.
+
+### Limitations
+
+- Target-size exceptions in SC 2.5.8 still require a documented decision.
+
+**Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
+
 ## How to verify a repair
 
 Verification is layered. A passing automated result is evidence about the rules that ran; it is not a conformance result. Record what was not tested.

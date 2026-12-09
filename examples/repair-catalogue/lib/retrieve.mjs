@@ -309,6 +309,9 @@ function matchesPattern(pattern, query) {
   }
   if (query.reviewStatus && pattern.review?.status !== query.reviewStatus) return false;
   if (query.aaa === true && asArray(pattern.enhancements).length === 0) return false;
+  if (query.preference) {
+    if (!asArray(pattern.preferences?.mediaFeatures).includes(query.preference)) return false;
+  }
   return true;
 }
 

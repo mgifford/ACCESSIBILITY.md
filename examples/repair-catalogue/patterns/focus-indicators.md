@@ -250,6 +250,46 @@ The published WCAG techniques describe a two-color indicator, a strong in-compon
 - Removing focus styling from a custom widget and relying on the browser default that the reset already removed.
 - Treating a passing screenshot diff as proof that focus is usable in every state.
 
+## Preference applicability
+
+Focus visibility is independent of colour scheme, contrast level, motion and transparency. Increased contrast strengthens the ring; forced colours must preserve it; enhanced visual distinctions increase its width and offset.
+
+**Evidence level:** implemented. This is not a conformance result.
+
+**Media features and user mechanisms:** `prefers-color-scheme`, `prefers-contrast`, `forced-colors`, `prefers-reduced-motion`
+
+**Semantic token relationships:** `--focus`, `--boundary`, `--focus-width`, `--focus-offset`
+
+### Project policy
+
+- Keep the complete indicator visible in every supported theme.
+- Do not remove an outline to satisfy a visual preference.
+- Prefer a distinct focus state in addition to a colour change.
+
+### Non-colour cues that must remain
+
+- Outline and offset.
+- Background change.
+- Persistent focused state.
+
+### Preference-specific verification
+
+- Measure the indicator against the adjacent surface in each theme and preference state.
+- Test keyboard focus at 200 and 400 percent zoom and with sticky headers.
+- Verify the ring remains visible in forced colours and under reduced motion.
+
+### Applicable AAA opportunities (not AA requirements)
+
+- Meet SC 2.4.13 area and contrast-change requirements in the enhanced presentation.
+- Increase width and offset through shared affordance tokens rather than a separate stylesheet.
+
+### Limitations
+
+- SC 2.4.13 focus appearance is Level AAA and is not claimed here.
+- Automated focus checks cannot confirm that the indicator is unobscured in every layout.
+
+**Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
+
 ## How to verify a repair
 
 Verification is layered. A passing automated result is evidence about the rules that ran; it is not a conformance result. Record what was not tested.

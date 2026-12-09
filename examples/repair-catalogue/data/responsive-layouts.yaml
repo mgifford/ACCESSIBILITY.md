@@ -381,6 +381,42 @@ verification:
     - Record the pages and components tested, including the densest tables and forms.
     - Record any content treated as an exception and the reason.
 
+preferences:
+  status: documented
+  summary: >
+    Reflow, zoom and text-spacing adaptation are user-agent mechanisms, not site
+    media queries. Pointer and hover capabilities describe the environment and
+    must not remove keyboard access.
+  mediaFeatures:
+    - zoom
+    - text-spacing
+    - pointer
+    - any-pointer
+    - hover
+    - any-hover
+    - custom-style-sheets
+  semanticTokens:
+    - --target-size
+    - --reading-measure
+  policy:
+    - Do not use pointer capability to infer a disability or a device class.
+    - Keep content operable at 320 CSS pixels and with increased text spacing.
+    - Do not hide essential content behind hover.
+  verification:
+    - Test at 320 CSS pixels and at 200 percent zoom.
+    - Apply the WCAG text-spacing overrides and re-check overflow and clipping.
+    - Test keyboard and touch input independently of hover.
+  limitations:
+    - Browser zoom is not the same as viewport resizing; record which was used.
+    - Playwright does not emulate native zoom or custom style sheets.
+  aaaOpportunities:
+    - Preserve comfortable target sizes and reading measures when the layout adapts.
+  colourIndependentCues:
+    - Visible labels.
+    - Reflow instead of truncation.
+    - Persistent controls.
+  labReference: ../../preferences/lab/index.html
+
 enhancements:
   - wcag: "1.4.8"
     level: AAA

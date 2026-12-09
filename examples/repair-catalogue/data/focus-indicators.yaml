@@ -354,6 +354,42 @@ verification:
     - Record screenshots or measured pixel changes where possible.
     - Record any element that could not be reached by keyboard as untested rather than passed.
 
+preferences:
+  status: implemented
+  summary: >
+    Focus visibility is independent of colour scheme, contrast level, motion and
+    transparency. Increased contrast strengthens the ring; forced colours must
+    preserve it; enhanced visual distinctions increase its width and offset.
+  mediaFeatures:
+    - prefers-color-scheme
+    - prefers-contrast
+    - forced-colors
+    - prefers-reduced-motion
+  semanticTokens:
+    - --focus
+    - --boundary
+    - --focus-width
+    - --focus-offset
+  policy:
+    - Keep the complete indicator visible in every supported theme.
+    - Do not remove an outline to satisfy a visual preference.
+    - Prefer a distinct focus state in addition to a colour change.
+  verification:
+    - Measure the indicator against the adjacent surface in each theme and preference state.
+    - Test keyboard focus at 200 and 400 percent zoom and with sticky headers.
+    - Verify the ring remains visible in forced colours and under reduced motion.
+  limitations:
+    - SC 2.4.13 focus appearance is Level AAA and is not claimed here.
+    - Automated focus checks cannot confirm that the indicator is unobscured in every layout.
+  aaaOpportunities:
+    - Meet SC 2.4.13 area and contrast-change requirements in the enhanced presentation.
+    - Increase width and offset through shared affordance tokens rather than a separate stylesheet.
+  colourIndependentCues:
+    - Outline and offset.
+    - Background change.
+    - Persistent focused state.
+  labReference: ../../preferences/lab/index.html
+
 enhancements:
   - wcag: "2.4.13"
     level: AAA

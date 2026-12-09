@@ -556,6 +556,48 @@
           "Treat a clean automated result as evidence about the tested rules only."
         ]
       },
+      "preferences": {
+        "status": "implemented",
+        "summary": "Button meaning must survive colour scheme, contrast, forced colours and pointer capability. Labels, pressed state and a visible boundary carry the meaning; colour and hover are supplementary.\n",
+        "mediaFeatures": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "pointer",
+          "any-pointer",
+          "hover",
+          "any-hover"
+        ],
+        "semanticTokens": [
+          "--button",
+          "--button-text",
+          "--button-border",
+          "--target-size",
+          "--selected-weight"
+        ],
+        "policy": [
+          "Keep a 44 pixel target for new or frequently used buttons where practical.",
+          "Do not remove the visible boundary or label when contrast preferences change.",
+          "Explain why a button is disabled rather than relying on a faded appearance."
+        ],
+        "verification": [
+          "Test default, hover, focus, active, pressed and disabled states in each theme.",
+          "Confirm the button remains operable without hover and in forced colours.",
+          "Confirm the accessible name matches the visible label."
+        ],
+        "limitations": [
+          "Target-size exceptions in SC 2.5.8 still require a documented decision."
+        ],
+        "aaaOpportunities": [
+          "Meet SC 2.5.5 target size and strengthen pressed-state typography through shared affordance tokens."
+        ],
+        "colourIndependentCues": [
+          "Visible text label.",
+          "aria-pressed state.",
+          "Border and shape."
+        ],
+        "labReference": "../../preferences/lab/index.html"
+      },
       "enhancements": [
         {
           "wcag": "2.5.5",
@@ -3693,6 +3735,46 @@
           "Record any element that could not be reached by keyboard as untested rather than passed."
         ]
       },
+      "preferences": {
+        "status": "implemented",
+        "summary": "Focus visibility is independent of colour scheme, contrast level, motion and transparency. Increased contrast strengthens the ring; forced colours must preserve it; enhanced visual distinctions increase its width and offset.\n",
+        "mediaFeatures": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "prefers-reduced-motion"
+        ],
+        "semanticTokens": [
+          "--focus",
+          "--boundary",
+          "--focus-width",
+          "--focus-offset"
+        ],
+        "policy": [
+          "Keep the complete indicator visible in every supported theme.",
+          "Do not remove an outline to satisfy a visual preference.",
+          "Prefer a distinct focus state in addition to a colour change."
+        ],
+        "verification": [
+          "Measure the indicator against the adjacent surface in each theme and preference state.",
+          "Test keyboard focus at 200 and 400 percent zoom and with sticky headers.",
+          "Verify the ring remains visible in forced colours and under reduced motion."
+        ],
+        "limitations": [
+          "SC 2.4.13 focus appearance is Level AAA and is not claimed here.",
+          "Automated focus checks cannot confirm that the indicator is unobscured in every layout."
+        ],
+        "aaaOpportunities": [
+          "Meet SC 2.4.13 area and contrast-change requirements in the enhanced presentation.",
+          "Increase width and offset through shared affordance tokens rather than a separate stylesheet."
+        ],
+        "colourIndependentCues": [
+          "Outline and offset.",
+          "Background change.",
+          "Persistent focused state."
+        ],
+        "labReference": "../../preferences/lab/index.html"
+      },
       "enhancements": [
         {
           "wcag": "2.4.13",
@@ -4341,6 +4423,50 @@
           "Mark colors that could not be measured, such as text over media, as requiring manual review."
         ]
       },
+      "preferences": {
+        "status": "implemented",
+        "summary": "Contrast requirements hold in every colour scheme and preference state. Increased contrast targets the enhanced text ratio; reduced contrast keeps AA; a custom user palette is preserved; forced colours must keep meaning and boundaries.\n",
+        "mediaFeatures": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors",
+          "user-selected-colours"
+        ],
+        "semanticTokens": [
+          "--text",
+          "--text-secondary",
+          "--surface",
+          "--surface-page",
+          "--field-border",
+          "--focus",
+          "--selected-text",
+          "--chart-1"
+        ],
+        "policy": [
+          "Do not reduce text below AA because prefers-contrast less matches.",
+          "An explicit site theme or contrast choice must not change the other preference dimension.",
+          "Browser-enforced colours outrank author and site choices."
+        ],
+        "verification": [
+          "Measure the same pair in light, dark, more, less and forced colours.",
+          "Test a user-selected palette with a labelled path back to the accessible default.",
+          "Record unresolved ratios for gradients, images and overlays."
+        ],
+        "limitations": [
+          "Automated contrast checks cannot resolve composited or browser-managed colours.",
+          "Playwright emulates prefers-contrast more but not less or custom."
+        ],
+        "aaaOpportunities": [
+          "Target 7 to 1 for normal text and 4.5 to 1 for large text in the increased-contrast presentation.",
+          "Preserve enhanced contrast that already exceeds AA."
+        ],
+        "colourIndependentCues": [
+          "Explicit error and status text.",
+          "Link underlines.",
+          "Icons with text labels."
+        ],
+        "labReference": "../../preferences/lab/index.html"
+      },
       "enhancements": [
         {
           "wcag": "1.4.6",
@@ -4984,6 +5110,47 @@
           "Record the timing between the action and the announcement.",
           "Treat a visual check as insufficient evidence for 4.1.3."
         ]
+      },
+      "preferences": {
+        "status": "implemented",
+        "summary": "Status meaning must survive every colour scheme, contrast level and forced palette. Text prefixes, icons and roles carry the meaning; colour is supplementary.\n",
+        "mediaFeatures": [
+          "prefers-color-scheme",
+          "prefers-contrast",
+          "forced-colors"
+        ],
+        "semanticTokens": [
+          "--error",
+          "--error-surface",
+          "--warning",
+          "--warning-surface",
+          "--success",
+          "--success-surface",
+          "--text"
+        ],
+        "policy": [
+          "Name the state in text, for example Error or Success, and do not rely on the colour name.",
+          "Keep status text and boundaries visible in forced colours.",
+          "Do not use GrayText as a generic muted status colour."
+        ],
+        "verification": [
+          "Confirm the status remains understandable with colour removed.",
+          "Confirm the status remains visible in both light and dark forced palettes.",
+          "Confirm a live region announces the change without moving focus."
+        ],
+        "limitations": [
+          "Colour vision simulation is supplementary and cannot represent every person's perception.",
+          "Automated checks do not establish that the message is understandable."
+        ],
+        "aaaOpportunities": [
+          "Provide explicit guidance on the next step and preserve the message until it is no longer relevant."
+        ],
+        "colourIndependentCues": [
+          "Error, Warning and Success text prefixes.",
+          "Distinct status icons.",
+          "role alert or role status where appropriate."
+        ],
+        "labReference": "../../preferences/lab/index.html"
       },
       "enhancements": [
         {
@@ -6060,6 +6227,46 @@
           "Record the pages and components tested, including the densest tables and forms.",
           "Record any content treated as an exception and the reason."
         ]
+      },
+      "preferences": {
+        "status": "documented",
+        "summary": "Reflow, zoom and text-spacing adaptation are user-agent mechanisms, not site media queries. Pointer and hover capabilities describe the environment and must not remove keyboard access.\n",
+        "mediaFeatures": [
+          "zoom",
+          "text-spacing",
+          "pointer",
+          "any-pointer",
+          "hover",
+          "any-hover",
+          "custom-style-sheets"
+        ],
+        "semanticTokens": [
+          "--target-size",
+          "--reading-measure"
+        ],
+        "policy": [
+          "Do not use pointer capability to infer a disability or a device class.",
+          "Keep content operable at 320 CSS pixels and with increased text spacing.",
+          "Do not hide essential content behind hover."
+        ],
+        "verification": [
+          "Test at 320 CSS pixels and at 200 percent zoom.",
+          "Apply the WCAG text-spacing overrides and re-check overflow and clipping.",
+          "Test keyboard and touch input independently of hover."
+        ],
+        "limitations": [
+          "Browser zoom is not the same as viewport resizing; record which was used.",
+          "Playwright does not emulate native zoom or custom style sheets."
+        ],
+        "aaaOpportunities": [
+          "Preserve comfortable target sizes and reading measures when the layout adapts."
+        ],
+        "colourIndependentCues": [
+          "Visible labels.",
+          "Reflow instead of truncation.",
+          "Persistent controls."
+        ],
+        "labReference": "../../preferences/lab/index.html"
       },
       "enhancements": [
         {

@@ -485,6 +485,44 @@ verification:
     - Record the screen reader, browser, and operating system for assistive-technology checks.
     - Treat a clean automated result as evidence about the tested rules only.
 
+preferences:
+  status: implemented
+  summary: >
+    Button meaning must survive colour scheme, contrast, forced colours and
+    pointer capability. Labels, pressed state and a visible boundary carry the
+    meaning; colour and hover are supplementary.
+  mediaFeatures:
+    - prefers-color-scheme
+    - prefers-contrast
+    - forced-colors
+    - pointer
+    - any-pointer
+    - hover
+    - any-hover
+  semanticTokens:
+    - --button
+    - --button-text
+    - --button-border
+    - --target-size
+    - --selected-weight
+  policy:
+    - Keep a 44 pixel target for new or frequently used buttons where practical.
+    - Do not remove the visible boundary or label when contrast preferences change.
+    - Explain why a button is disabled rather than relying on a faded appearance.
+  verification:
+    - Test default, hover, focus, active, pressed and disabled states in each theme.
+    - Confirm the button remains operable without hover and in forced colours.
+    - Confirm the accessible name matches the visible label.
+  limitations:
+    - Target-size exceptions in SC 2.5.8 still require a documented decision.
+  aaaOpportunities:
+    - Meet SC 2.5.5 target size and strengthen pressed-state typography through shared affordance tokens.
+  colourIndependentCues:
+    - Visible text label.
+    - aria-pressed state.
+    - Border and shape.
+  labReference: ../../preferences/lab/index.html
+
 enhancements:
   - wcag: "2.5.5"
     level: AAA

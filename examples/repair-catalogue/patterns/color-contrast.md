@@ -286,6 +286,46 @@ USWDS provides color tokens and guidance for choosing accessible foreground and 
 - Disabling the color-contrast rule to silence incomplete results.
 - Using an image of text because the image's colors are easier to control.
 
+## Preference applicability
+
+Contrast requirements hold in every colour scheme and preference state. Increased contrast targets the enhanced text ratio; reduced contrast keeps AA; a custom user palette is preserved; forced colours must keep meaning and boundaries.
+
+**Evidence level:** implemented. This is not a conformance result.
+
+**Media features and user mechanisms:** `prefers-color-scheme`, `prefers-contrast`, `forced-colors`, `user-selected-colours`
+
+**Semantic token relationships:** `--text`, `--text-secondary`, `--surface`, `--surface-page`, `--field-border`, `--focus`, `--selected-text`, `--chart-1`
+
+### Project policy
+
+- Do not reduce text below AA because prefers-contrast less matches.
+- An explicit site theme or contrast choice must not change the other preference dimension.
+- Browser-enforced colours outrank author and site choices.
+
+### Non-colour cues that must remain
+
+- Explicit error and status text.
+- Link underlines.
+- Icons with text labels.
+
+### Preference-specific verification
+
+- Measure the same pair in light, dark, more, less and forced colours.
+- Test a user-selected palette with a labelled path back to the accessible default.
+- Record unresolved ratios for gradients, images and overlays.
+
+### Applicable AAA opportunities (not AA requirements)
+
+- Target 7 to 1 for normal text and 4.5 to 1 for large text in the increased-contrast presentation.
+- Preserve enhanced contrast that already exceeds AA.
+
+### Limitations
+
+- Automated contrast checks cannot resolve composited or browser-managed colours.
+- Playwright emulates prefers-contrast more but not less or custom.
+
+**Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
+
 ## How to verify a repair
 
 Verification is layered. A passing automated result is evidence about the rules that ran; it is not a conformance result. Record what was not tested.

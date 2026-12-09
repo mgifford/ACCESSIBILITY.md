@@ -55,6 +55,14 @@ test('AAA filter returns only patterns with AAA opportunities', () => {
   for (const result of results) assert.ok(result.enhancements.length > 0);
 });
 
+test('preference query returns records with that applicability', () => {
+  const ids = findRepairPatterns(catalogue, { preference: 'prefers-contrast' })
+    .map((result) => result.id)
+    .sort();
+  assert.deepEqual(ids, ['buttons', 'color-contrast', 'focus-indicators', 'status-messages']);
+  assert.equal(findRepairPatterns(catalogue, { preference: 'prefers-reduced-data' }).length, 0);
+});
+
 test('complete context marks the native dialog option confirmed', () => {
   const [dialogs] = findRepairPatterns(catalogue, { component: 'dialog', context: completeWebContext });
   const native = dialogs.repair_options.find((option) => option.id === 'native-dialog-element');
