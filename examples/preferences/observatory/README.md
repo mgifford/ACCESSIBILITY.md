@@ -33,7 +33,7 @@ substitute for testing with disabled people.
 | Every system colour in light, dark and forced contexts | **System colour grid** on [the dashboard](./index.html). One table per engine; each cell has a swatch and the computed CSS value. |
 | Forced-colour behaviour | The **Forced light** and **Forced dark** columns, plus the “palette enforced” / “palette not enforced” note. WebKit matches the media query but does not enforce a palette. |
 | Complementary-pair contrast | **Current observations**, with one table per engine and a column per context. |
-| Cross-engine differences | **Browser differences** for the light context. |
+| Cross-engine differences | **Browser differences**, the first section on the dashboard, with separate tables for light, dark, forced light and forced dark. |
 | Computed versus painted values | **Resolved values**, including screenshot-sampled painted values. |
 | What changed | **Changes since the previous observation**, and **Review alerts** for verified contrast decreases. |
 

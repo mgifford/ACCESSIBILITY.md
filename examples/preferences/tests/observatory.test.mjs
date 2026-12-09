@@ -212,6 +212,13 @@ test('the dashboard includes a system-colour grid for every engine and context',
   assert.match(html, /Forced dark/);
   assert.match(html, /palette not enforced/);
   assert.match(html, /<code>rgb/);
+  for (const context of ['Light', 'Dark', 'Forced light', 'Forced dark']) {
+    assert.match(html, new RegExp(`Browser differences: ${context}`));
+  }
+  assert.ok(
+    html.indexOf('Browser differences') < html.indexOf('Current observations'),
+    'browser differences should be the first comparison',
+  );
   assert.ok((html.match(/class="sw"/g) ?? []).length >= 200, 'expected a swatch grid, not only pair tables');
 });
 

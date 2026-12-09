@@ -105,36 +105,50 @@ export function renderDashboard({ current, history, alerts, status, observation 
     })
     .join('');
 
-  const differences = (() => {
-    const light = new Map(
-      engines.map((engine) => [
-        engine.engine,
-        new Map((engine.contexts ?? []).find((context) => context.id === 'light')?.pairs?.map((pair) => [pair.id, pair]) ?? []),
-      ]),
-    );
-    const pairIds = [...new Set([...light.values()].flatMap((map) => [...map.keys()]))];
-    const rows = pairIds
-      .map((pairId) => {
-        const cells = engines
-          .map((engine) => {
-            const pair = light.get(engine.engine)?.get(pairId);
-            if (!pair) return '<td class="missing">Not observed</td>';
-            if (pair.status !== 'measured') return '<td class="unresolved">Unresolved</td>';
-            return `<td>${swatch(pair.foregroundValue, pair.backgroundValue, pair.id)}<span class="ratio">${escapeHtml(pair.displayRatio)}</span></td>`;
-          })
-          .join('');
-        return `<tr><th scope="row"><code>${escapeHtml(pairId)}</code></th>${cells}</tr>`;
-      })
-      .join('');
-    return `
-      <div class="table-wrap" role="region" aria-label="Browser differences in the light context" tabindex="0">
-        <table>
-          <caption>Browser differences in the light context</caption>
-          <thead><tr><th scope="col">Pair</th>${engines.map((engine) => `<th scope="col">${escapeHtml(engine.engine)}</th>`).join('')}</tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>`;
-  })();
+  const differenceContexts = [
+    ['light', 'Light'],
+    ['dark', 'Dark'],
+    ['forced-light', 'Forced light'],
+    ['forced-dark', 'Forced dark'],
+  ];
+  const differences = differenceContexts
+    .map(([contextId, label]) => {
+      const byEngine = new Map(
+        engines.map((engine) => [
+          engine.engine,
+          new Map(
+            (engine.contexts ?? [])
+              .find((context) => context.id === contextId)
+              ?.pairs?.map((pair) => [pair.id, pair]) ?? [],
+          ),
+        ]),
+      );
+      const pairIds = [...new Set([...byEngine.values()].flatMap((map) => [...map.keys()]))];
+      if (pairIds.length === 0) return '';
+      const rows = pairIds
+        .map((pairId) => {
+          const cells = engines
+            .map((engine) => {
+              const pair = byEngine.get(engine.engine)?.get(pairId);
+              if (!pair) return '<td class="missing">Not observed</td>';
+              if (pair.status !== 'measured') return '<td class="unresolved">Unresolved</td>';
+              return `<td>${swatch(pair.foregroundValue, pair.backgroundValue, pair.id)}<span class="ratio">${escapeHtml(pair.displayRatio)}</span></td>`;
+            })
+            .join('');
+          return `<tr><th scope="row"><code>${escapeHtml(pairId)}</code></th>${cells}</tr>`;
+        })
+        .join('');
+      return `
+        <h3>${escapeHtml(label)}</h3>
+        <div class="table-wrap" role="region" aria-label="Browser differences: ${escapeHtml(label)}" tabindex="0">
+          <table>
+            <caption>Browser differences: ${escapeHtml(label)}</caption>
+            <thead><tr><th scope="col">Pair</th>${engines.map((engine) => `<th scope="col">${escapeHtml(engine.engine)}</th>`).join('')}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    })
+    .join('');
 
   const gridContexts = [
     ['light', 'Light'],
@@ -289,13 +303,14 @@ a{color:inherit}
 ${stale ? '<p class="stale"><strong>Stale or incomplete:</strong> this snapshot is older than the review window, or the latest collection failed. The last-known-good values are retained below. Do not treat missing values as unchanged or passing.</p>' : ''}
 <p>Browser-resolved system colours, measured complementary pairs, browser differences and historical changes. Values are observations from emulated media conditions, not native operating-system testing. Playwright WebKit is not Safari.</p>
 
+<h2>Browser differences</h2>
+<p>The same complementary pairs, compared across engines in each key context. Start here for the quarterly comparison; the per-engine tables below include every observed context.</p>
+${differences}
+
 <h2>Current observations</h2>
 ${engineTables}
 
 <p class="note">Pairs measured below the applicable AA threshold are marked. This is an observation about the browser's system palette, not a claim that a native control fails: native controls may apply their own pairing and state handling. It is also why this project does not treat system colours as guaranteed accessible.</p>
-
-<h2>Browser differences</h2>
-${differences}
 
 <h2>System colour grid</h2>
 <p>Every standardised system colour, resolved in each observed context. Each cell shows a swatch and the computed CSS value, so the information does not depend on colour alone. “Palette not enforced” means the engine matched <code>forced-colors: active</code> but did not substitute its own palette.</p>
