@@ -310,12 +310,15 @@ Large websites, government platforms, and design systems particularly benefit fr
 
 Recommended implementation order:
 
-1. Semantic design tokens
-2. Browser-native features (`color-scheme`, `light-dark()`)
-3. User preference media queries
-4. JavaScript overrides where necessary
+1. Accessible defaults expressed as semantic tokens.
+2. User preference media queries and explicit site controls, kept independent.
+3. Native features that simplify the result (`color-scheme`, `currentColor`,
+   system colours).
+4. Modern colour functions behind tested fallbacks.
+5. JavaScript only for explicit user controls, author simulations or inspection.
 
-Each layer should enhance, rather than replace, the previous layer.
+Each layer should enhance, rather than replace, the previous layer. Do not build
+a separate stylesheet for each preference or disability.
 
 ---
 
@@ -332,6 +335,87 @@ When using newer functionality:
 
 ---
 
+# Preference-Aware Theme Tokens
+
+A theme is preference-aware when the same semantic token names resolve under
+every supported condition without changing meaning. The canonical policy and
+precedence rules are in [Preference Policy](./preferences/PREFERENCE_POLICY.md).
+
+## Required semantic groups
+
+| Group | Example tokens |
+| :--- | :--- |
+| Surfaces | `--surface-page`, `--surface`, `--surface-subtle` |
+| Text | `--text`, `--text-secondary`, `--text-disabled` |
+| Links | `--link`, `--link-visited` |
+| Form fields | `--field`, `--field-text`, `--field-border` |
+| Buttons | `--button`, `--button-text`, `--button-border` |
+| Boundaries | `--boundary`, `--field-border` |
+| Focus | `--focus` |
+| Selected and current | `--selected`, `--selected-text`, `--current` |
+| Feedback | `--error`, `--error-surface`, `--warning`, `--warning-surface`, `--success`, `--success-surface` |
+| Disabled | `--disabled-surface`, `--text-disabled` |
+| Meaningful graphics | `--graphic` |
+| Chart series | `--chart-1` to `--chart-5`, `--chart-grid` |
+| Decorative effects | `--decorative` |
+
+## Keep affordances separate from colour
+
+Do not encode a stronger boundary as "a darker border" and then reuse it as a
+colour token. Expose the affordance directly:
+
+```css
+:root {
+  --control-border-width: 1px;
+  --boundary-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --underline-width: 0.08em;
+  --underline-offset: 0.18em;
+  --selected-weight: 600;
+  --icon-stroke: 2;
+  --target-size: 44px;
+  --reading-measure: 68ch;
+}
+
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+}
+```
+
+Affordance tokens let an increased-contrast preference, an enhanced-visual-cues
+preference and a forced-colours palette strengthen the same cues without
+duplicating component rules. The values above are illustrative; validate the
+rendered result.
+
+## The reference implementation
+
+[`preferences/palettes.json`](./preferences/palettes.json) is the canonical
+foreground/background contract. [`preferences/theme.css`](./preferences/theme.css)
+is generated from it, and `node scripts/verify.mjs` produces
+[`preference-contracts`](./preferences/palette-contracts.json) with measured
+ratios and explicit pass, fail and unresolved outcomes. Do not copy a second
+threshold table into a design-system document.
+
+## Modern CSS evaluation
+
+| Feature | Use it when | Do not assume |
+| :--- | :--- | :--- |
+| `color-scheme` | You support light and dark; it makes native controls and scrollbars follow the resolved scheme. | It does not create an accessible palette. |
+| `light-dark()` | The theme has one light and one dark value per token and no contrast matrix. | It resolves only on `color-scheme`; a contrast × scheme matrix still needs separate blocks, and fallbacks are needed for older browsers. |
+| `currentColor` | An SVG stroke, border or icon should follow the resolved text colour. | It is only as accessible as the inherited colour. |
+| System colours | Native elements, forced colours and a custom-contrast fallback. | Values are platform-dependent and do not guarantee AAA, or even AA, contrast. |
+| `oklch()` | Perceptual palette work and colour mixing. | OKLCH lightness is not WCAG relative luminance. |
+| `color-mix()` | Decorative tints with a solid fallback. | It does not target a WCAG ratio. |
+| Relative colour syntax | A concrete need justifies the support cost. | It does not validate the result. |
+| `contrast-color()` | A non-critical accent where a limited choice is acceptable. | Choosing black or white does not guarantee enhanced contrast against an arbitrary background. |
+
+Modern colour functions do not inherently guarantee accessibility. Measure the
+resolved pair, and keep a fallback that is complete without the feature.
+
 # Relationship to Other Accessibility Guidance
 
 This document provides architectural guidance.
@@ -341,6 +425,9 @@ For implementation details, see:
 * [USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md](./USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md) — user preference controls and CSS media queries
 * [COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md) — contrast requirements and CSS patterns
 * [LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md) — light and dark theme implementation
+* [Preference Policy](./preferences/PREFERENCE_POLICY.md) — canonical precedence, contrast and system-colour policy
+* [Preference laboratory](./preferences/lab/index.html) — accessible comparison implementation
+* [System Colour Observatory](./preferences/observatory/index.html) — longitudinal browser observations
 * Focus indicator guidance in the manual testing guide
 * Reduced motion guidance in the user personalization guide
 * Forced colours guidance in the color contrast guide
@@ -368,3 +455,4 @@ See Also
 * [USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md](./USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
 * [COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 * [LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
+* [Preference Policy](./preferences/PREFERENCE_POLICY.md)

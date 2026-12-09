@@ -74,6 +74,15 @@ not a vetted list or an endorsement.
 - [PRINT_ACCESSIBILITY_BEST_PRACTICES](./PRINT_ACCESSIBILITY_BEST_PRACTICES.md)
 - [MODERN_CSS_THEME_ARCHITECTURE](./MODERN_CSS_THEME_ARCHITECTURE.md)
 
+## User Preferences and Colour Independence
+
+- [Preference Policy](./preferences/PREFERENCE_POLICY.md) — canonical contrast, precedence, system-colour, colour-vision and privacy policy
+- [Preference laboratory](./preferences/lab/index.html) — accessible comparison implementation, palette inspector and live system-colour reference
+- [Palette contracts](./preferences/palettes.json) and [measured contracts](./preferences/palette-contracts.json) — machine-readable token relationships and outcomes
+- [Browser preference inventory](./preferences/browser-preferences.json) — media features, CSS features, system colours, BCD revision and tool limits
+- [System Colour Observatory](./preferences/observatory/index.html) — longitudinal browser observations and deduplicated review alerts
+- [Preference toolkit index](./preferences/README.md) — build, test and downstream contracts
+
 ## Data Visualization
 
 - [CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES](./CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md)

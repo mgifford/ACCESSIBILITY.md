@@ -278,6 +278,29 @@ methods.
 Record the browser, operating system, device, and preference configuration used
 for each result.
 
+The machine-readable preference inventory is
+[`examples/preferences/browser-preferences.json`](examples/preferences/browser-preferences.json).
+It records engine support from MDN Browser Compatibility Data at a fixed
+revision, the project policy and fallback for each media feature, and the
+verification method. Do not copy a second compatibility table into a project's
+support policy.
+
+Two browser-behaviour cautions apply:
+
+- Playwright emulation is not native operating-system testing. The inventory
+  records which conditions each tool can emulate; `prefers-contrast: less` and
+  `custom`, `prefers-reduced-transparency` and `inverted-colors` cannot be
+  emulated reliably.
+- `matchMedia()` and the CSS media query can disagree under automation. Verify
+  that the query actually applied to styles. The
+  [System Colour Observatory](examples/preferences/observatory/index.html)
+  records this distinction and the exact engine and version.
+
+The [Preference Policy](examples/preferences/PREFERENCE_POLICY.md) defines
+precedence and the evidence vocabulary. The
+[preference laboratory](examples/preferences/lab/index.html) is a reference
+implementation, not a support claim.
+
 ## Testing Layers
 
 Use layers because each finds different problems.

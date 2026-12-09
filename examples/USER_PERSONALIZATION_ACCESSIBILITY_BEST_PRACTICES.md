@@ -82,6 +82,12 @@ Useful candidates can include:
 - control over autoplaying or moving content; and
 - a tested font-family choice for a content-heavy product.
 
+A site control is an override for this site, not a correction of the user's
+browser preference. The browser preference is the default; the site control lets
+the user try a different presentation here. Always include System or Default so
+the browser preference remains reachable, and do not hide the control because the
+browser preference already matches.
+
 Avoid adding a large panel of controls merely to appear accessible. Every additional setting introduces interaction, translation, persistence, testing, and combination costs.
 
 Do not provide arbitrary foreground and background color pickers unless the implementation can prevent unreadable author-generated combinations. Users needing unrestricted color control may be better served by browser, operating-system, or assistive-technology tools.
@@ -170,7 +176,14 @@ If motion communicates essential state, replace it with an immediate state chang
 
 ### Contrast preferences
 
-`prefers-contrast` can express `more`, `less`, or `custom`. Do not treat every match as a request for high contrast.
+`prefers-contrast` can express `more`, `less`, or `custom`. Do not treat every
+match as a request for high contrast. The canonical policy is
+[Preference Policy](./preferences/PREFERENCE_POLICY.md).
+
+Apply this precedence: browser-enforced colours and user styles, then an
+explicit site choice for this dimension, then the browser or operating-system
+preference, then the accessible default. Keep preference dimensions independent:
+contrast must not switch colour scheme, and motion must not change colour.
 
 ```css
 @media (prefers-contrast: more) {
@@ -193,9 +206,28 @@ If motion communicates essential state, replace it with an immediate state chang
     box-shadow: none;
   }
 }
+
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --page-background: Canvas;
+    --text-color: CanvasText;
+    --link-color: LinkText;
+  }
+}
 ```
 
-An unqualified `prefers-contrast` query can be appropriate for reducing visual complexity. It is not appropriate for imposing a high-contrast palette because the user may have requested less contrast or a custom palette.
+An unqualified `prefers-contrast` query can be appropriate for reducing visual
+complexity. It is not appropriate for imposing a high-contrast palette because
+the user may have requested less contrast or a custom palette.
+
+`custom` means the browser or operating system is using user-chosen colours the
+author cannot read. Fall back to system colours and keep meaning in text,
+borders, patterns and labels. Do not describe this fallback as detection of the
+user's palette.
+
+Do not reduce text below AA merely because `less` matches. Use off-white or
+charcoal surfaces and quieter decoration instead. See the
+[preference laboratory](./preferences/lab/index.html) for measured examples.
 
 ### Reduced transparency
 
@@ -214,6 +246,39 @@ Use `prefers-reduced-transparency` as a progressive enhancement and test current
   }
 }
 ```
+
+### Inverted colours
+
+`inverted-colors` is supported in Safari and in Firefox behind a flag. Respect
+the user's inversion. Do not globally counter-invert the interface, and do not
+apply a blanket `filter: invert(1)` to images or the page. A counter-inversion
+overrides the user's choice and has not been validated here.
+
+Investigate targeted adjustments for images, video, shadows, logos and graphics
+only where testing demonstrates a problem. Record the browser and operating
+system, because this is a manual-only check: no reliable automation emulates it.
+
+### Reduced data
+
+`prefers-reduced-data` is deferred in this project. Practical browser support is
+not established: Chromium records a flag, and Firefox and WebKit record no
+support at the time of review. See
+[browser-preferences.json](./preferences/browser-preferences.json) for the
+recorded revision.
+
+Do not add a dependency on this preference. Continue using resource-efficient
+defaults: static HTML, shared CSS, native controls, no external fonts and no
+unnecessary scripts. Those defaults apply to everyone.
+
+### System colours and forced colours
+
+Use native elements so the browser can apply appropriate system colours. Use
+complementary system-colour pairs, `currentColor` for suitable SVG, and
+`forced-color-adjust: auto` by default. Do not assume system colours resolve to
+fixed hexadecimal values or guarantee AAA contrast: the
+[observatory](./preferences/observatory/index.html) has measured several
+system-colour pairs below AA. Do not use `GrayText` as a generic muted-text
+token.
 
 Media Queries Level 5 remains a W3C Working Draft. Treat newer features and script preference APIs as evolving technology, not as a replacement for an accessible default or a tested site control.
 
@@ -579,7 +644,14 @@ Every author-provided theme must independently meet the applicable requirements 
 
 Do not label a site preset “High contrast” unless it has a defined purpose, has been tested as a complete theme, and does not imply that it is equivalent to the user's operating-system forced-color mode. **Higher contrast** is often a more accurate label for an author palette.
 
-See [Light/Dark Mode Accessibility Best Practices](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md) for the complete theme-selector pattern.
+A reduced-contrast preset must still meet AA. Do not implement it by lowering
+text below 4.5:1 or by removing focus indicators. A user-selected custom palette
+is different: preserve it, measure it, and provide a labelled return path to the
+accessible default.
+
+See [Light/Dark Mode Accessibility Best Practices](./LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md) for the complete theme-selector pattern and
+[Preference Policy](./preferences/PREFERENCE_POLICY.md) for the canonical
+contrast and precedence rules.
 
 ---
 
@@ -717,9 +789,17 @@ A preference panel does not need a prominent disclaimer stating that it is not a
 - Test light and dark system schemes.
 - Change the system scheme while the page is open and confirm that System mode follows it.
 - Test reduced motion both before and after page load.
-- Test `prefers-contrast` values supported by the test environment.
+- Test `prefers-contrast: more` where the environment supports it.
+- Test site-level `less` and confirm that AA is retained; automation cannot
+  emulate `less` or `custom`.
 - Test at least one light and one dark forced-color palette.
-- Treat reduced transparency and other newer queries as progressive enhancements.
+- Treat reduced transparency, inversion and reduced data as progressive
+  enhancements or deferred, and record unsupported states as unsupported.
+
+The reusable matrix and recorded outcomes are in the
+[preference laboratory](./preferences/lab/index.html) and its
+[browser checks](./preferences/tests/results.json). Playwright emulation is not
+native operating-system testing.
 
 ### Site controls
 
@@ -800,6 +880,12 @@ the full criteria, user needs, exceptions, and evidence expectations.
 | [2.5.6 Concurrent Input Mechanisms](https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms.html) (AAA) | Keep keyboard, touch, pointer, and speech input available together instead of switching modes from detected input. | Restriction may be essential, required for security, or required to respect user settings; record the reason. |
 | [1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) (AAA) | Aim for 7:1 for normal text and 4.5:1 for large text in every theme and preset, including preference-driven ones. | Incidental text and logotypes are the criterion exceptions. Measure rendered pairs after opacity, overlays, and state styles. |
 
+The optional **Enhanced visual distinctions** presentation is project guidance,
+not a WCAG criterion. It strengthens link underlines, focus indicators, control
+boundaries, selected-state typography, icons and chart patterns without changing
+the colour scheme. The default must already communicate meaning without colour;
+enhanced mode must not be the only way to make an inaccessible default usable.
+
 Testing and evidence:
 
 - Exercise each setting through the preference controls and through the system or browser mechanism alone.
@@ -817,7 +903,10 @@ Testing and evidence:
 - [ ] Browser zoom, text resizing, user styles, extensions, and assistive technology are not blocked.
 - [ ] System preferences are respected where applicable.
 - [ ] Explicit site choices override only the corresponding setting.
-- [ ] System or Default resumes following the system.
+- [ ] System or Default resumes following the system, and an explicit choice
+      affects only its own dimension.
+- [ ] No disability is inferred from a setting, and no preference data is
+      collected or transmitted.
 - [ ] Every setting has a clear visible label that describes its effect.
 - [ ] Preference controls use native semantics and work with keyboard, pointer, touch, screen reader, and speech input.
 - [ ] Applying a preference preserves focus, content, functionality, and entered data.

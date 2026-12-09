@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Browser preference, colour feature and system-colour inventory",
+  "description": "Machine-readable inventory of media features, modern CSS colour features and standardised system colours that affect this project's preference policy. Support values are copied from MDN Browser Compatibility Data (BCD) at the recorded revision. A version number is not a conformance or accessibility result.",
+  "observedOn": "2026-12-09",
+  "policyOwner": "ACCESSIBILITY.md maintainers",
+  "reviewCadence": "Weekly automation plus review after browser dependency updates",
+  "sources": [
+    {
+      "id": "mdn-bcd",
+      "title": "MDN browser-compat-data",
+      "url": "https://github.com/mdn/browser-compat-data",
+      "revision": "a008d7a68d9e14449c852596de8bfe2ad647e6ee",
+      "revisionDate": "2026-12-08",
+      "retrieved": "2026-12-09",
+      "authority": "browser-observation",
+      "files": [
+        "css/at-rules/media.json",
+        "css/types/color.json",
+        "css/properties/color-scheme.json"
+      ]
+    },
+    {
+      "id": "w3c-wcag22",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "revision": "W3C Recommendation",
+      "retrieved": "2026-12-09",
+      "authority": "normative"
+    },
+    {
+      "id": "w3c-css-color-4",
+      "title": "CSS Color Module Level 4",
+      "url": "https://www.w3.org/TR/css-color-4/",
+      "revision": "W3C Candidate Recommendation Draft, 7 December 2026",
+      "retrieved": "2026-12-09",
+      "authority": "informative-draft"
+    },
+    {
+      "id": "w3c-mediaqueries-5",
+      "title": "Media Queries Level 5",
+      "url": "https://www.w3.org/TR/mediaqueries-5/",
+      "revision": "W3C Working Draft",
+      "retrieved": "2026-12-09",
+      "authority": "informative-draft"
+    },
+    {
+      "id": "mdn-system-color",
+      "title": "MDN: <system-color> CSS type",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color",
+      "retrieved": "2026-12-09",
+      "authority": "browser-documentation"
+    }
+  ],
+  "supportLegend": {
+    "added": "First version in which BCD records support. `null` means not supported. A flag is listed separately and is not enabled by default.",
+    "engines": {
+      "chromium": "Chromium and products built on it. Do not assume Chrome, Edge and Chromium behave identically; record the product.",
+      "firefox": "Gecko.",
+      "webkit": "WebKit. Playwright WebKit is not Safari; record the product separately."
+    },
+    "note": "BCD records engine support, not operating-system behaviour. Forced colours and reduced transparency also depend on the operating system and user settings."
+  },
+  "mediaFeatures": [
+    {
+      "id": "prefers-color-scheme",
+      "category": "preference",
+      "values": ["light", "dark", "no-preference"],
+      "status": "required",
+      "policy": {
+        "behaviour": "Provide a light and a dark presentation with complete token pairs. Default to a system-following presentation and offer System/Light/Dark when a site selector exists.",
+        "fallback": "The accessible light default applies when the feature is unsupported. Do not infer a preference from user-agent strings.",
+        "independence": "Must not change contrast level, motion or transparency."
+      },
+      "support": {
+        "chromium": { "added": "76" },
+        "firefox": { "added": "67" },
+        "webkit": { "added": "12.1" }
+      },
+      "verification": {
+        "automated": "Playwright page.emulateMedia({ colorScheme }) in Chromium, Firefox and WebKit.",
+        "manual": "Change the operating-system appearance while the page is open and confirm System mode follows."
+      }
+    },
+    {
+      "id": "prefers-contrast",
+      "category": "preference",
+      "values": ["no-preference", "more", "less", "custom"],
+      "status": "required",
+      "policy": {
+        "behaviour": "`more` targets enhanced text contrast and stronger visual distinctions. `less` reduces decorative intensity while retaining AA. `custom` preserves user-selected colours and stops imposing the author palette. Never change colour scheme because this feature matches.",
+        "fallback": "When unsupported, the accessible default remains. Do not reduce text below AA because `less` matches.",
+        "independence": "Must not select light or dark mode, reduce motion, or remove transparency."
+      },
+      "support": {
+        "chromium": { "added": "96" },
+        "firefox": { "added": "101" },
+        "webkit": { "added": "14.1" },
+        "notes": "BCD does not record per-value support. Playwright emulates only `no-preference` and `more`; `less` and `custom` require native or manual testing. Firefox on Linux honours `less`; operating-system support varies."
+      },
+      "verification": {
+        "automated": "Playwright contrast emulation for `more`; computed-token assertions for site-level `more` and `less`. `custom` is not reliably emulable.",
+        "manual": "Enable the operating-system contrast setting and record the exact OS, browser and setting."
+      }
+    },
+    {
+      "id": "forced-colors",
+      "category": "preference",
+      "values": ["active", "none"],
+      "status": "required",
+      "policy": {
+        "behaviour": "Allow the browser to enforce the user palette. Keep forced-color-adjust: auto. Add narrowly scoped corrections for boundaries, focus and meaningful graphics. Do not emulate forced colours with a CSS filter.",
+        "fallback": "Not a fallback: forced colours can mean increased, reduced or custom contrast. Preserve meaning, visibility and operability in every palette.",
+        "independence": "Must not be combined with author colour changes or site-level theme overrides."
+      },
+      "support": {
+        "chromium": { "added": "89" },
+        "firefox": { "added": "89" },
+        "webkit": {
+          "added": "16",
+          "note": "Apple platforms have no forced-colours mode; the feature always matches `none`."
+        }
+      },
+      "verification": {
+        "automated": "Playwright forcedColors emulation is Chromium-only. Verify this capability at runtime before relying on it.",
+        "manual": "Windows High Contrast or Contrast Themes, light and dark variants. Record OS and browser."
+      }
+    },
+    {
+      "id": "prefers-reduced-motion",
+      "category": "preference",
+      "values": ["reduce", "no-preference"],
+      "status": "required",
+      "policy": {
+        "behaviour": "Remove, reduce or replace non-essential motion. Keep state changes and interaction feedback. Do not apply a universal 0.01ms rule.",
+        "fallback": "Motion remains, but must not be the only carrier of meaning and must respect pause/stop expectations.",
+        "independence": "Must not change colour, layout or information."
+      },
+      "support": {
+        "chromium": { "added": "74" },
+        "firefox": { "added": "63" },
+        "webkit": { "added": "10.1" }
+      },
+      "verification": {
+        "automated": "Playwright reducedMotion emulation; assert computed transition and animation durations and that state changes still occur.",
+        "manual": "Enable the OS reduce-motion setting and complete a task."
+      }
+    },
+    {
+      "id": "inverted-colors",
+      "category": "progressive-enhancement",
+      "values": ["inverted", "none"],
+      "status": "progressive-enhancement",
+      "policy": {
+        "behaviour": "Respect the inversion. Do not globally counter-invert. Investigate targeted adjustments for images, video, shadows and graphics only where testing demonstrates a problem.",
+        "fallback": "Layout, boundaries and meaning must survive inversion without author CSS.",
+        "independence": "Must not change colour scheme selection."
+      },
+      "support": {
+        "chromium": { "added": null },
+        "firefox": { "added": "114", "flag": "layout.css.inverted-colors.enabled" },
+        "webkit": { "added": "9.1" }
+      },
+      "verification": {
+        "automated": "No reliable Playwright emulation. Record as manual-only.",
+        "manual": "Safari with the operating-system inversion setting; inspect images, shadows, charts and focus."
+      }
+    },
+    {
+      "id": "prefers-reduced-transparency",
+      "category": "progressive-enhancement",
+      "values": ["reduce", "no-preference"],
+      "status": "progressive-enhancement",
+      "policy": {
+        "behaviour": "Replace translucent surfaces and backdrop filters with opaque alternatives. Preserve contrast, hierarchy, boundaries and function.",
+        "fallback": "Translucent decoration must never carry meaning or reduce text contrast; the opaque default remains usable.",
+        "independence": "Must not remove meaningful boundaries or change colour scheme."
+      },
+      "support": {
+        "chromium": { "added": "118" },
+        "firefox": { "added": "113", "flag": "layout.css.prefers-reduced-transparency.enabled" },
+        "webkit": { "added": null }
+      },
+      "verification": {
+        "automated": "No Playwright emulation. Site-level token override is testable; native behaviour is manual-only.",
+        "manual": "Enable the OS transparency setting where available."
+      }
+    },
+    {
+      "id": "prefers-reduced-data",
+      "category": "deferred",
+      "values": ["reduce", "no-preference"],
+      "status": "deferred",
+      "policy": {
+        "behaviour": "Do not add a dependency on this feature. Continue using resource-efficient defaults (static HTML, shared CSS, native controls, no external fonts) independently of the preference.",
+        "fallback": "Resource-efficient defaults apply to everyone.",
+        "rationale": "Practical browser support is not established: Chromium records a flag, Firefox and WebKit record no support at this revision."
+      },
+      "support": {
+        "chromium": { "added": "85", "flag": "enable-experimental-web-platform-features" },
+        "firefox": { "added": null },
+        "webkit": { "added": null }
+      },
+      "verification": {
+        "automated": "None. Do not test by pretending the preference is supported.",
+        "manual": "Re-check caniuse and BCD before changing this status."
+      }
+    },
+    {
+      "id": "pointer",
+      "category": "environment",
+      "values": ["none", "coarse", "fine"],
+      "status": "documented",
+      "policy": {
+        "behaviour": "Adapt target size and spacing. Do not use pointer capability to infer a disability or a device class.",
+        "fallback": "Targets meet 44px by default."
+      },
+      "support": { "chromium": { "added": "41" }, "firefox": { "added": "64" }, "webkit": { "added": "9" } },
+      "verification": { "automated": "Playwright device emulation changes the media value in some engines; verify per engine.", "manual": "Test with touch, mouse and stylus." }
+    },
+    {
+      "id": "any-pointer",
+      "category": "environment",
+      "values": ["none", "coarse", "fine"],
+      "status": "documented",
+      "policy": { "behaviour": "Use to provide comfortable targets when any coarse pointer exists. Never remove keyboard access.", "fallback": "Default targets are comfortable for every input." },
+      "support": { "chromium": { "added": "41" }, "firefox": { "added": "64" }, "webkit": { "added": "9" } },
+      "verification": { "automated": "Documented only.", "manual": "Hybrid device with touch and mouse." }
+    },
+    {
+      "id": "hover",
+      "category": "environment",
+      "values": ["none", "hover"],
+      "status": "documented",
+      "policy": { "behaviour": "Never hide essential content behind hover. Keep focus and tap equivalents.", "fallback": "All content is available without hover." },
+      "support": { "chromium": { "added": "38" }, "firefox": { "added": "64" }, "webkit": { "added": "9" } },
+      "verification": { "automated": "Documented only.", "manual": "Touch device and keyboard-only use." }
+    },
+    {
+      "id": "any-hover",
+      "category": "environment",
+      "values": ["none", "hover"],
+      "status": "documented",
+      "policy": { "behaviour": "Treat as a capability hint, not a preference. Do not use it to gate essential interaction.", "fallback": "Interaction works with keyboard, touch and pointer." },
+      "support": { "chromium": { "added": "41" }, "firefox": { "added": "64" }, "webkit": { "added": "9" } },
+      "verification": { "automated": "Documented only.", "manual": "Hybrid device." }
+    },
+    {
+      "id": "color-gamut",
+      "category": "environment",
+      "values": ["srgb", "p3", "rec2020"],
+      "status": "documented",
+      "policy": { "behaviour": "Use as a progressive enhancement for wider gamut. Do not assume wider gamut improves contrast; measure the sRGB fallback.", "fallback": "sRGB palette is complete and accessible." },
+      "support": { "chromium": { "added": "58" }, "firefox": { "added": "110" }, "webkit": { "added": "10" } },
+      "verification": { "automated": "Documented only.", "manual": "Wide-gamut display and a standard display." }
+    },
+    {
+      "id": "dynamic-range",
+      "category": "environment",
+      "values": ["standard", "high"],
+      "status": "documented",
+      "policy": { "behaviour": "Do not rely on HDR for meaning or contrast. Keep the standard-range presentation complete.", "fallback": "Standard dynamic range is complete." },
+      "support": { "chromium": { "added": "98" }, "firefox": { "added": "100" }, "webkit": { "added": "13.1" } },
+      "verification": { "automated": "Documented only.", "manual": "HDR display with HDR enabled and disabled." }
+    }
+  ],
+  "cssFeatures": [
+    {
+      "id": "color-scheme",
+      "status": "adopted",
+      "support": { "chromium": { "added": "81" }, "firefox": { "added": "96" }, "webkit": { "added": "13" } },
+      "use": "Declares supported schemes so form controls, scrollbars and system colours follow the chosen scheme.",
+      "limits": "Does not create an accessible palette by itself."
+    },
+    {
+      "id": "light-dark",
+      "status": "evaluated-not-primary",
+      "support": { "chromium": { "added": "123" }, "firefox": { "added": "120" }, "webkit": { "added": "17.5" } },
+      "use": "Can reduce duplicated light/dark declarations.",
+      "limits": "The reference theme must express the contrast × colour-scheme matrix and be testable per resolved state. `light-dark()` resolves only on `color-scheme`, so preference combinations still need separate blocks. Not adopted as the primary mechanism."
+    },
+    {
+      "id": "oklch",
+      "status": "evaluated-not-used-for-enforced-palette",
+      "support": { "chromium": { "added": "111" }, "firefox": { "added": "113" }, "webkit": { "added": "15.4" } },
+      "use": "Useful for perceptual palette work and colour mixing.",
+      "limits": "OKLCH lightness is not WCAG relative luminance. Converting would make the enforced contrast contract harder to audit. Not used for the enforced palette."
+    },
+    {
+      "id": "color-mix",
+      "status": "adopted-for-decoration",
+      "support": { "chromium": { "added": "111" }, "firefox": { "added": "113" }, "webkit": { "added": "16.2" } },
+      "use": "Decorative tints only, with a solid fallback.",
+      "limits": "It does not target a WCAG ratio; never use it to derive text or control-boundary colours without measuring the result."
+    },
+    {
+      "id": "contrast-color",
+      "status": "evaluated-not-used",
+      "support": { "chromium": { "added": "147" }, "firefox": { "added": "146" }, "webkit": { "added": "26" } },
+      "use": "Can pick a contrasting value from a limited set.",
+      "limits": "Does not guarantee enhanced contrast against arbitrary backgrounds; choosing black or white is not a validation."
+    },
+    {
+      "id": "currentcolor",
+      "status": "adopted",
+      "support": { "chromium": { "added": "1" }, "firefox": { "added": "1.5" }, "webkit": { "added": "4" } },
+      "use": "SVG strokes, borders and focus colours that should follow the resolved text colour.",
+      "limits": "Only as good as the inherited colour; measure the resolved pair."
+    },
+    {
+      "id": "system-color",
+      "status": "adopted",
+      "support": { "chromium": { "added": "1" }, "firefox": { "added": "1" }, "webkit": { "added": "1" } },
+      "use": "Native elements, forced colours, and the custom-contrast fallback.",
+      "limits": "Values are user-agent and platform dependent. Never assume fixed hex values or AAA contrast."
+    }
+  ],
+  "systemColors": [
+    { "keyword": "Canvas", "purpose": "Background of application content or documents", "complement": "CanvasText", "support": "baseline" },
+    { "keyword": "CanvasText", "purpose": "Text colour in application content or documents", "complement": "Canvas", "support": "baseline" },
+    { "keyword": "Field", "purpose": "Background of input fields", "complement": "FieldText", "support": "baseline" },
+    { "keyword": "FieldText", "purpose": "Text in input fields", "complement": "Field", "support": "baseline" },
+    { "keyword": "ButtonFace", "purpose": "Background colour of controls", "complement": "ButtonText", "support": "baseline" },
+    { "keyword": "ButtonText", "purpose": "Text colour of controls", "complement": "ButtonFace", "support": "baseline" },
+    { "keyword": "ButtonBorder", "purpose": "Base border colour of controls", "complement": "ButtonFace", "support": "chromium 101, firefox 109, webkit unsupported in BCD at this revision; Playwright WebKit 27.2 resolved the keyword in the observatory" },
+    { "keyword": "Highlight", "purpose": "Background of selected items", "complement": "HighlightText", "support": "baseline" },
+    { "keyword": "HighlightText", "purpose": "Text colour of selected items", "complement": "Highlight", "support": "baseline" },
+    { "keyword": "Mark", "purpose": "Background of specially marked text", "complement": "MarkText", "support": "chromium 102, firefox 109, webkit unsupported in BCD at this revision; Playwright WebKit 27.2 resolved the keyword in the observatory" },
+    { "keyword": "MarkText", "purpose": "Text colour of specially marked text", "complement": "Mark", "support": "chromium 102, firefox 109, webkit unsupported in BCD at this revision; Playwright WebKit 27.2 resolved the keyword in the observatory" },
+    { "keyword": "SelectedItem", "purpose": "Background of selected items such as a selected checkbox", "complement": "SelectedItemText", "support": "not individually tracked in BCD at this revision; verify at runtime" },
+    { "keyword": "SelectedItemText", "purpose": "Text colour of selected items", "complement": "SelectedItem", "support": "not individually tracked in BCD at this revision; verify at runtime" },
+    { "keyword": "AccentColor", "purpose": "Background of accented user interface controls", "complement": "AccentColorText", "support": "chromium 149, firefox 103, webkit 16.5; browsers may return a fixed value for fingerprinting protection" },
+    { "keyword": "AccentColorText", "purpose": "Text of accented user interface controls", "complement": "AccentColor", "support": "chromium 149, firefox 103, webkit 16.5; browsers may return a fixed value for fingerprinting protection" },
+    { "keyword": "LinkText", "purpose": "Text of non-active, non-visited links", "complement": "Canvas", "support": "baseline" },
+    { "keyword": "VisitedText", "purpose": "Text of visited links", "complement": "Canvas", "support": "baseline; browsers may restrict observable visited styles for privacy" },
+    { "keyword": "ActiveText", "purpose": "Text of active links", "complement": "Canvas", "support": "baseline" },
+    { "keyword": "GrayText", "purpose": "Text of disabled items", "complement": "Canvas", "support": "baseline" }
+  ],
+  "systemColorPolicy": {
+    "pairs": "Use complementary pairs (Canvas/CanvasText, Field/FieldText, ButtonFace/ButtonText, Highlight/HighlightText, Mark/MarkText, SelectedItem/SelectedItemText, AccentColor/AccentColorText, LinkText/Canvas, VisitedText/Canvas, ActiveText/Canvas).",
+    "grayText": "Do not use GrayText as a generic muted-text token. It describes a disabled item, and the disabled exception is not a design target.",
+    "values": "Do not assume system colours resolve to fixed hexadecimal values or guarantee AAA contrast. Read computed values on demand.",
+    "native": "Use native elements so the browser can apply appropriate system colours. Use currentColor for suitable SVG icons.",
+    "privacy": "Some browsers return fixed values for AccentColor/AccentColorText and restrict visited-link styles. Record unobservable values as unobservable rather than inventing them."
+  },
+  "playwrightCapabilities": {
+    "checkedOn": "2026-12-09",
+    "version": "1.56.1",
+    "mediaEmulation": {
+      "colorScheme": ["light", "dark", "no-preference"],
+      "contrast": ["no-preference", "more"],
+      "forcedColors": ["active", "none"],
+      "reducedMotion": ["reduce", "no-preference"]
+    },
+    "gaps": [
+      "prefers-contrast: less and custom cannot be emulated.",
+      "prefers-reduced-transparency and inverted-colors cannot be emulated.",
+      "forcedColors emulation is Chromium-only; other engines must be recorded as unsupported, not passing.",
+      "Emulation is not native operating-system behaviour and must never be described as such."
+    ]
+  }
+}
