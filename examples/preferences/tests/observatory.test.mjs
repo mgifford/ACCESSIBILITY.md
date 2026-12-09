@@ -60,6 +60,20 @@ test('the full observation records every standardised system colour', () => {
   }
 });
 
+test('dark contexts resolve a different system palette from light', () => {
+  for (const engine of observation.engines) {
+    const contexts = new Map(engine.contexts.map((context) => [context.id, context]));
+    const light = contexts.get('light');
+    const dark = contexts.get('dark');
+    if (light?.status !== 'observed' || dark?.status !== 'observed') continue;
+    assert.notEqual(
+      light.values.Canvas.background,
+      dark.values.Canvas.background,
+      `${engine.engine}: dark Canvas must differ from light Canvas`,
+    );
+  }
+});
+
 test('emulation capability is recorded honestly', () => {
   const firefox = observation.engines.find((engine) => engine.engine === 'firefox');
   const firefoxMore = firefox.contexts.find((context) => context.id === 'light-more');
@@ -198,6 +212,13 @@ test('the dashboard includes a system-colour grid for every engine and context',
   assert.match(html, /Forced dark/);
   assert.match(html, /palette not enforced/);
   assert.match(html, /<code>rgb/);
+  for (const context of ['Light', 'Dark', 'Forced light', 'Forced dark']) {
+    assert.match(html, new RegExp(`Browser differences: ${context}`));
+  }
+  assert.ok(
+    html.indexOf('Browser differences') < html.indexOf('Current observations'),
+    'browser differences should be the first comparison',
+  );
   assert.ok((html.match(/class="sw"/g) ?? []).length >= 200, 'expected a swatch grid, not only pair tables');
 });
 

@@ -286,12 +286,17 @@ function pairObservation(definition, values) {
 
 async function collectContext(page, definition, baselineSentinel) {
   await page.emulateMedia({
-    colorScheme: definition.colorScheme,
+    colorScheme: definition.colourScheme,
     contrast: definition.contrast,
     forcedColors: definition.forcedColors,
     reducedMotion: 'no-preference',
   });
   await page.waitForTimeout(60);
+  // System colours resolve against the used colour scheme. Emulation metadata
+  // alone is not sufficient in every engine, so set the CSS property explicitly.
+  await page.evaluate((scheme) => {
+    document.documentElement.style.colorScheme = scheme;
+  }, definition.colourScheme);
 
   const support = await page.evaluate(() => {
     const style = getComputedStyle(document.getElementById('media-probe'));

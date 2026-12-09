@@ -221,7 +221,7 @@ Playwright WebKit is not Safari.
 | `npm run test:browser` | 45 tests pass across Chromium, Firefox and WebKit. 57 recorded checks pass, 2 unsupported, 1 inconclusive. |
 | axe-core (4.11.1) | 0 violations in light and dark on all three engines (six scans). |
 | Palette contracts | 189 measurements across 9 themes; 0 enforced failures; forced palettes explicitly unresolved. |
-| Observatory | 3 engines, 18 contexts (16 observed, 2 unsupported), 180 measured pairs, 12 unresolved pairs, 30 measured pairs below the applicable AA threshold (observations, not conformance failures). |
+| Observatory | 3 engines, 18 contexts (16 observed, 2 unsupported), 180 measured pairs, 24 unresolved pairs, 18 measured pairs below the applicable AA threshold (observations, not conformance failures). |
 | Repair catalogue `npm run build:check` | Pass: 16 generated files current. |
 | Repair catalogue `npm run validate` | Pass: schema-valid and internally consistent; not a conformance result. |
 | Repair catalogue retrieval tests | 21 of 21 pass, including the preference filter. |
@@ -255,6 +255,10 @@ results as evidence of screen-reader behaviour.
 - `AccentColor` may be privacy-protected; `VisitedText` is not measured from a
   visited link.
 - No manual testing with disabled people; no assistive-technology testing.
+- An initial observatory run recorded light values in the dark contexts because
+  the collector did not set `color-scheme` explicitly. The snapshot was
+  regenerated and a regression test now requires dark `Canvas` to differ from
+  light `Canvas`. Use the corrected 2026-12-09 observation.
 - The observatory becomes a longitudinal record only when a maintainer reviews
   and commits the snapshot. The scheduled workflow uploads an artefact and does
   not commit.
