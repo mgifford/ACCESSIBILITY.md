@@ -371,6 +371,21 @@ Topic-specific `.skill` archives (forms, keyboard, maps, SVG, and more) are avai
 
 We will do our best to keep the instructions consistent whichever way you use this. 
 
+### Agent evaluation corpus
+
+The evaluation prompts, reference fixtures, model adapters, and rendered checks
+live with the skills in
+[accessibility-skills](https://github.com/mgifford/accessibility-skills/tree/main/evals)
+so they stay versioned together. Start with the
+[evaluation guide](https://github.com/mgifford/accessibility-skills/blob/main/docs/EVALUATING_AGENT_ACCESSIBILITY.md)
+and the [page-level rendered cases](https://github.com/mgifford/accessibility-skills/blob/main/docs/PAGE_EVALS.md).
+
+The corpus is exploratory. It combines deterministic reference checks, rendered
+Chromium and axe-core checks, and optional recorded model runs. It is not a model
+ranking, a WCAG conformance result, or evidence that a skill improves outcomes
+without a recorded comparison. This repository links to the corpus and does not
+copy its cases or maintain a parallel evaluation set.
+
 ---
 
 ## 🤖 AI Disclosure
