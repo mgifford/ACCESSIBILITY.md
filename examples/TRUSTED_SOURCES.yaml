@@ -2903,23 +2903,78 @@ sources:
   url: paypal.github.io/skipto
   full_url: https://paypal.github.io/skipto/
   best_for: skip navigation, landmarks menu, heading navigation, keyboard accessibility
-  description: Keyboard-accessible menu that lists all landmarks and headings on a page, making it easy for users to jump to different sections. Fills the gap where browsers don't provide easy page structure navigation. Triggered by keyboard shortcut (Alt+0 or Option+0).
-  authority_level: to_review
+  description: >
+    A script that adds a menu button listing important landmarks and headings.
+    It is intended to supplement, not replace, a native skip link and semantic
+    page structure. Upstream documents keyboard behavior, a configurable access
+    key, and the JavaScript dependency; those claims were not independently
+    tested here.
+  resource_type: component
+  component_name: SkipTo
+  component_type: page-structure navigation menu
+  repository_url: https://github.com/paypal/skipto
+  documentation_url: https://paypal.github.io/skipto/
+  intended_use: >
+    Consider when a page has many landmarks and headings and a native skip link
+    alone is insufficient. Keep the native skip link, landmarks and headings.
+  native_alternatives: >
+    A visible-on-focus skip link, well-structured landmarks and headings, and
+    browser landmark or heading navigation. These remain the baseline.
+  compatibility: >
+    Modern browsers with JavaScript. The menu button and menu are injected at
+    runtime. The default access key is 0. Upstream notes limited access-key
+    support on iOS/iPadOS and no access-key support on Android.
+  progressive_enhancement: >
+    JavaScript is required for the menu. Keep a working native skip link and a
+    complete no-JavaScript path. Self-host or pin the script; a CDN adds
+    availability and supply-chain risk.
+  accessibility_limitations: >
+    The menu does not replace semantic landmarks, headings or a native skip
+    link. The access key can conflict with browser, operating-system or site
+    shortcuts. The injected menu changes the DOM and focus order. Test it with a
+    keyboard and screen reader. No independent assistive-technology testing was
+    performed for this entry.
+  test_evidence: >
+    Upstream README, demos and project documentation describe keyboard behavior
+    and configuration. They were not executed during this review.
+  curation_status: reviewed
+  curation_notes: >
+    Documentation, license, version and stated limitations reviewed 2026-12-09.
+    Reviewed is not a recommendation for every site and is not a WCAG result.
+  reviewed_version: "4.1.7"
+  maintenance_status: active
+  related_skills:
+  - keyboard
+  - navigation
+  - anchor-links
+  authority_level: community-expert
+  authority_basis: >
+    Maintained by the PayPal Accessibility Team and the University of Illinois.
+    This entry describes upstream documentation and claims; it is not an
+    independent accessibility assessment.
   topic_tags:
   - navigation
   - skip-links
   - keyboard
   - landmarks
   - headings
+  - page-structure
   jurisdiction: global
   wcag_version:
   - '2.0'
   - '2.1'
   - '2.2'
-  last_reviewed: null
-  owner: PayPal Accessibility Team
-  license: Apache-2.0
+  last_reviewed: '2026-12-09'
+  owner: PayPal Accessibility Team and University of Illinois
+  license: BSD-3-Clause
+  license_notes: >
+    LICENSE.md is a BSD-style license and package.json declares BSD. GitHub
+    identifies BSD-3-Clause. Verify the current license before redistribution.
   status: active
+  local_guidance:
+  - examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
+  - examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md
+  - examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md
 - id: elevenways-media-queries
   domain: Eleven Ways - Media Queries Article
   url: elevenways.be/en/articles/a-more-inclusive-website-thanks-to-media-queries

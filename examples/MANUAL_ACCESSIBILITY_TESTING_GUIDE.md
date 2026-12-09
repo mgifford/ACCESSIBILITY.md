@@ -97,6 +97,7 @@ Manual testing should be performed:
 - [ ] Enter activates link
 - [ ] Destination is clear from link text
 - [ ] Skip links work (if present)
+- [ ] If a page-structure menu is present (for example SkipTo), the menu button is an early Tab stop with a clear name, arrow keys move through the list, Enter moves focus, Escape closes, the access key is documented, and a native skip link still works without JavaScript
 
 **Dropdowns/Select Menus:**
 - [ ] Arrow keys navigate options
