@@ -1,0 +1,194 @@
+<nav class="p-nav" aria-label="{{P}} example navigation">
+  <ul>
+    <li><a href="#{{P}}overview" aria-current="page">Overview</a></li>
+    <li><a href="#{{P}}chart">Chart</a></li>
+    <li><a href="#{{P}}form">Form</a></li>
+  </ul>
+</nav>
+
+<p id="{{P}}overview">
+  Read the <a class="p-link" href="#{{P}}notes">project notes</a> or the
+  <a class="p-link" href="#{{P}}visited">visited example</a>. Links keep an
+  underline, so colour is not the only cue.
+</p>
+
+<div class="control-row">
+  <button type="button" data-status-target="{{P}}status">Save changes</button>
+  <button type="button" class="p-button--secondary" data-dialog="{{P}}dialog" hidden>
+    Open dialog
+  </button>
+  <button type="button" disabled aria-describedby="{{P}}disabled-help">Publish</button>
+</div>
+<p id="{{P}}disabled-help" class="field-hint">
+  Publishing is unavailable until the draft has a title.
+</p>
+
+<div class="field-group">
+  <label for="{{P}}email">Email address</label>
+  <span class="field-hint" id="{{P}}email-hint">Used only to send the receipt.</span>
+  <input
+    type="email"
+    id="{{P}}email"
+    name="{{P}}email"
+    value="name@example"
+    aria-describedby="{{P}}email-hint {{P}}email-error"
+    aria-invalid="true"
+  />
+  <span class="field-error" id="{{P}}email-error">
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6M12 17h.01" />
+    </svg>
+    Error: enter a complete email address, including the domain.
+  </span>
+</div>
+
+<div class="field-group">
+  <label for="{{P}}plan">Plan</label>
+  <select id="{{P}}plan" name="{{P}}plan">
+    <option>Community</option>
+    <option selected>Team</option>
+    <option>Enterprise</option>
+  </select>
+</div>
+
+<fieldset class="field-group">
+  <legend>Notifications</legend>
+  <div class="check-row">
+    <input type="checkbox" id="{{P}}digest" name="{{P}}digest" checked />
+    <label for="{{P}}digest">Weekly digest</label>
+  </div>
+</fieldset>
+
+<fieldset class="field-group">
+  <legend>Contact method</legend>
+  <div class="check-row">
+    <input type="radio" id="{{P}}email-contact" name="{{P}}contact" checked />
+    <label for="{{P}}email-contact">Email</label>
+  </div>
+  <div class="check-row">
+    <input type="radio" id="{{P}}phone-contact" name="{{P}}contact" />
+    <label for="{{P}}phone-contact">Phone</label>
+  </div>
+</fieldset>
+
+<p class="p-selected-row">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="m4 12 5 5L20 6" />
+  </svg>
+  <span>Weekly digest selected</span>
+</p>
+
+<p id="{{P}}status" role="status">
+  Draft saved at 14:32.
+</p>
+
+<div class="p-feedback p-feedback--success">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </svg>
+  <span><strong>Success:</strong> the receipt was sent.</span>
+</div>
+
+<div class="p-feedback p-feedback--warning">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 3 2 21h20L12 3Z" />
+    <path d="M12 9v5M12 18h.01" />
+  </svg>
+  <span><strong>Warning:</strong> two invited addresses are unconfirmed.</span>
+</div>
+
+<div class="p-feedback p-feedback--error">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v6M12 17h.01" />
+  </svg>
+  <span><strong>Error:</strong> the card ending 4242 was declined.</span>
+</div>
+
+<figure class="p-chart" id="{{P}}chart">
+  <svg viewBox="0 0 340 150" role="img" aria-labelledby="{{P}}chart-title {{P}}chart-desc" data-graphic>
+    <title id="{{P}}chart-title">Monthly sign-ups for three plans</title>
+    <desc id="{{P}}chart-desc">
+      Series A rises from 12 to 28. Series B rises from 8 to 21. Series C rises
+      from 4 to 17. Each series has a different line pattern and marker shape.
+    </desc>
+    <line class="p-chart-grid" x1="30" y1="10" x2="30" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="120" x2="320" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="90" x2="320" y2="90" />
+    <line class="p-chart-grid" x1="30" y1="60" x2="320" y2="60" />
+    <line class="p-chart-grid" x1="30" y1="30" x2="320" y2="30" />
+    <polyline class="p-chart-line p-chart-line--a" points="45,105 130,75 215,52 300,30" />
+    <polyline class="p-chart-line p-chart-line--b" points="45,113 130,91 215,68 300,48" />
+    <polyline class="p-chart-line p-chart-line--c" points="45,118 130,101 215,80 300,60" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="45" cy="105" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="130" cy="75" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="215" cy="52" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="300" cy="30" r="4" />
+    <rect class="p-chart-marker p-chart-marker--b" x="41" y="109" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="126" y="87" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="211" y="64" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="296" y="44" width="8" height="8" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="45,112 49,119 41,119" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="130,95 134,102 126,102" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="215,74 219,81 211,81" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="300,54 304,61 296,61" />
+    <text class="p-chart-label" x="48" y="22">A circle</text>
+    <text class="p-chart-label" x="48" y="36">B square</text>
+    <text class="p-chart-label" x="48" y="50">C triangle</text>
+    <text class="p-chart-label" x="300" y="136">Q4</text>
+  </svg>
+  <figcaption>
+    Figure: three plan series, each identified by a direct label, a marker shape
+    and a line pattern as well as colour.
+  </figcaption>
+</figure>
+
+<details>
+  <summary>Chart data table</summary>
+  <div class="p-table-wrap" role="region" aria-label="{{P}} chart data table" tabindex="0">
+    <table>
+      <caption>Monthly sign-ups by plan</caption>
+      <thead>
+        <tr><th scope="col">Month</th><th scope="col">Plan A</th><th scope="col">Plan B</th><th scope="col">Plan C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">January</th><td>12</td><td>8</td><td>4</td></tr>
+        <tr><th scope="row">February</th><td>18</td><td>12</td><td>9</td></tr>
+        <tr><th scope="row">March</th><td>23</td><td>17</td><td>13</td></tr>
+        <tr><th scope="row">April</th><td>28</td><td>21</td><td>17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<div class="p-overlay-demo">
+  <div class="p-translucent">
+    <div class="p-card">
+      <strong>Translucent surface:</strong> the text sits on an opaque card, so
+      its contrast does not depend on the pattern behind it.
+    </div>
+  </div>
+</div>
+
+<p>
+  <button type="button" class="p-button--secondary" data-motion-demo>
+    Animate the dot
+  </button>
+  <span class="p-motion-demo" id="{{P}}motion-dot" aria-hidden="true"></span>
+</p>
+
+<dialog id="{{P}}dialog" aria-labelledby="{{P}}dialog-title">
+  <h4 id="{{P}}dialog-title">Publish this draft?</h4>
+  <p>Publishing makes the draft visible to everyone in the workspace.</p>
+  <div class="control-row">
+    <button type="button" data-dialog-close>Publish</button>
+    <button type="button" class="p-button--secondary" data-dialog-close>Cancel</button>
+  </div>
+</dialog>
+
+<p id="{{P}}notes" class="field-hint">
+  This specimen uses real links, buttons, fields, a select, checkboxes, radios,
+  a status region, validation text, a chart and a dialog.
+</p>

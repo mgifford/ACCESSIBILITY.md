@@ -1,0 +1,674 @@
+/*
+ * Preference laboratory: layout and reference components.
+ * Component colours come from the semantic tokens in theme.css and
+ * lab-tokens.css. This file contains layout and component structure only.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Hidden probe for whether each preference media query applied to CSS.
+   matchMedia alone is not evidence, especially under automation. */
+#media-probe {
+  display: none;
+  --dark: 0;
+  --contrast-more: 0;
+  --contrast-less: 0;
+  --contrast-custom: 0;
+  --forced: 0;
+  --reduced-motion: 0;
+  --reduced-transparency: 0;
+  --inverted: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  #media-probe { --dark: 1; }
+}
+@media (prefers-contrast: more) {
+  #media-probe { --contrast-more: 1; }
+}
+@media (prefers-contrast: less) {
+  #media-probe { --contrast-less: 1; }
+}
+@media (prefers-contrast: custom) {
+  #media-probe { --contrast-custom: 1; }
+}
+@media (forced-colors: active) {
+  #media-probe { --forced: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #media-probe { --reduced-motion: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #media-probe { --reduced-transparency: 1; }
+}
+@media (inverted-colors: inverted) {
+  #media-probe { --inverted: 1; }
+}
+
+.lab-shell {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.lab-header {
+  border-block-end: 1px solid var(--boundary);
+  padding-block: 1rem 1.5rem;
+  margin-block-end: 1.5rem;
+}
+
+.lab-header h1 {
+  margin-block: 0 0.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.lab-lede {
+  max-width: var(--reading-measure);
+  margin-block: 0 0.75rem;
+}
+
+.lab-meta {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.5rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  line-height: 1.25;
+  margin-block: 2rem 0.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin-block: 1.25rem 0.5rem;
+}
+
+p,
+li {
+  max-width: var(--reading-measure);
+}
+
+.lab-section {
+  margin-block-end: 2.5rem;
+}
+
+.panel {
+  border: var(--boundary-width) solid var(--boundary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.panel h3 {
+  margin-block-start: 0;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-block: 0.5rem 1rem;
+}
+
+.control {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.control label,
+.control legend {
+  font-weight: 600;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+select,
+input[type="text"],
+input[type="email"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: 0.5rem;
+  border: var(--control-border-width) solid var(--field-border);
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--field-text);
+  font: inherit;
+}
+
+select {
+  max-width: 100%;
+}
+
+button,
+.p-button {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 0.5rem 1rem;
+  border: var(--control-border-width) solid var(--button-border);
+  border-radius: 4px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--selected);
+  color: var(--selected-text);
+}
+
+button:disabled {
+  background: var(--disabled-surface);
+  color: var(--text-disabled);
+  border-color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.p-button--secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.p-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+.p-link:visited {
+  color: var(--link-visited);
+}
+
+.p-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-nav a {
+  display: inline-block;
+  min-block-size: var(--target-size);
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  font-weight: 500;
+}
+
+.p-nav [aria-current="page"] {
+  font-weight: var(--selected-weight);
+  border-block-end: 3px solid var(--current);
+  text-decoration-thickness: 0.14em;
+}
+
+.p-feedback {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 0.75rem;
+  align-items: start;
+  margin-block: 0.75rem;
+  padding: 0.75rem;
+  border: var(--control-border-width) solid currentColor;
+  border-radius: var(--radius);
+}
+
+.p-feedback svg {
+  margin-block-start: 0.2rem;
+  flex: none;
+}
+
+.p-feedback--error {
+  background: var(--error-surface);
+  color: var(--error);
+}
+
+.p-feedback--warning {
+  background: var(--warning-surface);
+  color: var(--warning);
+}
+
+.p-feedback--success {
+  background: var(--success-surface);
+  color: var(--success);
+}
+
+.p-feedback strong {
+  display: block;
+}
+
+.field-group {
+  margin-block: 0.75rem;
+}
+
+.field-hint {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.field-error {
+  display: block;
+  color: var(--error);
+  font-weight: 600;
+  margin-block-start: 0.25rem;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.check-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+  margin-block: 0.5rem;
+}
+
+.check-row input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.2rem;
+  accent-color: var(--button);
+}
+
+.p-selected-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: var(--control-border-width) solid var(--boundary);
+  border-radius: var(--radius);
+  background: var(--selected);
+  color: var(--selected-text);
+  font-weight: var(--selected-weight);
+}
+
+.p-selected-row svg {
+  flex: none;
+}
+
+.p-chart {
+  margin: 0;
+}
+
+.p-chart svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 32rem;
+  border: 1px solid var(--boundary);
+  background: var(--surface);
+}
+
+.p-chart figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.p-chart-line {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.p-chart-line--a {
+  stroke: var(--chart-1);
+}
+
+.p-chart-line--b {
+  stroke: var(--chart-2);
+  stroke-dasharray: 8 5;
+}
+
+.p-chart-line--c {
+  stroke: var(--chart-3);
+  stroke-dasharray: 2 4;
+}
+
+.p-chart-marker {
+  stroke: none;
+}
+
+.p-chart-marker--a {
+  fill: var(--chart-1);
+}
+
+.p-chart-marker--b {
+  fill: var(--chart-2);
+}
+
+.p-chart-marker--c {
+  fill: var(--chart-3);
+}
+
+.p-chart-grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.p-chart-label {
+  fill: var(--text);
+  font-size: 0.7rem;
+}
+
+.p-card {
+  padding: 0.75rem;
+  border: 1px solid var(--boundary);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.p-overlay-demo {
+  position: relative;
+  min-block-size: 9rem;
+  padding: 1rem;
+  border: 1px solid var(--boundary);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(45deg, var(--surface-subtle) 0 8px, var(--surface) 8px 16px);
+}
+
+.p-translucent {
+  max-inline-size: 22rem;
+  padding: 0.75rem;
+  border: 1px solid var(--boundary);
+  border-radius: var(--radius);
+  background: var(--overlay);
+  backdrop-filter: var(--backdrop-filter);
+  color: var(--text);
+}
+
+.p-motion-demo {
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--button);
+  transition: translate var(--motion-duration) var(--motion-easing);
+}
+
+.p-motion-demo.is-moved {
+  translate: var(--motion-distance) 0;
+  background: var(--current);
+}
+
+.p-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.p-specimen {
+  background: var(--surface-page);
+  color: var(--text);
+  border: 2px solid var(--boundary);
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow: clip;
+}
+
+.p-specimen > h3 {
+  margin-block: 0 0.75rem;
+}
+
+.p-specimen-note {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-block: 0 1rem;
+}
+
+.p-specimen[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+}
+
+.p-specimen[data-contrast="more"] {
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.12em;
+  --selected-weight: 700;
+}
+
+.p-specimen[data-motion="reduce"] {
+  --motion-duration: 0ms;
+  --motion-distance: 0;
+}
+
+.p-specimen[data-transparency="reduce"] {
+  --overlay: var(--surface-page);
+  --backdrop-filter: none;
+}
+
+dialog {
+  max-inline-size: 34rem;
+  border: 2px solid var(--boundary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 1rem;
+}
+
+dialog::backdrop {
+  background: var(--overlay);
+  backdrop-filter: var(--backdrop-filter);
+}
+
+.p-table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  margin-block: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+caption {
+  text-align: start;
+  font-weight: 700;
+  padding-block-end: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid var(--boundary);
+  padding: 0.4rem 0.5rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--surface-subtle);
+}
+
+.p-swatch {
+  display: inline-block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--boundary);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.p-swatch-pair {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  inline-size: 2.75rem;
+  block-size: 1.4rem;
+  border: 1px solid var(--boundary);
+  border-radius: 3px;
+  overflow: clip;
+  vertical-align: middle;
+}
+
+.p-swatch-pair > span {
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.p-ratio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status-pass {
+  font-weight: 700;
+}
+
+.status-fail {
+  font-weight: 700;
+}
+
+.status-unresolved,
+.status-informational {
+  font-style: italic;
+}
+
+.p-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.p-notice {
+  border-inline-start: 4px solid var(--current);
+  background: var(--surface-subtle);
+  padding: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+
+.p-notice p {
+  margin-block: 0.25rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 30rem) {
+  /* Hidden probe for whether each preference media query applied to CSS.
+   matchMedia alone is not evidence, especially under automation. */
+#media-probe {
+  display: none;
+  --dark: 0;
+  --contrast-more: 0;
+  --contrast-less: 0;
+  --contrast-custom: 0;
+  --forced: 0;
+  --reduced-motion: 0;
+  --reduced-transparency: 0;
+  --inverted: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  #media-probe { --dark: 1; }
+}
+@media (prefers-contrast: more) {
+  #media-probe { --contrast-more: 1; }
+}
+@media (prefers-contrast: less) {
+  #media-probe { --contrast-less: 1; }
+}
+@media (prefers-contrast: custom) {
+  #media-probe { --contrast-custom: 1; }
+}
+@media (forced-colors: active) {
+  #media-probe { --forced: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #media-probe { --reduced-motion: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #media-probe { --reduced-transparency: 1; }
+}
+@media (inverted-colors: inverted) {
+  #media-probe { --inverted: 1; }
+}
+
+.lab-shell {
+    padding: 0.75rem;
+  }
+
+  .control {
+    min-width: 100%;
+  }
+}

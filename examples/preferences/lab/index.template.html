@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Preference laboratory · ACCESSIBILITY.md</title>
+    <meta
+      name="description"
+      content="Compare real browser preference behaviour with labelled author simulations. Includes an accessible component set, measured palette contracts and a live system-colour reference."
+    />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="lab-tokens.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div id="media-probe" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to the laboratory</a>
+
+    <div class="lab-shell">
+      <header class="lab-header">
+        <h1>Preference laboratory</h1>
+        <p class="lab-lede">
+          Compare actual browser preference behaviour with clearly labelled
+          author simulations of the same accessible components. Nothing here is
+          transmitted to a server, and no preference is stored.
+        </p>
+        <p class="lab-meta">
+          Reference implementation for
+          <a href="../PREFERENCE_POLICY.md">the preference policy</a>.
+          Baseline: WCAG 2.2 Level AA. This page is not a conformance claim.
+        </p>
+      </header>
+
+      <main id="main">
+        <section class="lab-section" aria-labelledby="modes-title">
+          <h2 id="modes-title">Choose how to observe</h2>
+          <p>
+            <strong>Follow my system</strong> shows what your browser actually
+            does with your operating-system settings. <strong>Compare
+            preferences</strong> applies an author simulation to a controlled
+            panel so alternatives can be seen side by side.
+          </p>
+          <div class="control" data-requires-js hidden>
+            <fieldset>
+              <legend>Observation mode</legend>
+              <div class="check-row">
+                <input type="radio" id="mode-system" name="lab-mode" value="system" checked />
+                <label for="mode-system">Follow my system</label>
+              </div>
+              <div class="check-row">
+                <input type="radio" id="mode-compare" name="lab-mode" value="compare" />
+                <label for="mode-compare">Compare preferences</label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="field-hint" id="mode-note">
+            Without JavaScript both modes are shown together. Interactive
+            controls, the palette selector and system-colour reading require
+            JavaScript; the static tables and all components remain readable.
+          </p>
+        </section>
+
+        <section class="lab-section" id="system" aria-labelledby="system-title">
+          <h2 id="system-title">Follow my system</h2>
+          <p>
+            This panel has no author preference overrides. It responds to your
+            operating-system and browser settings through CSS media queries.
+            The list below is read once when the page loads and again when a
+            preference changes; it is not polled.
+          </p>
+          <ul id="media-status" class="lab-meta">
+            <li>Media-query status requires JavaScript. The panel still responds to your settings.</li>
+          </ul>
+
+          <div class="p-specimen" id="system-specimen">
+            <h3>Actual browser presentation</h3>
+            <p class="p-specimen-note">
+              No simulated colours, forced palettes or preference attributes are
+              applied to this panel.
+            </p>
+            <!--SPECIMEN_SYSTEM-->
+          </div>
+        </section>
+
+        <section class="lab-section" id="compare" aria-labelledby="compare-title">
+          <h2 id="compare-title">Compare preferences</h2>
+          <p>
+            The left panel is fixed at the accessible light default. The right
+            panel applies the choices below. Simulations are labelled and are
+            never described as operating-system behaviour. Each comparison panel
+            resolves a concrete palette; the System behaviour is demonstrated by
+            the Follow my system mode above. A site-level control is an override
+            for this site: the browser preference remains the default that System
+            returns to. This page does not add a second site preference store.
+          </p>
+
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <label for="pref-scheme">Colour scheme</label>
+              <select id="pref-scheme" data-control="scheme">
+                <option value="light">Light</option>
+                <option value="dark" selected>Dark</option>
+                <option value="custom">Custom user palette</option>
+                <option value="forced">Forced colours (simulated)</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-contrast">Contrast</label>
+              <select id="pref-contrast" data-control="contrast">
+                <option value="default" selected>Default</option>
+                <option value="more">More contrast</option>
+                <option value="less">Less contrast</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-cues">Visual distinctions</label>
+              <select id="pref-cues" data-control="cues">
+                <option value="default" selected>Default</option>
+                <option value="enhanced">Enhanced</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-motion">Motion</label>
+              <select id="pref-motion" data-control="motion">
+                <option value="system" selected>Follow system</option>
+                <option value="reduce">Reduce</option>
+                <option value="full">Allow full motion</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-transparency">Transparency</label>
+              <select id="pref-transparency" data-control="transparency">
+                <option value="system" selected>Follow system</option>
+                <option value="reduce">Reduce</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-cvd">Colour vision simulation</label>
+              <select id="pref-cvd" data-control="cvd">
+                <option value="none" selected>None (normal vision model)</option>
+                <option value="protan">Protanopia</option>
+                <option value="deutan">Deuteranopia</option>
+                <option value="tritan">Tritanopia</option>
+                <option value="greyscale">Greyscale stress test</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <span class="field-hint" id="preset-label">Presets</span>
+              <div role="group" aria-labelledby="preset-label">
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="default">Light</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="default">Dark</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="more">Light, more contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="more">Dark, more contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="less">Light, less contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="less">Dark, less contrast</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="p-notice" id="simulation-note" hidden>
+            <strong>Simulation:</strong> the right panel now uses an author
+            colour transformation. Contrast ratios in the palette inspector are
+            still measured from the declared theme, not from the simulated
+            colours. A simulation is not a conformance state and does not
+            represent any person’s perception.
+          </p>
+
+          <div class="p-compare">
+            <div class="p-specimen" data-scheme="light" data-contrast="default">
+              <h3>Accessible default (light)</h3>
+              <p class="p-specimen-note">
+                Fixed comparison baseline. Contrast and affordances meet the
+                project defaults.
+              </p>
+              <!--SPECIMEN_A-->
+            </div>
+            <div class="p-specimen" id="compare-specimen" data-scheme="dark" data-contrast="default">
+              <h3>Your comparison</h3>
+              <p class="p-specimen-note" id="compare-note">
+                Author simulation: dark scheme, default contrast. Not a
+                browser-enforced palette.
+              </p>
+              <!--SPECIMEN_B-->
+            </div>
+          </div>
+
+          <section aria-labelledby="explain-title">
+            <h3 id="explain-title">What changed and why</h3>
+            <div id="explain" aria-live="polite">
+              <p>
+                Change a preference control to see which tokens and affordances
+                change, which requirements apply, and what still needs human
+                review.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section class="lab-section" aria-labelledby="palette-title">
+          <h2 id="palette-title">Palette inspector</h2>
+          <p>
+            Foreground and background relationships from
+            <a href="../palettes.json">the palette contract</a>. Ratios are
+            measured from declared opaque sRGB token values. Text states the
+            outcome; colour is never the only cue. Browser-managed and
+            composited relationships are reported as unresolved rather than
+            passing.
+          </p>
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <label for="palette-theme">Theme to inspect</label>
+              <select id="palette-theme">
+                <option value="light" selected>Light</option>
+                <option value="light-more">Light, increased contrast</option>
+                <option value="light-less">Light, reduced contrast</option>
+                <option value="dark">Dark</option>
+                <option value="dark-more">Dark, increased contrast</option>
+                <option value="dark-less">Dark, reduced contrast</option>
+                <option value="custom-user">User-selected example</option>
+                <option value="forced-colors-light">Forced colours (browser-managed)</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="palette-cvd">View swatches as</label>
+              <select id="palette-cvd">
+                <option value="none" selected>Normal vision model</option>
+                <option value="protan">Protanopia</option>
+                <option value="deutan">Deuteranopia</option>
+                <option value="tritan">Tritanopia</option>
+                <option value="greyscale">Greyscale</option>
+              </select>
+            </div>
+          </div>
+          <p id="palette-summary" class="lab-meta">
+            Showing the declared light theme. Every enforced pair meets its
+            threshold; disabled text is reported as informational because the
+            disabled exception is not a design target.
+          </p>
+          <div class="p-table-wrap" role="region" aria-label="Palette pair measurements" tabindex="0">
+            <table id="palette-table">
+              <caption>Measured foreground and background pairs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pair</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Foreground / background</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="palette-rows">
+                <!--PALETTE_ROWS-->
+              </tbody>
+            </table>
+          </div>
+          <noscript>
+            <p>
+              The static table shows the light theme. Theme selection and
+              colour vision simulations need JavaScript.
+            </p>
+          </noscript>
+          <p class="field-hint">
+            Supplementary metrics: the laboratory also reports OKLab and
+            CIEDE2000 distances for categorical colours in the JSON data. They
+            help find ambiguous pairs; they are not WCAG thresholds.
+          </p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="system-colors-title">
+          <h2 id="system-colors-title">Live system-colour reference</h2>
+          <p>
+            Standardised CSS system colours. Values are read from the rendered
+            page on demand. They are not fixed hexadecimal values, and a
+            resolved value is not proof of AAA contrast. Some browsers restrict
+            <code>AccentColor</code> and visited-link styles for privacy; those
+            rows may remain unobservable.
+          </p>
+          <p data-requires-js hidden>
+            <button type="button" id="read-system-colors">Read system colours</button>
+          </p>
+          <div class="p-table-wrap" role="region" aria-label="System colour measurements" tabindex="0">
+            <table id="system-color-table">
+              <caption>Standardised system colours and complementary pairs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Keyword</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Complement</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">Resolved value</th>
+                  <th scope="col">Pair contrast</th>
+                </tr>
+              </thead>
+              <tbody id="system-color-rows">
+                <!--SYSTEM_COLOR_ROWS-->
+              </tbody>
+            </table>
+          </div>
+          <p class="field-hint" id="system-color-status">
+            Values not yet read. Select “Read system colours” to query computed
+            styles once.
+          </p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="limits-title">
+          <h2 id="limits-title">What this laboratory does not do</h2>
+          <ul>
+            <li>It cannot activate genuine operating-system forced colours. The “forced colours” option is a plain CSS simulation using system colour keywords.</li>
+            <li>It does not emulate <code>prefers-contrast: less</code> or <code>custom</code> at the browser level. Those are compared through site-level token choices.</li>
+            <li>It does not reproduce inversion, reduced transparency or reduced motion natively. Site-level controls show the author adaptation.</li>
+            <li>It does not measure composited pixels under images, gradients or overlays. Those relationships are reported as unresolved.</li>
+            <li>It does not establish WCAG conformance. Automated and simulated results need human review.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="lab-header" style="border-block-start: 1px solid var(--boundary); border-block-end: 0; margin-block-start: 2rem;">
+        <p class="lab-meta">
+          Part of <a href="https://github.com/mgifford/ACCESSIBILITY.md">ACCESSIBILITY.md</a>.
+          No cookies, no analytics, no preference telemetry.
+        </p>
+      </footer>
+    </div>
+
+    <!--LAB_DATA-->
+    <script type="module" src="lab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Preference laboratory · ACCESSIBILITY.md</title>
+    <meta
+      name="description"
+      content="Compare real browser preference behaviour with labelled author simulations. Includes an accessible component set, measured palette contracts and a live system-colour reference."
+    />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="lab-tokens.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div id="media-probe" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to the laboratory</a>
+
+    <div class="lab-shell">
+      <header class="lab-header">
+        <h1>Preference laboratory</h1>
+        <p class="lab-lede">
+          Compare actual browser preference behaviour with clearly labelled
+          author simulations of the same accessible components. Nothing here is
+          transmitted to a server, and no preference is stored.
+        </p>
+        <p class="lab-meta">
+          Reference implementation for
+          <a href="../PREFERENCE_POLICY.md">the preference policy</a>.
+          Baseline: WCAG 2.2 Level AA. This page is not a conformance claim.
+        </p>
+      </header>
+
+      <main id="main">
+        <section class="lab-section" aria-labelledby="modes-title">
+          <h2 id="modes-title">Choose how to observe</h2>
+          <p>
+            <strong>Follow my system</strong> shows what your browser actually
+            does with your operating-system settings. <strong>Compare
+            preferences</strong> applies an author simulation to a controlled
+            panel so alternatives can be seen side by side.
+          </p>
+          <div class="control" data-requires-js hidden>
+            <fieldset>
+              <legend>Observation mode</legend>
+              <div class="check-row">
+                <input type="radio" id="mode-system" name="lab-mode" value="system" checked />
+                <label for="mode-system">Follow my system</label>
+              </div>
+              <div class="check-row">
+                <input type="radio" id="mode-compare" name="lab-mode" value="compare" />
+                <label for="mode-compare">Compare preferences</label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="field-hint" id="mode-note">
+            Without JavaScript both modes are shown together. Interactive
+            controls, the palette selector and system-colour reading require
+            JavaScript; the static tables and all components remain readable.
+          </p>
+        </section>
+
+        <section class="lab-section" id="system" aria-labelledby="system-title">
+          <h2 id="system-title">Follow my system</h2>
+          <p>
+            This panel has no author preference overrides. It responds to your
+            operating-system and browser settings through CSS media queries.
+            The list below is read once when the page loads and again when a
+            preference changes; it is not polled.
+          </p>
+          <ul id="media-status" class="lab-meta">
+            <li>Media-query status requires JavaScript. The panel still responds to your settings.</li>
+          </ul>
+
+          <div class="p-specimen" id="system-specimen">
+            <h3>Actual browser presentation</h3>
+            <p class="p-specimen-note">
+              No simulated colours, forced palettes or preference attributes are
+              applied to this panel.
+            </p>
+            <nav class="p-nav" aria-label="sys example navigation">
+  <ul>
+    <li><a href="#sysoverview" aria-current="page">Overview</a></li>
+    <li><a href="#syschart">Chart</a></li>
+    <li><a href="#sysform">Form</a></li>
+  </ul>
+</nav>
+
+<p id="sysoverview">
+  Read the <a class="p-link" href="#sysnotes">project notes</a> or the
+  <a class="p-link" href="#sysvisited">visited example</a>. Links keep an
+  underline, so colour is not the only cue.
+</p>
+
+<div class="control-row">
+  <button type="button" data-status-target="sysstatus">Save changes</button>
+  <button type="button" class="p-button--secondary" data-dialog="sysdialog" hidden>
+    Open dialog
+  </button>
+  <button type="button" disabled aria-describedby="sysdisabled-help">Publish</button>
+</div>
+<p id="sysdisabled-help" class="field-hint">
+  Publishing is unavailable until the draft has a title.
+</p>
+
+<div class="field-group">
+  <label for="sysemail">Email address</label>
+  <span class="field-hint" id="sysemail-hint">Used only to send the receipt.</span>
+  <input
+    type="email"
+    id="sysemail"
+    name="sysemail"
+    value="name@example"
+    aria-describedby="sysemail-hint sysemail-error"
+    aria-invalid="true"
+  />
+  <span class="field-error" id="sysemail-error">
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6M12 17h.01" />
+    </svg>
+    Error: enter a complete email address, including the domain.
+  </span>
+</div>
+
+<div class="field-group">
+  <label for="sysplan">Plan</label>
+  <select id="sysplan" name="sysplan">
+    <option>Community</option>
+    <option selected>Team</option>
+    <option>Enterprise</option>
+  </select>
+</div>
+
+<fieldset class="field-group">
+  <legend>Notifications</legend>
+  <div class="check-row">
+    <input type="checkbox" id="sysdigest" name="sysdigest" checked />
+    <label for="sysdigest">Weekly digest</label>
+  </div>
+</fieldset>
+
+<fieldset class="field-group">
+  <legend>Contact method</legend>
+  <div class="check-row">
+    <input type="radio" id="sysemail-contact" name="syscontact" checked />
+    <label for="sysemail-contact">Email</label>
+  </div>
+  <div class="check-row">
+    <input type="radio" id="sysphone-contact" name="syscontact" />
+    <label for="sysphone-contact">Phone</label>
+  </div>
+</fieldset>
+
+<p class="p-selected-row">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="m4 12 5 5L20 6" />
+  </svg>
+  <span>Weekly digest selected</span>
+</p>
+
+<p id="sysstatus" role="status">
+  Draft saved at 14:32.
+</p>
+
+<div class="p-feedback p-feedback--success">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </svg>
+  <span><strong>Success:</strong> the receipt was sent.</span>
+</div>
+
+<div class="p-feedback p-feedback--warning">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 3 2 21h20L12 3Z" />
+    <path d="M12 9v5M12 18h.01" />
+  </svg>
+  <span><strong>Warning:</strong> two invited addresses are unconfirmed.</span>
+</div>
+
+<div class="p-feedback p-feedback--error">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v6M12 17h.01" />
+  </svg>
+  <span><strong>Error:</strong> the card ending 4242 was declined.</span>
+</div>
+
+<figure class="p-chart" id="syschart">
+  <svg viewBox="0 0 340 150" role="img" aria-labelledby="syschart-title syschart-desc" data-graphic>
+    <title id="syschart-title">Monthly sign-ups for three plans</title>
+    <desc id="syschart-desc">
+      Series A rises from 12 to 28. Series B rises from 8 to 21. Series C rises
+      from 4 to 17. Each series has a different line pattern and marker shape.
+    </desc>
+    <line class="p-chart-grid" x1="30" y1="10" x2="30" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="120" x2="320" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="90" x2="320" y2="90" />
+    <line class="p-chart-grid" x1="30" y1="60" x2="320" y2="60" />
+    <line class="p-chart-grid" x1="30" y1="30" x2="320" y2="30" />
+    <polyline class="p-chart-line p-chart-line--a" points="45,105 130,75 215,52 300,30" />
+    <polyline class="p-chart-line p-chart-line--b" points="45,113 130,91 215,68 300,48" />
+    <polyline class="p-chart-line p-chart-line--c" points="45,118 130,101 215,80 300,60" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="45" cy="105" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="130" cy="75" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="215" cy="52" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="300" cy="30" r="4" />
+    <rect class="p-chart-marker p-chart-marker--b" x="41" y="109" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="126" y="87" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="211" y="64" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="296" y="44" width="8" height="8" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="45,112 49,119 41,119" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="130,95 134,102 126,102" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="215,74 219,81 211,81" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="300,54 304,61 296,61" />
+    <text class="p-chart-label" x="48" y="22">A circle</text>
+    <text class="p-chart-label" x="48" y="36">B square</text>
+    <text class="p-chart-label" x="48" y="50">C triangle</text>
+    <text class="p-chart-label" x="300" y="136">Q4</text>
+  </svg>
+  <figcaption>
+    Figure: three plan series, each identified by a direct label, a marker shape
+    and a line pattern as well as colour.
+  </figcaption>
+</figure>
+
+<details>
+  <summary>Chart data table</summary>
+  <div class="p-table-wrap" role="region" aria-label="sys chart data table" tabindex="0">
+    <table>
+      <caption>Monthly sign-ups by plan</caption>
+      <thead>
+        <tr><th scope="col">Month</th><th scope="col">Plan A</th><th scope="col">Plan B</th><th scope="col">Plan C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">January</th><td>12</td><td>8</td><td>4</td></tr>
+        <tr><th scope="row">February</th><td>18</td><td>12</td><td>9</td></tr>
+        <tr><th scope="row">March</th><td>23</td><td>17</td><td>13</td></tr>
+        <tr><th scope="row">April</th><td>28</td><td>21</td><td>17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<div class="p-overlay-demo">
+  <div class="p-translucent">
+    <div class="p-card">
+      <strong>Translucent surface:</strong> the text sits on an opaque card, so
+      its contrast does not depend on the pattern behind it.
+    </div>
+  </div>
+</div>
+
+<p>
+  <button type="button" class="p-button--secondary" data-motion-demo>
+    Animate the dot
+  </button>
+  <span class="p-motion-demo" id="sysmotion-dot" aria-hidden="true"></span>
+</p>
+
+<dialog id="sysdialog" aria-labelledby="sysdialog-title">
+  <h4 id="sysdialog-title">Publish this draft?</h4>
+  <p>Publishing makes the draft visible to everyone in the workspace.</p>
+  <div class="control-row">
+    <button type="button" data-dialog-close>Publish</button>
+    <button type="button" class="p-button--secondary" data-dialog-close>Cancel</button>
+  </div>
+</dialog>
+
+<p id="sysnotes" class="field-hint">
+  This specimen uses real links, buttons, fields, a select, checkboxes, radios,
+  a status region, validation text, a chart and a dialog.
+</p>
+
+          </div>
+        </section>
+
+        <section class="lab-section" id="compare" aria-labelledby="compare-title">
+          <h2 id="compare-title">Compare preferences</h2>
+          <p>
+            The left panel is fixed at the accessible light default. The right
+            panel applies the choices below. Simulations are labelled and are
+            never described as operating-system behaviour. Each comparison panel
+            resolves a concrete palette; the System behaviour is demonstrated by
+            the Follow my system mode above. A site-level control is an override
+            for this site: the browser preference remains the default that System
+            returns to. This page does not add a second site preference store.
+          </p>
+
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <label for="pref-scheme">Colour scheme</label>
+              <select id="pref-scheme" data-control="scheme">
+                <option value="light">Light</option>
+                <option value="dark" selected>Dark</option>
+                <option value="custom">Custom user palette</option>
+                <option value="forced">Forced colours (simulated)</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-contrast">Contrast</label>
+              <select id="pref-contrast" data-control="contrast">
+                <option value="default" selected>Default</option>
+                <option value="more">More contrast</option>
+                <option value="less">Less contrast</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-cues">Visual distinctions</label>
+              <select id="pref-cues" data-control="cues">
+                <option value="default" selected>Default</option>
+                <option value="enhanced">Enhanced</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-motion">Motion</label>
+              <select id="pref-motion" data-control="motion">
+                <option value="system" selected>Follow system</option>
+                <option value="reduce">Reduce</option>
+                <option value="full">Allow full motion</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-transparency">Transparency</label>
+              <select id="pref-transparency" data-control="transparency">
+                <option value="system" selected>Follow system</option>
+                <option value="reduce">Reduce</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pref-cvd">Colour vision simulation</label>
+              <select id="pref-cvd" data-control="cvd">
+                <option value="none" selected>None (normal vision model)</option>
+                <option value="protan">Protanopia</option>
+                <option value="deutan">Deuteranopia</option>
+                <option value="tritan">Tritanopia</option>
+                <option value="greyscale">Greyscale stress test</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <span class="field-hint" id="preset-label">Presets</span>
+              <div role="group" aria-labelledby="preset-label">
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="default">Light</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="default">Dark</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="more">Light, more contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="more">Dark, more contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="light" data-preset-contrast="less">Light, less contrast</button>
+                <button type="button" class="p-button--secondary" data-preset-scheme="dark" data-preset-contrast="less">Dark, less contrast</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="p-notice" id="simulation-note" hidden>
+            <strong>Simulation:</strong> the right panel now uses an author
+            colour transformation. Contrast ratios in the palette inspector are
+            still measured from the declared theme, not from the simulated
+            colours. A simulation is not a conformance state and does not
+            represent any person’s perception.
+          </p>
+
+          <div class="p-compare">
+            <div class="p-specimen" data-scheme="light" data-contrast="default">
+              <h3>Accessible default (light)</h3>
+              <p class="p-specimen-note">
+                Fixed comparison baseline. Contrast and affordances meet the
+                project defaults.
+              </p>
+              <nav class="p-nav" aria-label="a example navigation">
+  <ul>
+    <li><a href="#aoverview" aria-current="page">Overview</a></li>
+    <li><a href="#achart">Chart</a></li>
+    <li><a href="#aform">Form</a></li>
+  </ul>
+</nav>
+
+<p id="aoverview">
+  Read the <a class="p-link" href="#anotes">project notes</a> or the
+  <a class="p-link" href="#avisited">visited example</a>. Links keep an
+  underline, so colour is not the only cue.
+</p>
+
+<div class="control-row">
+  <button type="button" data-status-target="astatus">Save changes</button>
+  <button type="button" class="p-button--secondary" data-dialog="adialog" hidden>
+    Open dialog
+  </button>
+  <button type="button" disabled aria-describedby="adisabled-help">Publish</button>
+</div>
+<p id="adisabled-help" class="field-hint">
+  Publishing is unavailable until the draft has a title.
+</p>
+
+<div class="field-group">
+  <label for="aemail">Email address</label>
+  <span class="field-hint" id="aemail-hint">Used only to send the receipt.</span>
+  <input
+    type="email"
+    id="aemail"
+    name="aemail"
+    value="name@example"
+    aria-describedby="aemail-hint aemail-error"
+    aria-invalid="true"
+  />
+  <span class="field-error" id="aemail-error">
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6M12 17h.01" />
+    </svg>
+    Error: enter a complete email address, including the domain.
+  </span>
+</div>
+
+<div class="field-group">
+  <label for="aplan">Plan</label>
+  <select id="aplan" name="aplan">
+    <option>Community</option>
+    <option selected>Team</option>
+    <option>Enterprise</option>
+  </select>
+</div>
+
+<fieldset class="field-group">
+  <legend>Notifications</legend>
+  <div class="check-row">
+    <input type="checkbox" id="adigest" name="adigest" checked />
+    <label for="adigest">Weekly digest</label>
+  </div>
+</fieldset>
+
+<fieldset class="field-group">
+  <legend>Contact method</legend>
+  <div class="check-row">
+    <input type="radio" id="aemail-contact" name="acontact" checked />
+    <label for="aemail-contact">Email</label>
+  </div>
+  <div class="check-row">
+    <input type="radio" id="aphone-contact" name="acontact" />
+    <label for="aphone-contact">Phone</label>
+  </div>
+</fieldset>
+
+<p class="p-selected-row">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="m4 12 5 5L20 6" />
+  </svg>
+  <span>Weekly digest selected</span>
+</p>
+
+<p id="astatus" role="status">
+  Draft saved at 14:32.
+</p>
+
+<div class="p-feedback p-feedback--success">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </svg>
+  <span><strong>Success:</strong> the receipt was sent.</span>
+</div>
+
+<div class="p-feedback p-feedback--warning">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 3 2 21h20L12 3Z" />
+    <path d="M12 9v5M12 18h.01" />
+  </svg>
+  <span><strong>Warning:</strong> two invited addresses are unconfirmed.</span>
+</div>
+
+<div class="p-feedback p-feedback--error">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v6M12 17h.01" />
+  </svg>
+  <span><strong>Error:</strong> the card ending 4242 was declined.</span>
+</div>
+
+<figure class="p-chart" id="achart">
+  <svg viewBox="0 0 340 150" role="img" aria-labelledby="achart-title achart-desc" data-graphic>
+    <title id="achart-title">Monthly sign-ups for three plans</title>
+    <desc id="achart-desc">
+      Series A rises from 12 to 28. Series B rises from 8 to 21. Series C rises
+      from 4 to 17. Each series has a different line pattern and marker shape.
+    </desc>
+    <line class="p-chart-grid" x1="30" y1="10" x2="30" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="120" x2="320" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="90" x2="320" y2="90" />
+    <line class="p-chart-grid" x1="30" y1="60" x2="320" y2="60" />
+    <line class="p-chart-grid" x1="30" y1="30" x2="320" y2="30" />
+    <polyline class="p-chart-line p-chart-line--a" points="45,105 130,75 215,52 300,30" />
+    <polyline class="p-chart-line p-chart-line--b" points="45,113 130,91 215,68 300,48" />
+    <polyline class="p-chart-line p-chart-line--c" points="45,118 130,101 215,80 300,60" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="45" cy="105" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="130" cy="75" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="215" cy="52" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="300" cy="30" r="4" />
+    <rect class="p-chart-marker p-chart-marker--b" x="41" y="109" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="126" y="87" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="211" y="64" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="296" y="44" width="8" height="8" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="45,112 49,119 41,119" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="130,95 134,102 126,102" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="215,74 219,81 211,81" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="300,54 304,61 296,61" />
+    <text class="p-chart-label" x="48" y="22">A circle</text>
+    <text class="p-chart-label" x="48" y="36">B square</text>
+    <text class="p-chart-label" x="48" y="50">C triangle</text>
+    <text class="p-chart-label" x="300" y="136">Q4</text>
+  </svg>
+  <figcaption>
+    Figure: three plan series, each identified by a direct label, a marker shape
+    and a line pattern as well as colour.
+  </figcaption>
+</figure>
+
+<details>
+  <summary>Chart data table</summary>
+  <div class="p-table-wrap" role="region" aria-label="a chart data table" tabindex="0">
+    <table>
+      <caption>Monthly sign-ups by plan</caption>
+      <thead>
+        <tr><th scope="col">Month</th><th scope="col">Plan A</th><th scope="col">Plan B</th><th scope="col">Plan C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">January</th><td>12</td><td>8</td><td>4</td></tr>
+        <tr><th scope="row">February</th><td>18</td><td>12</td><td>9</td></tr>
+        <tr><th scope="row">March</th><td>23</td><td>17</td><td>13</td></tr>
+        <tr><th scope="row">April</th><td>28</td><td>21</td><td>17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<div class="p-overlay-demo">
+  <div class="p-translucent">
+    <div class="p-card">
+      <strong>Translucent surface:</strong> the text sits on an opaque card, so
+      its contrast does not depend on the pattern behind it.
+    </div>
+  </div>
+</div>
+
+<p>
+  <button type="button" class="p-button--secondary" data-motion-demo>
+    Animate the dot
+  </button>
+  <span class="p-motion-demo" id="amotion-dot" aria-hidden="true"></span>
+</p>
+
+<dialog id="adialog" aria-labelledby="adialog-title">
+  <h4 id="adialog-title">Publish this draft?</h4>
+  <p>Publishing makes the draft visible to everyone in the workspace.</p>
+  <div class="control-row">
+    <button type="button" data-dialog-close>Publish</button>
+    <button type="button" class="p-button--secondary" data-dialog-close>Cancel</button>
+  </div>
+</dialog>
+
+<p id="anotes" class="field-hint">
+  This specimen uses real links, buttons, fields, a select, checkboxes, radios,
+  a status region, validation text, a chart and a dialog.
+</p>
+
+            </div>
+            <div class="p-specimen" id="compare-specimen" data-scheme="dark" data-contrast="default">
+              <h3>Your comparison</h3>
+              <p class="p-specimen-note" id="compare-note">
+                Author simulation: dark scheme, default contrast. Not a
+                browser-enforced palette.
+              </p>
+              <nav class="p-nav" aria-label="b example navigation">
+  <ul>
+    <li><a href="#boverview" aria-current="page">Overview</a></li>
+    <li><a href="#bchart">Chart</a></li>
+    <li><a href="#bform">Form</a></li>
+  </ul>
+</nav>
+
+<p id="boverview">
+  Read the <a class="p-link" href="#bnotes">project notes</a> or the
+  <a class="p-link" href="#bvisited">visited example</a>. Links keep an
+  underline, so colour is not the only cue.
+</p>
+
+<div class="control-row">
+  <button type="button" data-status-target="bstatus">Save changes</button>
+  <button type="button" class="p-button--secondary" data-dialog="bdialog" hidden>
+    Open dialog
+  </button>
+  <button type="button" disabled aria-describedby="bdisabled-help">Publish</button>
+</div>
+<p id="bdisabled-help" class="field-hint">
+  Publishing is unavailable until the draft has a title.
+</p>
+
+<div class="field-group">
+  <label for="bemail">Email address</label>
+  <span class="field-hint" id="bemail-hint">Used only to send the receipt.</span>
+  <input
+    type="email"
+    id="bemail"
+    name="bemail"
+    value="name@example"
+    aria-describedby="bemail-hint bemail-error"
+    aria-invalid="true"
+  />
+  <span class="field-error" id="bemail-error">
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v6M12 17h.01" />
+    </svg>
+    Error: enter a complete email address, including the domain.
+  </span>
+</div>
+
+<div class="field-group">
+  <label for="bplan">Plan</label>
+  <select id="bplan" name="bplan">
+    <option>Community</option>
+    <option selected>Team</option>
+    <option>Enterprise</option>
+  </select>
+</div>
+
+<fieldset class="field-group">
+  <legend>Notifications</legend>
+  <div class="check-row">
+    <input type="checkbox" id="bdigest" name="bdigest" checked />
+    <label for="bdigest">Weekly digest</label>
+  </div>
+</fieldset>
+
+<fieldset class="field-group">
+  <legend>Contact method</legend>
+  <div class="check-row">
+    <input type="radio" id="bemail-contact" name="bcontact" checked />
+    <label for="bemail-contact">Email</label>
+  </div>
+  <div class="check-row">
+    <input type="radio" id="bphone-contact" name="bcontact" />
+    <label for="bphone-contact">Phone</label>
+  </div>
+</fieldset>
+
+<p class="p-selected-row">
+  <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="m4 12 5 5L20 6" />
+  </svg>
+  <span>Weekly digest selected</span>
+</p>
+
+<p id="bstatus" role="status">
+  Draft saved at 14:32.
+</p>
+
+<div class="p-feedback p-feedback--success">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </svg>
+  <span><strong>Success:</strong> the receipt was sent.</span>
+</div>
+
+<div class="p-feedback p-feedback--warning">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 3 2 21h20L12 3Z" />
+    <path d="M12 9v5M12 18h.01" />
+  </svg>
+  <span><strong>Warning:</strong> two invited addresses are unconfirmed.</span>
+</div>
+
+<div class="p-feedback p-feedback--error">
+  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v6M12 17h.01" />
+  </svg>
+  <span><strong>Error:</strong> the card ending 4242 was declined.</span>
+</div>
+
+<figure class="p-chart" id="bchart">
+  <svg viewBox="0 0 340 150" role="img" aria-labelledby="bchart-title bchart-desc" data-graphic>
+    <title id="bchart-title">Monthly sign-ups for three plans</title>
+    <desc id="bchart-desc">
+      Series A rises from 12 to 28. Series B rises from 8 to 21. Series C rises
+      from 4 to 17. Each series has a different line pattern and marker shape.
+    </desc>
+    <line class="p-chart-grid" x1="30" y1="10" x2="30" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="120" x2="320" y2="120" />
+    <line class="p-chart-grid" x1="30" y1="90" x2="320" y2="90" />
+    <line class="p-chart-grid" x1="30" y1="60" x2="320" y2="60" />
+    <line class="p-chart-grid" x1="30" y1="30" x2="320" y2="30" />
+    <polyline class="p-chart-line p-chart-line--a" points="45,105 130,75 215,52 300,30" />
+    <polyline class="p-chart-line p-chart-line--b" points="45,113 130,91 215,68 300,48" />
+    <polyline class="p-chart-line p-chart-line--c" points="45,118 130,101 215,80 300,60" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="45" cy="105" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="130" cy="75" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="215" cy="52" r="4" />
+    <circle class="p-chart-marker p-chart-marker--a" cx="300" cy="30" r="4" />
+    <rect class="p-chart-marker p-chart-marker--b" x="41" y="109" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="126" y="87" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="211" y="64" width="8" height="8" />
+    <rect class="p-chart-marker p-chart-marker--b" x="296" y="44" width="8" height="8" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="45,112 49,119 41,119" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="130,95 134,102 126,102" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="215,74 219,81 211,81" />
+    <polygon class="p-chart-marker p-chart-marker--c" points="300,54 304,61 296,61" />
+    <text class="p-chart-label" x="48" y="22">A circle</text>
+    <text class="p-chart-label" x="48" y="36">B square</text>
+    <text class="p-chart-label" x="48" y="50">C triangle</text>
+    <text class="p-chart-label" x="300" y="136">Q4</text>
+  </svg>
+  <figcaption>
+    Figure: three plan series, each identified by a direct label, a marker shape
+    and a line pattern as well as colour.
+  </figcaption>
+</figure>
+
+<details>
+  <summary>Chart data table</summary>
+  <div class="p-table-wrap" role="region" aria-label="b chart data table" tabindex="0">
+    <table>
+      <caption>Monthly sign-ups by plan</caption>
+      <thead>
+        <tr><th scope="col">Month</th><th scope="col">Plan A</th><th scope="col">Plan B</th><th scope="col">Plan C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">January</th><td>12</td><td>8</td><td>4</td></tr>
+        <tr><th scope="row">February</th><td>18</td><td>12</td><td>9</td></tr>
+        <tr><th scope="row">March</th><td>23</td><td>17</td><td>13</td></tr>
+        <tr><th scope="row">April</th><td>28</td><td>21</td><td>17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<div class="p-overlay-demo">
+  <div class="p-translucent">
+    <div class="p-card">
+      <strong>Translucent surface:</strong> the text sits on an opaque card, so
+      its contrast does not depend on the pattern behind it.
+    </div>
+  </div>
+</div>
+
+<p>
+  <button type="button" class="p-button--secondary" data-motion-demo>
+    Animate the dot
+  </button>
+  <span class="p-motion-demo" id="bmotion-dot" aria-hidden="true"></span>
+</p>
+
+<dialog id="bdialog" aria-labelledby="bdialog-title">
+  <h4 id="bdialog-title">Publish this draft?</h4>
+  <p>Publishing makes the draft visible to everyone in the workspace.</p>
+  <div class="control-row">
+    <button type="button" data-dialog-close>Publish</button>
+    <button type="button" class="p-button--secondary" data-dialog-close>Cancel</button>
+  </div>
+</dialog>
+
+<p id="bnotes" class="field-hint">
+  This specimen uses real links, buttons, fields, a select, checkboxes, radios,
+  a status region, validation text, a chart and a dialog.
+</p>
+
+            </div>
+          </div>
+
+          <section aria-labelledby="explain-title">
+            <h3 id="explain-title">What changed and why</h3>
+            <div id="explain" aria-live="polite">
+              <p>
+                Change a preference control to see which tokens and affordances
+                change, which requirements apply, and what still needs human
+                review.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section class="lab-section" aria-labelledby="palette-title">
+          <h2 id="palette-title">Palette inspector</h2>
+          <p>
+            Foreground and background relationships from
+            <a href="../palettes.json">the palette contract</a>. Ratios are
+            measured from declared opaque sRGB token values. Text states the
+            outcome; colour is never the only cue. Browser-managed and
+            composited relationships are reported as unresolved rather than
+            passing.
+          </p>
+          <div class="control-row" data-requires-js hidden>
+            <div class="control">
+              <label for="palette-theme">Theme to inspect</label>
+              <select id="palette-theme">
+                <option value="light" selected>Light</option>
+                <option value="light-more">Light, increased contrast</option>
+                <option value="light-less">Light, reduced contrast</option>
+                <option value="dark">Dark</option>
+                <option value="dark-more">Dark, increased contrast</option>
+                <option value="dark-less">Dark, reduced contrast</option>
+                <option value="custom-user">User-selected example</option>
+                <option value="forced-colors-light">Forced colours (browser-managed)</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="palette-cvd">View swatches as</label>
+              <select id="palette-cvd">
+                <option value="none" selected>Normal vision model</option>
+                <option value="protan">Protanopia</option>
+                <option value="deutan">Deuteranopia</option>
+                <option value="tritan">Tritanopia</option>
+                <option value="greyscale">Greyscale</option>
+              </select>
+            </div>
+          </div>
+          <p id="palette-summary" class="lab-meta">
+            Showing the declared light theme. Every enforced pair meets its
+            threshold; disabled text is reported as informational because the
+            disabled exception is not a design target.
+          </p>
+          <div class="p-table-wrap" role="region" aria-label="Palette pair measurements" tabindex="0">
+            <table id="palette-table">
+              <caption>Measured foreground and background pairs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Pair</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Foreground / background</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Required</th>
+                  <th scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="palette-rows">
+                                <tr>
+                  <th scope="row"><code>body-text-on-page</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#121212"></span></span><span class="p-code">--text / --surface-page</span></td>
+                  <td class="p-ratio">18.73:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>secondary-text-on-page</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#3f4a56"></span></span><span class="p-code">--text-secondary / --surface-page</span></td>
+                  <td class="p-ratio">9.03:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>body-text-on-card</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#f4f6f8"></span><span style="background:#121212"></span></span><span class="p-code">--text / --surface-subtle</span></td>
+                  <td class="p-ratio">17.29:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>secondary-text-on-card</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#f4f6f8"></span><span style="background:#3f4a56"></span></span><span class="p-code">--text-secondary / --surface-subtle</span></td>
+                  <td class="p-ratio">8.33:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>link-on-page</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#00537a"></span></span><span class="p-code">--link / --surface-page</span></td>
+                  <td class="p-ratio">8.33:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>visited-link-on-page</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#5b2c83"></span></span><span class="p-code">--link-visited / --surface-page</span></td>
+                  <td class="p-ratio">9.84:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>field-text-on-field</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#121212"></span></span><span class="p-code">--field-text / --field</span></td>
+                  <td class="p-ratio">18.73:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>button-text-on-button</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#123a52"></span><span style="background:#ffffff"></span></span><span class="p-code">--button-text / --button</span></td>
+                  <td class="p-ratio">11.98:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>control-boundary-on-page</code></th>
+                  <td>non-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#5b6673"></span></span><span class="p-code">--field-border / --surface-page</span></td>
+                  <td class="p-ratio">5.84:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>card-boundary-on-page</code></th>
+                  <td>non-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#5b6673"></span></span><span class="p-code">--boundary / --surface-page</span></td>
+                  <td class="p-ratio">5.84:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>button-boundary-on-page</code></th>
+                  <td>non-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#123a52"></span></span><span class="p-code">--button-border / --surface-page</span></td>
+                  <td class="p-ratio">11.98:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>focus-indicator-on-page</code></th>
+                  <td>non-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#7a4e00"></span></span><span class="p-code">--focus / --surface-page</span></td>
+                  <td class="p-ratio">7.19:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>selected-text-on-selected</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#dbe9f4"></span><span style="background:#0b2b40"></span></span><span class="p-code">--selected-text / --selected</span></td>
+                  <td class="p-ratio">11.83:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>current-indicator-on-page</code></th>
+                  <td>non-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#7a1f5c"></span></span><span class="p-code">--current / --surface-page</span></td>
+                  <td class="p-ratio">9.64:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>error-text-on-error-surface</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#fdf3f2"></span><span style="background:#96181d"></span></span><span class="p-code">--error / --error-surface</span></td>
+                  <td class="p-ratio">7.88:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>warning-text-on-warning-surface</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#6b4300"></span></span><span class="p-code">--warning / --warning-surface</span></td>
+                  <td class="p-ratio">8.01:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>success-text-on-success-surface</code></th>
+                  <td>normal-text</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#eef7f1"></span><span style="background:#14532d"></span></span><span class="p-code">--success / --success-surface</span></td>
+                  <td class="p-ratio">8.33:1</td>
+                  <td>4.5:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>error-icon-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#96181d"></span></span><span class="p-code">--error / --surface-page</span></td>
+                  <td class="p-ratio">8.58:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>warning-icon-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#6b4300"></span></span><span class="p-code">--warning / --surface-page</span></td>
+                  <td class="p-ratio">8.64:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>success-icon-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#14532d"></span></span><span class="p-code">--success / --surface-page</span></td>
+                  <td class="p-ratio">9.11:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>meaningful-graphic-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#0b5f8a"></span></span><span class="p-code">--graphic / --surface-page</span></td>
+                  <td class="p-ratio">6.95:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>chart-1-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#0b5f8a"></span></span><span class="p-code">--chart-1 / --surface-page</span></td>
+                  <td class="p-ratio">6.95:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>chart-2-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#8a3b00"></span></span><span class="p-code">--chart-2 / --surface-page</span></td>
+                  <td class="p-ratio">7.75:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>chart-3-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#4b3f9e"></span></span><span class="p-code">--chart-3 / --surface-page</span></td>
+                  <td class="p-ratio">8.38:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>chart-4-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#0f6b4f"></span></span><span class="p-code">--chart-4 / --surface-page</span></td>
+                  <td class="p-ratio">6.48:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>chart-5-on-page</code></th>
+                  <td>graphical-object</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#ffffff"></span><span style="background:#8a1f5c"></span></span><span class="p-code">--chart-5 / --surface-page</span></td>
+                  <td class="p-ratio">8.63:1</td>
+                  <td>3:1</td>
+                  <td class="status-pass">Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>disabled-text-on-disabled-surface</code></th>
+                  <td>disabled</td>
+                  <td><span class="p-swatch-pair" aria-hidden="true"><span style="background:#eef0f2"></span><span style="background:#5f6872"></span></span><span class="p-code">--text-disabled / --disabled-surface</span></td>
+                  <td class="p-ratio">4.95:1</td>
+                  <td>Exception</td>
+                  <td class="status-informational">Informational</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <noscript>
+            <p>
+              The static table shows the light theme. Theme selection and
+              colour vision simulations need JavaScript.
+            </p>
+          </noscript>
+          <p class="field-hint">
+            Supplementary metrics: the laboratory also reports OKLab and
+            CIEDE2000 distances for categorical colours in the JSON data. They
+            help find ambiguous pairs; they are not WCAG thresholds.
+          </p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="system-colors-title">
+          <h2 id="system-colors-title">Live system-colour reference</h2>
+          <p>
+            Standardised CSS system colours. Values are read from the rendered
+            page on demand. They are not fixed hexadecimal values, and a
+            resolved value is not proof of AAA contrast. Some browsers restrict
+            <code>AccentColor</code> and visited-link styles for privacy; those
+            rows may remain unobservable.
+          </p>
+          <p data-requires-js hidden>
+            <button type="button" id="read-system-colors">Read system colours</button>
+          </p>
+          <div class="p-table-wrap" role="region" aria-label="System colour measurements" tabindex="0">
+            <table id="system-color-table">
+              <caption>Standardised system colours and complementary pairs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Keyword</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Complement</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">Resolved value</th>
+                  <th scope="col">Pair contrast</th>
+                </tr>
+              </thead>
+              <tbody id="system-color-rows">
+                                <tr>
+                  <th scope="row"><code>Canvas</code></th>
+                  <td>Background of application content or documents</td>
+                  <td><code>CanvasText</code></td>
+                  <td><span class="p-swatch" style="background: Canvas" aria-hidden="true"></span></td>
+                  <td data-value="Canvas">Not read</td>
+                  <td data-pair="Canvas|CanvasText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>CanvasText</code></th>
+                  <td>Text colour in application content or documents</td>
+                  <td><code>Canvas</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: CanvasText" aria-hidden="true">A</span></td>
+                  <td data-value="CanvasText">Not read</td>
+                  <td data-pair="CanvasText|Canvas">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Field</code></th>
+                  <td>Background of input fields</td>
+                  <td><code>FieldText</code></td>
+                  <td><span class="p-swatch" style="background: Field" aria-hidden="true"></span></td>
+                  <td data-value="Field">Not read</td>
+                  <td data-pair="Field|FieldText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>FieldText</code></th>
+                  <td>Text in input fields</td>
+                  <td><code>Field</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: FieldText" aria-hidden="true">A</span></td>
+                  <td data-value="FieldText">Not read</td>
+                  <td data-pair="FieldText|Field">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>ButtonFace</code></th>
+                  <td>Background colour of controls</td>
+                  <td><code>ButtonText</code></td>
+                  <td><span class="p-swatch" style="background: ButtonFace" aria-hidden="true"></span></td>
+                  <td data-value="ButtonFace">Not read</td>
+                  <td data-pair="ButtonFace|ButtonText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>ButtonText</code></th>
+                  <td>Text colour of controls</td>
+                  <td><code>ButtonFace</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: ButtonText" aria-hidden="true">A</span></td>
+                  <td data-value="ButtonText">Not read</td>
+                  <td data-pair="ButtonText|ButtonFace">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>ButtonBorder</code></th>
+                  <td>Base border colour of controls</td>
+                  <td><code>ButtonFace</code></td>
+                  <td><span class="p-swatch" style="background: ButtonBorder" aria-hidden="true"></span></td>
+                  <td data-value="ButtonBorder">Not read</td>
+                  <td data-pair="ButtonBorder|ButtonFace">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Highlight</code></th>
+                  <td>Background of selected items</td>
+                  <td><code>HighlightText</code></td>
+                  <td><span class="p-swatch" style="background: Highlight" aria-hidden="true"></span></td>
+                  <td data-value="Highlight">Not read</td>
+                  <td data-pair="Highlight|HighlightText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>HighlightText</code></th>
+                  <td>Text colour of selected items</td>
+                  <td><code>Highlight</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: HighlightText" aria-hidden="true">A</span></td>
+                  <td data-value="HighlightText">Not read</td>
+                  <td data-pair="HighlightText|Highlight">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>Mark</code></th>
+                  <td>Background of specially marked text</td>
+                  <td><code>MarkText</code></td>
+                  <td><span class="p-swatch" style="background: Mark" aria-hidden="true"></span></td>
+                  <td data-value="Mark">Not read</td>
+                  <td data-pair="Mark|MarkText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>MarkText</code></th>
+                  <td>Text colour of specially marked text</td>
+                  <td><code>Mark</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: MarkText" aria-hidden="true">A</span></td>
+                  <td data-value="MarkText">Not read</td>
+                  <td data-pair="MarkText|Mark">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>SelectedItem</code></th>
+                  <td>Background of selected items such as a selected checkbox</td>
+                  <td><code>SelectedItemText</code></td>
+                  <td><span class="p-swatch" style="background: SelectedItem" aria-hidden="true"></span></td>
+                  <td data-value="SelectedItem">Not read</td>
+                  <td data-pair="SelectedItem|SelectedItemText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>SelectedItemText</code></th>
+                  <td>Text colour of selected items</td>
+                  <td><code>SelectedItem</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: SelectedItemText" aria-hidden="true">A</span></td>
+                  <td data-value="SelectedItemText">Not read</td>
+                  <td data-pair="SelectedItemText|SelectedItem">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>AccentColor</code></th>
+                  <td>Background of accented user interface controls</td>
+                  <td><code>AccentColorText</code></td>
+                  <td><span class="p-swatch" style="background: AccentColor" aria-hidden="true"></span></td>
+                  <td data-value="AccentColor">Not read</td>
+                  <td data-pair="AccentColor|AccentColorText">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>AccentColorText</code></th>
+                  <td>Text of accented user interface controls</td>
+                  <td><code>AccentColor</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: AccentColorText" aria-hidden="true">A</span></td>
+                  <td data-value="AccentColorText">Not read</td>
+                  <td data-pair="AccentColorText|AccentColor">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>LinkText</code></th>
+                  <td>Text of non-active, non-visited links</td>
+                  <td><code>Canvas</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: LinkText" aria-hidden="true">A</span></td>
+                  <td data-value="LinkText">Not read</td>
+                  <td data-pair="LinkText|Canvas">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>VisitedText</code></th>
+                  <td>Text of visited links</td>
+                  <td><code>Canvas</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: VisitedText" aria-hidden="true">A</span></td>
+                  <td data-value="VisitedText">Not read</td>
+                  <td data-pair="VisitedText|Canvas">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>ActiveText</code></th>
+                  <td>Text of active links</td>
+                  <td><code>Canvas</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: ActiveText" aria-hidden="true">A</span></td>
+                  <td data-value="ActiveText">Not read</td>
+                  <td data-pair="ActiveText|Canvas">Not read</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>GrayText</code></th>
+                  <td>Text of disabled items</td>
+                  <td><code>Canvas</code></td>
+                  <td><span class="p-swatch" style="background: Canvas; color: GrayText" aria-hidden="true">A</span></td>
+                  <td data-value="GrayText">Not read</td>
+                  <td data-pair="GrayText|Canvas">Not read</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-hint" id="system-color-status">
+            Values not yet read. Select “Read system colours” to query computed
+            styles once.
+          </p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="limits-title">
+          <h2 id="limits-title">What this laboratory does not do</h2>
+          <ul>
+            <li>It cannot activate genuine operating-system forced colours. The “forced colours” option is a plain CSS simulation using system colour keywords.</li>
+            <li>It does not emulate <code>prefers-contrast: less</code> or <code>custom</code> at the browser level. Those are compared through site-level token choices.</li>
+            <li>It does not reproduce inversion, reduced transparency or reduced motion natively. Site-level controls show the author adaptation.</li>
+            <li>It does not measure composited pixels under images, gradients or overlays. Those relationships are reported as unresolved.</li>
+            <li>It does not establish WCAG conformance. Automated and simulated results need human review.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="lab-header" style="border-block-start: 1px solid var(--boundary); border-block-end: 0; margin-block-start: 2rem;">
+        <p class="lab-meta">
+          Part of <a href="https://github.com/mgifford/ACCESSIBILITY.md">ACCESSIBILITY.md</a>.
+          No cookies, no analytics, no preference telemetry.
+        </p>
+      </footer>
+    </div>
+
+    <script type="application/json" id="lab-data">{"themes":[{"id":"light","label":"Light","requirement":"aa","resolvable":true,"conditions":["prefers-color-scheme: light","prefers-contrast: no-preference"],"tokens":{"--surface-page":"#ffffff","--surface":"#ffffff","--surface-subtle":"#f4f6f8","--text":"#121212","--text-secondary":"#3f4a56","--text-disabled":"#5f6872","--link":"#00537a","--link-visited":"#5b2c83","--field":"#ffffff","--field-text":"#121212","--field-border":"#5b6673","--button":"#123a52","--button-text":"#ffffff","--button-border":"#123a52","--boundary":"#5b6673","--focus":"#7a4e00","--selected":"#dbe9f4","--selected-text":"#0b2b40","--current":"#7a1f5c","--error":"#96181d","--error-surface":"#fdf3f2","--warning":"#6b4300","--warning-surface":"#fdf6e3","--success":"#14532d","--success-surface":"#eef7f1","--disabled-surface":"#eef0f2","--graphic":"#0b5f8a","--chart-grid":"#b8c0c8","--decorative":"#d9dee3","--chart-1":"#0b5f8a","--chart-2":"#8a3b00","--chart-3":"#4b3f9e","--chart-4":"#0f6b4f","--chart-5":"#8a1f5c"},"notes":"Default light presentation. Measures above the AA minimum and meets the project preferred 7:1 for normal text."},{"id":"light-more","label":"Light, increased contrast","requirement":"enhanced","resolvable":true,"conditions":["prefers-color-scheme: light","prefers-contrast: more"],"tokens":{"--surface-page":"#ffffff","--surface":"#ffffff","--surface-subtle":"#f0f0f0","--text":"#000000","--text-secondary":"#1f1f1f","--text-disabled":"#4a4a4a","--link":"#003a5c","--link-visited":"#3d1a66","--field":"#ffffff","--field-text":"#000000","--field-border":"#000000","--button":"#000000","--button-text":"#ffffff","--button-border":"#000000","--boundary":"#000000","--focus":"#000000","--selected":"#cfe3f7","--selected-text":"#000000","--current":"#5c1245","--error":"#8c1d22","--error-surface":"#ffffff","--warning":"#5c3a00","--warning-surface":"#ffffff","--success":"#124d2b","--success-surface":"#ffffff","--disabled-surface":"#e6e6e6","--graphic":"#00456a","--chart-grid":"#7a7a7a","--decorative":"#bdbdbd","--chart-1":"#00456a","--chart-2":"#6b2c00","--chart-3":"#33258c","--chart-4":"#0a4f38","--chart-5":"#6b1245"},"notes":"Responds to a request for more contrast without changing colour scheme. Targets enhanced text contrast."},{"id":"light-less","label":"Light, reduced contrast","requirement":"aa","resolvable":true,"conditions":["prefers-color-scheme: light","prefers-contrast: less"],"tokens":{"--surface-page":"#f6f3ec","--surface":"#f6f3ec","--surface-subtle":"#eeeae1","--text":"#2b2f33","--text-secondary":"#4f555c","--text-disabled":"#63676c","--link":"#14506b","--link-visited":"#4a3566","--field":"#fffdf8","--field-text":"#2b2f33","--field-border":"#6b7076","--button":"#3a4a55","--button-text":"#ffffff","--button-border":"#3a4a55","--boundary":"#6b7076","--focus":"#6b3f00","--selected":"#e0e5ea","--selected-text":"#1f2a33","--current":"#6b3f00","--error":"#8c1d22","--error-surface":"#fbf0ef","--warning":"#6b4300","--warning-surface":"#f8f1df","--success":"#14532d","--success-surface":"#edf4ee","--disabled-surface":"#e6e2da","--graphic":"#14506b","--chart-grid":"#b3ab9c","--decorative":"#ddd6c8","--chart-1":"#14506b","--chart-2":"#7a3600","--chart-3":"#43358f","--chart-4":"#135c40","--chart-5":"#7a1a4f"},"notes":"Softer off-white surfaces and quieter decoration. Text and non-text contrast still meet AA; the project does not reduce text below AA when prefers-contrast: less matches."},{"id":"dark","label":"Dark","requirement":"aa","resolvable":true,"conditions":["prefers-color-scheme: dark","prefers-contrast: no-preference"],"tokens":{"--surface-page":"#0d1117","--surface":"#0d1117","--surface-subtle":"#161c24","--text":"#f2f5f8","--text-secondary":"#c2cbd5","--text-disabled":"#8b949e","--link":"#8cc8ff","--link-visited":"#d3b6ff","--field":"#0d1117","--field-text":"#f2f5f8","--field-border":"#9aa7b4","--button":"#f2f5f8","--button-text":"#0d1117","--button-border":"#f2f5f8","--boundary":"#9aa7b4","--focus":"#ffd27a","--selected":"#cfe3ff","--selected-text":"#0b2540","--current":"#ffd27a","--error":"#ff9a95","--error-surface":"#2a1416","--warning":"#ffd27a","--warning-surface":"#2a2110","--success":"#8fe0b0","--success-surface":"#0f2418","--disabled-surface":"#1b2028","--graphic":"#79c7f2","--chart-grid":"#3a434e","--decorative":"#2a323c","--chart-1":"#79c7f2","--chart-2":"#ffab73","--chart-3":"#b9a8ff","--chart-4":"#7fdcb0","--chart-5":"#ff9fc9"},"notes":"Default dark presentation. Measures above the AA minimum and meets the project preferred 7:1 for normal text."},{"id":"dark-more","label":"Dark, increased contrast","requirement":"enhanced","resolvable":true,"conditions":["prefers-color-scheme: dark","prefers-contrast: more"],"tokens":{"--surface-page":"#000000","--surface":"#000000","--surface-subtle":"#101010","--text":"#ffffff","--text-secondary":"#e8e8e8","--text-disabled":"#b0b0b0","--link":"#a8d4ff","--link-visited":"#e0c6ff","--field":"#000000","--field-text":"#ffffff","--field-border":"#ffffff","--button":"#ffffff","--button-text":"#000000","--button-border":"#ffffff","--boundary":"#ffffff","--focus":"#ffffff","--selected":"#d6e7ff","--selected-text":"#000000","--current":"#ffd27a","--error":"#ffb3ae","--error-surface":"#000000","--warning":"#ffe0a3","--warning-surface":"#000000","--success":"#a8f0c4","--success-surface":"#000000","--disabled-surface":"#1a1a1a","--graphic":"#9ad6ff","--chart-grid":"#8a8a8a","--decorative":"#5a5a5a","--chart-1":"#9ad6ff","--chart-2":"#ffc09a","--chart-3":"#cdbcff","--chart-4":"#a0f0c8","--chart-5":"#ffb8d8"},"notes":"Responds to a request for more contrast without changing colour scheme. Targets enhanced text contrast."},{"id":"dark-less","label":"Dark, reduced contrast","requirement":"aa","resolvable":true,"conditions":["prefers-color-scheme: dark","prefers-contrast: less"],"tokens":{"--surface-page":"#1a1c20","--surface":"#1a1c20","--surface-subtle":"#23262b","--text":"#e4e1db","--text-secondary":"#bdb9b1","--text-disabled":"#8f8b84","--link":"#a9cbe3","--link-visited":"#d6c2ee","--field":"#1a1c20","--field-text":"#e4e1db","--field-border":"#9a9c9e","--button":"#d9d6cf","--button-text":"#1a1c20","--button-border":"#d9d6cf","--boundary":"#9a9c9e","--focus":"#f0c979","--selected":"#c3d4e2","--selected-text":"#101820","--current":"#f0c979","--error":"#f2a09b","--error-surface":"#2c1e1f","--warning":"#efcb84","--warning-surface":"#2b2418","--success":"#9ed7b3","--success-surface":"#17271d","--disabled-surface":"#24262a","--graphic":"#9ec9df","--chart-grid":"#41454a","--decorative":"#33373c","--chart-1":"#9ec9df","--chart-2":"#e0aa84","--chart-3":"#b9aee0","--chart-4":"#93ceb0","--chart-5":"#e0a4bd"},"notes":"Softer charcoal surfaces and quieter decoration. Text and non-text contrast still meet AA."},{"id":"custom-user","label":"User-selected example palette","requirement":"informational","resolvable":true,"conditions":["user-selected colours"],"tokens":{"--surface-page":"#fdf6e3","--surface":"#fdf6e3","--surface-subtle":"#f5eeda","--text":"#073642","--text-secondary":"#4f666d","--text-disabled":"#66797e","--link":"#00558a","--link-visited":"#6b3fa0","--field":"#fffaf0","--field-text":"#073642","--field-border":"#5f7479","--button":"#073642","--button-text":"#fdf6e3","--button-border":"#073642","--boundary":"#5f7479","--focus":"#8a4b00","--selected":"#e3dfc8","--selected-text":"#073642","--current":"#8a1f5c","--error":"#a4262c","--error-surface":"#fbeceb","--warning":"#7a4e00","--warning-surface":"#f8efd8","--success":"#1c6b3c","--success-surface":"#e9f2e9","--disabled-surface":"#e9e3cf","--graphic":"#00558a","--chart-grid":"#c4bda6","--decorative":"#e3dcc4","--chart-1":"#00558a","--chart-2":"#8a3b00","--chart-3":"#4b3f9e","--chart-4":"#0f6b4f","--chart-5":"#8a1f5c"},"notes":"Illustrates a user-chosen warm palette. The author preserves these colours and does not impose its own palette. Ratios are measured and reported, not enforced by the author."},{"id":"forced-colors-light","label":"Forced colours (browser-managed)","requirement":"browser-managed","resolvable":false,"conditions":["forced-colors: active","prefers-color-scheme: light"],"tokens":{"--surface-page":"Canvas","--surface":"Canvas","--surface-subtle":"Canvas","--text":"CanvasText","--text-secondary":"CanvasText","--text-disabled":"GrayText","--link":"LinkText","--link-visited":"VisitedText","--field":"Field","--field-text":"FieldText","--field-border":"CanvasText","--button":"ButtonFace","--button-text":"ButtonText","--button-border":"CanvasText","--boundary":"CanvasText","--focus":"Highlight","--selected":"Highlight","--selected-text":"HighlightText","--current":"Highlight","--error":"CanvasText","--error-surface":"Canvas","--warning":"CanvasText","--warning-surface":"Canvas","--success":"CanvasText","--success-surface":"Canvas","--disabled-surface":"Canvas","--graphic":"CanvasText","--chart-grid":"CanvasText","--decorative":"Canvas","--chart-1":"LinkText","--chart-2":"CanvasText","--chart-3":"VisitedText","--chart-4":"CanvasText","--chart-5":"LinkText"},"notes":"The browser enforces the palette. Values are system colour keywords, not fixed colours, and are verified on a rendered page rather than computed statically. Both a light and a dark forced palette must be exercised where available."},{"id":"forced-colors-dark","label":"Forced colours, dark user palette (browser-managed)","requirement":"browser-managed","resolvable":false,"conditions":["forced-colors: active","prefers-color-scheme: dark"],"tokens":{"--surface-page":"Canvas","--surface":"Canvas","--surface-subtle":"Canvas","--text":"CanvasText","--text-secondary":"CanvasText","--text-disabled":"GrayText","--link":"LinkText","--link-visited":"VisitedText","--field":"Field","--field-text":"FieldText","--field-border":"CanvasText","--button":"ButtonFace","--button-text":"ButtonText","--button-border":"CanvasText","--boundary":"CanvasText","--focus":"Highlight","--selected":"Highlight","--selected-text":"HighlightText","--current":"Highlight","--error":"CanvasText","--error-surface":"Canvas","--warning":"CanvasText","--warning-surface":"Canvas","--success":"CanvasText","--success-surface":"Canvas","--disabled-surface":"Canvas","--graphic":"CanvasText","--chart-grid":"CanvasText","--decorative":"Canvas","--chart-1":"LinkText","--chart-2":"CanvasText","--chart-3":"VisitedText","--chart-4":"CanvasText","--chart-5":"LinkText"},"notes":"A different user palette, not a separate author theme. The same keyword mapping is used; only the browser-resolved values differ."}],"pairs":[{"id":"body-text-on-page","purpose":"normal-text","component":"page body text","foreground":"--text","background":"--surface-page","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Body copy and headings at normal size."},{"id":"secondary-text-on-page","purpose":"normal-text","component":"secondary text","foreground":"--text-secondary","background":"--surface-page","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Hints, captions and metadata. Not a disabled state."},{"id":"body-text-on-card","purpose":"normal-text","component":"card and raised surface","foreground":"--text","background":"--surface-subtle","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Text on the subtle surface used for cards, notices and code blocks."},{"id":"secondary-text-on-card","purpose":"normal-text","component":"card and raised surface","foreground":"--text-secondary","background":"--surface-subtle","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":null},{"id":"link-on-page","purpose":"normal-text","component":"link","foreground":"--link","background":"--surface-page","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Links are also underlined by default, so colour is not the only cue."},{"id":"visited-link-on-page","purpose":"normal-text","component":"visited link","foreground":"--link-visited","background":"--surface-page","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Browsers may restrict readable visited styles for privacy. This pair describes an author-computed value."},{"id":"field-text-on-field","purpose":"normal-text","component":"text field","foreground":"--field-text","background":"--field","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":null},{"id":"button-text-on-button","purpose":"normal-text","component":"button","foreground":"--button-text","background":"--button","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Includes the pressed state; the hover state changes the boundary, not the text pair."},{"id":"control-boundary-on-page","purpose":"non-text","component":"form control boundary","foreground":"--field-border","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"A boundary that is the only way to identify the control must reach 3:1. A clearly visible native control may rely on the user agent."},{"id":"card-boundary-on-page","purpose":"non-text","component":"card and dialog boundary","foreground":"--boundary","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Only required when the boundary is needed to perceive the component. Decorative dividers are excluded."},{"id":"button-boundary-on-page","purpose":"non-text","component":"button boundary","foreground":"--button-border","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"A solid button can be identified by its fill; the boundary pair is measured because the reference implementation draws one."},{"id":"focus-indicator-on-page","purpose":"non-text","component":"focus indicator","foreground":"--focus","background":"--surface-page","criterion":"2.4.11","minimumContrast":3,"enhancement":null,"notes":"SC 2.4.11 requires a 3:1 change between focused and unfocused states. The ring is drawn with an offset so the gap shows the page surface. SC 2.4.13 (AAA) additionally constrains area and continuity; it is not claimed here."},{"id":"selected-text-on-selected","purpose":"normal-text","component":"selected item","foreground":"--selected-text","background":"--selected","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Selection is also conveyed by a checkmark or explicit label, never by fill colour alone."},{"id":"current-indicator-on-page","purpose":"non-text","component":"current navigation item","foreground":"--current","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"The current item also uses text weight and a border, so this is a strengthening cue rather than the only cue."},{"id":"error-text-on-error-surface","purpose":"normal-text","component":"error message","foreground":"--error","background":"--error-surface","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":"Error text also begins with the word \"Error\" and an icon with a text alternative."},{"id":"warning-text-on-warning-surface","purpose":"normal-text","component":"warning message","foreground":"--warning","background":"--warning-surface","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":null},{"id":"success-text-on-success-surface","purpose":"normal-text","component":"success message","foreground":"--success","background":"--success-surface","criterion":"1.4.3","minimumContrast":4.5,"enhancement":{"condition":"prefers-contrast: more","criterion":"1.4.6","targetContrast":7},"notes":null},{"id":"error-icon-on-page","purpose":"graphical-object","component":"status icon","foreground":"--error","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"The icon is supplementary; the message text carries the meaning."},{"id":"warning-icon-on-page","purpose":"graphical-object","component":"status icon","foreground":"--warning","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":null},{"id":"success-icon-on-page","purpose":"graphical-object","component":"status icon","foreground":"--success","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":null},{"id":"meaningful-graphic-on-page","purpose":"graphical-object","component":"meaningful graphic","foreground":"--graphic","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Graphics needed to understand content. Purely decorative graphics are excluded."},{"id":"chart-1-on-page","purpose":"graphical-object","component":"chart series 1","foreground":"--chart-1","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."},{"id":"chart-2-on-page","purpose":"graphical-object","component":"chart series 2","foreground":"--chart-2","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."},{"id":"chart-3-on-page","purpose":"graphical-object","component":"chart series 3","foreground":"--chart-3","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."},{"id":"chart-4-on-page","purpose":"graphical-object","component":"chart series 4","foreground":"--chart-4","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."},{"id":"chart-5-on-page","purpose":"graphical-object","component":"chart series 5","foreground":"--chart-5","background":"--surface-page","criterion":"1.4.11","minimumContrast":3,"enhancement":null,"notes":"Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."},{"id":"disabled-text-on-disabled-surface","purpose":"disabled","component":"disabled control","foreground":"--text-disabled","background":"--disabled-surface","criterion":"exception","minimumContrast":null,"enhancement":null,"notes":"Inactive components are excepted from SC 1.4.3 and 1.4.11. The exception is not a design target; the implementation keeps disabled text legible and explains why a control is unavailable."}]}</script>
+    <script type="module" src="lab.js"></script>
+  </body>
+</html>
