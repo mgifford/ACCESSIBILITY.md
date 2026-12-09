@@ -49,7 +49,7 @@ test('the full observation records every standardised system colour', () => {
   assert.equal(observation.engines.length, 3);
   for (const engine of observation.engines) {
     assert.ok(engine.version, `${engine.engine} version`);
-    assert.equal(engine.os.platform, process.platform);
+    assert.equal(engine.os.platform, observation.environment.os.platform);
     for (const context of engine.contexts.filter((entry) => entry.status === 'observed')) {
       for (const keyword of keywords) {
         assert.ok(context.values[keyword], `${engine.engine}/${context.id} missing ${keyword}`);
