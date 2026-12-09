@@ -35,5 +35,8 @@ exclude = [
   # NIST CSRC intermittently returns 503 to automated checkers for this FIPS
   # page, although it is reachable in a browser. Re-check it manually if the
   # citation changes.
-  "^https://csrc\\.nist\\.gov/pubs/fips/180-4/upd1/final$"
+  "^https://csrc\\.nist\\.gov/pubs/fips/180-4/upd1/final$",
+  # LinkedIn intermittently returns 452 to automated checkers for this existing
+  # citation. The article is reachable in a browser; re-check it manually.
+  "^https://www\\.linkedin\\.com/pulse/current-state-digital-accessibility-research-ai-what-137-robert-dodd-qb7ie$"
 ]
