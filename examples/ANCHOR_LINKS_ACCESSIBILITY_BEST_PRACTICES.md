@@ -265,8 +265,8 @@ focus reliably.
 #### Page-structure menus
 
 A native skip link remains the baseline. When a page has many landmarks and
-headings, an author-provided page-structure menu can supplement it. PayPal's
-[SkipTo](https://github.com/paypal/skipto) is one established example: it adds
+headings, an author-provided page-structure menu can supplement it. PayPal's [SkipTo](https://github.com/paypal/skipto) is one established
+example ([documentation and demo](https://paypal.github.io/skipto/)): it adds
 a menu button that lists important landmarks and headings.
 
 - Keep the native skip link, semantic landmarks and headings. The menu does not
@@ -280,11 +280,14 @@ a menu button that lists important landmarks and headings.
 - The default access key (`0`) can conflict with browser, operating-system or
   site shortcuts. Document it and test it on mobile; upstream notes limited
   access-key support on iOS/iPadOS and none on Android.
-- Self-host or pin the script. A CDN adds availability and supply-chain risk.
+- Self-host the
+  [runtime script](https://github.com/paypal/skipto/tree/main/downloads/js) or
+  pin an audited copy. A CDN adds availability and supply-chain risk.
 
-See the `paypal-skipto` entry in the
-[trusted-source registry](./TRUSTED_SOURCES.yaml) for the reviewed version,
-licence and limitations.
+See the `paypal-skipto` entry in
+[TRUSTED_SOURCES.yaml](./TRUSTED_SOURCES.yaml) and the
+[component curation guidance](../TRUSTED_SOURCES.md#component-reference-curation)
+for the reviewed version, licence and limitations.
 
 ### Scripted focus
 

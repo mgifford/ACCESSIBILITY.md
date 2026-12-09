@@ -2975,6 +2975,8 @@ sources:
   - examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
   - examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md
   - examples/NAVIGATION_ACCESSIBILITY_BEST_PRACTICES.md
+  additional_urls:
+  - https://github.com/paypal/skipto/tree/main/downloads/js
 - id: elevenways-media-queries
   domain: Eleven Ways - Media Queries Article
   url: elevenways.be/en/articles/a-more-inclusive-website-thanks-to-media-queries
