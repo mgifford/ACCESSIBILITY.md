@@ -137,6 +137,50 @@ The repair-catalogue work produced lessons that apply beyond the ten patterns:
 See the [implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md) and
 [information-efficiency review](./INFORMATION_EFFICIENCY.md) for the evidence.
 
+## Adding preference-aware accessibility
+
+- **A browser preference is a default, not a lock.** The operating-system
+  setting selects the initial presentation; a site-level control is the user's
+  override for that site and dimension. Keep System available, and do not remove
+  the control because the default already matches.
+- **Write the contrast policy before the CSS.** Separate the AA minimum, the
+  SC 1.4.6 enhanced target and the SC 1.4.11 non-text 3:1 requirement. There is
+  no 4.5:1 non-text AAA target. `less` still has to meet AA; `custom` means stop
+  imposing the author palette rather than choosing a different one.
+- **System colours are observations, not a palette you can trust.** The
+  observatory measured system-colour pairs below AA, and WebKit returned some
+  values as translucent. Do not hard-code resolved values, assume fixed
+  hexadecimal colours, or use `GrayText` as a generic muted-text token.
+- **Test the platform CI runs on.** A snapshot test compared a recorded macOS
+  observation with `process.platform` and failed on Linux. Assert against the
+  recorded environment, not the test runner.
+- **`matchMedia` is not proof that CSS applied.** Firefox reported
+  `prefers-contrast: more` while the media query did not affect styles under
+  Playwright. Probe computed CSS, and record unsupported separately from a
+  non-matching preference.
+- **Source templates are linted too.** AccessLint read the laboratory template’s
+  empty `tbody` before the build injected rows. Keep a placeholder data row and
+  replace the whole row block at build time so the template is structurally
+  valid and the output has no duplicate placeholder.
+- **Path filters decide which checks re-run.** A test-only fix did not re-run the
+  observatory until its workflow watched all preference paths. Include tests,
+  lab assets and palettes, not only package and library files.
+- **External link checks are flaky at the edges.** Narrow, documented exclusions
+  for a specific NIST page and a LinkedIn article were better than suppressing a
+  whole domain or editing unrelated citations. Keep the citation visible for
+  human readers.
+- **Keep optional code out of the core budget.** Splitting WCAG contrast math
+  from OKLab and CIEDE2000 analysis, and lazy-loading the simulation, kept the
+  laboratory inside its compressed targets. Measure the gzip level and state the
+  method.
+- **Never replace last-known-good browser data with an empty run.** A failed
+  collection updates status and stale state; it must not overwrite the current
+  snapshot or history. Compare equivalent environments so an operating-system
+  change is not reported as a browser regression.
+
+The evidence, tested environments and limitations are in the
+[preference implementation report](./PREFERENCE_IMPLEMENTATION_REPORT.md).
+
 ## What to preserve if this work is retired
 
 - `examples/` as the canonical guidance location.
