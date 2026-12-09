@@ -116,6 +116,18 @@ relationships. Put actionable details in ordinary HTML.
 Do not fill `alt` with turn-by-turn instructions, every road label, or visual
 styling. Keep the alternative concise and provide detailed content nearby.
 
+A useful pattern is:
+
+`[map topic] + [geographic scope] + [key pattern or relationship] + [pointer to details]`
+
+Compare:
+
+- Weak: “A map showing locations in Minneapolis.”
+- Better: “Map of 14 emergency cooling centers in Hennepin County, concentrated
+  along the downtown corridor. Full address list follows.”
+
+The formula is a drafting aid, not a required sentence structure.
+
 ### Complex static map
 
 W3C guidance treats maps that convey substantial information as complex
@@ -625,6 +637,20 @@ label in a map must meet one universal ratio. Evaluate the authored information
 needed to understand and operate the map, and always provide the structured
 alternative.
 
+### Basemaps and marker visibility
+
+A marker or label over imagery does not have one background colour. Do not claim
+a single contrast ratio for a marker against a basemap tile.
+
+- Give the marker a halo, outline, or opaque backing shape so it remains
+  distinguishable over light, dark, satellite, terrain, and high-contrast tiles.
+- Measure the marker against its own backing surface; test that backing against
+  representative basemap regions.
+- Offer basemap suppression — a muted, desaturated, or light-grey basemap — as a
+  user option when it helps. Do not impose it; suppression can remove context.
+- Review clutter at representative extents. Do not turn an arbitrary label count
+  into a universal rule.
+
 ### Forced colors and user preferences
 
 - Test controls, focus indicators, markers, routes, selected states, and
@@ -734,6 +760,13 @@ For example, Leaflet's current accessibility guidance states that its map
 container and markers are keyboard operable by default and that markers need
 descriptive alternatives. Plugins can change or degrade that behavior.
 
+Check the current upstream guidance for the library in use; do not copy code
+recipes that age with each release:
+
+- [Leaflet: A Guide to Basic Leaflet Accessibility](https://leafletjs.com/examples/accessibility/)
+- [OpenLayers Map API](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html) — the target element needs a configured `tabindex` for keyboard focus.
+- [Esri: keyboard accessibility in the ArcGIS Maps SDK for JavaScript](https://www.esri.com/arcgis-blog/products/js-api-arcgis/developers/navigate-maps-your-way-new-keyboard-accessibility-features) — documents the 5.2 focus-region behaviour.
+
 Use the latest stable version allowed by the project, pin the version for
 repeatable builds, review release notes, and retest after updates. Do not
 recommend a plugin as universally accessible or use unpinned `@latest`
@@ -756,6 +789,17 @@ Do not announce:
 - every zoom animation frame;
 - every marker entering or leaving the viewport; or
 - duplicated visual and list updates separately.
+
+### Rate and batching
+
+A continuous feed must not become continuous speech.
+
+- Coalesce updates and announce a completed summary, such as “3 new alerts; 2
+  routes changed.”
+- Prefer a user-triggered action such as “Announce changes” for high-frequency
+  data.
+- Any polling or batching interval is illustrative, not a WCAG requirement.
+  Test the resulting announcement rate with a screen reader.
 
 Keep important results visible in headings, lists, tables, and detail sections.
 A live region confirms a change but does not replace persistent content.
