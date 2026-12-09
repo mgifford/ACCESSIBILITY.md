@@ -150,7 +150,9 @@ See the [implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md) and
 - **System colours are observations, not a palette you can trust.** The
   observatory measured system-colour pairs below AA, and WebKit returned some
   values as translucent. Do not hard-code resolved values, assume fixed
-  hexadecimal colours, or use `GrayText` as a generic muted-text token.
+  hexadecimal colours, or use `GrayText` as a generic muted-text token. Confirm
+  the used `color-scheme` before trusting a dark snapshot; emulation metadata
+  alone is not enough.
 - **Test the platform CI runs on.** A snapshot test compared a recorded macOS
   observation with `process.platform` and failed on Linux. Assert against the
   recorded environment, not the test runner.
@@ -180,6 +182,49 @@ See the [implementation report](./REPAIR_CATALOGUE_IMPLEMENTATION_REPORT.md) and
 
 The evidence, tested environments and limitations are in the
 [preference implementation report](./PREFERENCE_IMPLEMENTATION_REPORT.md).
+
+## Reviewing critiques and optional enhancements
+
+- **An LLM critique is a hypothesis list, not an audit.** The July map critique
+  recommended mechanisms the guide already had and proposed false precision such
+  as a single contrast ratio over basemap imagery. Check the canonical text and
+  the normative requirement before accepting a claimed gap.
+- **Separate the user barrier from the proposed mechanism.** A scroll trap and
+  live-region overload are real problems; a mandatory canvas-to-DOM mirror or an
+  AI vision contrast checker may create new ones. Keep the barrier, test the
+  mechanism.
+- **Let deterministic tools measure, not models.** Exact contrast needs declared
+  colours, compositing assumptions and rendered tests. AI can suggest candidates;
+  it must not invent a ratio, a simulation result or a browser observation.
+- **Provenance is part of the recommendation.** A named source without a URL,
+  version, date and licence is not actionable. The trusted-source registry is
+  the place to record those facts before a component becomes guidance.
+- **Optional JavaScript is a choice, not a default.** SkipTo and similar
+  page-structure menus help long, complex pages with many landmarks and heading
+  levels. Short, simple pages usually need only a visible-on-focus skip link.
+  Present both options with their trade-offs and keep the no-JavaScript path.
+- **A mutually exclusive choice is not a set of toggle buttons.** Use native
+  radios or a native `select` for System/Light/Dark. `aria-pressed` on three
+  independent buttons does not express one selected preference. If available-
+  action buttons are used instead, define where focus goes when the activated
+  button disappears and keep a persistent status.
+- **Keep scope between guidance and automation.** This repository owns canonical
+  guidance; `accessibility-skills` owns agent workflows. A map or preference
+  “skill” is a downstream derivative, not a second guide.
+
+## Verifying deployment and cleaning up
+
+- **A merged pull request is not a deployed page.** Confirm the Pages build
+  commit and inspect the live HTML with a cache-busting query. The selector and
+  the observatory values were only proven live after checking the built commit.
+- **Branch cleanup needs a merge check.** Delete local and remote feature
+  branches only after confirming the PR merged; keep branches for open PRs and
+  do not delete unrelated automation branches. Prune remotes so the next task
+  does not start from stale refs.
+- **Clean generated state separately from source changes.** Build output,
+  dependency caches and temporary test scripts should stay untracked. Do not
+  commit an observation or generated page merely because a local run rewrote it;
+  review the data change first.
 
 ## What to preserve if this work is retired
 
