@@ -1,0 +1,846 @@
+/*
+ * ACCESSIBILITY.md shared preference theme
+ * ---------------------------------------
+ * Semantic tokens and preference adaptation for one lightweight reference
+ * implementation. Component layout lives in the laboratory stylesheet; this
+ * file is the reusable part.
+ *
+ * Generated token blocks come from palettes.json. Do not edit the declarations
+ * between @tokens markers by hand; run `npm run build`.
+ *
+ * Policy implemented here:
+ * - AA is the floor. The default light and dark themes exceed 7:1 for normal
+ *   text, and the reduced-contrast themes keep AA rather than dropping below it.
+ * - `prefers-contrast: more` targets enhanced text contrast and stronger cues.
+ * - `prefers-contrast: custom` stops imposing the author palette and falls back
+ *   to user-agent system colours, which is the closest observable approximation.
+ * - Forced colours take precedence over every author and site-level choice.
+ * - Preference dimensions stay independent: contrast never switches colour
+ *   scheme, motion never changes colour, and colour never carries the only cue.
+ *
+ * Evaluated modern CSS:
+ * - `currentColor` is used for SVG strokes and focus/borders where the colour
+ *   should follow the text.
+ * - `color-mix()` is used for decorative tints only, with a solid fallback.
+ * - `oklch()` is not used for the enforced palette: its lightness is not WCAG
+ *   relative luminance and would make the measurement contract harder to audit.
+ * - `light-dark()` is not the primary mechanism because this theme must express
+ *   the contrast × colour-scheme matrix and be testable per resolved state.
+ * - `contrast-color()` is not used to choose text colours; it cannot guarantee
+ *   an enhanced ratio against arbitrary backgrounds.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --surface-page: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f4f6f8;
+  --text: #121212;
+  --text-secondary: #3f4a56;
+  --text-disabled: #5f6872;
+  --link: #00537a;
+  --link-visited: #5b2c83;
+  --field: #ffffff;
+  --field-text: #121212;
+  --field-border: #5b6673;
+  --button: #123a52;
+  --button-text: #ffffff;
+  --button-border: #123a52;
+  --boundary: #5b6673;
+  --focus: #7a4e00;
+  --selected: #dbe9f4;
+  --selected-text: #0b2b40;
+  --current: #7a1f5c;
+  --error: #96181d;
+  --error-surface: #fdf3f2;
+  --warning: #6b4300;
+  --warning-surface: #fdf6e3;
+  --success: #14532d;
+  --success-surface: #eef7f1;
+  --disabled-surface: #eef0f2;
+  --graphic: #0b5f8a;
+  --chart-1: #0b5f8a;
+  --chart-2: #8a3b00;
+  --chart-3: #4b3f9e;
+  --chart-4: #0f6b4f;
+  --chart-5: #8a1f5c;
+  --chart-grid: #b8c0c8;
+  --decorative: #d9dee3;
+
+  /* Visual affordances are separate from colour tokens. */
+  --control-border-width: 1px;
+  --boundary-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --underline-width: 0.08em;
+  --underline-offset: 0.18em;
+  --selected-weight: 600;
+  --icon-stroke: 2;
+  --target-size: 44px;
+  --reading-measure: 68ch;
+  --radius: 6px;
+
+  /* Motion and transparency are opt-in dimensions, not theme side effects. */
+  --motion-duration: 180ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-distance: 0.5rem;
+  --overlay: rgb(13 17 23 / 55%);
+  --backdrop-filter: blur(8px);
+  --decorative-opacity: 1;
+  --shadow: 0 1px 2px rgb(13 17 23 / 18%);
+}
+
+/* Site-level colour scheme. System means no data-theme attribute. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #0d1117;
+  --surface: #0d1117;
+  --surface-subtle: #161c24;
+  --text: #f2f5f8;
+  --text-secondary: #c2cbd5;
+  --text-disabled: #8b949e;
+  --link: #8cc8ff;
+  --link-visited: #d3b6ff;
+  --field: #0d1117;
+  --field-text: #f2f5f8;
+  --field-border: #9aa7b4;
+  --button: #f2f5f8;
+  --button-text: #0d1117;
+  --button-border: #f2f5f8;
+  --boundary: #9aa7b4;
+  --focus: #ffd27a;
+  --selected: #cfe3ff;
+  --selected-text: #0b2540;
+  --current: #ffd27a;
+  --error: #ff9a95;
+  --error-surface: #2a1416;
+  --warning: #ffd27a;
+  --warning-surface: #2a2110;
+  --success: #8fe0b0;
+  --success-surface: #0f2418;
+  --disabled-surface: #1b2028;
+  --graphic: #79c7f2;
+  --chart-1: #79c7f2;
+  --chart-2: #ffab73;
+  --chart-3: #b9a8ff;
+  --chart-4: #7fdcb0;
+  --chart-5: #ff9fc9;
+  --chart-grid: #3a434e;
+  --decorative: #2a323c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+  --surface-page: #0d1117;
+  --surface: #0d1117;
+  --surface-subtle: #161c24;
+  --text: #f2f5f8;
+  --text-secondary: #c2cbd5;
+  --text-disabled: #8b949e;
+  --link: #8cc8ff;
+  --link-visited: #d3b6ff;
+  --field: #0d1117;
+  --field-text: #f2f5f8;
+  --field-border: #9aa7b4;
+  --button: #f2f5f8;
+  --button-text: #0d1117;
+  --button-border: #f2f5f8;
+  --boundary: #9aa7b4;
+  --focus: #ffd27a;
+  --selected: #cfe3ff;
+  --selected-text: #0b2540;
+  --current: #ffd27a;
+  --error: #ff9a95;
+  --error-surface: #2a1416;
+  --warning: #ffd27a;
+  --warning-surface: #2a2110;
+  --success: #8fe0b0;
+  --success-surface: #0f2418;
+  --disabled-surface: #1b2028;
+  --graphic: #79c7f2;
+  --chart-1: #79c7f2;
+  --chart-2: #ffab73;
+  --chart-3: #b9a8ff;
+  --chart-4: #7fdcb0;
+  --chart-5: #ff9fc9;
+  --chart-grid: #3a434e;
+  --decorative: #2a323c;
+  }
+}
+
+/* Site-level contrast choice. System means no data-contrast attribute. */
+:root[data-contrast="more"] {
+  --surface-page: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f0f0f0;
+  --text: #000000;
+  --text-secondary: #1f1f1f;
+  --text-disabled: #4a4a4a;
+  --link: #003a5c;
+  --link-visited: #3d1a66;
+  --field: #ffffff;
+  --field-text: #000000;
+  --field-border: #000000;
+  --button: #000000;
+  --button-text: #ffffff;
+  --button-border: #000000;
+  --boundary: #000000;
+  --focus: #000000;
+  --selected: #cfe3f7;
+  --selected-text: #000000;
+  --current: #5c1245;
+  --error: #8c1d22;
+  --error-surface: #ffffff;
+  --warning: #5c3a00;
+  --warning-surface: #ffffff;
+  --success: #124d2b;
+  --success-surface: #ffffff;
+  --disabled-surface: #e6e6e6;
+  --graphic: #00456a;
+  --chart-1: #00456a;
+  --chart-2: #6b2c00;
+  --chart-3: #33258c;
+  --chart-4: #0a4f38;
+  --chart-5: #6b1245;
+  --chart-grid: #7a7a7a;
+  --decorative: #bdbdbd;
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.12em;
+  --selected-weight: 700;
+  --icon-stroke: 2.5;
+  --shadow: none;
+}
+
+:root[data-theme="dark"][data-contrast="more"] {
+  --surface-page: #000000;
+  --surface: #000000;
+  --surface-subtle: #101010;
+  --text: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-disabled: #b0b0b0;
+  --link: #a8d4ff;
+  --link-visited: #e0c6ff;
+  --field: #000000;
+  --field-text: #ffffff;
+  --field-border: #ffffff;
+  --button: #ffffff;
+  --button-text: #000000;
+  --button-border: #ffffff;
+  --boundary: #ffffff;
+  --focus: #ffffff;
+  --selected: #d6e7ff;
+  --selected-text: #000000;
+  --current: #ffd27a;
+  --error: #ffb3ae;
+  --error-surface: #000000;
+  --warning: #ffe0a3;
+  --warning-surface: #000000;
+  --success: #a8f0c4;
+  --success-surface: #000000;
+  --disabled-surface: #1a1a1a;
+  --graphic: #9ad6ff;
+  --chart-1: #9ad6ff;
+  --chart-2: #ffc09a;
+  --chart-3: #cdbcff;
+  --chart-4: #a0f0c8;
+  --chart-5: #ffb8d8;
+  --chart-grid: #8a8a8a;
+  --decorative: #5a5a5a;
+}
+
+:root[data-contrast="less"] {
+  --surface-page: #f6f3ec;
+  --surface: #f6f3ec;
+  --surface-subtle: #eeeae1;
+  --text: #2b2f33;
+  --text-secondary: #4f555c;
+  --text-disabled: #63676c;
+  --link: #14506b;
+  --link-visited: #4a3566;
+  --field: #fffdf8;
+  --field-text: #2b2f33;
+  --field-border: #6b7076;
+  --button: #3a4a55;
+  --button-text: #ffffff;
+  --button-border: #3a4a55;
+  --boundary: #6b7076;
+  --focus: #6b3f00;
+  --selected: #e0e5ea;
+  --selected-text: #1f2a33;
+  --current: #6b3f00;
+  --error: #8c1d22;
+  --error-surface: #fbf0ef;
+  --warning: #6b4300;
+  --warning-surface: #f8f1df;
+  --success: #14532d;
+  --success-surface: #edf4ee;
+  --disabled-surface: #e6e2da;
+  --graphic: #14506b;
+  --chart-1: #14506b;
+  --chart-2: #7a3600;
+  --chart-3: #43358f;
+  --chart-4: #135c40;
+  --chart-5: #7a1a4f;
+  --chart-grid: #b3ab9c;
+  --decorative: #ddd6c8;
+  --decorative-opacity: 0.55;
+  --shadow: none;
+  --underline-width: 0.1em;
+}
+
+:root[data-theme="dark"][data-contrast="less"] {
+  --surface-page: #1a1c20;
+  --surface: #1a1c20;
+  --surface-subtle: #23262b;
+  --text: #e4e1db;
+  --text-secondary: #bdb9b1;
+  --text-disabled: #8f8b84;
+  --link: #a9cbe3;
+  --link-visited: #d6c2ee;
+  --field: #1a1c20;
+  --field-text: #e4e1db;
+  --field-border: #9a9c9e;
+  --button: #d9d6cf;
+  --button-text: #1a1c20;
+  --button-border: #d9d6cf;
+  --boundary: #9a9c9e;
+  --focus: #f0c979;
+  --selected: #c3d4e2;
+  --selected-text: #101820;
+  --current: #f0c979;
+  --error: #f2a09b;
+  --error-surface: #2c1e1f;
+  --warning: #efcb84;
+  --warning-surface: #2b2418;
+  --success: #9ed7b3;
+  --success-surface: #17271d;
+  --disabled-surface: #24262a;
+  --graphic: #9ec9df;
+  --chart-1: #9ec9df;
+  --chart-2: #e0aa84;
+  --chart-3: #b9aee0;
+  --chart-4: #93ceb0;
+  --chart-5: #e0a4bd;
+  --chart-grid: #41454a;
+  --decorative: #33373c;
+}
+
+/* A site-level contrast choice must not change colour scheme, so the operating
+   system's dark preference still resolves the dark variant of that choice. */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="more"]:not([data-theme]) {
+  --surface-page: #000000;
+  --surface: #000000;
+  --surface-subtle: #101010;
+  --text: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-disabled: #b0b0b0;
+  --link: #a8d4ff;
+  --link-visited: #e0c6ff;
+  --field: #000000;
+  --field-text: #ffffff;
+  --field-border: #ffffff;
+  --button: #ffffff;
+  --button-text: #000000;
+  --button-border: #ffffff;
+  --boundary: #ffffff;
+  --focus: #ffffff;
+  --selected: #d6e7ff;
+  --selected-text: #000000;
+  --current: #ffd27a;
+  --error: #ffb3ae;
+  --error-surface: #000000;
+  --warning: #ffe0a3;
+  --warning-surface: #000000;
+  --success: #a8f0c4;
+  --success-surface: #000000;
+  --disabled-surface: #1a1a1a;
+  --graphic: #9ad6ff;
+  --chart-1: #9ad6ff;
+  --chart-2: #ffc09a;
+  --chart-3: #cdbcff;
+  --chart-4: #a0f0c8;
+  --chart-5: #ffb8d8;
+  --chart-grid: #8a8a8a;
+  --decorative: #5a5a5a;
+  }
+
+  :root[data-contrast="less"]:not([data-theme]) {
+  --surface-page: #1a1c20;
+  --surface: #1a1c20;
+  --surface-subtle: #23262b;
+  --text: #e4e1db;
+  --text-secondary: #bdb9b1;
+  --text-disabled: #8f8b84;
+  --link: #a9cbe3;
+  --link-visited: #d6c2ee;
+  --field: #1a1c20;
+  --field-text: #e4e1db;
+  --field-border: #9a9c9e;
+  --button: #d9d6cf;
+  --button-text: #1a1c20;
+  --button-border: #d9d6cf;
+  --boundary: #9a9c9e;
+  --focus: #f0c979;
+  --selected: #c3d4e2;
+  --selected-text: #101820;
+  --current: #f0c979;
+  --error: #f2a09b;
+  --error-surface: #2c1e1f;
+  --warning: #efcb84;
+  --warning-surface: #2b2418;
+  --success: #9ed7b3;
+  --success-surface: #17271d;
+  --disabled-surface: #24262a;
+  --graphic: #9ec9df;
+  --chart-1: #9ec9df;
+  --chart-2: #e0aa84;
+  --chart-3: #b9aee0;
+  --chart-4: #93ceb0;
+  --chart-5: #e0a4bd;
+  --chart-grid: #41454a;
+  --decorative: #33373c;
+  }
+}
+
+/* Operating-system contrast preference, when the site has no explicit choice. */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]) {
+  --surface-page: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f0f0f0;
+  --text: #000000;
+  --text-secondary: #1f1f1f;
+  --text-disabled: #4a4a4a;
+  --link: #003a5c;
+  --link-visited: #3d1a66;
+  --field: #ffffff;
+  --field-text: #000000;
+  --field-border: #000000;
+  --button: #000000;
+  --button-text: #ffffff;
+  --button-border: #000000;
+  --boundary: #000000;
+  --focus: #000000;
+  --selected: #cfe3f7;
+  --selected-text: #000000;
+  --current: #5c1245;
+  --error: #8c1d22;
+  --error-surface: #ffffff;
+  --warning: #5c3a00;
+  --warning-surface: #ffffff;
+  --success: #124d2b;
+  --success-surface: #ffffff;
+  --disabled-surface: #e6e6e6;
+  --graphic: #00456a;
+  --chart-1: #00456a;
+  --chart-2: #6b2c00;
+  --chart-3: #33258c;
+  --chart-4: #0a4f38;
+  --chart-5: #6b1245;
+  --chart-grid: #7a7a7a;
+  --decorative: #bdbdbd;
+    --control-border-width: 2px;
+    --boundary-width: 2px;
+    --focus-width: 4px;
+    --underline-width: 0.12em;
+    --selected-weight: 700;
+    --icon-stroke: 2.5;
+    --shadow: none;
+  }
+
+  :root[data-theme="dark"]:not([data-contrast]) {
+  --surface-page: #000000;
+  --surface: #000000;
+  --surface-subtle: #101010;
+  --text: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-disabled: #b0b0b0;
+  --link: #a8d4ff;
+  --link-visited: #e0c6ff;
+  --field: #000000;
+  --field-text: #ffffff;
+  --field-border: #ffffff;
+  --button: #ffffff;
+  --button-text: #000000;
+  --button-border: #ffffff;
+  --boundary: #ffffff;
+  --focus: #ffffff;
+  --selected: #d6e7ff;
+  --selected-text: #000000;
+  --current: #ffd27a;
+  --error: #ffb3ae;
+  --error-surface: #000000;
+  --warning: #ffe0a3;
+  --warning-surface: #000000;
+  --success: #a8f0c4;
+  --success-surface: #000000;
+  --disabled-surface: #1a1a1a;
+  --graphic: #9ad6ff;
+  --chart-1: #9ad6ff;
+  --chart-2: #ffc09a;
+  --chart-3: #cdbcff;
+  --chart-4: #a0f0c8;
+  --chart-5: #ffb8d8;
+  --chart-grid: #8a8a8a;
+  --decorative: #5a5a5a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast]) {
+  --surface-page: #000000;
+  --surface: #000000;
+  --surface-subtle: #101010;
+  --text: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-disabled: #b0b0b0;
+  --link: #a8d4ff;
+  --link-visited: #e0c6ff;
+  --field: #000000;
+  --field-text: #ffffff;
+  --field-border: #ffffff;
+  --button: #ffffff;
+  --button-text: #000000;
+  --button-border: #ffffff;
+  --boundary: #ffffff;
+  --focus: #ffffff;
+  --selected: #d6e7ff;
+  --selected-text: #000000;
+  --current: #ffd27a;
+  --error: #ffb3ae;
+  --error-surface: #000000;
+  --warning: #ffe0a3;
+  --warning-surface: #000000;
+  --success: #a8f0c4;
+  --success-surface: #000000;
+  --disabled-surface: #1a1a1a;
+  --graphic: #9ad6ff;
+  --chart-1: #9ad6ff;
+  --chart-2: #ffc09a;
+  --chart-3: #cdbcff;
+  --chart-4: #a0f0c8;
+  --chart-5: #ffb8d8;
+  --chart-grid: #8a8a8a;
+  --decorative: #5a5a5a;
+    }
+  }
+}
+
+@media (prefers-contrast: less) {
+  :root:not([data-contrast]) {
+  --surface-page: #f6f3ec;
+  --surface: #f6f3ec;
+  --surface-subtle: #eeeae1;
+  --text: #2b2f33;
+  --text-secondary: #4f555c;
+  --text-disabled: #63676c;
+  --link: #14506b;
+  --link-visited: #4a3566;
+  --field: #fffdf8;
+  --field-text: #2b2f33;
+  --field-border: #6b7076;
+  --button: #3a4a55;
+  --button-text: #ffffff;
+  --button-border: #3a4a55;
+  --boundary: #6b7076;
+  --focus: #6b3f00;
+  --selected: #e0e5ea;
+  --selected-text: #1f2a33;
+  --current: #6b3f00;
+  --error: #8c1d22;
+  --error-surface: #fbf0ef;
+  --warning: #6b4300;
+  --warning-surface: #f8f1df;
+  --success: #14532d;
+  --success-surface: #edf4ee;
+  --disabled-surface: #e6e2da;
+  --graphic: #14506b;
+  --chart-1: #14506b;
+  --chart-2: #7a3600;
+  --chart-3: #43358f;
+  --chart-4: #135c40;
+  --chart-5: #7a1a4f;
+  --chart-grid: #b3ab9c;
+  --decorative: #ddd6c8;
+    --decorative-opacity: 0.55;
+    --shadow: none;
+    --underline-width: 0.1em;
+  }
+
+  :root[data-theme="dark"]:not([data-contrast]) {
+  --surface-page: #1a1c20;
+  --surface: #1a1c20;
+  --surface-subtle: #23262b;
+  --text: #e4e1db;
+  --text-secondary: #bdb9b1;
+  --text-disabled: #8f8b84;
+  --link: #a9cbe3;
+  --link-visited: #d6c2ee;
+  --field: #1a1c20;
+  --field-text: #e4e1db;
+  --field-border: #9a9c9e;
+  --button: #d9d6cf;
+  --button-text: #1a1c20;
+  --button-border: #d9d6cf;
+  --boundary: #9a9c9e;
+  --focus: #f0c979;
+  --selected: #c3d4e2;
+  --selected-text: #101820;
+  --current: #f0c979;
+  --error: #f2a09b;
+  --error-surface: #2c1e1f;
+  --warning: #efcb84;
+  --warning-surface: #2b2418;
+  --success: #9ed7b3;
+  --success-surface: #17271d;
+  --disabled-surface: #24262a;
+  --graphic: #9ec9df;
+  --chart-1: #9ec9df;
+  --chart-2: #e0aa84;
+  --chart-3: #b9aee0;
+  --chart-4: #93ceb0;
+  --chart-5: #e0a4bd;
+  --chart-grid: #41454a;
+  --decorative: #33373c;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]):not([data-contrast]) {
+  --surface-page: #1a1c20;
+  --surface: #1a1c20;
+  --surface-subtle: #23262b;
+  --text: #e4e1db;
+  --text-secondary: #bdb9b1;
+  --text-disabled: #8f8b84;
+  --link: #a9cbe3;
+  --link-visited: #d6c2ee;
+  --field: #1a1c20;
+  --field-text: #e4e1db;
+  --field-border: #9a9c9e;
+  --button: #d9d6cf;
+  --button-text: #1a1c20;
+  --button-border: #d9d6cf;
+  --boundary: #9a9c9e;
+  --focus: #f0c979;
+  --selected: #c3d4e2;
+  --selected-text: #101820;
+  --current: #f0c979;
+  --error: #f2a09b;
+  --error-surface: #2c1e1f;
+  --warning: #efcb84;
+  --warning-surface: #2b2418;
+  --success: #9ed7b3;
+  --success-surface: #17271d;
+  --disabled-surface: #24262a;
+  --graphic: #9ec9df;
+  --chart-1: #9ec9df;
+  --chart-2: #e0aa84;
+  --chart-3: #b9aee0;
+  --chart-4: #93ceb0;
+  --chart-5: #e0a4bd;
+  --chart-grid: #41454a;
+  --decorative: #33373c;
+    }
+  }
+}
+
+/*
+ * A custom contrast preference means the user has chosen colours the author
+ * cannot read. Do not impose an unrelated palette: use the user agent's system
+ * colours and keep meaning in text, borders, patterns and labels.
+ *
+ * A site-level choice still wins, because an explicit choice is more specific
+ * than this fallback.
+ */
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --surface-page: Canvas;
+    --surface: Canvas;
+    --surface-subtle: Canvas;
+    --text: CanvasText;
+    --text-secondary: CanvasText;
+    --text-disabled: GrayText;
+    --link: LinkText;
+    --link-visited: VisitedText;
+    --field: Field;
+    --field-text: FieldText;
+    --field-border: CanvasText;
+    --button: ButtonFace;
+    --button-text: ButtonText;
+    --button-border: CanvasText;
+    --boundary: CanvasText;
+    --focus: Highlight;
+    --selected: Highlight;
+    --selected-text: HighlightText;
+    --current: Highlight;
+    --error: CanvasText;
+    --error-surface: Canvas;
+    --warning: CanvasText;
+    --warning-surface: Canvas;
+    --success: CanvasText;
+    --success-surface: Canvas;
+    --disabled-surface: Canvas;
+    --graphic: CanvasText;
+    --chart-grid: CanvasText;
+    --decorative: Canvas;
+    --chart-1: LinkText;
+    --chart-2: CanvasText;
+    --chart-3: VisitedText;
+    --chart-4: CanvasText;
+    --chart-5: LinkText;
+  }
+}
+
+/*
+ * Forced colours are browser-enforced and outrank author and site choices.
+ * The selector list raises specificity so these values win over the attribute
+ * selectors above without opting out of forced-colour adjustment.
+ */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme],
+  :root[data-contrast],
+  :root[data-theme][data-contrast] {
+    --surface-page: Canvas;
+    --surface: Canvas;
+    --surface-subtle: Canvas;
+    --text: CanvasText;
+    --text-secondary: CanvasText;
+    --text-disabled: GrayText;
+    --link: LinkText;
+    --link-visited: VisitedText;
+    --field: Field;
+    --field-text: FieldText;
+    --field-border: CanvasText;
+    --button: ButtonFace;
+    --button-text: ButtonText;
+    --button-border: CanvasText;
+    --boundary: CanvasText;
+    --focus: Highlight;
+    --selected: Highlight;
+    --selected-text: HighlightText;
+    --current: Highlight;
+    --error: CanvasText;
+    --error-surface: Canvas;
+    --warning: CanvasText;
+    --warning-surface: Canvas;
+    --success: CanvasText;
+    --success-surface: Canvas;
+    --disabled-surface: Canvas;
+    --graphic: CanvasText;
+    --chart-grid: CanvasText;
+    --decorative: Canvas;
+    --chart-1: LinkText;
+    --chart-2: CanvasText;
+    --chart-3: VisitedText;
+    --chart-4: CanvasText;
+    --chart-5: LinkText;
+    --shadow: none;
+    --backdrop-filter: none;
+  }
+
+  /* Keep the ring visible when browser substitution removes author outlines. */
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  /* Preserve boundaries that a background fill or shadow used to provide. */
+  .p-card,
+  .p-dialog,
+  .p-panel {
+    border: 1px solid CanvasText;
+  }
+
+  /* Preserve state without relying on author fill colours. */
+  [aria-current="page"],
+  [aria-selected="true"],
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  /* Meaningful SVG follows the user's chosen text colour. */
+  svg[data-graphic],
+  .p-chart svg {
+    fill: none;
+    stroke: currentColor;
+  }
+}
+
+/* Enhanced visual distinctions: an optional author presentation, independent
+   of colour scheme and contrast. It strengthens cues that already exist. */
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --boundary-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+  --icon-stroke: 2.5;
+}
+
+/* Reduced motion: remove non-essential movement, keep state changes. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --motion-duration: 0ms;
+    --motion-distance: 0;
+  }
+}
+
+:root[data-motion="reduce"] {
+  --motion-duration: 0ms;
+  --motion-distance: 0;
+}
+
+:root[data-motion="full"] {
+  --motion-duration: 180ms;
+  --motion-distance: 0.5rem;
+}
+
+/* Reduced transparency: opaque replacements, never a removal of boundaries. */
+@media (prefers-reduced-transparency: reduce) {
+  :root:not([data-transparency]) {
+    --overlay: var(--surface-page);
+    --backdrop-filter: none;
+  }
+}
+
+:root[data-transparency="reduce"] {
+  --overlay: var(--surface-page);
+  --backdrop-filter: none;
+}
+
+/*
+ * Inverted colours: no author CSS is applied. The user's inversion is respected
+ * and the interface must survive it. Counter-inverting globally would override
+ * the user's choice, and no targeted exception has been validated in this
+ * environment. See PREFERENCE_POLICY.md for the manual review procedure.
+ */
+
+/* Base behaviours that consume the affordance tokens. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+/* Keep decorative effects from carrying meaning or contrast. */
+.p-decorative {
+  opacity: var(--decorative-opacity);
+}

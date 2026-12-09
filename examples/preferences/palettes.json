@@ -1,0 +1,961 @@
+{
+  "schemaVersion": "1.0",
+  "title": "ACCESSIBILITY.md semantic palette and contrast contracts",
+  "description": "Canonical foreground/background relationships for the shared preference theme. Ratios are measured from the opaque sRGB token values by examples/preferences/scripts/verify.mjs. A passing pair is not a conformance claim.",
+  "generatedBy": "examples/preferences/scripts/verify.mjs",
+  "thresholds": {
+    "normalText": {
+      "aa": 4.5,
+      "enhanced": 7
+    },
+    "largeText": {
+      "aa": 3,
+      "enhanced": 4.5
+    },
+    "nonText": {
+      "aa": 3,
+      "enhanced": null,
+      "note": "WCAG 2.2 does not define a Level AAA non-text contrast ratio. Do not describe a 4.5:1 non-text target as normative."
+    }
+  },
+  "themes": [
+    {
+      "id": "light",
+      "label": "Light",
+      "colorScheme": "light",
+      "conditions": [
+        "prefers-color-scheme: light",
+        "prefers-contrast: no-preference"
+      ],
+      "requirement": "aa",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#ffffff",
+        "--surface": "#ffffff",
+        "--surface-subtle": "#f4f6f8",
+        "--text": "#121212",
+        "--text-secondary": "#3f4a56",
+        "--text-disabled": "#5f6872",
+        "--link": "#00537a",
+        "--link-visited": "#5b2c83",
+        "--field": "#ffffff",
+        "--field-text": "#121212",
+        "--field-border": "#5b6673",
+        "--button": "#123a52",
+        "--button-text": "#ffffff",
+        "--button-border": "#123a52",
+        "--boundary": "#5b6673",
+        "--focus": "#7a4e00",
+        "--selected": "#dbe9f4",
+        "--selected-text": "#0b2b40",
+        "--current": "#7a1f5c",
+        "--error": "#96181d",
+        "--error-surface": "#fdf3f2",
+        "--warning": "#6b4300",
+        "--warning-surface": "#fdf6e3",
+        "--success": "#14532d",
+        "--success-surface": "#eef7f1",
+        "--disabled-surface": "#eef0f2",
+        "--graphic": "#0b5f8a",
+        "--chart-grid": "#b8c0c8",
+        "--decorative": "#d9dee3",
+        "--chart-1": "#0b5f8a",
+        "--chart-2": "#8a3b00",
+        "--chart-3": "#4b3f9e",
+        "--chart-4": "#0f6b4f",
+        "--chart-5": "#8a1f5c"
+      },
+      "notes": "Default light presentation. Measures above the AA minimum and meets the project preferred 7:1 for normal text."
+    },
+    {
+      "id": "light-more",
+      "label": "Light, increased contrast",
+      "colorScheme": "light",
+      "conditions": [
+        "prefers-color-scheme: light",
+        "prefers-contrast: more"
+      ],
+      "requirement": "enhanced",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#ffffff",
+        "--surface": "#ffffff",
+        "--surface-subtle": "#f0f0f0",
+        "--text": "#000000",
+        "--text-secondary": "#1f1f1f",
+        "--text-disabled": "#4a4a4a",
+        "--link": "#003a5c",
+        "--link-visited": "#3d1a66",
+        "--field": "#ffffff",
+        "--field-text": "#000000",
+        "--field-border": "#000000",
+        "--button": "#000000",
+        "--button-text": "#ffffff",
+        "--button-border": "#000000",
+        "--boundary": "#000000",
+        "--focus": "#000000",
+        "--selected": "#cfe3f7",
+        "--selected-text": "#000000",
+        "--current": "#5c1245",
+        "--error": "#8c1d22",
+        "--error-surface": "#ffffff",
+        "--warning": "#5c3a00",
+        "--warning-surface": "#ffffff",
+        "--success": "#124d2b",
+        "--success-surface": "#ffffff",
+        "--disabled-surface": "#e6e6e6",
+        "--graphic": "#00456a",
+        "--chart-grid": "#7a7a7a",
+        "--decorative": "#bdbdbd",
+        "--chart-1": "#00456a",
+        "--chart-2": "#6b2c00",
+        "--chart-3": "#33258c",
+        "--chart-4": "#0a4f38",
+        "--chart-5": "#6b1245"
+      },
+      "notes": "Responds to a request for more contrast without changing colour scheme. Targets enhanced text contrast."
+    },
+    {
+      "id": "light-less",
+      "label": "Light, reduced contrast",
+      "colorScheme": "light",
+      "conditions": [
+        "prefers-color-scheme: light",
+        "prefers-contrast: less"
+      ],
+      "requirement": "aa",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#f6f3ec",
+        "--surface": "#f6f3ec",
+        "--surface-subtle": "#eeeae1",
+        "--text": "#2b2f33",
+        "--text-secondary": "#4f555c",
+        "--text-disabled": "#63676c",
+        "--link": "#14506b",
+        "--link-visited": "#4a3566",
+        "--field": "#fffdf8",
+        "--field-text": "#2b2f33",
+        "--field-border": "#6b7076",
+        "--button": "#3a4a55",
+        "--button-text": "#ffffff",
+        "--button-border": "#3a4a55",
+        "--boundary": "#6b7076",
+        "--focus": "#6b3f00",
+        "--selected": "#e0e5ea",
+        "--selected-text": "#1f2a33",
+        "--current": "#6b3f00",
+        "--error": "#8c1d22",
+        "--error-surface": "#fbf0ef",
+        "--warning": "#6b4300",
+        "--warning-surface": "#f8f1df",
+        "--success": "#14532d",
+        "--success-surface": "#edf4ee",
+        "--disabled-surface": "#e6e2da",
+        "--graphic": "#14506b",
+        "--chart-grid": "#b3ab9c",
+        "--decorative": "#ddd6c8",
+        "--chart-1": "#14506b",
+        "--chart-2": "#7a3600",
+        "--chart-3": "#43358f",
+        "--chart-4": "#135c40",
+        "--chart-5": "#7a1a4f"
+      },
+      "notes": "Softer off-white surfaces and quieter decoration. Text and non-text contrast still meet AA; the project does not reduce text below AA when prefers-contrast: less matches."
+    },
+    {
+      "id": "dark",
+      "label": "Dark",
+      "colorScheme": "dark",
+      "conditions": [
+        "prefers-color-scheme: dark",
+        "prefers-contrast: no-preference"
+      ],
+      "requirement": "aa",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#0d1117",
+        "--surface": "#0d1117",
+        "--surface-subtle": "#161c24",
+        "--text": "#f2f5f8",
+        "--text-secondary": "#c2cbd5",
+        "--text-disabled": "#8b949e",
+        "--link": "#8cc8ff",
+        "--link-visited": "#d3b6ff",
+        "--field": "#0d1117",
+        "--field-text": "#f2f5f8",
+        "--field-border": "#9aa7b4",
+        "--button": "#f2f5f8",
+        "--button-text": "#0d1117",
+        "--button-border": "#f2f5f8",
+        "--boundary": "#9aa7b4",
+        "--focus": "#ffd27a",
+        "--selected": "#cfe3ff",
+        "--selected-text": "#0b2540",
+        "--current": "#ffd27a",
+        "--error": "#ff9a95",
+        "--error-surface": "#2a1416",
+        "--warning": "#ffd27a",
+        "--warning-surface": "#2a2110",
+        "--success": "#8fe0b0",
+        "--success-surface": "#0f2418",
+        "--disabled-surface": "#1b2028",
+        "--graphic": "#79c7f2",
+        "--chart-grid": "#3a434e",
+        "--decorative": "#2a323c",
+        "--chart-1": "#79c7f2",
+        "--chart-2": "#ffab73",
+        "--chart-3": "#b9a8ff",
+        "--chart-4": "#7fdcb0",
+        "--chart-5": "#ff9fc9"
+      },
+      "notes": "Default dark presentation. Measures above the AA minimum and meets the project preferred 7:1 for normal text."
+    },
+    {
+      "id": "dark-more",
+      "label": "Dark, increased contrast",
+      "colorScheme": "dark",
+      "conditions": [
+        "prefers-color-scheme: dark",
+        "prefers-contrast: more"
+      ],
+      "requirement": "enhanced",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#000000",
+        "--surface": "#000000",
+        "--surface-subtle": "#101010",
+        "--text": "#ffffff",
+        "--text-secondary": "#e8e8e8",
+        "--text-disabled": "#b0b0b0",
+        "--link": "#a8d4ff",
+        "--link-visited": "#e0c6ff",
+        "--field": "#000000",
+        "--field-text": "#ffffff",
+        "--field-border": "#ffffff",
+        "--button": "#ffffff",
+        "--button-text": "#000000",
+        "--button-border": "#ffffff",
+        "--boundary": "#ffffff",
+        "--focus": "#ffffff",
+        "--selected": "#d6e7ff",
+        "--selected-text": "#000000",
+        "--current": "#ffd27a",
+        "--error": "#ffb3ae",
+        "--error-surface": "#000000",
+        "--warning": "#ffe0a3",
+        "--warning-surface": "#000000",
+        "--success": "#a8f0c4",
+        "--success-surface": "#000000",
+        "--disabled-surface": "#1a1a1a",
+        "--graphic": "#9ad6ff",
+        "--chart-grid": "#8a8a8a",
+        "--decorative": "#5a5a5a",
+        "--chart-1": "#9ad6ff",
+        "--chart-2": "#ffc09a",
+        "--chart-3": "#cdbcff",
+        "--chart-4": "#a0f0c8",
+        "--chart-5": "#ffb8d8"
+      },
+      "notes": "Responds to a request for more contrast without changing colour scheme. Targets enhanced text contrast."
+    },
+    {
+      "id": "dark-less",
+      "label": "Dark, reduced contrast",
+      "colorScheme": "dark",
+      "conditions": [
+        "prefers-color-scheme: dark",
+        "prefers-contrast: less"
+      ],
+      "requirement": "aa",
+      "preferredTextContrast": 7,
+      "source": "author",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#1a1c20",
+        "--surface": "#1a1c20",
+        "--surface-subtle": "#23262b",
+        "--text": "#e4e1db",
+        "--text-secondary": "#bdb9b1",
+        "--text-disabled": "#8f8b84",
+        "--link": "#a9cbe3",
+        "--link-visited": "#d6c2ee",
+        "--field": "#1a1c20",
+        "--field-text": "#e4e1db",
+        "--field-border": "#9a9c9e",
+        "--button": "#d9d6cf",
+        "--button-text": "#1a1c20",
+        "--button-border": "#d9d6cf",
+        "--boundary": "#9a9c9e",
+        "--focus": "#f0c979",
+        "--selected": "#c3d4e2",
+        "--selected-text": "#101820",
+        "--current": "#f0c979",
+        "--error": "#f2a09b",
+        "--error-surface": "#2c1e1f",
+        "--warning": "#efcb84",
+        "--warning-surface": "#2b2418",
+        "--success": "#9ed7b3",
+        "--success-surface": "#17271d",
+        "--disabled-surface": "#24262a",
+        "--graphic": "#9ec9df",
+        "--chart-grid": "#41454a",
+        "--decorative": "#33373c",
+        "--chart-1": "#9ec9df",
+        "--chart-2": "#e0aa84",
+        "--chart-3": "#b9aee0",
+        "--chart-4": "#93ceb0",
+        "--chart-5": "#e0a4bd"
+      },
+      "notes": "Softer charcoal surfaces and quieter decoration. Text and non-text contrast still meet AA."
+    },
+    {
+      "id": "custom-user",
+      "label": "User-selected example palette",
+      "colorScheme": "light",
+      "conditions": [
+        "user-selected colours"
+      ],
+      "requirement": "informational",
+      "preferredTextContrast": null,
+      "source": "user-selected",
+      "resolvable": true,
+      "tokens": {
+        "--surface-page": "#fdf6e3",
+        "--surface": "#fdf6e3",
+        "--surface-subtle": "#f5eeda",
+        "--text": "#073642",
+        "--text-secondary": "#4f666d",
+        "--text-disabled": "#66797e",
+        "--link": "#00558a",
+        "--link-visited": "#6b3fa0",
+        "--field": "#fffaf0",
+        "--field-text": "#073642",
+        "--field-border": "#5f7479",
+        "--button": "#073642",
+        "--button-text": "#fdf6e3",
+        "--button-border": "#073642",
+        "--boundary": "#5f7479",
+        "--focus": "#8a4b00",
+        "--selected": "#e3dfc8",
+        "--selected-text": "#073642",
+        "--current": "#8a1f5c",
+        "--error": "#a4262c",
+        "--error-surface": "#fbeceb",
+        "--warning": "#7a4e00",
+        "--warning-surface": "#f8efd8",
+        "--success": "#1c6b3c",
+        "--success-surface": "#e9f2e9",
+        "--disabled-surface": "#e9e3cf",
+        "--graphic": "#00558a",
+        "--chart-grid": "#c4bda6",
+        "--decorative": "#e3dcc4",
+        "--chart-1": "#00558a",
+        "--chart-2": "#8a3b00",
+        "--chart-3": "#4b3f9e",
+        "--chart-4": "#0f6b4f",
+        "--chart-5": "#8a1f5c"
+      },
+      "notes": "Illustrates a user-chosen warm palette. The author preserves these colours and does not impose its own palette. Ratios are measured and reported, not enforced by the author."
+    },
+    {
+      "id": "forced-colors-light",
+      "label": "Forced colours (browser-managed)",
+      "colorScheme": "light",
+      "conditions": [
+        "forced-colors: active",
+        "prefers-color-scheme: light"
+      ],
+      "requirement": "browser-managed",
+      "preferredTextContrast": null,
+      "source": "browser",
+      "resolvable": false,
+      "tokens": {
+        "--surface-page": "Canvas",
+        "--surface": "Canvas",
+        "--surface-subtle": "Canvas",
+        "--text": "CanvasText",
+        "--text-secondary": "CanvasText",
+        "--text-disabled": "GrayText",
+        "--link": "LinkText",
+        "--link-visited": "VisitedText",
+        "--field": "Field",
+        "--field-text": "FieldText",
+        "--field-border": "CanvasText",
+        "--button": "ButtonFace",
+        "--button-text": "ButtonText",
+        "--button-border": "CanvasText",
+        "--boundary": "CanvasText",
+        "--focus": "Highlight",
+        "--selected": "Highlight",
+        "--selected-text": "HighlightText",
+        "--current": "Highlight",
+        "--error": "CanvasText",
+        "--error-surface": "Canvas",
+        "--warning": "CanvasText",
+        "--warning-surface": "Canvas",
+        "--success": "CanvasText",
+        "--success-surface": "Canvas",
+        "--disabled-surface": "Canvas",
+        "--graphic": "CanvasText",
+        "--chart-grid": "CanvasText",
+        "--decorative": "Canvas",
+        "--chart-1": "LinkText",
+        "--chart-2": "CanvasText",
+        "--chart-3": "VisitedText",
+        "--chart-4": "CanvasText",
+        "--chart-5": "LinkText"
+      },
+      "notes": "The browser enforces the palette. Values are system colour keywords, not fixed colours, and are verified on a rendered page rather than computed statically. Both a light and a dark forced palette must be exercised where available."
+    },
+    {
+      "id": "forced-colors-dark",
+      "label": "Forced colours, dark user palette (browser-managed)",
+      "colorScheme": "dark",
+      "conditions": [
+        "forced-colors: active",
+        "prefers-color-scheme: dark"
+      ],
+      "requirement": "browser-managed",
+      "preferredTextContrast": null,
+      "source": "browser",
+      "resolvable": false,
+      "tokens": {
+        "--surface-page": "Canvas",
+        "--surface": "Canvas",
+        "--surface-subtle": "Canvas",
+        "--text": "CanvasText",
+        "--text-secondary": "CanvasText",
+        "--text-disabled": "GrayText",
+        "--link": "LinkText",
+        "--link-visited": "VisitedText",
+        "--field": "Field",
+        "--field-text": "FieldText",
+        "--field-border": "CanvasText",
+        "--button": "ButtonFace",
+        "--button-text": "ButtonText",
+        "--button-border": "CanvasText",
+        "--boundary": "CanvasText",
+        "--focus": "Highlight",
+        "--selected": "Highlight",
+        "--selected-text": "HighlightText",
+        "--current": "Highlight",
+        "--error": "CanvasText",
+        "--error-surface": "Canvas",
+        "--warning": "CanvasText",
+        "--warning-surface": "Canvas",
+        "--success": "CanvasText",
+        "--success-surface": "Canvas",
+        "--disabled-surface": "Canvas",
+        "--graphic": "CanvasText",
+        "--chart-grid": "CanvasText",
+        "--decorative": "Canvas",
+        "--chart-1": "LinkText",
+        "--chart-2": "CanvasText",
+        "--chart-3": "VisitedText",
+        "--chart-4": "CanvasText",
+        "--chart-5": "LinkText"
+      },
+      "notes": "A different user palette, not a separate author theme. The same keyword mapping is used; only the browser-resolved values differ."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "body-text-on-page",
+      "purpose": "normal-text",
+      "foreground": "--text",
+      "background": "--surface-page",
+      "component": "page body text",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Body copy and headings at normal size."
+    },
+    {
+      "id": "secondary-text-on-page",
+      "purpose": "normal-text",
+      "foreground": "--text-secondary",
+      "background": "--surface-page",
+      "component": "secondary text",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Hints, captions and metadata. Not a disabled state."
+    },
+    {
+      "id": "body-text-on-card",
+      "purpose": "normal-text",
+      "foreground": "--text",
+      "background": "--surface-subtle",
+      "component": "card and raised surface",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Text on the subtle surface used for cards, notices and code blocks."
+    },
+    {
+      "id": "secondary-text-on-card",
+      "purpose": "normal-text",
+      "foreground": "--text-secondary",
+      "background": "--surface-subtle",
+      "component": "card and raised surface",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "link-on-page",
+      "purpose": "normal-text",
+      "foreground": "--link",
+      "background": "--surface-page",
+      "component": "link",
+      "states": [
+        "default",
+        "hover"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Links are also underlined by default, so colour is not the only cue."
+    },
+    {
+      "id": "visited-link-on-page",
+      "purpose": "normal-text",
+      "foreground": "--link-visited",
+      "background": "--surface-page",
+      "component": "visited link",
+      "states": [
+        "visited"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Browsers may restrict readable visited styles for privacy. This pair describes an author-computed value."
+    },
+    {
+      "id": "field-text-on-field",
+      "purpose": "normal-text",
+      "foreground": "--field-text",
+      "background": "--field",
+      "component": "text field",
+      "states": [
+        "default",
+        "focus"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "button-text-on-button",
+      "purpose": "normal-text",
+      "foreground": "--button-text",
+      "background": "--button",
+      "component": "button",
+      "states": [
+        "default",
+        "hover",
+        "active"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Includes the pressed state; the hover state changes the boundary, not the text pair."
+    },
+    {
+      "id": "control-boundary-on-page",
+      "purpose": "non-text",
+      "foreground": "--field-border",
+      "background": "--surface-page",
+      "component": "form control boundary",
+      "states": [
+        "default",
+        "hover"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "A boundary that is the only way to identify the control must reach 3:1. A clearly visible native control may rely on the user agent."
+    },
+    {
+      "id": "card-boundary-on-page",
+      "purpose": "non-text",
+      "foreground": "--boundary",
+      "background": "--surface-page",
+      "component": "card and dialog boundary",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Only required when the boundary is needed to perceive the component. Decorative dividers are excluded."
+    },
+    {
+      "id": "button-boundary-on-page",
+      "purpose": "non-text",
+      "foreground": "--button-border",
+      "background": "--surface-page",
+      "component": "button boundary",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "A solid button can be identified by its fill; the boundary pair is measured because the reference implementation draws one."
+    },
+    {
+      "id": "focus-indicator-on-page",
+      "purpose": "non-text",
+      "foreground": "--focus",
+      "background": "--surface-page",
+      "component": "focus indicator",
+      "states": [
+        "focus-visible"
+      ],
+      "criterion": "2.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "SC 2.4.11 requires a 3:1 change between focused and unfocused states. The ring is drawn with an offset so the gap shows the page surface. SC 2.4.13 (AAA) additionally constrains area and continuity; it is not claimed here."
+    },
+    {
+      "id": "selected-text-on-selected",
+      "purpose": "normal-text",
+      "foreground": "--selected-text",
+      "background": "--selected",
+      "component": "selected item",
+      "states": [
+        "selected",
+        "checked"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Selection is also conveyed by a checkmark or explicit label, never by fill colour alone."
+    },
+    {
+      "id": "current-indicator-on-page",
+      "purpose": "non-text",
+      "foreground": "--current",
+      "background": "--surface-page",
+      "component": "current navigation item",
+      "states": [
+        "current"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "The current item also uses text weight and a border, so this is a strengthening cue rather than the only cue."
+    },
+    {
+      "id": "error-text-on-error-surface",
+      "purpose": "normal-text",
+      "foreground": "--error",
+      "background": "--error-surface",
+      "component": "error message",
+      "states": [
+        "invalid",
+        "error"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Error text also begins with the word \"Error\" and an icon with a text alternative."
+    },
+    {
+      "id": "warning-text-on-warning-surface",
+      "purpose": "normal-text",
+      "foreground": "--warning",
+      "background": "--warning-surface",
+      "component": "warning message",
+      "states": [
+        "warning"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "success-text-on-success-surface",
+      "purpose": "normal-text",
+      "foreground": "--success",
+      "background": "--success-surface",
+      "component": "success message",
+      "states": [
+        "success"
+      ],
+      "criterion": "1.4.3",
+      "minimumContrast": 4.5,
+      "enhancement": {
+        "condition": "prefers-contrast: more",
+        "criterion": "1.4.6",
+        "targetContrast": 7
+      },
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "error-icon-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--error",
+      "background": "--surface-page",
+      "component": "status icon",
+      "states": [
+        "error"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "The icon is supplementary; the message text carries the meaning."
+    },
+    {
+      "id": "warning-icon-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--warning",
+      "background": "--surface-page",
+      "component": "status icon",
+      "states": [
+        "warning"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "success-icon-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--success",
+      "background": "--surface-page",
+      "component": "status icon",
+      "states": [
+        "success"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": null
+    },
+    {
+      "id": "meaningful-graphic-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--graphic",
+      "background": "--surface-page",
+      "component": "meaningful graphic",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Graphics needed to understand content. Purely decorative graphics are excluded."
+    },
+    {
+      "id": "chart-1-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--chart-1",
+      "background": "--surface-page",
+      "component": "chart series 1",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."
+    },
+    {
+      "id": "chart-2-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--chart-2",
+      "background": "--surface-page",
+      "component": "chart series 2",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."
+    },
+    {
+      "id": "chart-3-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--chart-3",
+      "background": "--surface-page",
+      "component": "chart series 3",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."
+    },
+    {
+      "id": "chart-4-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--chart-4",
+      "background": "--surface-page",
+      "component": "chart series 4",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."
+    },
+    {
+      "id": "chart-5-on-page",
+      "purpose": "graphical-object",
+      "foreground": "--chart-5",
+      "background": "--surface-page",
+      "component": "chart series 5",
+      "states": [
+        "default"
+      ],
+      "criterion": "1.4.11",
+      "minimumContrast": 3,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": null,
+      "notes": "Each series also has a distinct marker shape, dash pattern and direct text label, so colour is not the only distinction."
+    },
+    {
+      "id": "disabled-text-on-disabled-surface",
+      "purpose": "disabled",
+      "foreground": "--text-disabled",
+      "background": "--disabled-surface",
+      "component": "disabled control",
+      "states": [
+        "disabled"
+      ],
+      "criterion": "exception",
+      "minimumContrast": null,
+      "enhancement": null,
+      "measurement": "opaque-srgb",
+      "exceptions": "Inactive user interface components are excepted from SC 1.4.3 and SC 1.4.11. This is not a design target.",
+      "notes": "Inactive components are excepted from SC 1.4.3 and 1.4.11. The exception is not a design target; the implementation keeps disabled text legible and explains why a control is unavailable."
+    }
+  ]
+}
