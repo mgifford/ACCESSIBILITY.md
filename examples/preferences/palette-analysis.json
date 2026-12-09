@@ -1,0 +1,2825 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Supplementary categorical palette analysis",
+  "description": "CIEDE2000, OKLab and luminance comparisons for chart series, with Machado CVD simulations. Supplementary design guidance only. Not a WCAG test and not a pass/fail rule.",
+  "source": {
+    "palettes": "palettes.json",
+    "models": "Machado, Oliveira and Fernandes (2009), severity 1.0",
+    "colourSpace": "linear-light sRGB for simulation; CIE Lab (D65) for CIEDE2000; OKLab for ΔEOK"
+  },
+  "reviewThreshold": {
+    "metric": "CIEDE2000",
+    "value": 10,
+    "label": "potentially-ambiguous",
+    "note": "Project review heuristic, not a WCAG threshold. A pair above the threshold is not thereby accessible; a pair below it is not automatically a failure."
+  },
+  "themes": [
+    {
+      "id": "light",
+      "label": "Light",
+      "requirement": "aa",
+      "surface": "#ffffff",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#0b5f8a",
+          "contrastOnSurface": 6.958,
+          "contrastOnSurfaceDisplay": "6.95:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#8a3b00",
+          "contrastOnSurface": 7.759842,
+          "contrastOnSurfaceDisplay": "7.75:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#4b3f9e",
+          "contrastOnSurface": 8.386922,
+          "contrastOnSurfaceDisplay": "8.38:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#0f6b4f",
+          "contrastOnSurface": 6.488907,
+          "contrastOnSurfaceDisplay": "6.48:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#8a1f5c",
+          "contrastOnSurface": 8.637743,
+          "contrastOnSurfaceDisplay": "8.63:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 43.6508,
+            "deltaEOK": 0.2224,
+            "luminanceContrast": 1.1152,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 18.0125,
+            "deltaEOK": 0.1086,
+            "luminanceContrast": 1.2054,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 29.2923,
+            "deltaEOK": 0.1147,
+            "luminanceContrast": 1.0723,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 41.7219,
+            "deltaEOK": 0.2132,
+            "luminanceContrast": 1.2414,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 44.7777,
+            "deltaEOK": 0.2404,
+            "luminanceContrast": 1.0808,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 44.9554,
+            "deltaEOK": 0.1868,
+            "luminanceContrast": 1.1959,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 33.9139,
+            "deltaEOK": 0.1362,
+            "luminanceContrast": 1.1131,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 40.4401,
+            "deltaEOK": 0.2113,
+            "luminanceContrast": 1.2925,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 22.4543,
+            "deltaEOK": 0.1653,
+            "luminanceContrast": 1.0299,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 61.2419,
+            "deltaEOK": 0.248,
+            "luminanceContrast": 1.3312,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 42.3588,
+            "deltaEOK": 0.1827,
+            "luminanceContrast": 1.4631,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 8.5222,
+            "deltaEOK": 0.0871,
+            "luminanceContrast": 1.2422,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 29.9508,
+            "deltaEOK": 0.1109,
+            "luminanceContrast": 1.0525,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 11.3934,
+            "deltaEOK": 0.1179,
+            "luminanceContrast": 1.6325,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 50.1716,
+            "deltaEOK": 0.2293,
+            "luminanceContrast": 1.1779,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 15.3374,
+            "deltaEOK": 0.1121,
+            "luminanceContrast": 1.54,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 37.4406,
+            "deltaEOK": 0.1388,
+            "luminanceContrast": 1.1158,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.8389,
+            "deltaEOK": 0.1887,
+            "luminanceContrast": 1.3074,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 11.805,
+            "deltaEOK": 0.1147,
+            "luminanceContrast": 1.3142,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 28.7468,
+            "deltaEOK": 0.1538,
+            "luminanceContrast": 1.7183,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 45.8429,
+            "deltaEOK": 0.1855,
+            "luminanceContrast": 1.0499,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 5.7607,
+            "deltaEOK": 0.0658,
+            "luminanceContrast": 1.1549,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 26.2264,
+            "deltaEOK": 0.1082,
+            "luminanceContrast": 1.0845,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 15.1549,
+            "deltaEOK": 0.0803,
+            "luminanceContrast": 1.042,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 53.1754,
+            "deltaEOK": 0.2425,
+            "luminanceContrast": 1.2125,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 18.2372,
+            "deltaEOK": 0.0806,
+            "luminanceContrast": 1.033,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 28.6999,
+            "deltaEOK": 0.1095,
+            "luminanceContrast": 1.094,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 31.9865,
+            "deltaEOK": 0.17,
+            "luminanceContrast": 1.2525,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 19.3523,
+            "deltaEOK": 0.1378,
+            "luminanceContrast": 1.1083,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 10.3743,
+            "deltaEOK": 0.0394,
+            "luminanceContrast": 1.1301,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 48.3441,
+            "deltaEOK": 0.229,
+            "luminanceContrast": 1.2243,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 12.8537,
+            "deltaEOK": 0.0648,
+            "luminanceContrast": 1.2652,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 5.427,
+            "deltaEOK": 0.0195,
+            "luminanceContrast": 1.0011,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 54.8789,
+            "deltaEOK": 0.2428,
+            "luminanceContrast": 1.3341,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 42.3845,
+            "deltaEOK": 0.2015,
+            "luminanceContrast": 1.0335,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 51.9232,
+            "deltaEOK": 0.2295,
+            "luminanceContrast": 1.223,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 6.091,
+            "deltaEOK": 0.0323,
+            "luminanceContrast": 1.0897,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 16.9542,
+            "deltaEOK": 0.0744,
+            "luminanceContrast": 1.2639,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 42.6382,
+            "deltaEOK": 0.208,
+            "luminanceContrast": 1.0544,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 55.0839,
+            "deltaEOK": 0.2452,
+            "luminanceContrast": 1.3327,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 2.4663,
+            "deltaEOK": 0.0254,
+            "luminanceContrast": 1.1155,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 4.1916,
+            "deltaEOK": 0.0438,
+            "luminanceContrast": 1.2068,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 1.8007,
+            "deltaEOK": 0.0179,
+            "luminanceContrast": 1.0803,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 4.5332,
+            "deltaEOK": 0.0475,
+            "luminanceContrast": 1.2259,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 1.7266,
+            "deltaEOK": 0.0184,
+            "luminanceContrast": 1.0818,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 4.2656,
+            "deltaEOK": 0.0433,
+            "luminanceContrast": 1.2051,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 2.0686,
+            "deltaEOK": 0.0221,
+            "luminanceContrast": 1.099,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 5.989,
+            "deltaEOK": 0.0617,
+            "luminanceContrast": 1.3037,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 0.3421,
+            "deltaEOK": 0.0037,
+            "luminanceContrast": 1.0159,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 6.3302,
+            "deltaEOK": 0.0654,
+            "luminanceContrast": 1.3244,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "light-more",
+      "label": "Light, increased contrast",
+      "requirement": "enhanced",
+      "surface": "#ffffff",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#00456a",
+          "contrastOnSurface": 10.197292,
+          "contrastOnSurfaceDisplay": "10.19:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#6b2c00",
+          "contrastOnSurface": 10.577039,
+          "contrastOnSurfaceDisplay": "10.57:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#33258c",
+          "contrastOnSurface": 11.770782,
+          "contrastOnSurfaceDisplay": "11.77:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#0a4f38",
+          "contrastOnSurface": 9.596036,
+          "contrastOnSurfaceDisplay": "9.59:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#6b1245",
+          "contrastOnSurface": 11.682135,
+          "contrastOnSurfaceDisplay": "11.68:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 39.3794,
+            "deltaEOK": 0.1886,
+            "luminanceContrast": 1.0372,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 15.9052,
+            "deltaEOK": 0.1102,
+            "luminanceContrast": 1.1543,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 27.5767,
+            "deltaEOK": 0.1016,
+            "luminanceContrast": 1.0627,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 35.9489,
+            "deltaEOK": 0.1811,
+            "luminanceContrast": 1.1456,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 43.3728,
+            "deltaEOK": 0.2386,
+            "luminanceContrast": 1.1129,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 39.9704,
+            "deltaEOK": 0.1527,
+            "luminanceContrast": 1.1022,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 29.9193,
+            "deltaEOK": 0.1152,
+            "luminanceContrast": 1.1045,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 39.7281,
+            "deltaEOK": 0.2073,
+            "luminanceContrast": 1.2266,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 21.9388,
+            "deltaEOK": 0.1704,
+            "luminanceContrast": 1.0076,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 54.0696,
+            "deltaEOK": 0.2078,
+            "luminanceContrast": 1.2174,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 37.8211,
+            "deltaEOK": 0.1513,
+            "luminanceContrast": 1.2891,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 7.7469,
+            "deltaEOK": 0.0831,
+            "luminanceContrast": 1.1044,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 27.2907,
+            "deltaEOK": 0.0979,
+            "luminanceContrast": 1.0405,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 8.8873,
+            "deltaEOK": 0.0963,
+            "luminanceContrast": 1.4402,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 48.9651,
+            "deltaEOK": 0.2205,
+            "luminanceContrast": 1.1672,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 11.904,
+            "deltaEOK": 0.083,
+            "luminanceContrast": 1.3413,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 33.1817,
+            "deltaEOK": 0.1176,
+            "luminanceContrast": 1.1172,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.2564,
+            "deltaEOK": 0.1797,
+            "luminanceContrast": 1.1491,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 12.8919,
+            "deltaEOK": 0.1278,
+            "luminanceContrast": 1.3041,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 24.6792,
+            "deltaEOK": 0.1258,
+            "luminanceContrast": 1.4985,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 41.9803,
+            "deltaEOK": 0.1614,
+            "luminanceContrast": 1.1029,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 6.5295,
+            "deltaEOK": 0.0702,
+            "luminanceContrast": 1.0495,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 24.6275,
+            "deltaEOK": 0.0983,
+            "luminanceContrast": 1.0856,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 14.919,
+            "deltaEOK": 0.0731,
+            "luminanceContrast": 1.0062,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 52.389,
+            "deltaEOK": 0.2306,
+            "luminanceContrast": 1.1575,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 16.1597,
+            "deltaEOK": 0.065,
+            "luminanceContrast": 1.016,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 24.4049,
+            "deltaEOK": 0.0913,
+            "luminanceContrast": 1.0961,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 32.527,
+            "deltaEOK": 0.1682,
+            "luminanceContrast": 1.1393,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 20.3764,
+            "deltaEOK": 0.1432,
+            "luminanceContrast": 1.056,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 8.8332,
+            "deltaEOK": 0.03,
+            "luminanceContrast": 1.0789,
+            "review": "potentially-ambiguous"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 43.0507,
+            "deltaEOK": 0.1891,
+            "luminanceContrast": 1.1266,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 10.5113,
+            "deltaEOK": 0.0469,
+            "luminanceContrast": 1.1698,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 5.0569,
+            "deltaEOK": 0.0171,
+            "luminanceContrast": 1.0014,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 47.1633,
+            "deltaEOK": 0.2029,
+            "luminanceContrast": 1.2155,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 42.0636,
+            "deltaEOK": 0.1887,
+            "luminanceContrast": 1.0384,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 46.1824,
+            "deltaEOK": 0.1897,
+            "luminanceContrast": 1.1281,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 5.021,
+            "deltaEOK": 0.0281,
+            "luminanceContrast": 1.079,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 15.1811,
+            "deltaEOK": 0.059,
+            "luminanceContrast": 1.1714,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 42.7787,
+            "deltaEOK": 0.1963,
+            "luminanceContrast": 1.039,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 48.8118,
+            "deltaEOK": 0.205,
+            "luminanceContrast": 1.2172,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 0.6608,
+            "deltaEOK": 0.0076,
+            "luminanceContrast": 1.0316,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 2.949,
+            "deltaEOK": 0.0346,
+            "luminanceContrast": 1.1487,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 1.3318,
+            "deltaEOK": 0.0151,
+            "luminanceContrast": 1.0647,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 2.949,
+            "deltaEOK": 0.0346,
+            "luminanceContrast": 1.1487,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 2.2884,
+            "deltaEOK": 0.027,
+            "luminanceContrast": 1.1135,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 1.9925,
+            "deltaEOK": 0.0227,
+            "luminanceContrast": 1.0983,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 2.2884,
+            "deltaEOK": 0.027,
+            "luminanceContrast": 1.1135,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 4.2797,
+            "deltaEOK": 0.0497,
+            "luminanceContrast": 1.223,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 0,
+            "deltaEOK": 0,
+            "luminanceContrast": 1,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 4.2797,
+            "deltaEOK": 0.0497,
+            "luminanceContrast": 1.223,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "light-less",
+      "label": "Light, reduced contrast",
+      "requirement": "aa",
+      "surface": "#f6f3ec",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#14506b",
+          "contrastOnSurface": 7.930488,
+          "contrastOnSurfaceDisplay": "7.93:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#7a3600",
+          "contrastOnSurface": 8.0461,
+          "contrastOnSurfaceDisplay": "8.04:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#43358f",
+          "contrastOnSurface": 8.836434,
+          "contrastOnSurfaceDisplay": "8.83:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#135c40",
+          "contrastOnSurface": 7.19827,
+          "contrastOnSurfaceDisplay": "7.19:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#7a1a4f",
+          "contrastOnSurface": 9.074922,
+          "contrastOnSurfaceDisplay": "9.07:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 40.473,
+            "deltaEOK": 0.1849,
+            "luminanceContrast": 1.0146,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 16.2334,
+            "deltaEOK": 0.1138,
+            "luminanceContrast": 1.1142,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 25.6554,
+            "deltaEOK": 0.0929,
+            "luminanceContrast": 1.1017,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 39.14,
+            "deltaEOK": 0.1873,
+            "luminanceContrast": 1.1443,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 43.8347,
+            "deltaEOK": 0.2256,
+            "luminanceContrast": 1.0982,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 41.2939,
+            "deltaEOK": 0.1625,
+            "luminanceContrast": 1.1178,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 32.4189,
+            "deltaEOK": 0.1258,
+            "luminanceContrast": 1.1279,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 39.8682,
+            "deltaEOK": 0.2022,
+            "luminanceContrast": 1.2276,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 21.6746,
+            "deltaEOK": 0.1551,
+            "luminanceContrast": 1.027,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 57.2081,
+            "deltaEOK": 0.2243,
+            "luminanceContrast": 1.2607,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 36.1076,
+            "deltaEOK": 0.1399,
+            "luminanceContrast": 1.2712,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 10.656,
+            "deltaEOK": 0.0936,
+            "luminanceContrast": 1.1233,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 26.1106,
+            "deltaEOK": 0.0883,
+            "luminanceContrast": 1.0894,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 8.1076,
+            "deltaEOK": 0.0919,
+            "luminanceContrast": 1.4581,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 48.6088,
+            "deltaEOK": 0.2154,
+            "luminanceContrast": 1.1317,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 12.4807,
+            "deltaEOK": 0.0874,
+            "luminanceContrast": 1.3849,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 34.8818,
+            "deltaEOK": 0.1273,
+            "luminanceContrast": 1.147,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.834,
+            "deltaEOK": 0.179,
+            "luminanceContrast": 1.2237,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 12.2492,
+            "deltaEOK": 0.1149,
+            "luminanceContrast": 1.2981,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 26.9915,
+            "deltaEOK": 0.1376,
+            "luminanceContrast": 1.5885,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 40.6761,
+            "deltaEOK": 0.1547,
+            "luminanceContrast": 1.1345,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 8.0008,
+            "deltaEOK": 0.0769,
+            "luminanceContrast": 1.0632,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 23.6666,
+            "deltaEOK": 0.0867,
+            "luminanceContrast": 1.1064,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 12.785,
+            "deltaEOK": 0.0563,
+            "luminanceContrast": 1.0114,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 51.5296,
+            "deltaEOK": 0.2271,
+            "luminanceContrast": 1.2062,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 16.3031,
+            "deltaEOK": 0.07,
+            "luminanceContrast": 1.0254,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 25.7636,
+            "deltaEOK": 0.1009,
+            "luminanceContrast": 1.1217,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 32.4401,
+            "deltaEOK": 0.1615,
+            "luminanceContrast": 1.1764,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 20.8177,
+            "deltaEOK": 0.132,
+            "luminanceContrast": 1.0753,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 10.1553,
+            "deltaEOK": 0.0347,
+            "luminanceContrast": 1.0939,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 45.1859,
+            "deltaEOK": 0.2018,
+            "luminanceContrast": 1.0692,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 12.8993,
+            "deltaEOK": 0.0475,
+            "luminanceContrast": 1.1314,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 5.0043,
+            "deltaEOK": 0.021,
+            "luminanceContrast": 1.0604,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 49.5726,
+            "deltaEOK": 0.2174,
+            "luminanceContrast": 1.1863,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 39.0888,
+            "deltaEOK": 0.1816,
+            "luminanceContrast": 1.0582,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 48.6289,
+            "deltaEOK": 0.2047,
+            "luminanceContrast": 1.1337,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 5.7778,
+            "deltaEOK": 0.0343,
+            "luminanceContrast": 1.1096,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 17.2171,
+            "deltaEOK": 0.067,
+            "luminanceContrast": 1.1997,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 39.6403,
+            "deltaEOK": 0.1906,
+            "luminanceContrast": 1.0485,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 51.9411,
+            "deltaEOK": 0.2231,
+            "luminanceContrast": 1.2579,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 0.34,
+            "deltaEOK": 0.0037,
+            "luminanceContrast": 1.0159,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 2.3595,
+            "deltaEOK": 0.0262,
+            "luminanceContrast": 1.1165,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 2.062,
+            "deltaEOK": 0.0221,
+            "luminanceContrast": 1.0991,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 3.0251,
+            "deltaEOK": 0.0337,
+            "luminanceContrast": 1.152,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 2.0196,
+            "deltaEOK": 0.0225,
+            "luminanceContrast": 1.099,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 2.4019,
+            "deltaEOK": 0.0258,
+            "luminanceContrast": 1.1165,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 2.6852,
+            "deltaEOK": 0.03,
+            "luminanceContrast": 1.134,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 4.4201,
+            "deltaEOK": 0.0483,
+            "luminanceContrast": 1.2271,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 0.6659,
+            "deltaEOK": 0.0076,
+            "luminanceContrast": 1.0318,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 5.085,
+            "deltaEOK": 0.0559,
+            "luminanceContrast": 1.2661,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark",
+      "label": "Dark",
+      "requirement": "aa",
+      "surface": "#0d1117",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#79c7f2",
+          "contrastOnSurface": 10.15128,
+          "contrastOnSurfaceDisplay": "10.15:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#ffab73",
+          "contrastOnSurface": 10.205535,
+          "contrastOnSurfaceDisplay": "10.20:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#b9a8ff",
+          "contrastOnSurface": 9.108975,
+          "contrastOnSurfaceDisplay": "9.10:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#7fdcb0",
+          "contrastOnSurface": 11.504916,
+          "contrastOnSurfaceDisplay": "11.50:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#ff9fc9",
+          "contrastOnSurface": 9.962163,
+          "contrastOnSurfaceDisplay": "9.96:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 43.8985,
+            "deltaEOK": 0.2213,
+            "luminanceContrast": 1.0053,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 21.5457,
+            "deltaEOK": 0.1111,
+            "luminanceContrast": 1.1144,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 30.6497,
+            "deltaEOK": 0.1259,
+            "luminanceContrast": 1.1333,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 45.3019,
+            "deltaEOK": 0.1922,
+            "luminanceContrast": 1.019,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 42.1271,
+            "deltaEOK": 0.2167,
+            "luminanceContrast": 1.1204,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 43.4515,
+            "deltaEOK": 0.1887,
+            "luminanceContrast": 1.1273,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 31.3037,
+            "deltaEOK": 0.1258,
+            "luminanceContrast": 1.0244,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 40.8433,
+            "deltaEOK": 0.216,
+            "luminanceContrast": 1.263,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 21.4791,
+            "deltaEOK": 0.1281,
+            "luminanceContrast": 1.0937,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 60.301,
+            "deltaEOK": 0.2332,
+            "luminanceContrast": 1.1549,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 40.3177,
+            "deltaEOK": 0.1711,
+            "luminanceContrast": 1.2217,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 7.5273,
+            "deltaEOK": 0.0674,
+            "luminanceContrast": 1.1903,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 31.8622,
+            "deltaEOK": 0.1194,
+            "luminanceContrast": 1.1126,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 8.1805,
+            "deltaEOK": 0.0701,
+            "luminanceContrast": 1.2323,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 46.1459,
+            "deltaEOK": 0.2036,
+            "luminanceContrast": 1.0264,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 11.3404,
+            "deltaEOK": 0.1016,
+            "luminanceContrast": 1.3593,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 32.8512,
+            "deltaEOK": 0.1266,
+            "luminanceContrast": 1.0086,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.9452,
+            "deltaEOK": 0.1786,
+            "luminanceContrast": 1.3243,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 12.1442,
+            "deltaEOK": 0.0788,
+            "luminanceContrast": 1.0353,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 26.0704,
+            "deltaEOK": 0.1232,
+            "luminanceContrast": 1.371,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 45.0499,
+            "deltaEOK": 0.1936,
+            "luminanceContrast": 1.1456,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 3.8851,
+            "deltaEOK": 0.0336,
+            "luminanceContrast": 1.0653,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 28.555,
+            "deltaEOK": 0.1166,
+            "luminanceContrast": 1.142,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 16.6025,
+            "deltaEOK": 0.0832,
+            "luminanceContrast": 1.1075,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 49.1043,
+            "deltaEOK": 0.2248,
+            "luminanceContrast": 1.2204,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 15.4303,
+            "deltaEOK": 0.0804,
+            "luminanceContrast": 1.0031,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 25.5426,
+            "deltaEOK": 0.113,
+            "luminanceContrast": 1.0344,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 31.968,
+            "deltaEOK": 0.1493,
+            "luminanceContrast": 1.2166,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 20.0573,
+            "deltaEOK": 0.1162,
+            "luminanceContrast": 1.1799,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 10.9914,
+            "deltaEOK": 0.0336,
+            "luminanceContrast": 1.0311,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 52.4502,
+            "deltaEOK": 0.2433,
+            "luminanceContrast": 1.0872,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 21.6213,
+            "deltaEOK": 0.112,
+            "luminanceContrast": 1.0988,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 6.0645,
+            "deltaEOK": 0.0437,
+            "luminanceContrast": 1.1214,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 64.4248,
+            "deltaEOK": 0.2425,
+            "luminanceContrast": 1.0676,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 29.4218,
+            "deltaEOK": 0.1387,
+            "luminanceContrast": 1.0107,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 53.0459,
+            "deltaEOK": 0.2288,
+            "luminanceContrast": 1.2192,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 5.3055,
+            "deltaEOK": 0.0226,
+            "luminanceContrast": 1.0183,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 23.0063,
+            "deltaEOK": 0.1125,
+            "luminanceContrast": 1.2323,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 28.6549,
+            "deltaEOK": 0.1353,
+            "luminanceContrast": 1.0293,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 55.0221,
+            "deltaEOK": 0.229,
+            "luminanceContrast": 1.1972,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 0,
+            "deltaEOK": 0,
+            "luminanceContrast": 1,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 2.6718,
+            "deltaEOK": 0.0316,
+            "luminanceContrast": 1.1155,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 3.037,
+            "deltaEOK": 0.0375,
+            "luminanceContrast": 1.134,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 0.5237,
+            "deltaEOK": 0.0063,
+            "luminanceContrast": 1.0218,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 2.6718,
+            "deltaEOK": 0.0316,
+            "luminanceContrast": 1.1155,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 3.037,
+            "deltaEOK": 0.0375,
+            "luminanceContrast": 1.134,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 0.5237,
+            "deltaEOK": 0.0063,
+            "luminanceContrast": 1.0218,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 5.706,
+            "deltaEOK": 0.0691,
+            "luminanceContrast": 1.265,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 2.1483,
+            "deltaEOK": 0.0253,
+            "luminanceContrast": 1.0918,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 3.5604,
+            "deltaEOK": 0.0438,
+            "luminanceContrast": 1.1587,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-more",
+      "label": "Dark, increased contrast",
+      "requirement": "enhanced",
+      "surface": "#000000",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#9ad6ff",
+          "contrastOnSurface": 13.436632,
+          "contrastOnSurfaceDisplay": "13.43:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#ffc09a",
+          "contrastOnSurface": 13.258474,
+          "contrastOnSurfaceDisplay": "13.25:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#cdbcff",
+          "contrastOnSurface": 12.233115,
+          "contrastOnSurfaceDisplay": "12.23:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#a0f0c8",
+          "contrastOnSurface": 15.792778,
+          "contrastOnSurfaceDisplay": "15.79:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#ffb8d8",
+          "contrastOnSurface": 13.099769,
+          "contrastOnSurfaceDisplay": "13.09:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 37.7324,
+            "deltaEOK": 0.1724,
+            "luminanceContrast": 1.0134,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 19.8701,
+            "deltaEOK": 0.0873,
+            "luminanceContrast": 1.0984,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 29.2546,
+            "deltaEOK": 0.1206,
+            "luminanceContrast": 1.1754,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 37.8323,
+            "deltaEOK": 0.1451,
+            "luminanceContrast": 1.0257,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 34.698,
+            "deltaEOK": 0.1571,
+            "luminanceContrast": 1.0838,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 37.8533,
+            "deltaEOK": 0.1556,
+            "luminanceContrast": 1.1911,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 24.9928,
+            "deltaEOK": 0.0923,
+            "luminanceContrast": 1.0121,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.3142,
+            "deltaEOK": 0.1855,
+            "luminanceContrast": 1.291,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 17.0981,
+            "deltaEOK": 0.0886,
+            "luminanceContrast": 1.0708,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 52.294,
+            "deltaEOK": 0.1902,
+            "luminanceContrast": 1.2056,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 33.7854,
+            "deltaEOK": 0.134,
+            "luminanceContrast": 1.1782,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 5.1873,
+            "deltaEOK": 0.0518,
+            "luminanceContrast": 1.1635,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 29.323,
+            "deltaEOK": 0.1133,
+            "luminanceContrast": 1.1642,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 7.7554,
+            "deltaEOK": 0.0593,
+            "luminanceContrast": 1.175,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 37.3409,
+            "deltaEOK": 0.1473,
+            "luminanceContrast": 1.0127,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 8.7152,
+            "deltaEOK": 0.1012,
+            "luminanceContrast": 1.3717,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 26.4736,
+            "deltaEOK": 0.0915,
+            "luminanceContrast": 1.0028,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 33.5514,
+            "deltaEOK": 0.1572,
+            "luminanceContrast": 1.3545,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 10.3917,
+            "deltaEOK": 0.0563,
+            "luminanceContrast": 1.0099,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 23.3362,
+            "deltaEOK": 0.12,
+            "luminanceContrast": 1.3679,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 38.7753,
+            "deltaEOK": 0.1529,
+            "luminanceContrast": 1.0843,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 1.5445,
+            "deltaEOK": 0.0166,
+            "luminanceContrast": 1.0524,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 26.9011,
+            "deltaEOK": 0.111,
+            "luminanceContrast": 1.1777,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 15.0974,
+            "deltaEOK": 0.0716,
+            "luminanceContrast": 1.0681,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 39.8515,
+            "deltaEOK": 0.162,
+            "luminanceContrast": 1.1412,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 11.4332,
+            "deltaEOK": 0.0585,
+            "luminanceContrast": 1.0861,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 21.6715,
+            "deltaEOK": 0.0826,
+            "luminanceContrast": 1.0152,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 27.9923,
+            "deltaEOK": 0.124,
+            "luminanceContrast": 1.2394,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 16.0855,
+            "deltaEOK": 0.0828,
+            "luminanceContrast": 1.124,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 10.7665,
+            "deltaEOK": 0.043,
+            "luminanceContrast": 1.1026,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 44.9571,
+            "deltaEOK": 0.1863,
+            "luminanceContrast": 1.0779,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 24.3513,
+            "deltaEOK": 0.0998,
+            "luminanceContrast": 1.0929,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 6.4818,
+            "deltaEOK": 0.0521,
+            "luminanceContrast": 1.1643,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 54.2187,
+            "deltaEOK": 0.1852,
+            "luminanceContrast": 1.0615,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 21.7265,
+            "deltaEOK": 0.0922,
+            "luminanceContrast": 1.0139,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 46.6756,
+            "deltaEOK": 0.1864,
+            "luminanceContrast": 1.255,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 4.2854,
+            "deltaEOK": 0.0171,
+            "luminanceContrast": 1.0155,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 25.3526,
+            "deltaEOK": 0.1157,
+            "luminanceContrast": 1.2725,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 21.092,
+            "deltaEOK": 0.0896,
+            "luminanceContrast": 1.0296,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 48.2983,
+            "deltaEOK": 0.1859,
+            "luminanceContrast": 1.2359,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 0.483,
+            "deltaEOK": 0.0062,
+            "luminanceContrast": 1.0204,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 2.2089,
+            "deltaEOK": 0.028,
+            "luminanceContrast": 1.0964,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 3.7122,
+            "deltaEOK": 0.0491,
+            "luminanceContrast": 1.1691,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 0.7262,
+            "deltaEOK": 0.0093,
+            "luminanceContrast": 1.0308,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 1.726,
+            "deltaEOK": 0.0218,
+            "luminanceContrast": 1.0745,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 4.1948,
+            "deltaEOK": 0.0553,
+            "luminanceContrast": 1.1929,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 0.2432,
+            "deltaEOK": 0.0031,
+            "luminanceContrast": 1.0102,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 5.9183,
+            "deltaEOK": 0.0771,
+            "luminanceContrast": 1.2818,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 1.4829,
+            "deltaEOK": 0.0187,
+            "luminanceContrast": 1.0636,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 4.4377,
+            "deltaEOK": 0.0584,
+            "luminanceContrast": 1.2051,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-less",
+      "label": "Dark, reduced contrast",
+      "requirement": "aa",
+      "surface": "#1a1c20",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#9ec9df",
+          "contrastOnSurface": 9.646767,
+          "contrastOnSurfaceDisplay": "9.64:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#e0aa84",
+          "contrastOnSurface": 8.329431,
+          "contrastOnSurfaceDisplay": "8.32:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#b9aee0",
+          "contrastOnSurface": 8.281583,
+          "contrastOnSurfaceDisplay": "8.28:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#93ceb0",
+          "contrastOnSurface": 9.502178,
+          "contrastOnSurfaceDisplay": "9.50:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#e0a4bd",
+          "contrastOnSurface": 8.298502,
+          "contrastOnSurfaceDisplay": "8.29:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 32.9659,
+            "deltaEOK": 0.1406,
+            "luminanceContrast": 1.1582,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 19.6825,
+            "deltaEOK": 0.0773,
+            "luminanceContrast": 1.1648,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 21.4112,
+            "deltaEOK": 0.0751,
+            "luminanceContrast": 1.0152,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 35.297,
+            "deltaEOK": 0.1202,
+            "luminanceContrast": 1.1625,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 32.141,
+            "deltaEOK": 0.1337,
+            "luminanceContrast": 1.0058,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 33.401,
+            "deltaEOK": 0.1266,
+            "luminanceContrast": 1.1408,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 23.9956,
+            "deltaEOK": 0.0846,
+            "luminanceContrast": 1.0037,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 32.4299,
+            "deltaEOK": 0.1358,
+            "luminanceContrast": 1.1474,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 15.5839,
+            "deltaEOK": 0.072,
+            "luminanceContrast": 1.002,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 46.6287,
+            "deltaEOK": 0.1526,
+            "luminanceContrast": 1.145,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 29.1271,
+            "deltaEOK": 0.1275,
+            "luminanceContrast": 1.3146,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 7.6115,
+            "deltaEOK": 0.0638,
+            "luminanceContrast": 1.2114,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 22.5214,
+            "deltaEOK": 0.0698,
+            "luminanceContrast": 1.0146,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 7.2693,
+            "deltaEOK": 0.0772,
+            "luminanceContrast": 1.2974,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 34.7622,
+            "deltaEOK": 0.1321,
+            "luminanceContrast": 1.0852,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 9.0535,
+            "deltaEOK": 0.0806,
+            "luminanceContrast": 1.2957,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 24.4612,
+            "deltaEOK": 0.0845,
+            "luminanceContrast": 1.0133,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 28.5479,
+            "deltaEOK": 0.1124,
+            "luminanceContrast": 1.194,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 9.6598,
+            "deltaEOK": 0.0498,
+            "luminanceContrast": 1.071,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 19.4447,
+            "deltaEOK": 0.0894,
+            "luminanceContrast": 1.2787,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 33.0185,
+            "deltaEOK": 0.1211,
+            "luminanceContrast": 1.0674,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 4.5346,
+            "deltaEOK": 0.0392,
+            "luminanceContrast": 1.1288,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 19.4121,
+            "deltaEOK": 0.064,
+            "luminanceContrast": 1.016,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 11.3134,
+            "deltaEOK": 0.0473,
+            "luminanceContrast": 1.0728,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 36.3412,
+            "deltaEOK": 0.1373,
+            "luminanceContrast": 1.0575,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 12.6564,
+            "deltaEOK": 0.0578,
+            "luminanceContrast": 1.0506,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 19.9818,
+            "deltaEOK": 0.0771,
+            "luminanceContrast": 1.0051,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 22.71,
+            "deltaEOK": 0.0864,
+            "luminanceContrast": 1.111,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 14.2302,
+            "deltaEOK": 0.0614,
+            "luminanceContrast": 1.0522,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 7.6131,
+            "deltaEOK": 0.0265,
+            "luminanceContrast": 1.0559,
+            "review": "potentially-ambiguous"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 42.4088,
+            "deltaEOK": 0.1659,
+            "luminanceContrast": 1.1676,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 19.1146,
+            "deltaEOK": 0.0739,
+            "luminanceContrast": 1.1529,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 4.0399,
+            "deltaEOK": 0.016,
+            "luminanceContrast": 1.0216,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 46.5873,
+            "deltaEOK": 0.1564,
+            "luminanceContrast": 1.165,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 23.6702,
+            "deltaEOK": 0.1008,
+            "luminanceContrast": 1.0128,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 44.3158,
+            "deltaEOK": 0.1669,
+            "luminanceContrast": 1.1429,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 4.1894,
+            "deltaEOK": 0.0176,
+            "luminanceContrast": 1.0022,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 20.6309,
+            "deltaEOK": 0.0762,
+            "luminanceContrast": 1.1285,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 22.4657,
+            "deltaEOK": 0.0895,
+            "luminanceContrast": 1.0106,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 44.9155,
+            "deltaEOK": 0.1587,
+            "luminanceContrast": 1.1404,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 3.6847,
+            "deltaEOK": 0.0441,
+            "luminanceContrast": 1.1633,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 3.6847,
+            "deltaEOK": 0.0441,
+            "luminanceContrast": 1.1633,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 0.511,
+            "deltaEOK": 0.0063,
+            "luminanceContrast": 1.0213,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 3.6847,
+            "deltaEOK": 0.0441,
+            "luminanceContrast": 1.1633,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 0,
+            "deltaEOK": 0,
+            "luminanceContrast": 1,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 3.1741,
+            "deltaEOK": 0.0378,
+            "luminanceContrast": 1.139,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 0,
+            "deltaEOK": 0,
+            "luminanceContrast": 1,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 3.1741,
+            "deltaEOK": 0.0378,
+            "luminanceContrast": 1.139,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 0,
+            "deltaEOK": 0,
+            "luminanceContrast": 1,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 3.1741,
+            "deltaEOK": 0.0378,
+            "luminanceContrast": 1.139,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-user",
+      "label": "User-selected example palette",
+      "requirement": "informational",
+      "surface": "#fdf6e3",
+      "series": [
+        {
+          "token": "--chart-1",
+          "value": "#00558a",
+          "contrastOnSurface": 7.30126,
+          "contrastOnSurfaceDisplay": "7.30:1"
+        },
+        {
+          "token": "--chart-2",
+          "value": "#8a3b00",
+          "contrastOnSurface": 7.19376,
+          "contrastOnSurfaceDisplay": "7.19:1"
+        },
+        {
+          "token": "--chart-3",
+          "value": "#4b3f9e",
+          "contrastOnSurface": 7.775095,
+          "contrastOnSurfaceDisplay": "7.77:1"
+        },
+        {
+          "token": "--chart-4",
+          "value": "#0f6b4f",
+          "contrastOnSurface": 6.01554,
+          "contrastOnSurfaceDisplay": "6.01:1"
+        },
+        {
+          "token": "--chart-5",
+          "value": "#8a1f5c",
+          "contrastOnSurface": 8.007618,
+          "contrastOnSurfaceDisplay": "8.00:1"
+        }
+      ],
+      "models": {
+        "normal": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 43.4877,
+            "deltaEOK": 0.2322,
+            "luminanceContrast": 1.0149,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 15.7627,
+            "deltaEOK": 0.0922,
+            "luminanceContrast": 1.0649,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 32.2546,
+            "deltaEOK": 0.1357,
+            "luminanceContrast": 1.2137,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 37.8313,
+            "deltaEOK": 0.2112,
+            "luminanceContrast": 1.0967,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 44.7777,
+            "deltaEOK": 0.2404,
+            "luminanceContrast": 1.0808,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 44.9554,
+            "deltaEOK": 0.1868,
+            "luminanceContrast": 1.1959,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 33.9139,
+            "deltaEOK": 0.1362,
+            "luminanceContrast": 1.1131,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 40.4401,
+            "deltaEOK": 0.2113,
+            "luminanceContrast": 1.2925,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 22.4543,
+            "deltaEOK": 0.1653,
+            "luminanceContrast": 1.0299,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 61.2419,
+            "deltaEOK": 0.248,
+            "luminanceContrast": 1.3312,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "protan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 43.9207,
+            "deltaEOK": 0.1843,
+            "luminanceContrast": 1.3099,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 5.3582,
+            "deltaEOK": 0.0612,
+            "luminanceContrast": 1.1121,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 31.9591,
+            "deltaEOK": 0.1298,
+            "luminanceContrast": 1.1756,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 9.936,
+            "deltaEOK": 0.0975,
+            "luminanceContrast": 1.4616,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 50.1716,
+            "deltaEOK": 0.2293,
+            "luminanceContrast": 1.1779,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 15.3374,
+            "deltaEOK": 0.1121,
+            "luminanceContrast": 1.54,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 37.4406,
+            "deltaEOK": 0.1388,
+            "luminanceContrast": 1.1158,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 37.8389,
+            "deltaEOK": 0.1887,
+            "luminanceContrast": 1.3074,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 11.805,
+            "deltaEOK": 0.1147,
+            "luminanceContrast": 1.3142,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 28.7468,
+            "deltaEOK": 0.1538,
+            "luminanceContrast": 1.7183,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "deutan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 48.5975,
+            "deltaEOK": 0.2066,
+            "luminanceContrast": 1.2019,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 3.0147,
+            "deltaEOK": 0.0387,
+            "luminanceContrast": 1.0088,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 28.616,
+            "deltaEOK": 0.134,
+            "luminanceContrast": 1.2416,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 16.9058,
+            "deltaEOK": 0.1001,
+            "luminanceContrast": 1.0986,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 53.1754,
+            "deltaEOK": 0.2425,
+            "luminanceContrast": 1.2125,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 18.2372,
+            "deltaEOK": 0.0806,
+            "luminanceContrast": 1.033,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 28.6999,
+            "deltaEOK": 0.1095,
+            "luminanceContrast": 1.094,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 31.9865,
+            "deltaEOK": 0.17,
+            "luminanceContrast": 1.2525,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 19.3523,
+            "deltaEOK": 0.1378,
+            "luminanceContrast": 1.1083,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 10.3743,
+            "deltaEOK": 0.0394,
+            "luminanceContrast": 1.1301,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "tritan": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 53.8754,
+            "deltaEOK": 0.2242,
+            "luminanceContrast": 1.0992,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 10.4251,
+            "deltaEOK": 0.0435,
+            "luminanceContrast": 1.136,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 7.5175,
+            "deltaEOK": 0.0339,
+            "luminanceContrast": 1.1126,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 53.1252,
+            "deltaEOK": 0.2357,
+            "luminanceContrast": 1.1979,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 42.3845,
+            "deltaEOK": 0.2015,
+            "luminanceContrast": 1.0335,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 51.9232,
+            "deltaEOK": 0.2295,
+            "luminanceContrast": 1.223,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 6.091,
+            "deltaEOK": 0.0323,
+            "luminanceContrast": 1.0897,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 16.9542,
+            "deltaEOK": 0.0744,
+            "luminanceContrast": 1.2639,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 42.6382,
+            "deltaEOK": 0.208,
+            "luminanceContrast": 1.0544,
+            "review": "distinct-in-this-model"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 55.0839,
+            "deltaEOK": 0.2452,
+            "luminanceContrast": 1.3327,
+            "review": "distinct-in-this-model"
+          }
+        ],
+        "greyscale": [
+          {
+            "pair": "--chart-1/--chart-2",
+            "deltaE2000": 0.3476,
+            "deltaEOK": 0.0037,
+            "luminanceContrast": 1.0158,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-3",
+            "deltaE2000": 1.379,
+            "deltaEOK": 0.0147,
+            "luminanceContrast": 1.065,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-4",
+            "deltaE2000": 4.6126,
+            "deltaEOK": 0.047,
+            "luminanceContrast": 1.2241,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-1/--chart-5",
+            "deltaE2000": 1.7211,
+            "deltaEOK": 0.0184,
+            "luminanceContrast": 1.0819,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-3",
+            "deltaE2000": 1.7266,
+            "deltaEOK": 0.0184,
+            "luminanceContrast": 1.0818,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-4",
+            "deltaE2000": 4.2656,
+            "deltaEOK": 0.0433,
+            "luminanceContrast": 1.2051,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-2/--chart-5",
+            "deltaE2000": 2.0686,
+            "deltaEOK": 0.0221,
+            "luminanceContrast": 1.099,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-4",
+            "deltaE2000": 5.989,
+            "deltaEOK": 0.0617,
+            "luminanceContrast": 1.3037,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-3/--chart-5",
+            "deltaE2000": 0.3421,
+            "deltaEOK": 0.0037,
+            "luminanceContrast": 1.0159,
+            "review": "potentially-ambiguous"
+          },
+          {
+            "pair": "--chart-4/--chart-5",
+            "deltaE2000": 6.3302,
+            "deltaEOK": 0.0654,
+            "luminanceContrast": 1.3244,
+            "review": "potentially-ambiguous"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "A colour difference metric cannot establish that a distinction is meaningful or that a palette is accessible.",
+    "The simulation uses one model and one severity; it does not represent any person’s perception.",
+    "The analysis does not account for labels, markers, patterns, line styles, textures or layout, which may resolve an ambiguity.",
+    "Greyscale is a stress test, not an achromatopsia simulation.",
+    "The review threshold is a project heuristic and must not be published as a WCAG requirement."
+  ]
+}

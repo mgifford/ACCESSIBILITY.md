@@ -1,0 +1,414 @@
+{
+  "generatedOn": "2026-12-09",
+  "playwright": "1.65.1",
+  "environment": {
+    "platform": "darwin",
+    "node": "v22.23.5",
+    "note": "Firefox ran with its content sandbox disabled because the harness file sandbox blocks it. This is a harness workaround, not repository policy."
+  },
+  "engines": {
+    "chromium": "159.0.8154.6",
+    "firefox": "159.0",
+    "webkit": "27.2"
+  },
+  "axe": [
+    {
+      "engine": "chromium",
+      "mode": "light",
+      "violations": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "dark",
+      "violations": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "light",
+      "violations": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "dark",
+      "violations": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "light",
+      "violations": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "dark",
+      "violations": []
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "check": "axe-light",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "chromium",
+      "check": "axe-dark",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "chromium",
+      "check": "session-preference-change",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "explicit-theme-precedence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "prefers-contrast-more",
+      "status": "pass",
+      "detail": "21.00:1"
+    },
+    {
+      "engine": "chromium",
+      "check": "site-contrast-less-retains-AA",
+      "status": "pass",
+      "detail": "12.16:1"
+    },
+    {
+      "engine": "chromium",
+      "check": "contrast-more-keeps-dark-scheme",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "enhanced-visual-distinctions",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "reduced-motion",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "reduced-transparency",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "palette-inspector",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "system-colours",
+      "status": "pass",
+      "detail": "19 values resolved"
+    },
+    {
+      "engine": "chromium",
+      "check": "cvd-simulation",
+      "status": "pass",
+      "detail": "#a2b8f1"
+    },
+    {
+      "engine": "chromium",
+      "check": "keyboard-tab-order",
+      "status": "pass",
+      "detail": "Skip link is the first Tab stop."
+    },
+    {
+      "engine": "chromium",
+      "check": "keyboard-focus",
+      "status": "pass",
+      "detail": "7.19:1"
+    },
+    {
+      "engine": "chromium",
+      "check": "reflow-320",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "no-javascript",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "names-and-svg-alternative",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "chromium",
+      "check": "forced-colors",
+      "status": "pass",
+      "detail": "engine enforced the forced palette (emulated media)"
+    },
+    {
+      "engine": "chromium",
+      "check": "forced-colors-focus",
+      "status": "pass",
+      "detail": "3px"
+    },
+    {
+      "engine": "firefox",
+      "check": "axe-light",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "firefox",
+      "check": "axe-dark",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "firefox",
+      "check": "session-preference-change",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "explicit-theme-precedence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "prefers-contrast-more",
+      "status": "unsupported",
+      "detail": "Playwright did not emulate prefers-contrast: more in this engine."
+    },
+    {
+      "engine": "firefox",
+      "check": "site-contrast-less-retains-AA",
+      "status": "pass",
+      "detail": "12.16:1"
+    },
+    {
+      "engine": "firefox",
+      "check": "contrast-more-keeps-dark-scheme",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "enhanced-visual-distinctions",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "reduced-motion",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "reduced-transparency",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "palette-inspector",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "system-colours",
+      "status": "pass",
+      "detail": "19 values resolved"
+    },
+    {
+      "engine": "firefox",
+      "check": "cvd-simulation",
+      "status": "pass",
+      "detail": "#a2b8f1"
+    },
+    {
+      "engine": "firefox",
+      "check": "keyboard-tab-order",
+      "status": "pass",
+      "detail": "Skip link is the first Tab stop."
+    },
+    {
+      "engine": "firefox",
+      "check": "keyboard-focus",
+      "status": "pass",
+      "detail": "7.19:1"
+    },
+    {
+      "engine": "firefox",
+      "check": "reflow-320",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "no-javascript",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "names-and-svg-alternative",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "firefox",
+      "check": "forced-colors",
+      "status": "pass",
+      "detail": "engine enforced the forced palette (emulated media)"
+    },
+    {
+      "engine": "firefox",
+      "check": "forced-colors-focus",
+      "status": "pass",
+      "detail": "3px"
+    },
+    {
+      "engine": "webkit",
+      "check": "axe-light",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "webkit",
+      "check": "axe-dark",
+      "status": "pass",
+      "detail": "0 total violations"
+    },
+    {
+      "engine": "webkit",
+      "check": "session-preference-change",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "explicit-theme-precedence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "prefers-contrast-more",
+      "status": "pass",
+      "detail": "21.00:1"
+    },
+    {
+      "engine": "webkit",
+      "check": "site-contrast-less-retains-AA",
+      "status": "pass",
+      "detail": "12.16:1"
+    },
+    {
+      "engine": "webkit",
+      "check": "contrast-more-keeps-dark-scheme",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "enhanced-visual-distinctions",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "reduced-motion",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "reduced-transparency",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "palette-inspector",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "system-colours",
+      "status": "pass",
+      "detail": "19 values resolved"
+    },
+    {
+      "engine": "webkit",
+      "check": "cvd-simulation",
+      "status": "pass",
+      "detail": "#a2b8f1"
+    },
+    {
+      "engine": "webkit",
+      "check": "keyboard-tab-order",
+      "status": "inconclusive",
+      "detail": "First Tab stop: INPUT:. Tab stops: INPUT: | SELECT:Community\n    Team\n    Enterprise | SUMMARY:Chart data table | SELECT:Light\n                Light, increased c | SELECT:Normal vision model\n                Prot | DIV:Measured foreground and background pairs | DIV:Standardised system colours and compleme. Link tabbing depends on the operating-system Full Keyboard Access setting."
+    },
+    {
+      "engine": "webkit",
+      "check": "keyboard-focus",
+      "status": "pass",
+      "detail": "7.19:1"
+    },
+    {
+      "engine": "webkit",
+      "check": "reflow-320",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "no-javascript",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "names-and-svg-alternative",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "engine": "webkit",
+      "check": "forced-colors",
+      "status": "unsupported",
+      "detail": "media query matched but the engine did not enforce a palette; this is not native forced-colours testing"
+    },
+    {
+      "engine": "webkit",
+      "check": "forced-colors-focus",
+      "status": "pass",
+      "detail": "3px"
+    }
+  ],
+  "summary": {
+    "pass": 57,
+    "fail": 0,
+    "unsupported": 2,
+    "inconclusive": 1
+  }
+}
