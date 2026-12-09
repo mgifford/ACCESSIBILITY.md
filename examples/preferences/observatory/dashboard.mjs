@@ -136,6 +136,61 @@ export function renderDashboard({ current, history, alerts, status, observation 
       </div>`;
   })();
 
+  const gridContexts = [
+    ['light', 'Light'],
+    ['dark', 'Dark'],
+    ['forced-light', 'Forced light'],
+    ['forced-dark', 'Forced dark'],
+  ];
+  const colourGrid = valueEngines
+    .map((engine) => {
+      const contexts = new Map((engine.contexts ?? []).map((context) => [context.id, context]));
+      const available = gridContexts.filter(([id]) => contexts.get(id)?.status === 'observed');
+      if (available.length === 0) return '';
+      const keywords = Object.keys(contexts.get('light')?.values ?? {});
+      const rows = keywords
+        .map((keyword) => {
+          const cells = available
+            .map(([id]) => {
+              const entry = contexts.get(id)?.values?.[keyword];
+              if (!entry || entry.backgroundStatus !== 'observed') {
+                return '<td class="unsupported">Unsupported</td>';
+              }
+              const translucent = /^rgba\(/.test(entry.background);
+              return (
+                '<td>' +
+                `<span class="sw" style="background:${escapeHtml(entry.background)}" aria-hidden="true"></span>` +
+                `<code>${escapeHtml(entry.background)}</code>` +
+                (translucent ? '<span class="marker">translucent</span>' : '') +
+                '</td>'
+              );
+            })
+            .join('');
+          return `<tr><th scope="row"><code>${escapeHtml(keyword)}</code></th>${cells}</tr>`;
+        })
+        .join('');
+      const forcedNotes = available
+        .filter(([id]) => id.startsWith('forced-'))
+        .map(([id, label]) => {
+          const context = contexts.get(id);
+          return `${label}: ${context.forcedEnforced ? 'palette enforced' : 'palette not enforced'}`;
+        })
+        .join(' · ');
+      return `
+        <section aria-labelledby="grid-${escapeHtml(engine.engine)}">
+          <h3 id="grid-${escapeHtml(engine.engine)}">${escapeHtml(engine.product)}: system colour grid</h3>
+          <p class="meta">Version ${escapeHtml(engine.version)} · ${escapeHtml(engine.os.platform)} ${escapeHtml(engine.os.release)}${forcedNotes ? ` · ${escapeHtml(forcedNotes)}` : ''}</p>
+          <div class="table-wrap" role="region" aria-label="${escapeHtml(engine.product)} resolved system colour grid" tabindex="0">
+            <table>
+              <caption>${escapeHtml(engine.product)}: resolved system colours by context</caption>
+              <thead><tr><th scope="col">Keyword</th>${available.map(([, label]) => `<th scope="col">${escapeHtml(label)}</th>`).join('')}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>`;
+    })
+    .join('');
+
   const valueDetails = valueEngines
     .map((engine) => {
       const contexts = new Map((engine.contexts ?? []).map((context) => [context.id, context]));
@@ -241,6 +296,10 @@ ${engineTables}
 
 <h2>Browser differences</h2>
 ${differences}
+
+<h2>System colour grid</h2>
+<p>Every standardised system colour, resolved in each observed context. Each cell shows a swatch and the computed CSS value, so the information does not depend on colour alone. “Palette not enforced” means the engine matched <code>forced-colors: active</code> but did not substitute its own palette.</p>
+${colourGrid}
 
 <h2>Resolved values</h2>
 <p>Computed values are read from CSS. Painted values are sampled from a screenshot. A pair marked “composited foreground” is a source-over calculation over its opaque paired background, not a pixel measurement. Neither proves AAA contrast.</p>

@@ -82,9 +82,10 @@ const PAIRS = [
 ];
 
 function parseArgs(argv) {
-  const options = { date: new Date().toISOString().slice(0, 10), engines: Object.keys(ENGINES), check: false };
+  const options = { date: new Date().toISOString().slice(0, 10), engines: Object.keys(ENGINES), check: false, dashboardOnly: false };
   for (const arg of argv) {
     if (arg === '--check') options.check = true;
+    else if (arg === '--dashboard-only') options.dashboardOnly = true;
     else if (arg.startsWith('--date=')) options.date = arg.slice('--date='.length);
     else if (arg.startsWith('--engines=')) options.engines = arg.slice('--engines='.length).split(',').filter(Boolean);
   }
@@ -653,6 +654,12 @@ function writeDashboard() {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+
+  if (options.dashboardOnly) {
+    writeDashboard();
+    console.log('Regenerated observatory/index.html from the current snapshot.');
+    return;
+  }
 
   if (options.check) {
     const status = readJson(STATUS, null);
