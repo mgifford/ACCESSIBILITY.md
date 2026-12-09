@@ -152,14 +152,21 @@ function build() {
     '<!--SPECIMEN_SYSTEM-->': fill('sys'),
     '<!--SPECIMEN_A-->': fill('a'),
     '<!--SPECIMEN_B-->': fill('b'),
-    '<!--PALETTE_ROWS-->': paletteRows('light'),
-    '<!--SYSTEM_COLOR_ROWS-->': systemColorRows(),
     '<!--LAB_DATA-->': labData(),
   };
 
   for (const [marker, value] of Object.entries(replacements)) {
     if (!html.includes(marker)) throw new Error(`index.template.html is missing ${marker}`);
     html = html.replace(marker, value);
+  }
+
+  for (const [name, start, end, value] of [
+    ['palette', '<!--PALETTE_ROWS_START-->', '<!--PALETTE_ROWS_END-->', paletteRows('light')],
+    ['system colour', '<!--SYSTEM_COLOR_ROWS_START-->', '<!--SYSTEM_COLOR_ROWS_END-->', systemColorRows()],
+  ]) {
+    const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
+    if (!pattern.test(html)) throw new Error(`index.template.html is missing the ${name} row block`);
+    html = html.replace(pattern, () => value);
   }
 
   // Guard against a duplicated id, which would break label associations.
