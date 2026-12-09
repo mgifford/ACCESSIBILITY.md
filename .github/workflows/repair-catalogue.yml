@@ -21,7 +21,7 @@ permissions:
 jobs:
   validate:
     name: Validate repair catalogue
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
