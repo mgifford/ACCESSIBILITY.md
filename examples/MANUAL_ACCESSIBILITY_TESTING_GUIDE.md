@@ -80,11 +80,28 @@ Manual testing should be performed:
 
 ### 4.2 Interactive Component Testing
 
+The checks in this section concern keyboard operation and visible feedback.
+Use [Section 5](#5-screen-reader-testing-procedures) with an actual screen
+reader to verify labels, selected values, errors, and status announcements.
+Seeing text or an accessibility-tree entry does not establish that an
+announcement was spoken at the right time.
+
+For an intentionally public page, a fresh local browser profile or a remote
+desktop (for example, the guest
+[Cloudbrowser Browser Sandbox](https://cloudbrowser.tv/browser-sandbox)) can
+provide a second environment for visual keyboard checks. With a streamed
+desktop, first confirm that focus and keystrokes reach the browser **inside**
+the desktop. If the stream disconnects or input delivery is uncertain, mark
+the affected observation inconclusive and repeat it in a working browser.
+Record the actual browser, operating system, viewport, and input method.
+This is not a substitute for screen reader testing on the required
+browser/OS/assistive-technology combination.
+
 **Forms:**
 - [ ] Tab reaches all form fields
-- [ ] Labels are announced clearly
+- [ ] Visible labels make it clear which field they describe
 - [ ] Required fields are indicated
-- [ ] Error messages appear and are announced
+- [ ] Error messages appear and provide clear visual feedback
 - [ ] Can submit form with Enter key
 - [ ] Can cancel/reset if applicable
 
@@ -103,7 +120,7 @@ Manual testing should be performed:
 - [ ] Arrow keys navigate options
 - [ ] Enter or Space opens menu (implementation dependent)
 - [ ] Escape closes menu
-- [ ] Selected value is announced
+- [ ] Selected value is visually indicated
 
 **Modal Dialogs:**
 - [ ] Focus moves into modal when opened
@@ -565,16 +582,16 @@ Use `forced-color-adjust: none` only as a last resort when a component is genuin
 1. Navigate to form with keyboard only
 2. Fill out all fields (test Tab order)
 3. Trigger validation errors (leave required field empty, invalid format)
-4. Verify error messages appear and are announced
+4. Verify error messages appear and explain what to correct
 5. Correct errors and revalidate
 6. Submit form with Enter or Space on submit button
-7. Verify success message appears and is announced
+7. Verify the visible success message
 
 **Screen reader additions:**
 8. Navigate form by fields (F key in NVDA/JAWS)
 9. Verify labels and instructions are announced
 10. Verify field types are clear (email, phone, etc.)
-11. Verify error messages are in logical reading order
+11. Verify error messages are in logical reading order and that errors and success messages are announced at the appropriate time
 
 ### 7.2 Modal Dialogs
 
@@ -598,10 +615,10 @@ Use `forced-color-adjust: none` only as a last resort when a component is genuin
 2. Verify page content changes
 3. Verify focus management (moved to main heading or main content)
 4. Verify page title changes
-5. Verify route change is announced (or focus provides context)
+5. Verify the visible heading or content identifies the new route
 
 **Screen reader additions:**
-6. Verify new page structure is clear (landmarks, headings)
+6. Verify new page structure is clear (landmarks, headings) and the route change is communicated through an announcement or meaningful focus context
 7. Verify back button works and announces changes
 8. Test with aria-live announcements for route changes (if implemented)
 
