@@ -86,17 +86,6 @@ reader to verify labels, selected values, errors, and status announcements.
 Seeing text or an accessibility-tree entry does not establish that an
 announcement was spoken at the right time.
 
-For an intentionally public page, a fresh local browser profile or a remote
-desktop (for example, the guest
-[Cloudbrowser Browser Sandbox](https://cloudbrowser.tv/browser-sandbox)) can
-provide a second environment for visual keyboard checks. With a streamed
-desktop, first confirm that focus and keystrokes reach the browser **inside**
-the desktop. If the stream disconnects or input delivery is uncertain, mark
-the affected observation inconclusive and repeat it in a working browser.
-Record the actual browser, operating system, viewport, and input method.
-This is not a substitute for screen reader testing on the required
-browser/OS/assistive-technology combination.
-
 **Forms:**
 - [ ] Tab reaches all form fields
 - [ ] Visible labels make it clear which field they describe
