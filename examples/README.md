@@ -39,6 +39,8 @@ not a vetted list or an endorsement.
 - [BEHAVIORAL_ACCESSIBILITY_AUTOMATION](./BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md) - Reflow risk and Focus Visible behavioral testing, with reusable tested [Playwright modules](./playwright/README.md)
 - [ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES](./ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md)
 - [ACCESSIBILITY_FINDING_TRACKING](./ACCESSIBILITY_FINDING_TRACKING.md) - Canonical model for tracker IDs, scan request/run IDs, occurrence and pattern fingerprints, display IDs, legacy identifier migration, and the actionability policy distinguishing valid intake from remediation-ready findings
+- [ACCESSIBILITY_FINDING_EVIDENCE](./ACCESSIBILITY_FINDING_EVIDENCE.md) - Reproducible technical evidence, Playwright MCP, and maintained verification
+- [ACCESSIBILITY_FINDING_VISUALIZATION](./ACCESSIBILITY_FINDING_VISUALIZATION.md) - Proposed non-invasive annotations for before/after comparison viewers, referencing existing findings and fingerprints
 - [fingerprints/README](./fingerprints/README.md) - Normative `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprint contracts, RFC 8785 canonicalization, and executable golden test vectors
 - [schemas/README](./schemas/README.md) - Versioned JSON Schema (`schema_version: "2.0"` with the `2.1` policy object) for machine-readable accessibility findings, with validated complete, minimal, manual, and policy-classification examples
 - [migrations/ACCESSIBILITY_MIGRATION_PROFILES](./migrations/ACCESSIBILITY_MIGRATION_PROFILES.md) - Verified `drupal-core` and `open-scans` legacy identifier formats, gaps, and migration requirements for adopting the fingerprint profiles

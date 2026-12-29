@@ -27,6 +27,11 @@ Use this guide with:
 - [Accessibility Finding Schema](./schemas/README.md) for machine-readable
   interchange.
 
+For an optional visual inspection layer over recorded findings in comparison
+viewers, see [Accessibility finding visualization](./ACCESSIBILITY_FINDING_VISUALIZATION.md).
+The viewer consumes evidence; its markers, coordinates, and presentation keys
+are not finding identity or verification results.
+
 The Playwright MCP and Chrome CDP instructions in this guide were reviewed on
 2026-08-04. Playwright MCP tool schemas and the experimental CDP Accessibility
 domain can change. Verify version-sensitive setup and commands against the
