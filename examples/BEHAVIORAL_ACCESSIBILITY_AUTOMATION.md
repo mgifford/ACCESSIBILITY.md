@@ -156,6 +156,17 @@ only against the page's default state — the same principle
 [Shift-Left Accessibility Automation](./SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md#3-unit-and-component-tests)
 applies to axe-core scans.
 
+For a filtered list, use the keyboard to edit a row so it no longer
+matches the filter. As soon as the update removes the focused control,
+record the new `document.activeElement`, then press `Tab` and
+`Shift+Tab` to check that the user can continue from that point. Repeat
+the same edit with the filter off to check that focus stays on the
+control when it remains available. In this
+[interactive service-request example](https://spreadsheettoapp.ai/spreadsheet-app-examples#service-requests),
+focus returns to the filter when the last matching row disappears, and
+the next `Tab` reaches the reset button. With the filter off, the next
+`Tab` reaches the following row.
+
 ### 2.9 Implementation status at a glance
 
 Section 2 mixes two different kinds of content: topics with a shipped,
