@@ -962,7 +962,7 @@ A Mermaid transformation is ready for production when:
 
 ### Mermaid
 
-- [Mermaid accessibility options (archived November 2026)](https://web.archive.org/web/20261118192302/https://mermaid.js.org/config/accessibility.html)
+- [Mermaid accessibility options (archived July 2026)](https://web.archive.org/web/20260716051309/https://mermaid.js.org/config/accessibility.html)
 - [Mermaid API usage](https://mermaid.js.org/config/usage.html)
 - [Mermaid configuration schema](https://mermaid.js.org/config/schema-docs/config.html)
 - [Mermaid theme configuration](https://mermaid.js.org/config/theming.html)

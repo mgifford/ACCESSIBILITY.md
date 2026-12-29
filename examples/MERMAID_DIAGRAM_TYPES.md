@@ -526,7 +526,7 @@ A Mermaid diagram is ready to publish when:
 ### Mermaid
 
 - [Diagram syntax and configuration](https://mermaid.js.org/intro/syntax-reference.html)
-- [Accessibility options (archived November 2026)](https://web.archive.org/web/20261118192302/https://mermaid.js.org/config/accessibility.html)
+- [Accessibility options (archived July 2026)](https://web.archive.org/web/20260716051309/https://mermaid.js.org/config/accessibility.html)
 - [Mermaid configuration](https://mermaid.js.org/config/configuration.html)
 - [Mermaid releases](https://github.com/mermaid-js/mermaid/releases)
 - [Mermaid 11.16.0 release](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.16.0)

@@ -970,7 +970,7 @@ severity scale.
 
 ## References
 
-- [Mermaid: Accessibility Options (archived November 2026)](https://web.archive.org/web/20261118192302/https://mermaid.js.org/config/accessibility.html)
+- [Mermaid: Accessibility Options (archived July 2026)](https://web.archive.org/web/20260716051309/https://mermaid.js.org/config/accessibility.html)
 - [Mermaid: Configuration](https://mermaid.ai/open-source/config/configuration.html)
 - [Mermaid: Theme Configuration](https://mermaid.ai/open-source/config/theming.html)
 - [Mermaid: Configuration Schema](https://mermaid.js.org/config/schema-docs/config.html)
