@@ -167,11 +167,11 @@ empty observation.
 
 ## Scheduling and the canary
 
-- [Pinned workflow](../../../.github/workflows/system-colour-observatory.yml)
+- [Pinned workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/system-colour-observatory.yml)
   runs weekly and after relevant dependency changes. It uses `npm ci` and the
   committed Playwright version, uploads the observatory and the browser test
   results, and never commits or opens an issue.
-- [Canary workflow](../../../.github/workflows/system-colour-observatory-canary.yml)
+- [Canary workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/system-colour-observatory-canary.yml)
   is manually dispatched. It installs the latest Playwright in a temporary copy
   and uploads a comparison artefact. Canary output is never committed as the
   pinned record.

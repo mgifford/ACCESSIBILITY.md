@@ -53,6 +53,13 @@ def main():
         0,
     ))
     results.append(run_case(
+        'GitHub link to a file in this repository is checked',
+        {'docs/page.md': '[Folder](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/data)\n\n'
+                         '[Gone](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/data/gone.md)\n',
+         'data/here.md': '# Here\n'},
+        1,
+    ))
+    results.append(run_case(
         'link escaping the repository is rejected',
         {'docs/page.md': '[Outside](../../outside.md)\n'},
         1,

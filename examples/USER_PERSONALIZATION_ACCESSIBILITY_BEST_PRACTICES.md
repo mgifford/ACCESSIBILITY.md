@@ -798,7 +798,7 @@ A preference panel does not need a prominent disclaimer stating that it is not a
 
 The reusable matrix and recorded outcomes are in the
 [preference laboratory](./preferences/lab/index.html) and its
-[browser checks](./preferences/tests/results.json). Playwright emulation is not
+[browser checks](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/tests/results.json). Playwright emulation is not
 native operating-system testing.
 
 ### Site controls

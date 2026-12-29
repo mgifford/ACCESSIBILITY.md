@@ -34,7 +34,7 @@ catalogue extends it rather than creating a parallel system.
 | Beyond AA | [examples/BEYOND_AA_BEST_PRACTICES.md](../examples/BEYOND_AA_BEST_PRACTICES.md) | AAA criteria, defaults, trade-offs | No pattern linkage |
 | Upstream-first policy | AGENTS.md and [upstream-first](https://github.com/mgifford/upstream-first) | Decision hierarchy and divergence record | Not encoded in data |
 | Jekyll site and search | `_config.yml`, `_layouts/`, `search-index.json` | Build, prose layout, client-side search | No generated catalogue pages |
-| Schema validation | [examples/schemas/validate-accessibility-findings.mjs](../examples/schemas/validate-accessibility-findings.mjs) | AJV and Node conventions | No catalogue validator |
+| Schema validation | [examples/schemas/validate-accessibility-findings.mjs](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/schemas/validate-accessibility-findings.mjs) | AJV and Node conventions | No catalogue validator |
 | Skills synchronization | `.github/workflows/sync-check-accessibility-skills.yml` | Drift reporting | Catalogue-to-skill work is recommended, not implemented |
 | Shared fixtures | [examples/shared-fixtures/](../examples/shared-fixtures/README.md) | Cross-repository fixture convention | Only one unreviewed contrast fixture |
 | Sustainability policy | [SUSTAINABILITY.md](../SUSTAINABILITY.md) | Small static data, build-time generation | No catalogue-specific budget |

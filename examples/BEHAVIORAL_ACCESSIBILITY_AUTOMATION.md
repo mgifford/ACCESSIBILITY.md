@@ -179,8 +179,8 @@ from prose.
 
 | Topic | Status | Where the code/evidence lives |
 | --- | --- | --- |
-| Reflow risk (2.1) | Shipped and tested | [`reflow-risk.mjs`](./playwright/reflow-risk.mjs), [`tests/reflow-risk.test.mjs`](./playwright/tests/reflow-risk.test.mjs) |
-| Focus Visible (2.2) | Shipped and tested | [`focus-visible-risk.mjs`](./playwright/focus-visible-risk.mjs), [`tests/focus-visible-risk.test.mjs`](./playwright/tests/focus-visible-risk.test.mjs) |
+| Reflow risk (2.1) | Shipped and tested | [`reflow-risk.mjs`](./playwright/reflow-risk.mjs), [`tests/reflow-risk.test.mjs`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/playwright/tests/reflow-risk.test.mjs) |
+| Focus Visible (2.2) | Shipped and tested | [`focus-visible-risk.mjs`](./playwright/focus-visible-risk.mjs), [`tests/focus-visible-risk.test.mjs`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/playwright/tests/focus-visible-risk.test.mjs) |
 | Focus obscuration (2.3) | Documented gap — no module | Gap documented by fixture [`09-indicator-hidden-under-sticky.html`](./playwright/fixtures/focus-visible/09-indicator-hidden-under-sticky.html) only |
 | Focus order evidence (2.4) | Shipped, but evidence only — not a verdict | Recorded as a side effect of `checkFocusVisibleRisk` in [`focus-visible-risk.mjs`](./playwright/focus-visible-risk.mjs) (the `stops` array) |
 | Text resizing and clipping (2.5) | Documented gap — no module | No fixture yet; [`reflow-risk.mjs`](./playwright/reflow-risk.mjs)'s stabilization/measurement helpers are noted as reusable for a future zoom-based variant |

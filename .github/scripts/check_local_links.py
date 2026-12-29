@@ -4,7 +4,7 @@
 Usage:
     python .github/scripts/check_local_links.py [--root .] [files...]
 
-The checker intentionally ignores external URLs. Lychee covers those in the
+The checker ignores external URLs, except links to this repository on GitHub. Lychee covers those in the
 separate link-check workflow. This script catches the deterministic failures
 that should block a documentation change: a relative path that does not exist,
 a renamed file, or a link that escapes the repository.
@@ -17,6 +17,12 @@ from typing import Iterable, List, Tuple
 from urllib.parse import unquote, urlparse
 
 LINK_PATTERN = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+# Links to this repository on GitHub are checked against the local checkout.
+# The site does not publish every file, so some pages must link to GitHub.
+OWN_REPO_PATTERN = re.compile(
+    r'^https://github\.com/mgifford/ACCESSIBILITY\.md/(?:blob|tree)/main/([^?#]+)',
+    re.IGNORECASE,
+)
 SKIP_PREFIXES = ('http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:')
 DEFAULT_GLOBS = ('*.md', 'docs/**/*.md', 'examples/**/*.md', '.github/**/*.md')
 SKIP_PATH_PARTS = {'.git', '_site', '.jekyll-cache', 'node_modules'}
@@ -54,6 +60,11 @@ def check_file(path: str, root: str) -> List[Tuple[str, str]]:
 
     for target in extract_targets(text):
         if not target or target.startswith('#'):
+            continue
+        own_repo = OWN_REPO_PATTERN.match(target)
+        if own_repo:
+            if not os.path.exists(os.path.join(root, unquote(own_repo.group(1)))):
+                errors.append((path, f'{target} does not exist in this repository'))
             continue
         if target.startswith(SKIP_PREFIXES):
             continue

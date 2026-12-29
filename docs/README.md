@@ -38,7 +38,7 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 - [Comparison with KreerC/ACCESSIBILITY.md](./COMPARISON_WITH_KREERC.md) —
   legacy redirect to the current [comparison page](../COMPARISONS.md)
 - [Project learnings](./LEARNINGS.md) — durable maintenance lessons from this work
-- [Archive](./archive/) — historical project records retained for context
+- [Archive](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/docs/archive) — historical project records retained for context
 
 Component and resource references stay in the
 [Trusted Sources Registry](../TRUSTED_SOURCES.md), not here.

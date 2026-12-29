@@ -31,7 +31,7 @@ For project accessibility standards and requirements, see [ACCESSIBILITY.md](./A
 
 - Keep changes focused and explain the problem being solved.
 - Link related issues where possible.
-- Update relevant docs in [examples/](examples/) when introducing new guidance.
+- Update relevant docs in [examples/](examples/README.md) when introducing new guidance.
 - Ensure documentation links pass repository link checks.
 - Follow the accessibility standards outlined in [ACCESSIBILITY-template.md](./examples/ACCESSIBILITY-template.md).
 - If proposing code examples, ensure they meet WCAG 2.2 AA standards and

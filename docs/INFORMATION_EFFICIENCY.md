@@ -12,7 +12,7 @@ instructions, structured data, duplicate-content candidates, repeated source
 URLs, and representative repair-retrieval payloads.
 
 **Measured on 2026-12-08.** The audit tool is
-[`.github/scripts/audit-information-efficiency.mjs`](../.github/scripts/audit-information-efficiency.mjs).
+[`.github/scripts/audit-information-efficiency.mjs`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/scripts/audit-information-efficiency.mjs).
 Raw results:
 
 - [Baseline JSON](./information-efficiency-baseline.json)

@@ -99,7 +99,7 @@ The repository already provides:
 
 - [`../playwright/reflow-risk.mjs`](../playwright/reflow-risk.mjs) — a Reflow risk indicator.
 - [`../playwright/focus-visible-risk.mjs`](../playwright/focus-visible-risk.mjs) — a Focus Visible risk indicator.
-- [`../playwright/fixtures/`](../playwright/fixtures/) — deterministic Reflow and Focus Visible fixtures.
+- [`../playwright/fixtures/`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/playwright/fixtures) — deterministic Reflow and Focus Visible fixtures.
 - [`../BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md`](../BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md) — the canonical result vocabulary, including `cantTell` and confirmed-for-instance findings.
 
 The catalogue reuses those fixtures for the focus and responsive patterns. It

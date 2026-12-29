@@ -67,7 +67,7 @@ SITE_BASE_URL=http://127.0.0.1:4000/ACCESSIBILITY.md npm run scan:enhanced
 
 Override `PAGE_PATHS` with a comma-separated list when adapting it. The
 repository workflow is
-[`.github/workflows/enhanced-accessibility-scan.yml`](../../.github/workflows/enhanced-accessibility-scan.yml).
+[`.github/workflows/enhanced-accessibility-scan.yml`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/enhanced-accessibility-scan.yml).
 A clean result is not WCAG AA or AAA conformance; the enhanced rules do not
 fully evaluate the criteria they map to. See
 [Beyond AA](../BEYOND_AA_BEST_PRACTICES.md).

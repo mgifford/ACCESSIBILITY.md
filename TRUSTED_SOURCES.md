@@ -413,8 +413,8 @@ contribution process.
 ## Automated Maintenance
 
 The repository contains a
-[maintenance workflow](./.github/workflows/maintain-trusted-sources.yml) and
-[maintenance documentation](./.github/TRUSTED_SOURCES_MAINTENANCE.md). The
+[maintenance workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/maintain-trusted-sources.yml) and
+[maintenance documentation](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/TRUSTED_SOURCES_MAINTENANCE.md). The
 workflow is currently configured to run at 00:17 UTC on the first day of each
 month and can also be run manually.
 
@@ -465,8 +465,8 @@ appropriate private security channel rather than a public issue.
 ## Related Files
 
 - [Machine-Readable Registry](./examples/TRUSTED_SOURCES.yaml)
-- [Maintenance Documentation](./.github/TRUSTED_SOURCES_MAINTENANCE.md)
-- [Maintenance Workflow](./.github/workflows/maintain-trusted-sources.yml)
+- [Maintenance Documentation](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/TRUSTED_SOURCES_MAINTENANCE.md)
+- [Maintenance Workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/maintain-trusted-sources.yml)
 - [Agent Instructions](./AGENTS.md#trusted-sources)
 - [Contributing](./CONTRIBUTING.md)
 - [Contributing Accessibility](./examples/CONTRIBUTING_A11Y.md)

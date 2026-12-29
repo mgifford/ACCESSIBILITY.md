@@ -101,6 +101,13 @@ full_width: true
         Keeping this guidance explicit improves transparency for users, clarity
         for maintainers, and reliability for AI coding agents.
       </p>
+      <p>
+        ACCESSIBILITY.md works on its own, and alongside two companion standards:
+      </p>
+      <ul>
+        <li><a href="https://mgifford.github.io/SUSTAINABILITY.md/">SUSTAINABILITY.md</a>: environmental and compute-efficiency constraints.</li>
+        <li><a href="https://mgifford.github.io/STYLES.md/">STYLES.md</a>: voice, design tokens, and style rules for people and AI agents.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -441,7 +448,7 @@ full_width: true
       <div class="cards">
       <article class="card">
         <h3><a href="./examples/TRUSTED_SOURCES.yaml">Trusted Sources Registry</a></h3>
-        <p>Machine-readable source metadata for discovery and review, with <a href="./.github/TRUSTED_SOURCES_MAINTENANCE.html">automated monthly maintenance</a></p>
+        <p>Machine-readable source metadata for discovery and review, with <a href="https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/TRUSTED_SOURCES_MAINTENANCE.md">automated monthly maintenance</a></p>
         <p>Includes <a href="https://github.com/mgifford/wai-yaml-ld">wai-yaml-ld</a> for machine-readable WCAG standards</p>
       </article>
       <a class="card" href="./examples/README.html">
@@ -492,7 +499,7 @@ full_width: true
       <article class="step">
         <h3>2. Set Up GitHub Workflows</h3>
         <p>
-          Reference workflows from the <a href="./examples/">examples/</a> directory. Test them in a branch or disposable repository before making them required. <code>A11Y_SHIFT_LEFT_WORKFLOW.yml</code> is an experimental reference — review and adapt it for your project.
+          Reference workflows from the <a href="./examples/README.html">examples/</a> directory. Test them in a branch or disposable repository before making them required. <code>A11Y_SHIFT_LEFT_WORKFLOW.yml</code> is an experimental reference — review and adapt it for your project.
         </p>
       </article>
       <article class="step">

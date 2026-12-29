@@ -97,7 +97,7 @@ This commitment applies to:
 
 - the repository's Markdown, HTML, CSS, JavaScript, and Jekyll output;
 - [ACCESSIBILITY-template.md](examples/ACCESSIBILITY-template.md);
-- guidance and examples in [examples](examples/);
+- guidance and examples in [examples](examples/README.md);
 - sample workflows, prompts, and configuration;
 - SVG, Mermaid, charts, tables, images, and other visual content;
 - generated, transformed, embedded, and exported examples;
@@ -394,8 +394,8 @@ methods. No single check establishes conformance.
 
 The repository currently includes:
 
-- [link validation](.github/workflows/link-check.yml).
-- [trusted-source maintenance](.github/workflows/maintain-trusted-sources.yml).
+- [link validation](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/link-check.yml).
+- [trusted-source maintenance](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/maintain-trusted-sources.yml).
 - An [axe rule reference](examples/AXE_RULES_REFERENCE.md).
 - An [axe rule coverage example](examples/AXE_RULES_COVERAGE.md).
 - [Shift-left automation guidance](examples/SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md).
@@ -404,7 +404,7 @@ The repository currently includes:
 - [Behavioral accessibility automation](examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md):
   reusable, tested Playwright checks for Reflow risk (SC 1.4.10) and
   Focus Visible behavioral risk (SC 2.4.7), with a
-  [sample CI workflow](.github/workflows/behavioral-accessibility-checks.yml).
+  [sample CI workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/behavioral-accessibility-checks.yml).
 
 Some of these are reference assets rather than evidence that every repository
 page is automatically evaluated. Consult the workflow files and

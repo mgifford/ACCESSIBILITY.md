@@ -4,6 +4,14 @@
 
 Just as `SECURITY.md` defines how to handle vulnerabilities, **`ACCESSIBILITY.md`** defines the inclusive state of a project. It is a human and machine-readable manifest that tracks a project’s commitment to accessibility (a11y) through metrics, guardrails, and automated enforcement.
 
+It is one of three companion standards:
+
+| Standard | Purpose |
+| :--- | :--- |
+| [ACCESSIBILITY.md](https://github.com/mgifford/ACCESSIBILITY.md) | Inclusion requirements and contributor guardrails |
+| [SUSTAINABILITY.md](https://github.com/mgifford/sustainability.md) | Environmental and compute-efficiency constraints |
+| [STYLES.md](https://github.com/mgifford/STYLES.md) | Voice, design tokens, and AI agent style rules |
+
 > **Looking for the Claude Skills approach?** If you want to add accessibility guidance to a project as installable agent skills, see the companion repo: **[mgifford/accessibility-skills](https://github.com/mgifford/accessibility-skills/) (now with evals)**.
 
 ---
@@ -401,6 +409,7 @@ This section documents which AI tools have been used in the development and main
 | **GitHub Copilot Coding Agent** | GitHub / Microsoft (Claude models via Anthropic) | Creating and maintaining documentation files, adding best-practice guides, refactoring content, managing pull requests, and performing repository maintenance tasks |
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
 | **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
+| **Claude Code** | Anthropic (Claude) | Repairing broken site and Mermaid links, extending the local link checker, and linking the companion standards |
 
 ### Notes
 
