@@ -616,7 +616,7 @@ Run the same measurements in each preference state that the project supports:
 light, dark, increased contrast, reduced contrast, a user-selected palette, and
 forced colours. The reusable matrix and recorded outcomes are in the
 [preference laboratory](./preferences/lab/index.html) and its
-[browser checks](./preferences/tests/results.json). Emulation is not the same as
+[browser checks](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/tests/results.json). Emulation is not the same as
 native operating-system testing; record which one produced a result.
 
 Simulations do not reproduce a person's lived experience and do not replace standards-based testing.

@@ -152,9 +152,9 @@ There are three layers:
 
 | Layer | Path | Role |
 | --- | --- | --- |
-| Canonical records | [`data/*.yaml`](./data/) | Human-maintained source of truth. One file per pattern. |
-| Validation contracts | [`schemas/`](./schemas/) | JSON Schema for a repair record and a technology context. |
-| Generated output | [`generated/repair-patterns/`](./generated/repair-patterns/) | `catalogue.json`, `index.json`, and the schema copies consumed by tools. |
+| Canonical records | [`data/*.yaml`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/repair-catalogue/data) | Human-maintained source of truth. One file per pattern. |
+| Validation contracts | [`schemas/`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/repair-catalogue/schemas) | JSON Schema for a repair record and a technology context. |
+| Generated output | [`generated/repair-patterns/`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/repair-catalogue/generated/repair-patterns) | `catalogue.json`, `index.json`, and the schema copies consumed by tools. |
 
 Generated pages under [`patterns/`](./patterns/) and the generated
 [`browse.md`](./browse.md) come from the canonical YAML. Do not edit generated
@@ -233,9 +233,9 @@ This release extends the repository rather than duplicating it.
 | Manual testing | [`../MANUAL_ACCESSIBILITY_TESTING_GUIDE.md`](../MANUAL_ACCESSIBILITY_TESTING_GUIDE.md) | Manual procedure and evidence expectations | Referenced for human assessment; not duplicated |
 | Beyond AA | [`../BEYOND_AA_BEST_PRACTICES.md`](../BEYOND_AA_BEST_PRACTICES.md) | AAA criteria, preferred defaults, trade-offs | Patterns link AAA opportunities to this canonical guide |
 | Upstream-first policy | [`../../AGENTS.md`](../../AGENTS.md), [upstream-first](https://github.com/mgifford/upstream-first) | Decision hierarchy, divergence record | Repair options record upstream opportunities and status |
-| Jekyll and search | [`../../_config.yml`](../../_config.yml), [`../../search-index.json`](../../search-index.json) | Site build, prose layout, client-side search | New pages are indexed automatically |
-| Schema validation | [`../schemas/validate-accessibility-findings.mjs`](../schemas/validate-accessibility-findings.mjs) | AJV and Node validation conventions | New validator follows the same pattern |
-| Skills synchronization | [`.github/workflows/sync-check-accessibility-skills.yml`](../../.github/workflows/sync-check-accessibility-skills.yml) | Drift detection | Catalogue-to-skill work is recommended, not implemented here |
+| Jekyll and search | [`../../_config.yml`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/_config.yml), [`../../search-index.json`](../../search-index.json) | Site build, prose layout, client-side search | New pages are indexed automatically |
+| Schema validation | [`../schemas/validate-accessibility-findings.mjs`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/schemas/validate-accessibility-findings.mjs) | AJV and Node validation conventions | New validator follows the same pattern |
+| Skills synchronization | [`.github/workflows/sync-check-accessibility-skills.yml`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/sync-check-accessibility-skills.yml) | Drift detection | Catalogue-to-skill work is recommended, not implemented here |
 | Shared fixtures | [`../shared-fixtures/`](../shared-fixtures/README.md) | Cross-repository fixture handoff | Catalogue fixtures use the same minimal HTML convention |
 | Sustainability policy | [`../../SUSTAINABILITY.md`](../../SUSTAINABILITY.md) | Small static data, build-time generation, minimal JavaScript | Catalogue uses static JSON and no client framework |
 

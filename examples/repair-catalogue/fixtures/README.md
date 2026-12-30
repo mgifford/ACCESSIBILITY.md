@@ -26,7 +26,7 @@ requirements, and known testing limitations.
   visually polished, but they must not introduce unrelated accessibility
   barriers that make the expected result hard to interpret.
 - Reuse an existing fixture before creating a duplicate. The Focus Visible and
-  Reflow fixtures under [`../../playwright/fixtures/`](../../playwright/fixtures/)
+  Reflow fixtures under [`../../playwright/fixtures/`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/playwright/fixtures)
   are referenced directly rather than copied.
 - Do not assert a universal behaviour from a fixture. Initial dialog focus,
   dismissal, and tab containment are product decisions; the fixture documents

@@ -41,7 +41,7 @@ declared value, not a conformance result.
   colours are respected without global counter-inversion. Reduced data is
   deferred and does not gate resource-efficient defaults.
 - **Palette contracts.** Every enforced pair is measured by
-  [scripts/verify.mjs](./scripts/verify.mjs). Reduced-contrast themes retain AA;
+  [scripts/verify.mjs](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/scripts/verify.mjs). Reduced-contrast themes retain AA;
   increased-contrast themes reach the enhanced text target; browser-managed
   forced palettes are reported as unresolved rather than passing.
 - **Laboratory.** Real semantic HTML: links, buttons, fields, select, checkbox,
@@ -55,11 +55,11 @@ declared value, not a conformance result.
   matrices, applied to linear-light sRGB. Brettel (1997) was reviewed but is not
   implemented, so no Brettel output is claimed. Greyscale is a stress test, not
   an achromatopsia simulation.
-- **Supplementary palette analysis.** [scripts/analyze-palette.mjs](./scripts/analyze-palette.mjs)
+- **Supplementary palette analysis.** [scripts/analyze-palette.mjs](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/scripts/analyze-palette.mjs)
   produces [palette-analysis.json](./palette-analysis.json) with pairwise
   CIEDE2000, OKLab and luminance comparisons under CVD simulation. The review
   threshold is a project heuristic, not a WCAG requirement.
-- **Observatory.** [observatory/collect.mjs](./observatory/collect.mjs) reads
+- **Observatory.** [observatory/collect.mjs](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/observatory/collect.mjs) reads
   system colours in Chromium, Firefox and WebKit, records computed and painted
   values, distinguishes unsupported from failed collection, and never replaces
   the last-known-good snapshot with an empty run.
@@ -85,7 +85,7 @@ motion, reduced transparency, enhanced visual distinctions, colour vision
 simulation, keyboard focus, reflow at 320 CSS pixels, text spacing, accessible
 names and JavaScript-disabled behaviour. Results, including unsupported and
 inconclusive checks, are written to
-[tests/results.json](./tests/results.json). The file records checks that reached
+[tests/results.json](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/preferences/tests/results.json). The file records checks that reached
 a `record()` call; the test-runner exit code is the authoritative pass or fail
 for the suite.
 

@@ -970,10 +970,10 @@ severity scale.
 
 ## References
 
-- [Mermaid: Accessibility Options](https://mermaid.ai/open-source/config/accessibility.html)
+- [Mermaid: Accessibility Options (archived July 2026)](https://web.archive.org/web/20260716051309/https://mermaid.js.org/config/accessibility.html)
 - [Mermaid: Configuration](https://mermaid.ai/open-source/config/configuration.html)
 - [Mermaid: Theme Configuration](https://mermaid.ai/open-source/config/theming.html)
-- [Mermaid: Configuration Schema](https://mermaid.ai/open-source/schemas/config.schema.json)
+- [Mermaid: Configuration Schema](https://mermaid.js.org/config/schema-docs/config.html)
 - [Mermaid: Security](https://mermaid.ai/open-source/community/security.html)
 - [GitHub: Creating diagrams and checking the Mermaid version](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#checking-your-version-of-mermaid)
 - [GitHub: About GitHub Pages and Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll)

@@ -73,7 +73,7 @@ Some policy classifications already have schema-valid examples:
 - [`examples/schemas/accessibility-finding-v2.1-policy-examples.json`](./schemas/accessibility-finding-v2.1-policy-examples.json)
   includes a confirmed AAA finding under an AA target, an unresolved AAA
   indicator, and an AAA criterion elevated by local policy.
-- [`examples/shared-fixtures/`](./shared-fixtures/) contains cross-repository
+- [`examples/shared-fixtures/`](https://github.com/mgifford/ACCESSIBILITY.md/tree/main/examples/shared-fixtures) contains cross-repository
   fixtures for policy classification.
 
 Those examples validate the finding record shape and classification. They do

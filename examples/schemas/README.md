@@ -103,7 +103,7 @@ If you are adding a new top-level or deeply-nested field to a future schema vers
 
 ## Reusing Stage 2 fingerprint logic
 
-`validate-accessibility-findings.mjs` imports `computeDigest`, `displayId`, and `HEX64` from [`../fingerprints/fingerprint-core.mjs`](../fingerprints/fingerprint-core.mjs) — the same module `examples/fingerprints/check-fingerprint-vectors.mjs` uses. `fingerprint-core.mjs` was extracted from that checker without changing any computed output (all 26 Stage 2 golden vectors were re-verified unchanged before and after the extraction). Stage 3 does not duplicate, reimplement, or reinterpret fingerprint generation anywhere.
+`validate-accessibility-findings.mjs` imports `computeDigest`, `displayId`, and `HEX64` from [`../fingerprints/fingerprint-core.mjs`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/fingerprints/fingerprint-core.mjs) — the same module `examples/fingerprints/check-fingerprint-vectors.mjs` uses. `fingerprint-core.mjs` was extracted from that checker without changing any computed output (all 26 Stage 2 golden vectors were re-verified unchanged before and after the extraction). Stage 3 does not duplicate, reimplement, or reinterpret fingerprint generation anywhere.
 
 ## What this schema does not do
 
