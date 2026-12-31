@@ -95,7 +95,7 @@ Use these tokens to maintain a "Single Source of Truth." The canonical values li
 | **Background** | `--bg` | `#ffffff` | `#0b0d10` | Base page background |
 | **Surface** | `--bg-soft` | `#f7f7f8` | `#12161d` | Hero, footer, subtle backgrounds |
 | **Text** | `--text` | `#121212` | `#f3f4f6` | 4.5:1 contrast on `--bg` required |
-| **Muted text** | `--muted` | `#4b5563` | `#c5cad3` | Supporting copy; 3:1 min on `--bg` |
+| **Muted text** | `--muted` | `#434c59` | `#c5cad3` | Supporting copy; aim for 7:1 (AAA) on every background token, 4.5:1 minimum |
 | **Border/Divider**| `--line` | `#e5e7eb` | `#2a2f3a` | Cards, section separators |
 | **Card surface** | `--card` | `#ffffff` | `#0f1319` | Card backgrounds |
 | **Code block** | `--code` | `#f3f4f6` | `#0c1016` | `<pre>` and inline code |
@@ -170,8 +170,8 @@ Always honor CSS media query preferences before adding JavaScript-driven control
 | :--- | :--- | :--- |
 | `prefers-color-scheme: dark` | Switch to dark palette via CSS custom properties | ✅ Implemented |
 | `prefers-reduced-motion: reduce` | Remove or reduce transitions and animations | ✅ Implemented (`.card` transitions) |
-| `prefers-contrast: more` | Increase border weight, darken muted text | ⬜ Recommended |
-| `forced-colors: active` | Use `ButtonText`, `LinkText`, etc. system colors | ⬜ Recommended |
+| `prefers-contrast: more` | Increase border weight, use full-strength text for muted text and borders | ✅ Implemented |
+| `forced-colors: active` | Use `ButtonText`, `LinkText`, etc. system colors | ✅ Implemented |
 | `prefers-reduced-transparency` | Replace semi-transparent surfaces with opaque fallbacks | ⬜ Recommended |
 
 **Implementation pattern for new components**

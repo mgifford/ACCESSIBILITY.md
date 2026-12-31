@@ -1,0 +1,62 @@
+name: Site check
+
+# Builds the site from the proposed change and checks it before merge, with the
+# action shared from mgifford/tune-my-repos.
+#
+# Blocks on new axe failures for WCAG 2.2 A and AA rules and axe best practices
+# (light and dark mode), JavaScript errors, missing files and broken internal
+# links. Problems already on the live site do not block. Incomplete axe results
+# and sideways scrolling at 320 CSS pixels are listed in the job summary for a
+# person to review.
+#
+# Not covered: keyboard use, focus, assistive technology, and content that
+# appears after an action. A pass does not show WCAG conformance.
+#
+# There is no path filter, so this can become a required check without leaving
+# other pull requests waiting for a check that never runs.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-check:
+    name: Site check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+
+      - name: Check the site
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
+        with:
+          site-dir: ./_site
+          pages: |
+            /
+            /search.html
+            /BROWSER_SUPPORT.html
+            /docs/DEFINITION_OF_DONE.html
+            /examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.html
+            /examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.html
+          axe-tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice

@@ -9,7 +9,7 @@ full_width: true
   <div class="wrap">
     <h1>Search</h1>
 
-    <form id="search-form" role="search" action="" class="search-form-standalone">
+    <form id="search-form" role="search" aria-label="Guides and documentation" action="" class="search-form-standalone">
       <label for="search-input" class="search-label">Search guides and documentation</label>
       <div class="search-input-row">
         <input
