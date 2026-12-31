@@ -10,7 +10,7 @@
   --control-border: #767676;
   --bg-soft: #f7f7f8;
   --text: #121212;
-  --muted: #4b5563;
+  --muted: #434c59;
   --line: #e5e7eb;
   --card: #ffffff;
   --code: #f3f4f6;
@@ -63,7 +63,7 @@
   --bg: #ffffff;
   --bg-soft: #f7f7f8;
   --text: #121212;
-  --muted: #4b5563;
+  --muted: #434c59;
   --line: #e5e7eb;
   --card: #ffffff;
   --code: #f3f4f6;
@@ -100,6 +100,11 @@ a {
 :focus-visible {
   outline: var(--focus-indicator-width) solid var(--focus-indicator-color);
   outline-offset: var(--focus-indicator-offset);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 /* ── Skip link ── */
@@ -996,6 +1001,16 @@ textarea {
   #theme-selector,
   .search-input-row input[type="search"] {
     border-color: var(--text);
+    border-width: 2px;
+  }
+
+  /* The selected theme icon uses a mid-tone color; match the text instead. */
+  .theme-mode-btn.is-active svg {
+    color: var(--text);
+  }
+
+  .theme-mode-btn.is-active {
+    color: var(--text);
   }
 }
 

@@ -394,6 +394,15 @@ methods. No single check establishes conformance.
 
 The repository currently includes:
 
+- A [site check](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/site-check.yml)
+  on every pull request. It builds the site and checks six pages in light and
+  dark mode. It fails on new axe failures for WCAG 2.2 A and AA rules and axe
+  best practices, JavaScript errors, missing files, and broken internal links.
+  Problems already on the live site do not fail it. The code is a
+  [shared action in tune-my-repos](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check),
+  used at a fixed commit. Results are in the pull request's **Checks** tab,
+  under **Site check**. It does not cover keyboard use, focus, assistive
+  technology, `prefers-contrast: more`, or content that appears after an action.
 - [link validation](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/link-check.yml).
 - [trusted-source maintenance](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/maintain-trusted-sources.yml).
 - An [axe rule reference](examples/AXE_RULES_REFERENCE.md).
