@@ -245,7 +245,13 @@ full_width: true
       <a class="card" href="./examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.html">
         <article>
           <h3>CI/CD Accessibility Best Practices</h3>
-          <p>GitHub Actions, GitLab CI, axe-core, pa11y, Lighthouse CI, and AccessLint integration patterns for accessibility automation</p>
+          <p>GitHub Actions, GitLab CI, Playwright, axe-core, Lighthouse CI, and AccessLint integration patterns for accessibility automation</p>
+        </article>
+      </a>
+      <a class="card" href="./examples/PLAYWRIGHT_AXE_SETUP_PROMPT.html">
+        <article>
+          <h3>Playwright and axe-core Setup Prompt</h3>
+          <p>Sample prompt for a coding agent to set up checks for WCAG 2.2 A and AA, axe-core best practices, and AAA contrast with prefers-contrast</p>
         </article>
       </a>
       <a class="card" href="./examples/AXE_RULES_COVERAGE.html">

@@ -148,43 +148,11 @@ jobs:
           path: .lighthouseci/
           retention-days: 30
   
-  # pa11y multi-browser testing
-  pa11y-testing:
-    name: pa11y (${{ matrix.browser }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox]
-    
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      
-      - name: Install dependencies
-        run: |
-          npm install -g pa11y-ci
-          npm ci
-      
-      - name: Install browser
-        run: npx playwright install --with-deps ${{ matrix.browser }}
-      
-      - name: Run pa11y
-        run: |
-          pa11y-ci --config .pa11yci.json --browser ${{ matrix.browser }}
-      
-      - name: Upload pa11y results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pa11y-results-${{ matrix.browser }}
-          path: pa11y-results/
-          retention-days: 30
+  # To have a coding agent set up the Playwright and axe-core tests that this
+  # workflow runs, use the sample prompt in PLAYWRIGHT_AXE_SETUP_PROMPT.md:
+  # https://mgifford.github.io/ACCESSIBILITY.md/examples/PLAYWRIGHT_AXE_SETUP_PROMPT.html
+  # It covers WCAG 2.2 A and AA, axe-core best practices, light and dark color
+  # schemes, prefers-contrast: more, and AAA contrast.
   
   # Browser compatibility check
   browser-compatibility:
@@ -217,7 +185,7 @@ jobs:
   # Summary report
   test-summary:
     name: Test Summary
-    needs: [axe-core-testing, playwright-testing, lighthouse-ci, pa11y-testing, browser-compatibility]
+    needs: [axe-core-testing, playwright-testing, lighthouse-ci, browser-compatibility]
     runs-on: ubuntu-latest
     if: always()
     
@@ -235,7 +203,6 @@ jobs:
 
 # Configuration files referenced in this workflow:
 #
-# .pa11yci.json - pa11y configuration
 # playwright.config.ts - Playwright configuration
 # lighthouserc.js - Lighthouse CI configuration
 # .browserslistrc or package.json browserslist field

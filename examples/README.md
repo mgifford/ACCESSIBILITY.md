@@ -118,6 +118,7 @@ not a vetted list or an endorsement.
 - [COPILOT_BOOTSTRAP_AGENT_PROMPT.md](./COPILOT_BOOTSTRAP_AGENT_PROMPT.md) - Structured task description for the Copilot coding agent bootstrap workflow
 - [COPILOT_REMEDIATION_AGENT_PROMPT.md](./COPILOT_REMEDIATION_AGENT_PROMPT.md) - Structured agent task descriptions for automated accessibility fix PRs (image-alt, label, link-name, heading-order, color-contrast, aria-required-attr)
 - [ACCESSIBILITY_PROMPT_STARTER.md](./ACCESSIBILITY_PROMPT_STARTER.md)
+- [PLAYWRIGHT_AXE_SETUP_PROMPT.md](./PLAYWRIGHT_AXE_SETUP_PROMPT.md) - Sample prompt for setting up Playwright and axe-core checks, including best practices, `prefers-contrast: more`, and AAA contrast
 
 ## Action Playbook
 

@@ -739,6 +739,7 @@ not update snapshots or baselines solely to make CI green.
 
 - [Behavioral Accessibility Automation](./BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md) — Reflow risk and Focus Visible checks, with a [sample CI workflow](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/behavioral-accessibility-checks.yml)
 - [Contributing Accessibility](./CONTRIBUTING_A11Y.md)
+- [Playwright and axe-core Setup Prompt](./PLAYWRIGHT_AXE_SETUP_PROMPT.md)
 - [Manual Accessibility Testing](./MANUAL_ACCESSIBILITY_TESTING_GUIDE.md)
 - [Accessibility Bug Reporting](./ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md)
 - [Shift-Left Accessibility Automation](./SHIFT_LEFT_ACCESSIBILITY_AUTOMATION.md)

@@ -224,6 +224,7 @@ cp examples/A11Y_SHIFT_LEFT_WORKFLOW.yml .github/workflows/
 
 **Additional workflows:**
 - **Browser testing**: Copy `examples/BROWSER_TESTING_WORKFLOW.yml` for multi-browser a11y checks
+- **Playwright and axe-core setup**: Give your coding agent the [sample setup prompt](./examples/PLAYWRIGHT_AXE_SETUP_PROMPT.md)
 - **Link checking**: See `.github/workflows/link-check.yml` (already in this repo) as a reference
 
 **Workflow features:**
