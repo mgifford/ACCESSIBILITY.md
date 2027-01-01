@@ -469,8 +469,9 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      When text appears in an image that cannot be replaced, prefer enhanced
-      contrast for that text.
+      When text appears in an image that cannot be replaced, offer a version with
+      enhanced contrast for prefers-contrast: more, for example with a picture
+      source.
     assessment:
       automated: partial
       manual: recommended

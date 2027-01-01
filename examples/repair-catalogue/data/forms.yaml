@@ -617,7 +617,8 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      Prefer enhanced text contrast for labels, hints, and error messages.
+      With prefers-contrast: more, use enhanced text contrast for labels, hints,
+      and error messages.
     assessment:
       automated: partial
       manual: recommended

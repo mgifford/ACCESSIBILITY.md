@@ -372,8 +372,8 @@ verification:
     - engine: axe-core
       rule_id: color-contrast-enhanced
       note: >
-        Optional AAA check, disabled by default. Use it only as an enhancement
-        indicator, not as an AA gate.
+        Optional AAA check, disabled by default. Run it with prefers-contrast:
+        more. Use it only as an enhancement indicator, not as an AA gate.
   behavioral:
     - Scan and capture the page in each supported theme and color mode.
     - Inspect text over images and gradients at several viewport sizes and states.
@@ -424,10 +424,10 @@ preferences:
     - Record unresolved ratios for gradients, images and overlays.
   limitations:
     - Automated contrast checks cannot resolve composited or browser-managed colours.
-    - Playwright emulates prefers-contrast more but not less or custom.
+    - Playwright's emulateMedia accepts prefers-contrast more but not less or custom. Chromium can emulate less through the DevTools Protocol.
   aaaOpportunities:
     - Target 7 to 1 for normal text and 4.5 to 1 for large text in the increased-contrast presentation.
-    - Preserve enhanced contrast that already exceeds AA.
+    - Keep enhanced contrast in that presentation when colours change.
   colourIndependentCues:
     - Explicit error and status text.
     - Link underlines.
@@ -438,8 +438,9 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      Prefer 7:1 for normal text and 4.5:1 for large text instead of stopping at
-      the AA thresholds, especially for long-form content and secondary text.
+      With prefers-contrast: more, reach 7:1 for normal text and 4.5:1 for large
+      text. Keep the default presentation at AA, which leaves room for color and
+      gradients.
     assessment:
       automated: partial
       manual: required

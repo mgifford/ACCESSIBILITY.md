@@ -357,7 +357,7 @@ Use real text rather than images of text, including for logos where a scalable t
 
 ### 1.4.6 — Contrast (Enhanced)
 
-When text appears in an image that cannot be replaced, prefer enhanced contrast for that text.
+When text appears in an image that cannot be replaced, offer a version with enhanced contrast for prefers-contrast: more, for example with a picture source.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

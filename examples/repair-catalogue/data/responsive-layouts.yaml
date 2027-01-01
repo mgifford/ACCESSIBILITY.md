@@ -440,8 +440,8 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      Prefer enhanced text contrast when reflow or zoom changes the effective
-      size and background of text.
+      With prefers-contrast: more, check that text keeps enhanced contrast when
+      reflow or zoom changes its effective size and background.
     assessment:
       automated: partial
       manual: recommended

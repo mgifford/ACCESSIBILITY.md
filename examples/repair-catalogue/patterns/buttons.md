@@ -432,7 +432,7 @@ Prefer a focus indicator with strong contrast and sufficient area rather than a 
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer enhanced text contrast for button labels, including secondary and outline variants.
+With prefers-contrast: more, use enhanced text contrast for button labels, including secondary and outline variants.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

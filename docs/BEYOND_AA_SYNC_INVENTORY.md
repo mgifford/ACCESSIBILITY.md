@@ -73,7 +73,8 @@ They are guidance for the derivative, not text to copy verbatim.
   identification of AAA opportunities, default low-risk enhancements, regression
   protection, escalation of significant decisions, and separate reporting.
 - **WCAG mappings:** Level AAA criteria generally; no single criterion.
-- **Preferred defaults:** 7:1 normal-text contrast, 4.5:1 large text, 44 by 44
+- **Preferred defaults:** 7:1 normal-text contrast and 4.5:1 large text with
+  `prefers-contrast: more` (AA otherwise), 44 by 44
   CSS-pixel targets, unobscured focus, real text, meaningful links and headings,
   reduced-motion support, concurrent input, accessible authentication.
 - **Decision requirements:** security architecture, brand identity, editorial
@@ -86,14 +87,15 @@ They are guidance for the derivative, not text to copy verbatim.
 ## `color-contrast`
 
 - **Canonical file:** [Color Contrast](../examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md).
-- **What changes:** Prefer 7:1 normal text and 4.5:1 large text when creating
-  palettes, tokens, and components; check secondary text, navigation, links,
-  labels, help text, errors, and interactive states in every theme; do not
-  target exactly the AA minimum; retain the WCAG 2.x contrast method and do not
+- **What changes:** Keep the default at AA, and reach 7:1 normal text and 4.5:1
+  large text with `prefers-contrast: more`; soften contrast for
+  `prefers-contrast: less` without going below AA; check secondary text, navigation, links,
+  labels, help text, errors, and interactive states in every theme; retain the WCAG 2.x contrast method and do not
   substitute APCA.
 - **WCAG mappings:** 1.4.6 Contrast (Enhanced) (AAA); 1.4.3 and 1.4.11 remain the
   required baseline; 2.4.13 Focus Appearance (AAA) for indicator contrast.
-- **Preferred defaults:** 7:1 / 4.5:1 token pairs; measured pair documentation;
+- **Preferred defaults:** AA token pairs, with 7:1 / 4.5:1 pairs for
+  `prefers-contrast: more`; measured pair documentation;
   light, dark, increased-contrast, and forced-color checks; separate enhanced
   rule results.
 - **Decision requirements:** brand palette changes that alter identity; legal
@@ -228,7 +230,8 @@ They are guidance for the derivative, not text to copy verbatim.
 ## `light-dark-mode`
 
 - **Canonical file:** [Light and Dark Mode](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md).
-- **What changes:** Prefer 7:1 / 4.5:1 contrast in both themes; test focus
+- **What changes:** Meet AA in both themes, and 7:1 / 4.5:1 with
+  `prefers-contrast: more`; test focus
   indicator contrast (2.4.13); support user-selectable foreground and background
   (1.4.8); keep real text (1.4.9).
 - **WCAG mappings:** 1.4.6, 1.4.8, 1.4.9, 2.4.13 (AAA).
