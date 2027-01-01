@@ -11,6 +11,6 @@
     "node": ">=20"
   },
   "dependencies": {
-    "canonicalize": "3.0.0"
+    "canonicalize": "5.1.0"
   }
 }
