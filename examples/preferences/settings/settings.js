@@ -1,9 +1,15 @@
 const preferences = window.settingsPreferences;
-if (preferences) {
+const panel = document.querySelector('#settings-panel');
+const opener = document.querySelector('#open-settings');
+if (preferences && typeof panel.showModal === 'function') {
   const theme = document.querySelector('#theme');
   const note = document.querySelector('#storage-note');
   const reading = document.querySelector('#reading');
   const decoration = document.querySelector('#decoration');
+  const close = document.querySelector('#close-settings');
+  const status = document.querySelector('#reset-status');
+  const root = document.documentElement;
+  let resetTimer;
   function render() {
     const value = preferences.value.theme || 'system';
     for (const radio of theme.querySelectorAll('input')) {
@@ -33,7 +39,36 @@ if (preferences) {
     preferences.set('decoration', preferences.value.decoration === 'less' ? 'system' : 'less');
     render();
   });
+  opener.addEventListener('click', () => {
+    panel.showModal();
+    root.classList.add('settings-open');
+    document.querySelector('#settings-title').focus();
+  });
+  close.addEventListener('click', () => panel.close());
+  panel.addEventListener('close', () => {
+    root.classList.remove('settings-open');
+    clearTimeout(resetTimer);
+    status.textContent = '';
+    if (opener.isConnected && !opener.hidden) opener.focus();
+    else {
+      const heading = document.querySelector('main h1');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus();
+    }
+  });
+  document.querySelector('#reset-settings').addEventListener('click', () => {
+    preferences.reset();
+    window.settingsMotion?.reset();
+    render();
+    clearTimeout(resetTimer);
+    status.textContent = '';
+    // One polite reset message; leave native input states to the browser.
+    resetTimer = setTimeout(() => {
+      if (panel.open) status.textContent = 'Settings reset to defaults.';
+    }, 50);
+  });
   render();
   theme.hidden = false;
   reading.hidden = false;
+  opener.hidden = false;
 }

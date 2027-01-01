@@ -78,6 +78,9 @@ not a vetted list or an endorsement.
 
 ## User Preferences and Colour Independence
 
+- [Accessibility settings panel best practices](./ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md): accessible modal and non-modal integration, reset, focus, reflow and conditional controls.
+
+
 - [Preference Policy](./preferences/PREFERENCE_POLICY.md) — canonical contrast, precedence, system-colour, colour-vision and privacy policy
 - [Preference laboratory](./preferences/lab/index.html) — accessible comparison implementation, palette inspector and live system-colour reference
 - [Palette contracts](./preferences/palettes.json) and [measured contracts](./preferences/palette-contracts.json) — machine-readable token relationships and outcomes

@@ -60,3 +60,27 @@ button {
 @media (forced-colors: active) {
   .sample { border: 1px solid CanvasText; }
 }
+
+html.settings-open { overflow: hidden; }
+dialog {
+  color: var(--text);
+  background: var(--surface);
+  border: var(--boundary-width) solid var(--boundary);
+  border-radius: var(--radius);
+  padding: 1rem;
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-inline-size: 100%;
+  max-block-size: calc(100% - 2rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: var(--overlay); }
+dialog:not([open]) { display: none; }
+@media (max-width: 40em) {
+  dialog {
+    inline-size: 100%;
+    max-block-size: 100%;
+    margin: auto;
+    border-radius: 0;
+  }
+}

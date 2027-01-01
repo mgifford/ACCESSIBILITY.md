@@ -64,5 +64,10 @@
       save();
     },
     setTheme(theme) { this.set('theme', theme); },
+    reset() {
+      state = {};
+      apply();
+      save();
+    },
   };
 })();

@@ -29,7 +29,9 @@ declared value, not a conformance result.
 
 The [optional settings example](./settings/index.html) illustrates explicit
 site preferences with local persistence. It is separate from the laboratory,
-which deliberately makes no storage requests.
+which deliberately makes no storage requests. See the
+[settings panel integration guide](../ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md)
+for modal and non-modal behaviour, conditional controls and verification.
 
 
 ## What is implemented

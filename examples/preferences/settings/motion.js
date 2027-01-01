@@ -2,6 +2,7 @@
  * This is not a universal controller for CSS animations or third-party media.
  */
 (() => {
+  if (document.querySelector('#open-settings').hidden) return;
   const group = document.querySelector('#motion');
   const toggle = document.querySelector('#pause-updates');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,8 +64,12 @@
       changed = true;
     }
     if (!active.size && group.contains(document.activeElement)) {
-      document.querySelector('main h1').setAttribute('tabindex', '-1');
-      document.querySelector('main h1').focus();
+      const panel = document.querySelector('#settings-panel');
+      if (panel.open) document.querySelector('#close-settings').focus();
+      else {
+        document.querySelector('main h1').setAttribute('tabindex', '-1');
+        document.querySelector('main h1').focus();
+      }
     }
     group.hidden = active.size === 0;
     if (changed) render();

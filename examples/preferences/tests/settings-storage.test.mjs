@@ -85,3 +85,14 @@ test('independent typography choices persist; System clears only theme', () => {
   prefs.set('readingFont', 'url(evil)');
   assert.equal(root.dataset.readingFont, 'on');
 });
+
+test('reset removes only the owned record and restores default datasets', () => {
+  const { prefs, root, values } = boot({ unrelated: 'keep' });
+  prefs.setTheme('dark');
+  prefs.set('readingFont', 'on');
+  prefs.reset();
+  assert.equal(root.dataset.theme, undefined);
+  assert.equal(root.dataset.readingFont, undefined);
+  assert.equal(values.has(key), false);
+  assert.equal(values.get('unrelated'), 'keep');
+});

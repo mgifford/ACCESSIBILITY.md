@@ -16,30 +16,39 @@
     <h1>Preference controls example</h1>
     <p>These controls change this example only. Defaults follow your system.
       This example uses local storage and sends no preference data.</p>
-    <fieldset id="theme" hidden>
-      <legend>Appearance</legend>
-      <label><input type="radio" name="theme" value="system" checked> System</label>
-      <label><input type="radio" name="theme" value="light"> Light</label>
-      <label><input type="radio" name="theme" value="dark"> Dark</label>
-    </fieldset>
-    <fieldset id="reading" hidden>
-      <legend>Reading and display</legend>
-      <label><input type="checkbox" name="textScale" value="large"> Larger text (175%)</label>
-      <label><input type="checkbox" name="spacing" value="wide"> Wider text spacing</label>
-      <label><input type="checkbox" name="originalCase" value="on"> Use original capitalization</label>
-      <label><input type="checkbox" name="readingFont" value="on"> Reading font</label>
-      <button id="decoration" type="button" role="switch" aria-checked="false">
-        Reduce decoration <span aria-hidden="true">Off</span>
-      </button>
-    </fieldset>
-    <fieldset id="motion" hidden>
-      <legend>Movement and updates</legend>
-      <button id="pause-updates" type="button" role="switch" aria-checked="false">
-        Pause automatic updates <span aria-hidden="true">Off</span>
-      </button>
-    </fieldset>
-    <p id="storage-note" hidden>Preferences are working for this visit but
-      might not be retained after reload.</p>
+    <button id="open-settings" type="button" aria-haspopup="dialog" hidden>
+      Accessibility settings
+    </button>
+    <dialog id="settings-panel" aria-labelledby="settings-title">
+      <h2 id="settings-title" tabindex="-1">Accessibility settings</h2>
+      <button id="close-settings" type="button">Close</button>
+      <fieldset id="theme" hidden>
+        <legend>Appearance</legend>
+        <label><input type="radio" name="theme" value="system" checked> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+      <fieldset id="reading" hidden>
+        <legend>Reading and display</legend>
+        <label><input type="checkbox" name="textScale" value="large"> Larger text (175%)</label>
+        <label><input type="checkbox" name="spacing" value="wide"> Wider text spacing</label>
+        <label><input type="checkbox" name="originalCase" value="on"> Use original capitalization</label>
+        <label><input type="checkbox" name="readingFont" value="on"> Reading font</label>
+        <button id="decoration" type="button" role="switch" aria-checked="false">
+          Reduce decoration <span aria-hidden="true">Off</span>
+        </button>
+      </fieldset>
+      <fieldset id="motion" hidden>
+        <legend>Movement and updates</legend>
+        <button id="pause-updates" type="button" role="switch" aria-checked="false">
+          Pause automatic updates <span aria-hidden="true">Off</span>
+        </button>
+      </fieldset>
+      <p id="storage-note" hidden>Preferences are working for this visit but
+        might not be retained after reload.</p>
+      <button id="reset-settings" type="button">Reset to defaults</button>
+      <p id="reset-status" role="status"></p>
+    </dialog>
     <noscript><p>Appearance follows your system. Site controls need JavaScript.</p></noscript>
     <section class="sample" aria-labelledby="sample-heading">
       <h2 id="sample-heading">Sample content</h2>

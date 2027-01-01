@@ -293,6 +293,13 @@ an unanimated automatically updating example; it is not a universal pause
 implementation for third-party media.
 
 
+For a site-level settings panel, apply the
+[settings panel integration guide](../ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md).
+A panel must remain usable while its own typography and colour preferences
+change. An inline or non-modal control may be preferable when reading the
+page and changing its settings at the same time.
+
+
 ## 5. Semantic tokens and visual affordances
 
 The shared reference theme is [theme.css](./theme.css), generated from
