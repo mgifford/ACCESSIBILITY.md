@@ -7,6 +7,8 @@ lede: Use this page to turn accessibility principles into everyday engineering a
 source_url: https://github.com/mgifford/ACCESSIBILITY.md
 ---
 
+# Action Playbook
+
 ## What this page is for
 
 This playbook translates accessibility principles into repeatable actions for humans and AI coding agents.

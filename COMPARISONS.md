@@ -1,3 +1,7 @@
+---
+title: Comparison with Complementary Accessibility Resources
+---
+
 # Comparison with Complementary Accessibility Resources
 
 ## Maintenance metadata
