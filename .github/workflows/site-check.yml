@@ -4,10 +4,11 @@ name: Site check
 # action shared from mgifford/tune-my-repos.
 #
 # Blocks on new axe failures for WCAG 2.2 A and AA rules and axe best practices
-# (light and dark mode, with and without more contrast), JavaScript errors, missing files and broken internal
-# links. Problems already on the live site do not block. Incomplete axe results,
-# text below AAA contrast and sideways scrolling at 320 CSS pixels are listed in
-# the job summary for a person to review.
+# (light and dark mode, with the default, more and less contrast), new text below
+# AAA contrast with more contrast, JavaScript errors, missing files and broken
+# internal links. Problems already on the live site do not block. Incomplete axe
+# results, measured contrast and sideways scrolling at 320 CSS pixels are listed
+# in the job summary for a person to review.
 #
 # Not covered: keyboard use, focus, assistive technology, and content that
 # appears after an action. A pass does not show WCAG conformance.
@@ -49,7 +50,7 @@ jobs:
         run: bundle exec jekyll build
 
       - name: Check the site
-        uses: mgifford/tune-my-repos/.github/actions/site-check@55eb059302a6fe34c34757de668babb625c2aa6f
+        uses: mgifford/tune-my-repos/.github/actions/site-check@3b28c7196dd49b23b638161d0d3c838c256d9ba7
         with:
           site-dir: ./_site
           pages: |
@@ -60,5 +61,7 @@ jobs:
             /examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.html
             /examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.html
           axe-tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice
-          # Also check light and dark with prefers-contrast: more.
+          # Also check light and dark with prefers-contrast: more, where new text
+          # below AAA contrast fails, and with less, where AA still applies.
           more-contrast: true
+          less-contrast: true
