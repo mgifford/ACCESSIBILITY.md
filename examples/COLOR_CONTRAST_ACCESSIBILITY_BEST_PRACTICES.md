@@ -527,6 +527,33 @@ The 7:1 normal-text and 4.5:1 large-text values are SC 1.4.6 targets. There is n
 normative 4.5:1 Level AAA target for non-text information; SC 1.4.11 remains the
 3:1 requirement. Meeting these values does not establish Level AAA conformance.
 
+### When support for more contrast is missing
+
+Most sites ignore `prefers-contrast: more`. Someone who has asked their system
+for more contrast then sees no change. Treat this as a problem to fix, even
+though WCAG 2.2 A and AA do not require it. Report it as a recommendation,
+separate from WCAG failures.
+
+To check a site, search its CSS for `@media (prefers-contrast: more)` or
+`@media (prefers-contrast)`. `less` or `custom` alone does not count. Include
+stylesheets loaded from other sites, and say "unknown" rather than "missing" if
+you cannot read one. A script that calls `matchMedia` is not enough, because
+some scripts only collect the value. If styles exist, turn the setting on and
+check that they help.
+
+Add support first where the default design meets AA but leaves little to spare:
+
+- secondary text, such as captions, dates, hints and placeholders;
+- links, buttons and status labels in brand colors;
+- text on tinted surfaces, gradients or images;
+- thin borders on form fields, buttons, cards and tables;
+- focus indicators, icons, and the lines and labels in charts; and
+- disabled controls, which WCAG exempts from contrast but people still need to read.
+
+Start with the pages people rely on most, such as forms, sign-in, checkout and
+long reading. If all text already reaches 7:1 (4.5:1 for large text), the need is
+lower, but still check borders, icons and focus indicators.
+
 ### `prefers-contrast: less`
 
 Reduce unnecessary visual intensity without reducing text below AA.
