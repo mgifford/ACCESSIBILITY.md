@@ -361,7 +361,7 @@ Ensure focused content is fully visible at every supported viewport and zoom lev
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer enhanced text contrast when reflow or zoom changes the effective size and background of text.
+With prefers-contrast: more, check that text keeps enhanced contrast when reflow or zoom changes its effective size and background.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

@@ -317,12 +317,12 @@ Contrast requirements hold in every colour scheme and preference state. Increase
 ### Applicable AAA opportunities (not AA requirements)
 
 - Target 7 to 1 for normal text and 4.5 to 1 for large text in the increased-contrast presentation.
-- Preserve enhanced contrast that already exceeds AA.
+- Keep enhanced contrast in that presentation when colours change.
 
 ### Limitations
 
 - Automated contrast checks cannot resolve composited or browser-managed colours.
-- Playwright emulates prefers-contrast more but not less or custom.
+- Playwright's emulateMedia accepts prefers-contrast more but not less or custom. Chromium can emulate less through the DevTools Protocol.
 
 **Laboratory example:** [Preference laboratory](../../preferences/lab/index.html)
 
@@ -334,7 +334,7 @@ Verification is layered. A passing automated result is evidence about the rules 
 
 - axe-core / `color-contrast` — Run in each theme and component state. Review incomplete results rather than treating them as passes.
 
-- axe-core / `color-contrast-enhanced` — Optional AAA check, disabled by default. Use it only as an enhancement indicator, not as an AA gate.
+- axe-core / `color-contrast-enhanced` — Optional AAA check, disabled by default. Run it with prefers-contrast: more. Use it only as an enhancement indicator, not as an AA gate.
 
 ### Behavioural
 
@@ -368,7 +368,7 @@ WCAG 2.2 Level AA is the baseline. The following Level AAA criteria are opportun
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer 7:1 for normal text and 4.5:1 for large text instead of stopping at the AA thresholds, especially for long-form content and secondary text.
+With prefers-contrast: more, reach 7:1 for normal text and 4.5:1 for large text. Keep the default presentation at AA, which leaves room for color and gradients.
 
 **Assessment:** automated partial; manual required. **Status:** opportunity.
 

@@ -582,8 +582,8 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      Prefer enhanced text contrast for dialog content, especially secondary
-      text and placeholder text.
+      With prefers-contrast: more, use enhanced text contrast for dialog content,
+      including secondary text and placeholder text.
     assessment:
       automated: partial
       manual: recommended

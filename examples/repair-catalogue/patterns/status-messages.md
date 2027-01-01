@@ -385,7 +385,7 @@ Respect prefers-reduced-motion for toast, slide-in, and progress animations, and
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer enhanced contrast for status text and icons, especially when the message is small or transient.
+With prefers-contrast: more, use enhanced contrast for status text and strengthen icons, especially when the message is small or transient.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

@@ -447,7 +447,7 @@ Allow users to disable non-essential opening and closing animation, and respect 
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer enhanced text contrast for dialog content, especially secondary text and placeholder text.
+With prefers-contrast: more, use enhanced text contrast for dialog content, including secondary text and placeholder text.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

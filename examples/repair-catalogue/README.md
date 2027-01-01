@@ -212,6 +212,9 @@ recorded as opportunities, with automated and manual assessment expectations.
 An unmet AAA opportunity is not an AA conformance failure, and implementing an
 isolated AAA enhancement does not establish Level AAA conformance.
 
+Enhanced contrast (1.4.6) applies when the user asks for it with
+`prefers-contrast: more`. The default presentation stays at AA.
+
 Each pattern also records what it cannot establish. Automated rules are mapped
 to barriers, not to whole success criteria. A passing rule means that the rule
 did not detect a violation in the tested state.

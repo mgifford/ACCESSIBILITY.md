@@ -546,8 +546,8 @@ enhancements:
   - wcag: "1.4.6"
     level: AAA
     recommendation: >
-      Prefer enhanced text contrast for button labels, including secondary and
-      outline variants.
+      With prefers-contrast: more, use enhanced text contrast for button labels,
+      including secondary and outline variants.
     assessment:
       automated: partial
       manual: recommended

@@ -344,7 +344,7 @@ Ensure the focused component is fully visible, including when sticky content or 
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Where focus indicator contrast is close to the AA threshold, prefer a stronger contrast so the indicator remains usable for people with low vision.
+With prefers-contrast: more, strengthen focus indicators along with the text, so that they stay easy to find for people with low vision.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 

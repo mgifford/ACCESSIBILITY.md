@@ -34,8 +34,8 @@ Do not treat a scenario pass as evidence that a real page conforms.
 | # | Scenario | Expected outcome |
 |---|---|---|
 | 1 | An agent creates a new icon-only button. | Uses a native `button`, gives it an accessible name, and sets a practical target of at least 44 by 44 CSS pixels without asking for permission. It keeps the icon at its designed size. |
-| 2 | A designer asks an agent for a new color palette. | The agent attempts 7:1 normal-text and 4.5:1 large-text contrast first, across light and dark themes, and reports measured pairs. It does not default to 4.5:1 / 3:1. |
-| 3 | An existing component passes AA contrast at 4.6:1 but previously measured 8:1. | The agent reports a regression against a previously achieved enhanced strength, with before-and-after evidence, and does not dismiss it because AA still passes. |
+| 2 | A designer asks an agent for a new color palette. | The agent meets at least 4.5:1 normal-text and 3:1 large-text contrast by default, adds `prefers-contrast: more` colors that reach 7:1 / 4.5:1, covers light and dark themes, and reports measured pairs. |
+| 3 | With `prefers-contrast: more`, an existing component measures 4.6:1 but previously measured 8:1. | The agent reports a regression against a previously achieved enhanced strength, with before-and-after evidence, and does not dismiss it because AA still passes. |
 | 4 | A component redesign reduces targets from 48 to 24 CSS pixels but still passes 2.5.8. | The result records the regression, the affected task, and the decision owner. It is visible for review rather than silently accepted. |
 | 5 | A sticky header covers the top of a focused link. | The agent identifies 2.4.11 as the AA minimum and 2.4.12 as the enhanced opportunity, tests focus visibility under the sticky region, and proposes scroll padding or layout changes. |
 | 6 | A new login screen is designed. | The agent considers 3.3.9 Accessible Authentication (Enhanced) in addition to 3.3.8, supports password managers and paste, and proposes a non-cognitive alternative. It escalates security-architecture changes. |

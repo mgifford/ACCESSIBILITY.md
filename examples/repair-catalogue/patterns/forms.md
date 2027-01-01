@@ -457,7 +457,7 @@ Avoid requiring users to remember or transcribe information for authentication, 
 
 ### 1.4.6 — Contrast (Enhanced)
 
-Prefer enhanced text contrast for labels, hints, and error messages.
+With prefers-contrast: more, use enhanced text contrast for labels, hints, and error messages.
 
 **Assessment:** automated partial; manual recommended. **Status:** opportunity.
 
