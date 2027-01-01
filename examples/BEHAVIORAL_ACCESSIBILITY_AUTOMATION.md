@@ -136,6 +136,19 @@ same overflow/clipping detection as Reflow. Not yet implemented in this
 repository; documented here as a known gap and a natural extension of the
 Reflow module's measurement helpers.
 
+#### Combined stress check (manual/fixture; not a new scanner rule)
+
+Exercise larger site text, spacing overrides, authored case and alternative
+font together at narrow widths. A deliberately fixed-height, overflow-hidden
+text block can fail even when there is no horizontal page overflow. Compare
+it with a growing container using minimum height and padding. Check text,
+errors, focus and action reachability, including longer translated labels.
+Record individual WCAG 1.4.4, 1.4.10 and 1.4.12 results separately from the
+combined stress observation. The [preference settings example](preferences/settings/index.html)
+provides a reference fixture; its browser test is not a fleet-wide
+clipping detector.
+
+
 ### 2.7 Content on hover or focus (WCAG 2.2 SC 1.4.13) — documented gap, not implemented
 
 A behavioral check can hover or focus a trigger element, wait for

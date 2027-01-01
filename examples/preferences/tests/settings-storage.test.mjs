@@ -60,3 +60,28 @@ test('read and write failures preserve usable in-memory choices', () => {
   prefs.setTheme('system');
   assert.equal(root.dataset.theme, undefined);
 });
+
+test('independent typography choices persist; System clears only theme', () => {
+  const { prefs, root, values } = boot();
+  prefs.setTheme('dark');
+  prefs.set('textScale', 'large');
+  prefs.set('spacing', 'wide');
+  prefs.set('originalCase', 'on');
+  prefs.set('readingFont', 'on');
+  prefs.set('decoration', 'less');
+  prefs.setTheme('system');
+  assert.equal(root.dataset.theme, undefined);
+  assert.equal(root.dataset.textScale, 'large');
+  assert.equal(root.dataset.spacing, 'wide');
+  assert.equal(root.dataset.originalCase, 'on');
+  assert.equal(root.dataset.readingFont, 'on');
+  assert.equal(root.dataset.decoration, 'less');
+  const next = boot({ [key]: values.get(key) });
+  assert.equal(next.root.dataset.textScale, 'large');
+  assert.equal(next.root.dataset.theme, undefined);
+  prefs.set('textScale', 'system');
+  assert.equal(root.dataset.textScale, undefined);
+  assert.equal(root.dataset.spacing, 'wide');
+  prefs.set('readingFont', 'url(evil)');
+  assert.equal(root.dataset.readingFont, 'on');
+});

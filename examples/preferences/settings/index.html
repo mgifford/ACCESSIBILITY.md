@@ -21,12 +21,27 @@
       <label><input type="radio" name="theme" value="light"> Light</label>
       <label><input type="radio" name="theme" value="dark"> Dark</label>
     </fieldset>
+    <fieldset id="reading" hidden>
+      <legend>Reading and display</legend>
+      <label><input type="checkbox" name="textScale" value="large"> Larger text (175%)</label>
+      <label><input type="checkbox" name="spacing" value="wide"> Wider text spacing</label>
+      <label><input type="checkbox" name="originalCase" value="on"> Use original capitalization</label>
+      <label><input type="checkbox" name="readingFont" value="on"> Reading font</label>
+      <button id="decoration" type="button" role="switch" aria-checked="false">
+        Reduce decoration <span aria-hidden="true">Off</span>
+      </button>
+    </fieldset>
     <p id="storage-note" hidden>Preferences are working for this visit but
       might not be retained after reload.</p>
     <noscript><p>Appearance follows your system. Site controls need JavaScript.</p></noscript>
     <section class="sample" aria-labelledby="sample-heading">
       <h2 id="sample-heading">Sample content</h2>
       <p>The existing theme applies to both the example and its controls.</p>
+      <p class="decorative-uppercase">Apply for an ID</p>
+      <p>Names and acronyms: Marie Curie, WCAG. Identifier: <code>exampleID</code>.</p>
+      <label for="long-input">Provide the complete reference number from your application confirmation</label>
+      <input id="long-input" aria-describedby="long-hint">
+      <p id="long-hint">Use the reference number from your most recent confirmation notice.</p>
       <label for="sample-input">Example input</label>
       <input id="sample-input" type="text">
       <p><a href="../README.html">Preference documentation</a></p>

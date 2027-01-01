@@ -49,3 +49,43 @@ test('theme override, system changes, reset and no-JS fallback', async () => {
     await browser.close();
   }
 });
+
+test('combined reading settings and switch preserve reflow and visible boundaries', async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 320, height: 900 }, forcedColors: 'active' });
+    await fixture(page);
+    await page.goto(origin + '/settings/index.html');
+    for (const name of ['Larger text (175%)', 'Wider text spacing', 'Use original capitalization', 'Reading font']) {
+      await page.getByRole('checkbox', { name, exact: true }).check();
+    }
+    const control = page.getByRole('switch', { name: 'Reduce decoration' });
+    await control.focus();
+    await page.keyboard.press('Space');
+    assert.equal(await control.getAttribute('aria-checked'), 'true');
+    await page.keyboard.press('Enter');
+    assert.equal(await control.getAttribute('aria-checked'), 'false');
+    await control.click();
+    assert.equal(await control.getAttribute('aria-checked'), 'true');
+    assert.equal(await page.locator('.decorative-uppercase').evaluate(el => getComputedStyle(el).textTransform), 'none');
+    assert.equal(await page.locator('.sample').evaluate(el => getComputedStyle(el).boxShadow), 'none');
+    assert.notEqual(await page.locator('.sample').evaluate(el => getComputedStyle(el).borderTopStyle), 'none');
+    assert.notEqual(await control.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    // Negative control: page overflow can miss clipping within a fixed-height box.
+    const clipped = await page.locator('#long-hint').evaluate(el => {
+      el.style.height = '1px';
+      el.style.overflow = 'hidden';
+      const detected = el.scrollHeight > el.clientHeight;
+      el.style.removeProperty('height');
+      el.style.removeProperty('overflow');
+      return { detected, restored: el.scrollHeight <= el.clientHeight };
+    });
+    assert.equal(clipped.detected, true);
+    assert.equal(clipped.restored, true);
+    await page.reload();
+    assert.equal(await page.getByRole('checkbox', { name: 'Wider text spacing' }).isChecked(), true);
+  } finally {
+    await browser.close();
+  }
+});
