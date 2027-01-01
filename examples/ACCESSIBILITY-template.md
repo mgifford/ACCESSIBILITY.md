@@ -411,8 +411,8 @@ See [Light/Dark Mode Accessibility Best Practices](LIGHT_DARK_MODE_ACCESSIBILITY
 
 These are preferred defaults for new work, not a conformance claim.
 
-- Prefer 7:1 contrast for normal text and 4.5:1 for large text across themes
-  and component states. Do not design to exactly the AA minimum.
+- Meet AA text contrast by default. With `prefers-contrast: more`, reach 7:1 for
+  normal text and 4.5:1 for large text, across themes and component states.
 - Prefer pointer targets of at least 44 by 44 CSS pixels, particularly for
   frequently used controls. The visible icon may stay smaller. Respect the
   WCAG 2.5.5 and 2.5.8 exceptions, and do not force inline links into 44-pixel

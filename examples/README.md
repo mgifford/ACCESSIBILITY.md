@@ -119,6 +119,7 @@ not a vetted list or an endorsement.
 - [COPILOT_REMEDIATION_AGENT_PROMPT.md](./COPILOT_REMEDIATION_AGENT_PROMPT.md) - Structured agent task descriptions for automated accessibility fix PRs (image-alt, label, link-name, heading-order, color-contrast, aria-required-attr)
 - [ACCESSIBILITY_PROMPT_STARTER.md](./ACCESSIBILITY_PROMPT_STARTER.md)
 - [PLAYWRIGHT_AXE_SETUP_PROMPT.md](./PLAYWRIGHT_AXE_SETUP_PROMPT.md) - Sample prompt for setting up Playwright and axe-core checks, including best practices, `prefers-contrast: more`, and AAA contrast
+- [Contrast preferences prompt](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md#sample-prompt-add-contrast-preferences-to-an-existing-design) - Short prompt for adding `prefers-contrast: more` and `less` to an existing design
 
 ## Action Playbook
 

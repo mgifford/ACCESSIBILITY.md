@@ -202,7 +202,8 @@ full_width: true
     <div class="prose">
       <p>
         The AA target is a floor. Applicable WCAG AAA criteria are an explicit
-        stretch goal: prefer 7:1 text contrast, 44-pixel pointer targets,
+        stretch goal: 7:1 text contrast when the user prefers more contrast,
+        44-pixel pointer targets,
         unobscured focus, meaningful links and headings, and user-controlled
         motion by default. Individual AAA criteria can be elevated to project
         requirements, but satisfying some of them is not Level AAA conformance.

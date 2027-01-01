@@ -19,21 +19,28 @@ on:
         default: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: maintain-trusted-sources
+  cancel-in-progress: false
 
 jobs:
   maintain-sources:
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -61,7 +68,7 @@ jobs:
         id: create_pr
         if: steps.check_changes.outputs.has_changes == 'true'
         continue-on-error: true
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8.1.6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: 'chore: Update TRUSTED_SOURCES.yaml metadata'

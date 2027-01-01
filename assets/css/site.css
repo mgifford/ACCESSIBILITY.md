@@ -10,7 +10,7 @@
   --control-border: #767676;
   --bg-soft: #f7f7f8;
   --text: #121212;
-  --muted: #434c59;
+  --muted: #4b5563;
   --line: #e5e7eb;
   --card: #ffffff;
   --code: #f3f4f6;
@@ -63,7 +63,7 @@
   --bg: #ffffff;
   --bg-soft: #f7f7f8;
   --text: #121212;
-  --muted: #434c59;
+  --muted: #4b5563;
   --line: #e5e7eb;
   --card: #ffffff;
   --code: #f3f4f6;
@@ -985,6 +985,53 @@ textarea {
   max-width: 680px;
 }
 
+/* ── Less contrast ──
+   Softer paper and ink, and no pure black or white. Text still meets WCAG AA. */
+
+@media (prefers-contrast: less) {
+  :root,
+  [data-theme="light"] {
+    --bg: #faf6ec;
+    --bg-soft: #f4efe3;
+    --text: #3b3a38;
+    --muted: #5c5a55;
+    --line: #e2dccd;
+    --card: #fcf9f2;
+    --code: #f1ecdf;
+    --button: #3b3a38;
+    --button-text: #faf6ec;
+    --control-border: #7d7a74;
+  }
+
+  [data-theme="dark"] {
+    --bg: #202327;
+    --bg-soft: #272b30;
+    --text: #cfd2d5;
+    --muted: #aeb3b9;
+    --line: #3a4047;
+    --card: #272b30;
+    --code: #1c1f23;
+    --button: #cfd2d5;
+    --button-text: #202327;
+    --control-border: #8b9198;
+  }
+}
+
+@media (prefers-contrast: less) and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #202327;
+    --bg-soft: #272b30;
+    --text: #cfd2d5;
+    --muted: #aeb3b9;
+    --line: #3a4047;
+    --card: #272b30;
+    --code: #1c1f23;
+    --button: #cfd2d5;
+    --button-text: #202327;
+    --control-border: #8b9198;
+  }
+}
+
 /* ── Increased contrast preference ── */
 
 @media (prefers-contrast: more) {
@@ -1010,6 +1057,12 @@ textarea {
   }
 
   .theme-mode-btn.is-active {
+    color: var(--text);
+  }
+
+  /* As a <button>, this otherwise keeps the browser's grey. */
+  .button.secondary {
+    background: var(--bg);
     color: var(--text);
   }
 }

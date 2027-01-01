@@ -1,0 +1,43 @@
+# Monthly and grouped, to limit noise and compute.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      bundler-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories:
+      - /examples/fingerprints
+      - /examples/playwright
+      - /examples/repair-catalogue
+      - /examples/schemas
+    schedule:
+      interval: monthly
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /examples/preferences
+    schedule:
+      interval: monthly
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
+    # The pinned Playwright version is part of the observatory's record. Change it on
+    # purpose, with new snapshots. Security updates still arrive.
+    ignore:
+      - dependency-name: "playwright"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]

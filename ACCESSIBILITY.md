@@ -61,7 +61,8 @@ security risks, or material functional constraints.
 For new development, prefer enhanced accessibility practices from the outset.
 Where an applicable AAA success criterion can reasonably be satisfied through
 ordinary implementation choices, do not deliberately design to the lower AA
-threshold.
+threshold. Text contrast is the exception: apply the AAA ratios only when the
+user asks for more contrast.
 
 Human and AI contributors should:
 
@@ -241,10 +242,12 @@ reviewer.
 ### Visual presentation and user preferences
 
 - Do not use color alone to convey meaning.
-- Meet applicable AA contrast requirements. When creating color palettes,
-  design tokens, and components, prefer enhanced text contrast: 7:1 for normal
-  text and 4.5:1 for large text. Do not design to exactly the AA minimum.
-- Check contrast in light, dark, increased-contrast, and forced-color
+- Let the user's preference set the contrast. The default presentation meets AA.
+  Use enhanced text contrast (7:1 for normal text, 4.5:1 for large text) inside
+  `@media (prefers-contrast: more)`, not for everyone.
+- For `prefers-contrast: less`, soften the presentation: avoid pure black and
+  white, and quiet borders and shadows. Keep text at AA.
+- Check contrast in light, dark, increased-contrast, reduced-contrast, and forced-color
   presentation, including secondary text, navigation, links, form labels and
   help text, errors, and hover and focus states.
 - Verify zoom, reflow, orientation, and text-spacing behavior.
@@ -261,7 +264,7 @@ These are preferred implementation defaults, not a claim that satisfying them
 establishes AAA conformance. Apply them where relevant, keep the behavior
 maintainable, and test the rendered result.
 
-| Text type | AA minimum | AAA preferred |
+| Text type | Default (AA) | `prefers-contrast: more` (AAA) |
 |---|---|---|
 | Normal text | 4.5:1 | 7:1 |
 | Large text | 3:1 | 4.5:1 |

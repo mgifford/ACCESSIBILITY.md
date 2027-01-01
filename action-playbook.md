@@ -43,7 +43,7 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 ### 1) Plan with accessibility in mind
 
 - Tag work items with accessibility impact labels (for example: `a11y`, `keyboard-nav`, `screen-reader`, `color-contrast`, `aria`).
-- Identify one expected required accessibility improvement and one applicable enhanced opportunity for each change (for example: better semantic markup, improved keyboard navigation, reduced cognitive load, 7:1 text contrast, a 44-pixel target).
+- Identify one expected required accessibility improvement and one applicable enhanced opportunity for each change (for example: better semantic markup, improved keyboard navigation, reduced cognitive load, 7:1 text contrast with `prefers-contrast: more`, a 44-pixel target).
 - Assign an owner for measurement and follow-up.
 
 ### 2) Build with accessible defaults
@@ -51,7 +51,7 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 - Prefer semantic HTML elements over generic divs with ARIA.
 - Ensure all interactive elements are keyboard accessible.
 - Provide text alternatives for non-text content.
-- Use sufficient color contrast and don't rely on color alone. Prefer 7:1 for normal text and 4.5:1 for large text, and prefer 44 by 44 CSS-pixel pointer targets.
+- Use sufficient color contrast and don't rely on color alone. Meet 4.5:1 for normal text and 3:1 for large text, and raise them to 7:1 and 4.5:1 with `prefers-contrast: more`. Prefer 44 by 44 CSS-pixel pointer targets.
 - Keep focus fully visible, respect reduced motion, and provide meaningful link text and section headings.
 - Keep third-party dependencies to a justified minimum and verify their accessibility.
 
