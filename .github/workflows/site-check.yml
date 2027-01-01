@@ -4,10 +4,10 @@ name: Site check
 # action shared from mgifford/tune-my-repos.
 #
 # Blocks on new axe failures for WCAG 2.2 A and AA rules and axe best practices
-# (light and dark mode), JavaScript errors, missing files and broken internal
-# links. Problems already on the live site do not block. Incomplete axe results
-# and sideways scrolling at 320 CSS pixels are listed in the job summary for a
-# person to review.
+# (light and dark mode, with and without more contrast), JavaScript errors, missing files and broken internal
+# links. Problems already on the live site do not block. Incomplete axe results,
+# text below AAA contrast and sideways scrolling at 320 CSS pixels are listed in
+# the job summary for a person to review.
 #
 # Not covered: keyboard use, focus, assistive technology, and content that
 # appears after an action. A pass does not show WCAG conformance.
@@ -49,7 +49,7 @@ jobs:
         run: bundle exec jekyll build
 
       - name: Check the site
-        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
+        uses: mgifford/tune-my-repos/.github/actions/site-check@55eb059302a6fe34c34757de668babb625c2aa6f
         with:
           site-dir: ./_site
           pages: |
@@ -60,3 +60,5 @@ jobs:
             /examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.html
             /examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.html
           axe-tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice
+          # Also check light and dark with prefers-contrast: more.
+          more-contrast: true
