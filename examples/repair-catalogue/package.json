@@ -16,12 +16,12 @@
     "node": ">=20"
   },
   "dependencies": {
-    "ajv": "8.20.0",
+    "ajv": "8.21.0",
     "ajv-formats": "3.0.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "axe-core": "4.11.1",
-    "playwright": "1.56.1"
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
   }
 }
