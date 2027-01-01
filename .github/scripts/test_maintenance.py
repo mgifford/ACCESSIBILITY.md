@@ -5,7 +5,6 @@ Unit tests for maintain_trusted_sources.py
 Run with: python .github/scripts/test_maintenance.py
 """
 
-import json
 import os
 import sys
 import tempfile
