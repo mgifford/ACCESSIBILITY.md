@@ -65,12 +65,29 @@ test('combined reading settings and switch preserve reflow and visible boundarie
     assert.equal(await control.getAttribute('aria-checked'), 'true');
     await page.keyboard.press('Enter');
     assert.equal(await control.getAttribute('aria-checked'), 'false');
+    // Check the focus ring after keyboard activation, not pointer activation.
+    assert.equal(await control.evaluate(el => document.activeElement === el), true);
+    assert.notEqual(await control.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
     await control.click();
     assert.equal(await control.getAttribute('aria-checked'), 'true');
     assert.equal(await page.locator('.decorative-uppercase').evaluate(el => getComputedStyle(el).textTransform), 'none');
-    assert.equal(await page.locator('.sample').evaluate(el => getComputedStyle(el).boxShadow), 'none');
-    assert.notEqual(await page.locator('.sample').evaluate(el => getComputedStyle(el).borderTopStyle), 'none');
-    assert.notEqual(await control.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+    const samples = await page.locator('section.sample').evaluateAll(elements =>
+      elements.map(element => {
+        const style = getComputedStyle(element);
+        return {
+          heading: element.getAttribute('aria-labelledby'),
+          shadow: style.boxShadow,
+          borderStyle: style.borderTopStyle,
+          borderWidth: Number.parseFloat(style.borderTopWidth),
+        };
+      }));
+    assert.deepEqual(samples.map(sample => sample.heading), ['sample-heading', 'tips-heading']);
+    for (const sample of samples) {
+      assert.equal(sample.shadow, 'none', sample.heading);
+      assert.notEqual(sample.borderStyle, 'none', sample.heading);
+      assert.notEqual(sample.borderStyle, 'hidden', sample.heading);
+      assert.ok(sample.borderWidth > 0, sample.heading);
+    }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     // Negative control: page overflow can miss clipping within a fixed-height box.
     const clipped = await page.locator('#long-hint').evaluate(el => {
