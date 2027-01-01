@@ -17,17 +17,24 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: accessibility-scan
+  cancel-in-progress: false
 
 jobs:
   accessibility-scanner:
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     name: GitHub Accessibility Scanner
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check for existing open accessibility issues
         id: check_issues
@@ -39,7 +46,7 @@ jobs:
 
       - name: Run GitHub Accessibility Scanner
         if: steps.check_issues.outputs.count == '0'
-        uses: github/accessibility-scanner@v3
+        uses: github/accessibility-scanner@c942aed645edd8ab9bae5eed8615d3d8353c9dbe # v3.5.2
         with:
           urls: ${{ vars.ACCESSIBILITY_SCAN_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
           repository: ${{ github.repository }}

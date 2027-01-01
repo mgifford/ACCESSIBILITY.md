@@ -21,18 +21,26 @@ on:
       - ".github/issue-proposals/**"
 
 permissions:
-  issues: write
   contents: read
+
+# Take turns, so two runs cannot create the same issue.
+concurrency:
+  group: create-agent-issues
+  cancel-in-progress: false
 
 jobs:
   create-issues:
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Ensure required labels exist
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const labels = [
@@ -62,7 +70,7 @@ jobs:
             }
 
       - name: Create issues from proposals
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');

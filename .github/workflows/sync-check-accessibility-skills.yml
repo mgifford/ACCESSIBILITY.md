@@ -22,13 +22,13 @@ jobs:
 
     steps:
       - name: Check out ACCESSIBILITY.md
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ACCESSIBILITY.md
           fetch-depth: 0
 
       - name: Check out accessibility-skills
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mgifford/accessibility-skills
           path: accessibility-skills
@@ -70,7 +70,7 @@ jobs:
 
       - name: Upload synchronization report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: accessibility-md-sync-report
           path: /tmp/sync-report.json

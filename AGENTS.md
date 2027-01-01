@@ -596,6 +596,11 @@ before changing setup commands or runtime versions.
   can modify source metadata and open a pull request. Its output requires
   human review.
 
+When adding or changing a workflow, give every job a `timeout-minutes`, grant write
+permissions on the job and not the workflow, and pin actions to a full commit SHA
+with the version in a comment. [Dependabot](.github/dependabot.yml) proposes updates
+monthly.
+
 Do not claim a check runs, passes, blocks merge, or covers a file unless the
 current workflow and run evidence support that statement.
 
