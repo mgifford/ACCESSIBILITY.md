@@ -27,6 +27,11 @@ declared value, not a conformance result.
 | [Palette analysis](./palette-analysis.json) | Supplementary CIEDE2000, OKLab and CVD comparisons for categorical series. Not a WCAG test. |
 | [AI repair context](./AGENT_CONTEXT.md) | Compact, deterministic context shape for coding agents; no runtime AI or MCP server. |
 
+The [optional settings example](./settings/index.html) illustrates explicit
+site preferences with local persistence. It is separate from the laboratory,
+which deliberately makes no storage requests.
+
+
 ## What is implemented
 
 - **Semantic theme.** [theme.css](./theme.css) is generated from
