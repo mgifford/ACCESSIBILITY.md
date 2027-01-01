@@ -29,7 +29,7 @@ It is intentionally practical: short checklists, clear ownership, and measurable
 
 - Publish a short public commitment in `ACCESSIBILITY.md`, naming WCAG 2.2 AA as the baseline and applicable AAA criteria as the stretch goal.
 - Run axe-core or Lighthouse on every PR against the live site URL as an early indicator, not a conformance gate. A Lighthouse accessibility score is not a WCAG conformance result; it does not test keyboard operation, focus order, or assistive technology behavior.
-- Start with a realistic warning threshold (for example this repository's own `minScore: 0.9` accessibility score in [`.lighthouserc.json`](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.lighthouserc.json)) to catch meaningful issues while stabilizing signal quality, before treating any threshold as a merge-blocking gate.
+- Start with a realistic warning threshold (for example a Lighthouse `minScore` of 0.9, as in the [Lighthouse CI sample](./examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md#lighthouse-ci)) to catch meaningful issues while stabilizing signal quality, before treating any threshold as a merge-blocking gate.
 
 ### Phase 2: Full template adoption after ownership is clear
 

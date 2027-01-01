@@ -492,7 +492,7 @@ Before enabling the workflow:
 7. Run the workflow in a test branch or repository and inspect its artifacts.
 
 For this Jekyll repository, inspect the current
-`.github/workflows/lighthouse.yml` and `.lighthouserc.json` rather than assuming
+`.github/workflows/site-check.yml` rather than assuming
 that the illustrative Node workflow above is directly applicable.
 
 ## Lighthouse CI

@@ -405,7 +405,7 @@ methods. No single check establishes conformance.
 The repository currently includes:
 
 - A [site check](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/site-check.yml)
-  on every pull request. It builds the site and checks six pages in light and
+  on every pull request. It builds the site and checks nine pages in light and
   dark mode, with the default contrast, `prefers-contrast: more`, and
   `prefers-contrast: less`. It fails on new axe failures for WCAG 2.2 A and AA
   rules and axe best practices, JavaScript errors, missing files, and broken

@@ -3,7 +3,7 @@
 # PURPOSE
 # -------
 # This reference workflow builds the final Jekyll site, validates its generated
-# HTML, runs the repository's Lighthouse CI configuration, and uploads concise
+# HTML, runs Lighthouse CI with a checked-in configuration, and uploads concise
 # debugging evidence. It is suitable for pull-request feedback after it has
 # been tested in the adopting repository.
 #
@@ -14,13 +14,15 @@
 # PROJECT FIT
 # -----------
 # This version is tailored to mgifford/ACCESSIBILITY.md. It uses the repository's
-# Gemfile.lock, Jekyll build, and .lighthouserc.json. Adapt the build, paths, and
-# test commands for another project.
+# Gemfile.lock and Jekyll build. Adapt the build, paths, and test commands for
+# another project. It also needs a .lighthouserc.json, which this repository does
+# not include. Copy the sample from the Lighthouse CI section of
+# examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md.
 #
 # The HTML validator is the blocking rule-based check. Lighthouse follows the
-# checked-in .lighthouserc.json. In this repository that configuration currently
-# warns when the accessibility category score is below 0.9; it does not fail on
-# that score. Neither result is a conformance percentage.
+# checked-in .lighthouserc.json. The sample configuration warns when the
+# accessibility category score is below 0.9; it does not fail on that score.
+# Neither result is a conformance percentage.
 #
 # BEFORE COPYING
 # --------------
