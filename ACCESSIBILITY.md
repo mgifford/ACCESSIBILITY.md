@@ -399,10 +399,12 @@ The repository currently includes:
 
 - A [site check](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/.github/workflows/site-check.yml)
   on every pull request. It builds the site and checks six pages in light and
-  dark mode, with and without `prefers-contrast: more`. It fails on new axe failures for WCAG 2.2 A and AA rules and axe
-  best practices, JavaScript errors, missing files, and broken internal links.
-  Problems already on the live site do not fail it. Text below AAA contrast is
-  listed for review. The code is a
+  dark mode, with the default contrast, `prefers-contrast: more`, and
+  `prefers-contrast: less`. It fails on new axe failures for WCAG 2.2 A and AA
+  rules and axe best practices, JavaScript errors, missing files, and broken
+  internal links. With `prefers-contrast: more`, new text below AAA contrast
+  also fails. Problems already on the live site do not fail it. The job summary
+  lists the contrast measured in each mode. The code is a
   [shared action in tune-my-repos](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check),
   used at a fixed commit. Results are in the pull request's **Checks** tab,
   under **Site check**. It does not cover keyboard use, focus, assistive
