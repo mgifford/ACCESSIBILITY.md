@@ -20,7 +20,7 @@ with people with disabilities.
 | --- | --- | --- |
 | WCAG 2.0, 2.1, and 2.2, Levels A and AA | Tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` | Fails the build |
 | axe-core best practices | Tag `best-practice` | Fails the build, reported apart from WCAG |
-| Enhanced contrast, WCAG 1.4.6 (AAA) | Rule `color-contrast-enhanced` | Checked only with `prefers-contrast: more`. Reported, unless the project makes it a requirement |
+| Enhanced contrast, WCAG 1.4.6 (AAA) | Rule `color-contrast-enhanced` | Checked only with `prefers-contrast: more`. Fails the build, unless the project chooses to report it |
 
 Best-practice rules are advice from axe-core, not WCAG requirements. This prompt
 makes them blocking as a project choice. Do not report them as WCAG failures.
@@ -43,7 +43,7 @@ Project details:
 - How to build and serve the site: [BUILD AND SERVE COMMANDS]
 - Pages to test: [PATHS, one for each distinct template]
 - States to test: [OPEN MENU, FORM ERROR, DIALOG, OR "NONE"]
-- AAA contrast with prefers-contrast: more: [REPORT / REQUIRE]
+- AAA contrast with prefers-contrast: more: [REQUIRE / REPORT]
 
 Before you change anything:
 1. Read AGENTS.md, ACCESSIBILITY.md, and SUSTAINABILITY.md if they exist. Follow
@@ -67,8 +67,8 @@ Tests:
    b. Best practices: tag best-practice. Violations fail the test, but are
       never described as WCAG failures.
    c. Enhanced contrast: rule color-contrast-enhanced, only with
-      prefers-contrast: more. Attach the results to the report. Fail only if I
-      chose REQUIRE.
+      prefers-contrast: more. Attach the results to the report. Violations
+      fail the test, unless I chose REPORT.
    d. Measured contrast: for each mode, attach the lowest contrast ratio that
       axe-core measured, with the element and its two colors. Read it from the
       color-contrast results, for passes as well as violations.
@@ -125,7 +125,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const paths = ['/'];
-const requireEnhancedContrast = false;
+const requireEnhancedContrast = true;
 
 // The lowest text contrast that axe-core measured, with the colors it used.
 function lowestContrast(results: Awaited<ReturnType<AxeBuilder['analyze']>>) {
