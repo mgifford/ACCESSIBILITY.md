@@ -168,6 +168,32 @@ A site-level selector is therefore an override offered **in addition to** the
 browser preference, not a replacement for it. The browser preference remains the
 default that System returns to.
 
+### 3.2 Optional persistence and first paint
+
+Start with readable CSS defaults that follow the system even without scripts.
+If a person explicitly chooses a site theme, apply the recognized saved override
+as early as the site's script policy allows, before loading the theme CSS where
+practical. An early script can reduce, not guarantee the absence of, a flash.
+Use a permitted same-origin script or a CSP-approved inline script; never weaken
+the content security policy to add this convenience.
+
+Use a namespaced, versioned record for related choices. Share the same resolver
+between initialization and subsequent changes. Accept known values only, not
+arbitrary CSS. System removes that dimension's override; do not save the resolved
+OS value. Treat unavailable storage, invalid JSON and unknown versions as
+unavailable or unrecognized saved preferences, not as application failures.
+If saving fails, retain the in-memory choice and tell the person it may be lost
+on reload. Reset only the intended choices, never all origin storage.
+
+The [optional settings example](./settings/index.html) uses the existing theme
+tokens and a single local record. Unlike the storage-free laboratory, it
+demonstrates persistence; it does not transmit choices. Test cold load with a
+saved theme opposite to the OS theme, scripts off, malformed records, blocked
+reads, failed writes, live OS changes, reset and reload. A computed style check
+after load is not proof of a flash-free first paint: inspect a filmstrip on a
+representative connection and record the result.
+
+
 ## 4. Supported preferences and progressive enhancements
 
 The machine-readable inventory, including BCD versions, fallbacks and

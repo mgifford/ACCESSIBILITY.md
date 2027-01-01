@@ -389,6 +389,29 @@ For a manual theme selector, use the same semantic tokens and override them with
 
 ---
 
+### Named palettes: measure pairs, not names
+
+These illustrative opaque sRGB text pairs are not proposed production palettes
+or brand-approved colors. The threshold for normal text is 4.5:1 (AA);
+7:1 is the enhanced target (AAA). Compare unrounded ratios to the threshold.
+
+| Illustrative set | Foreground token | Background token | Ratio (displayed) | AA | Enhanced 7:1 |
+| --- | --- | --- | ---: | --- | --- |
+| Black and blue | `--text: #9ecbff` | `--surface: #000000` | 12.44:1 | Pass | Pass |
+| Black and red | `--text: #ff0000` | `--surface: #000000` | 5.25:1 | Pass | Fail |
+| Grey and green | `--text: #b5efc0` | `--surface: #303030` | 10.10:1 | Pass | Pass |
+
+For example, the relative luminance of opaque sRGB red is 0.2126 and of black
+is zero. The normal-text contrast calculation is
+`(0.2126 + 0.05) / (0 + 0.05) = 5.252`.
+This establishes a ratio for the specified pair, not for all red text or for
+rendered components. Record the token pair, actual resolved values and state,
+criterion, threshold, ratio and evidence. Test links, hover, selection and
+focus against their actual adjacent colors before approving a complete palette.
+Unspecified colors and out-of-brand options remain decisions, not tested
+results. See the [palette contracts](preferences/palette-contracts.json).
+
+
 ## 9. Variable Backgrounds, Opacity, and Overlays
 
 For text over a gradient, image, video, or translucent surface, test the least favorable rendered region that can occur in normal use.

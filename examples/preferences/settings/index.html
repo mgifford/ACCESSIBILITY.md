@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Preference controls example</title>
+  <script src="preference-store.js"></script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="settings.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Preference controls example</h1>
+    <p>These controls change this example only. Defaults follow your system.
+      This example uses local storage and sends no preference data.</p>
+    <fieldset id="theme" hidden>
+      <legend>Appearance</legend>
+      <label><input type="radio" name="theme" value="system" checked> System</label>
+      <label><input type="radio" name="theme" value="light"> Light</label>
+      <label><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <p id="storage-note" hidden>Preferences are working for this visit but
+      might not be retained after reload.</p>
+    <noscript><p>Appearance follows your system. Site controls need JavaScript.</p></noscript>
+    <section class="sample" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">Sample content</h2>
+      <p>The existing theme applies to both the example and its controls.</p>
+      <label for="sample-input">Example input</label>
+      <input id="sample-input" type="text">
+      <p><a href="../README.html">Preference documentation</a></p>
+    </section>
+  </main>
+</body>
+</html>
