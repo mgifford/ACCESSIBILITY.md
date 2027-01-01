@@ -185,6 +185,32 @@ This reduces duplication and simplifies maintenance.
 
 ---
 
+## Worked example: System, Light and Dark
+
+Offer one native radio group for the three mutually exclusive choices. Use
+`System` to remove the override, not to copy the current OS setting. The CSS
+default works without JavaScript; only reveal the enhanced selector once its
+behaviour is available.
+
+```html
+<fieldset id="theme" hidden>
+  <legend>Appearance</legend>
+  <label><input type="radio" name="theme" value="system" checked> System</label>
+  <label><input type="radio" name="theme" value="light"> Light</label>
+  <label><input type="radio" name="theme" value="dark"> Dark</label>
+</fieldset>
+```
+
+The shared [theme stylesheet](preferences/theme.css) provides the light
+fallback, scopes its dark system query to the absence of `data-theme`, and
+respects forced colours. The [runnable settings example](preferences/settings/index.html)
+uses that cascade and the [persistence policy](preferences/PREFERENCE_POLICY.md#32-optional-persistence-and-first-paint).
+A named palette is a set of token pairs within a theme, not a fourth value in
+the System/Light/Dark control. Evaluate each palette's actual rendered
+foreground and background values including links, boundaries, selected states
+and focus. Record brand decisions separately from test results.
+
+
 # Accessibility Tokens
 
 Accessibility involves more than colour.
