@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="settings.css">
   <script src="settings.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body>
   <main>
@@ -31,6 +32,12 @@
         Reduce decoration <span aria-hidden="true">Off</span>
       </button>
     </fieldset>
+    <fieldset id="motion" hidden>
+      <legend>Movement and updates</legend>
+      <button id="pause-updates" type="button" role="switch" aria-checked="false">
+        Pause automatic updates <span aria-hidden="true">Off</span>
+      </button>
+    </fieldset>
     <p id="storage-note" hidden>Preferences are working for this visit but
       might not be retained after reload.</p>
     <noscript><p>Appearance follows your system. Site controls need JavaScript.</p></noscript>
@@ -45,6 +52,14 @@
       <label for="sample-input">Example input</label>
       <input id="sample-input" type="text">
       <p><a href="../README.html">Preference documentation</a></p>
+    </section>
+    <section class="sample" data-auto-updates aria-labelledby="tips-heading">
+      <h2 id="tips-heading">Reading tips</h2>
+      <p data-update-text>Use the theme that is easiest for you to read.</p>
+      <div data-update-controls hidden>
+        <button type="button" data-previous>Previous tip</button>
+        <button type="button" data-next>Next tip</button>
+      </div>
     </section>
   </main>
 </body>

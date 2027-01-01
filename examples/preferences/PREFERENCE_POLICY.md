@@ -263,6 +263,36 @@ and forced colours as well as normal light and dark themes. See the
 and [project style standards](../../docs/STYLES.md).
 
 
+### 4.2 Pause moving and automatically updating content
+
+WCAG 2.2.2 applies to moving, blinking or scrolling information that starts
+automatically, lasts more than five seconds and is presented alongside other
+content: provide pause, stop or hide unless the movement is essential.
+Automatically updating information presented alongside other content requires
+pause, stop, hide or update-frequency control unless essential, with no
+five-second threshold for this branch. See
+[Understanding Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html).
+
+Provide a page-level pause control when relevant and retain any needed
+component-specific controls. Do not equate an OS reduced-motion preference
+with a user's deliberate pause. Respect reduced motion, keep state changes
+visible without animation and never restart a paused component on blur,
+hover-out or a new component's insertion. Manual navigation remains
+available. If the person resumes, do so deliberately; continue respecting
+reduced motion. For a live feed, distinguish paused or stale information,
+communicate when updates resume, and preserve an explicit update-frequency
+or refresh mechanism when appropriate.
+
+A CSS rule that stops animations cannot stop JavaScript timers or embedded
+players by itself. Register relevant components with the page's pause
+controller; remove registrations and timers when they leave. Apply the
+current pause state before starting newly inserted components. Only hide
+the control when no applicable component exists. Preserve focus if a
+control disappears. The [settings example](./settings/index.html) contains
+an unanimated automatically updating example; it is not a universal pause
+implementation for third-party media.
+
+
 ## 5. Semantic tokens and visual affordances
 
 The shared reference theme is [theme.css](./theme.css), generated from

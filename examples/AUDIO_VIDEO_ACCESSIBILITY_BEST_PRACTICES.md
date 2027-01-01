@@ -286,6 +286,13 @@ named link immediately before or after the player.
   element.
 - Keep transcript corrections synchronized with caption and media revisions.
 
+A transcript control belongs to the individual media item, not to the
+presence of a video element. Audio-only content can also require a
+transcript. A media-specific link or disclosure remains available when
+site-level preference code fails. See [user preferences and changing
+player capabilities](#user-preferences-and-changing-player-capabilities).
+
+
 ### Interactive transcripts
 
 Interactive transcripts can highlight the current passage and let users seek
@@ -484,6 +491,47 @@ component has focus. Do not intercept keys while a user is typing in a field.
 - Changing a track does not reset playback unexpectedly.
 - Caption and description preferences persist when the product promises that
   behavior.
+
+### User preferences and changing player capabilities
+
+Where selectable captions are available, a project may default captions to
+on unless the user has chosen otherwise. Preserve the user's explicit
+choice and preferred language when that language is available. Do not
+force captions back on after the person disables them. Open (burned-in)
+captions cannot be turned off. Translated subtitles are not necessarily
+captions; do not treat a subtitle track as evidence of caption coverage.
+
+Distinguish the saved preference from the capabilities of each player.
+Use the player's documented API or `TextTrackList` to identify selectable
+caption tracks, and observe associated `track` element load/error events.
+Pending tracks are not confirmed ready; failed or missing required tracks
+are findings even when there is no usable choice. Initialize the
+preference, then re-evaluate on track addition/removal, source replacement,
+load/error and dynamic media insertion. Unregister listeners when a player
+is removed. Do not reapply a default after an explicit player-level choice
+unless the user requests it.
+
+Offer a transcript beside each item with an explicitly associated
+transcript, including audio-only items. Use a native disclosure for inline
+transcript content or an ordinary link to a separate resource. Keep it
+usable without JavaScript. Hide the local toggle when that resource is
+absent; a site-wide preference can remain available if it affects other
+pages. When controls change, avoid losing focus or inserting duplicates.
+
+For an example capability classification (not a player implementation),
+see [media-capabilities.mjs](preferences/settings/media-capabilities.mjs).
+A complete implementation must evaluate the real player's API, available
+track resources, user choice and language; a capability classification
+does not establish that captions or transcripts are accurate.
+
+**Test matrix:** audio with a transcript, video with open captions,
+selectable multilingual captions, subtitles alone, pending and failed
+tracks, no media, and independent players. Insert a player after load,
+replace its source, and remove it. Verify the transcript link/disclosure,
+keyboard access, focus, accurate state, no duplicate controls, and that
+captions-off persists across reload where storage is offered. Record
+actual playback and AT results separately from static inspection.
+
 
 ## Embedded and Third-Party Players
 

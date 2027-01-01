@@ -10,7 +10,7 @@ const base = new URL('../../', import.meta.url);
 async function fixture(page) {
   await page.route(origin + '/**', async (route) => {
     const path = new URL(route.request().url()).pathname.slice(1);
-    const allowed = /^(settings\/(index\.html|settings\.css|settings\.js|preference-store\.js)|theme\.css)$/;
+    const allowed = /^(settings\/(index\.html|settings\.css|settings\.js|preference-store\.js|motion\.js)|theme\.css)$/;
     if (!allowed.test(path)) return route.fulfill({ status: 404, body: '' });
     const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
     await route.fulfill({
@@ -85,6 +85,43 @@ test('combined reading settings and switch preserve reflow and visible boundarie
     assert.equal(clipped.restored, true);
     await page.reload();
     assert.equal(await page.getByRole('checkbox', { name: 'Wider text spacing' }).isChecked(), true);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('pause survives focus changes and dynamically inserted automatic content', async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    await page.clock.install();
+    await fixture(page);
+    await page.goto(origin + '/settings/index.html');
+    const toggle = page.getByRole('switch', { name: 'Pause automatic updates' });
+    assert.equal(await toggle.getAttribute('aria-checked'), 'true');
+    const text = page.locator('[data-update-text]').first();
+    const before = await text.textContent();
+    await page.clock.fastForward(7000);
+    assert.equal(await text.textContent(), before);
+    await page.getByRole('button', { name: 'Next tip' }).click();
+    assert.notEqual(await text.textContent(), before);
+    await page.locator('[data-auto-updates]').evaluate(el => {
+      const second = el.cloneNode(true);
+      second.removeAttribute('aria-labelledby');
+      second.querySelector('h2').removeAttribute('id');
+      el.after(second);
+    });
+    const newlyInserted = page.locator('[data-update-text]').nth(1);
+    const inserted = await newlyInserted.textContent();
+    await page.clock.fastForward(7000);
+    assert.equal(await newlyInserted.textContent(), inserted);
+    const preResume = await text.textContent();
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-checked'), 'false');
+    await page.clock.fastForward(7000);
+    assert.notEqual(await text.textContent(), preResume);
+    await page.locator('[data-auto-updates]').evaluateAll(els => els.forEach(el => el.remove()));
+    await toggle.waitFor({ state: 'hidden' });
   } finally {
     await browser.close();
   }
