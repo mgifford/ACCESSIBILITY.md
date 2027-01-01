@@ -240,6 +240,13 @@ Modern design systems should expose tokens for:
 --motion-scale
 ```
 
+Use these tokens for non-essential CSS animation and transition duration;
+they do not stop JavaScript timers or embedded players. Follow the
+[page-level pause guidance](preferences/PREFERENCE_POLICY.md#42-pause-moving-and-automatically-updating-content)
+for moving and automatically updating information, preserving visible state
+changes and manual interaction when paused.
+
+
 ## Spacing
 
 ```css
