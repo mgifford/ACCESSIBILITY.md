@@ -351,6 +351,41 @@ Follow the complete current APG pattern for any custom widget. The following is 
 
 Do not implement a widget from this summary alone. Use the complete pattern, document any variation, and test with representative browsers and assistive technologies.
 
+### Switches and visible state
+
+Use a native checkbox when it meets the interaction need. For a setting that
+is naturally expressed as on or off, a button with `role="switch"` and
+`aria-checked` can expose the same state. Keep the setting name stable and
+include its visible label in the accessible name. Show the current state in
+text next to the switch, for example On or Off. Active and Inactive are not
+universally clearer; distinguish an off setting from an unavailable one.
+Do not require screen readers to speak exact words: their localized
+announcements differ. Compare the meaning, not the announcement string.
+
+```html
+<button id="motion-switch" type="button" role="switch" aria-checked="false">
+  Reduce motion <span aria-hidden="true">Off</span>
+</button>
+<script>
+  const control = document.querySelector('#motion-switch');
+  control.addEventListener('click', () => {
+    const checked = control.getAttribute('aria-checked') !== 'true';
+    control.setAttribute('aria-checked', String(checked));
+    control.querySelector('span').textContent = checked ? 'On' : 'Off';
+    // Apply the corresponding preference here.
+  });
+</script>
+```
+
+Native button activation supplies Enter and Space; do not add a competing
+keydown toggle or live announcement. The redundant visible state text is
+excluded from the name, not from sighted users. Test pointer, Enter and Space
+each toggle once; verify the stable name, role and state in the accessibility
+tree and actual announcement with a screen reader. Check on, off and disabled
+states at high zoom and in forced colours without relying on colour alone.
+See the [WAI-ARIA switch pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch/).
+
+
 ### Reusable tab implementations
 
 A web component can generate a tablist and panels from heading-structured
