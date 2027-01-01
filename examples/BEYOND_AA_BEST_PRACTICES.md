@@ -180,19 +180,18 @@ separate accessibility decision, then report the result.
   in bright environments struggle with borderline contrast.
 - **Where it applies:** All text and images of text, in every theme and state,
   including secondary text, labels, help text, errors, navigation, and links.
-- **Preferred implementation:** Aim for 7:1 for normal text and 4.5:1 for large
-  text. Choose token pairs that clear the preferred ratio rather than landing
-  just above the AA minimum. Test rendered pairs after opacity, gradients,
+- **Preferred implementation:** With `prefers-contrast: more`, aim for 7:1 for
+  normal text and 4.5:1 for large text. The default presentation meets AA. Test rendered pairs after opacity, gradients,
   overlays, and state styles.
 
-| Text type | AA minimum | AAA preferred |
+| Text type | Default (AA) | `prefers-contrast: more` (AAA) |
 |---|---|---|
 | Normal text | 4.5:1 | 7:1 |
 | Large text | 3:1 | 4.5:1 |
 
-- **Preference condition:** `prefers-contrast: more` is the natural trigger for
-  this target. The default presentation must already meet AA; the enhanced
-  target is not a reason to make the default worse. See
+- **Preference condition:** `prefers-contrast: more` is the trigger for
+  this target. The default presentation must already meet AA. Without that
+  preference, AAA contrast is not expected. See
   [Preference Policy](./preferences/PREFERENCE_POLICY.md).
 - **Exceptions and limits:** WCAG 1.4.6 defines exceptions for incidental
   text and logotypes. The exception is not a design target. Inactive controls
@@ -908,7 +907,7 @@ or modified feature:
 ### Act without asking
 
 - Choose a practical 44 by 44 CSS-pixel target for a new button.
-- Attempt 7:1 contrast before falling back to the AA minimum.
+- Reach 7:1 text contrast inside `@media (prefers-contrast: more)`.
 - Use descriptive link text, real headings, and native landmarks.
 - Honor reduced motion with a targeted rule.
 - Preserve user input across validation and session expiry where it is safe.

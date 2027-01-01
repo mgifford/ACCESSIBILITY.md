@@ -231,7 +231,7 @@ For each interactive element, verify:
 - Browser DevTools (Chrome/Firefox/Edge have built-in checkers)
 
 **Requirements:**
-- **Normal text (under 18pt or 14pt bold):** 4.5:1 minimum, 7:1 preferred
+- **Normal text (under 18pt or 14pt bold):** 4.5:1 minimum, 7:1 with `prefers-contrast: more`
 - **Large text (18pt+ or 14pt+ bold):** 3:1 minimum, 4.5:1 preferred
 - **UI components and graphics:** 3:1 minimum
 

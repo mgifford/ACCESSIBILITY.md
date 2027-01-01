@@ -6,7 +6,7 @@ title: Color Contrast Accessibility Best Practices
 
 Use sufficient contrast so that people can read text, identify controls, understand graphics, and track keyboard focus. Do not use color as the only way to communicate meaning.
 
-This guide uses WCAG 2.2 Level AA as the baseline. It prefers enhanced contrast as the default for new palettes, design tokens, and components: 7:1 for normal text and 4.5:1 for large text. Level AAA requirements are identified separately and are not presented as Level AA requirements. Satisfying the enhanced target for one component does not establish Level AAA conformance; see [Beyond AA](./BEYOND_AA_BEST_PRACTICES.md).
+This guide uses WCAG 2.2 Level AA as the baseline. The default presentation meets AA. Enhanced contrast, 7:1 for normal text and 4.5:1 for large text, applies when the user asks for it with `prefers-contrast: more`. Level AAA requirements are identified separately and are not presented as Level AA requirements. Satisfying the enhanced target for one component does not establish Level AAA conformance; see [Beyond AA](./BEYOND_AA_BEST_PRACTICES.md).
 
 ---
 
@@ -15,10 +15,9 @@ This guide uses WCAG 2.2 Level AA as the baseline. It prefers enhanced contrast 
 A conforming implementation must:
 
 - provide at least 4.5:1 contrast for normal text and images of text;
-- prefer at least 7:1 contrast for normal text and images of text in new
-  work;
-- provide at least 3:1 contrast for large text and images of large text, and
-  prefer at least 4.5:1;
+- provide at least 3:1 contrast for large text and images of large text;
+- with `prefers-contrast: more`, aim for at least 7:1 for normal text and 4.5:1
+  for large text;
 - provide at least 3:1 contrast for visual information needed to identify user interface components and their states;
 - provide at least 3:1 contrast for parts of graphics needed to understand the content;
 - provide a visual cue other than color when color communicates meaning, state, or an available action;
@@ -70,10 +69,10 @@ Frequency matters, but it does not make a blocking problem more serious than an 
 | Normal text | 4.5:1 | 7:1 |
 | Large text | 3:1 | 4.5:1 |
 
-Choose the enhanced ratio when creating or revising a palette. Do not design a
-token pair to land just above 4.5:1 when a slightly darker foreground would
-clear 7:1 without changing the visual design. Do not present the AAA column as
-a new legal baseline, and do not round a failing result upward.
+Design the default palette to the AA column, and the `prefers-contrast: more`
+palette to the AAA column. This leaves room for color in the default design, and
+gives more contrast to the people who ask for it. Do not present the AAA column
+as a new legal baseline, and do not round a failing result upward.
 
 For Latin text, WCAG defines large-scale text as at least:
 
@@ -524,6 +523,19 @@ removing focus indicators, or removing the non-colour cues that distinguish
 links and states. Off-white surfaces, quieter dividers and fewer saturated
 accents provide the softer presentation.
 
+Some people, including some people with dyslexia, find black on white
+uncomfortable. The evidence does not point to one best palette:
+
+- In a [W3C symposium study](https://www.w3.org/WAI/RD/2012/text-customization/r11)
+  with 23 participants with dyslexia, black on cream was read fastest. Only 14%
+  preferred black on white, but none preferred off-black on off-white.
+- A [study of three people with dyslexia](https://pmc.ncbi.nlm.nih.gov/articles/PMC4999357/)
+  found that colored overlays did not improve reading fluency, even for those
+  who preferred them.
+
+So soften the page only when the user asks for it, and do not claim that a
+palette improves reading.
+
 ### `prefers-contrast: custom`
 
 A custom preference means the user has chosen colours the author cannot read.
@@ -729,10 +741,11 @@ See the [current WCAG 3 Working Draft](https://www.w3.org/TR/wcag-3.0/) for its 
 ## 16. Definition of Done
 
 - [ ] Normal text and images of text meet 4.5:1 or a documented exception.
-- [ ] New or revised text pairs were designed toward 7:1, or the reason for
+- [ ] With `prefers-contrast: more`, normal text reaches 7:1, or the reason for
       stopping below it is documented.
 - [ ] Large text and images of large text meet 3:1 or a documented exception.
-- [ ] New or revised large text pairs were designed toward 4.5:1.
+- [ ] With `prefers-contrast: more`, large text reaches 4.5:1.
+- [ ] With `prefers-contrast: less`, the presentation is softer and text still meets AA.
 - [ ] Required component boundaries, icons, controls, and states meet 3:1 against relevant adjacent colors.
 - [ ] Required graphical information meets 3:1 against relevant adjacent colors.
 - [ ] Color is never the only visual cue for meaning, state, or action.

@@ -288,9 +288,11 @@ support policy.
 Two browser-behaviour cautions apply:
 
 - Playwright emulation is not native operating-system testing. The inventory
-  records which conditions each tool can emulate; `prefers-contrast: less` and
-  `custom`, `prefers-reduced-transparency` and `inverted-colors` cannot be
-  emulated reliably.
+  records which conditions each tool can emulate. Playwright does not accept
+  `prefers-contrast: less`, but Chromium applies it through the DevTools
+  `Emulation.setEmulatedMedia` command. `prefers-contrast: custom`,
+  `prefers-reduced-transparency` and `inverted-colors` cannot be emulated
+  reliably.
 - `matchMedia()` and the CSS media query can disagree under automation. Verify
   that the query actually applied to styles. The
   [System Colour Observatory](examples/preferences/observatory/index.html)

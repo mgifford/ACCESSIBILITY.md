@@ -102,8 +102,8 @@ For each new or modified feature:
 
 Prefer action over unnecessary questioning. An agent creating a new button does
 not need permission to choose a practical 44-pixel target. An agent designing a
-color palette should attempt enhanced contrast before falling back to AA
-thresholds. An agent implementing authentication should consider accessible
+color palette should meet AA by default and reach enhanced contrast with
+`prefers-contrast: more`. An agent implementing authentication should consider accessible
 authentication enhancements. An agent changing session management should
 consider whether user-entered information can be preserved safely.
 
@@ -338,8 +338,9 @@ results rather than treating a clean automated result as conformance.
 
 Apply these by default where relevant, then test the rendered result:
 
-- Prefer 7:1 contrast for normal text and 4.5:1 for large text in
-  author-controlled light, dark and increased-contrast presentations. In forced
+- Meet AA text contrast by default, in light and dark. With
+  `prefers-contrast: more`, reach 7:1 for normal text and 4.5:1 for large text.
+  With `prefers-contrast: less`, soften the presentation but keep AA. In forced
   colours, preserve the browser palette and verify meaning, visibility and
   operability rather than assuming a ratio the author cannot control.
 - Prefer pointer targets of at least 44 by 44 CSS pixels, particularly for

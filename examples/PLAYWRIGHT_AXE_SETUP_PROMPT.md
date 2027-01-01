@@ -1,6 +1,6 @@
 ---
 title: Playwright and axe-core Setup Prompt
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 ---
 
 # Playwright and axe-core Setup Prompt
@@ -20,15 +20,16 @@ with people with disabilities.
 | --- | --- | --- |
 | WCAG 2.0, 2.1, and 2.2, Levels A and AA | Tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` | Fails the build |
 | axe-core best practices | Tag `best-practice` | Fails the build, reported apart from WCAG |
-| Enhanced contrast, WCAG 1.4.6 (AAA) | Rule `color-contrast-enhanced` | Reported, unless the project makes it a requirement |
+| Enhanced contrast, WCAG 1.4.6 (AAA) | Rule `color-contrast-enhanced` | Checked only with `prefers-contrast: more`. Reported, unless the project makes it a requirement |
 
 Best-practice rules are advice from axe-core, not WCAG requirements. This prompt
 makes them blocking as a project choice. Do not report them as WCAG failures.
 
-Each group runs in light and dark color schemes, with and without
-`prefers-contrast: more`. The default presentation must already meet AA. Aim for
-AAA contrast (7:1 for normal text, 4.5:1 for large text) everywhere it is
-practical, and treat `prefers-contrast: more` as the first place to reach it.
+The WCAG and best-practice groups run in light and dark color schemes, with the
+default contrast, `prefers-contrast: more`, and `prefers-contrast: less`. Text
+must meet AA in all of them. AAA contrast (7:1 for normal text, 4.5:1 for large
+text) applies only when the user asks for more contrast. That leaves room for
+color and gradients in the default design.
 
 ## The Prompt
 
@@ -55,9 +56,9 @@ Tests:
 4. Add @playwright/test and @axe-core/playwright as development dependencies and
    commit the lockfile. Configure Playwright to start the site itself.
 5. Test every page in light and dark color schemes, each with the default
-   contrast and with prefers-contrast: more. Use page.emulateMedia with
-   colorScheme and contrast. Use Chromium for the contrast tests, because
-   Playwright may not apply prefers-contrast to CSS in Firefox.
+   contrast, prefers-contrast: more, and prefers-contrast: less. Use Chromium
+   for the contrast tests. page.emulateMedia does not accept "less", so open a
+   CDP session and send Emulation.setEmulatedMedia instead.
 6. Fail when a page does not load or its main content is missing, so that an
    error page cannot pass.
 7. Run these as separate results:
@@ -65,8 +66,13 @@ Tests:
       Violations fail the test.
    b. Best practices: tag best-practice. Violations fail the test, but are
       never described as WCAG failures.
-   c. Enhanced contrast: rule color-contrast-enhanced. Attach the results to the
-      report. Fail only for prefers-contrast: more, and only if I chose REQUIRE.
+   c. Enhanced contrast: rule color-contrast-enhanced, only with
+      prefers-contrast: more. Attach the results to the report. Fail only if I
+      chose REQUIRE.
+   d. Measured contrast: for each mode, attach the lowest contrast ratio that
+      axe-core measured, with the element and its two colors. Read it from the
+      color-contrast results, for passes as well as violations.
+   Measure after color transitions have finished, or turn them off in the test.
 8. Check that the installed axe-core version supports each tag and rule.
 9. Attach axe "incomplete" results to the report for a person to review.
 10. Scan each listed state after reaching it by keyboard.
@@ -75,8 +81,10 @@ Styles:
 11. If the site has no prefers-contrast: more styles, add them. Use the existing
     design tokens to raise text to 7:1 (4.5:1 for large text), and strengthen
     borders, underlines, and focus indicators. Cover light and dark.
-12. Raise default colors to AAA where that does not change the brand. List the
-    colors that need a design decision instead of changing them.
+12. Keep the default colors at AA. Do not raise them to AAA. If the site has no
+    prefers-contrast: less styles, add softer ones: no pure black or white, and
+    quieter borders and shadows. Keep text at 4.5:1 or more (3:1 for large
+    text). List colors that need a design decision instead of changing them.
 13. Do not override the user's palette when forced-colors: active applies.
 
 Continuous integration:
@@ -97,8 +105,8 @@ Exceptions:
 Prove that it works:
 19. Add a temporary WCAG failure and a temporary best-practice failure. Confirm
     that each one fails the check, then remove them.
-20. Confirm that the contrast test really applies the prefers-contrast: more
-    styles, for example by comparing a computed color.
+20. Confirm that the contrast tests really apply the prefers-contrast: more and
+    less styles, for example with matchMedia or a computed color.
 21. Document in ACCESSIBILITY.md what runs, where, and what it cannot detect.
 
 Finish with a summary: files changed, tool versions, test results, colors
@@ -119,26 +127,55 @@ import { expect, test } from '@playwright/test';
 const paths = ['/'];
 const requireEnhancedContrast = false;
 
+// The lowest text contrast that axe-core measured, with the colors it used.
+function lowestContrast(results: Awaited<ReturnType<AxeBuilder['analyze']>>) {
+  return [...results.passes, ...results.violations]
+    .filter(({ id }) => id === 'color-contrast')
+    .flatMap(({ nodes }) => nodes)
+    .map((node) => ({ target: node.target.join(' '), ...node.any[0]?.data }))
+    .filter(({ contrastRatio }) => contrastRatio > 0)
+    .sort((a, b) => a.contrastRatio - b.contrastRatio)[0];
+}
+
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 for (const path of paths) {
   for (const colorScheme of ['light', 'dark'] as const) {
-    for (const contrast of ['no-preference', 'more'] as const) {
+    for (const contrast of ['no-preference', 'more', 'less']) {
       test(`${path} (${colorScheme}, contrast: ${contrast})`, async ({ page }, testInfo) => {
-        await page.emulateMedia({ colorScheme, contrast });
+        // page.emulateMedia does not accept contrast: 'less', so use CDP (Chromium only).
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-color-scheme', value: colorScheme },
+            { name: 'prefers-contrast', value: contrast },
+            { name: 'prefers-reduced-motion', value: 'reduce' },
+          ],
+        });
         const response = await page.goto(path);
         expect(response?.ok()).toBe(true);
         await expect(page.getByRole('main')).toBeVisible();
+        expect(
+          await page.evaluate((c) => matchMedia(`(prefers-contrast: ${c})`).matches, contrast),
+        ).toBe(true);
 
         const wcag = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
         const bestPractice = await new AxeBuilder({ page })
           .withTags(['best-practice'])
           .analyze();
-        const enhanced = await new AxeBuilder({ page })
-          .withRules(['color-contrast-enhanced'])
-          .analyze();
+        const groups: Record<string, typeof wcag> = { wcag, bestPractice };
+        if (contrast === 'more') {
+          groups.enhanced = await new AxeBuilder({ page })
+            .withRules(['color-contrast-enhanced'])
+            .analyze();
+        }
 
-        for (const [name, results] of Object.entries({ wcag, bestPractice, enhanced })) {
+        await testInfo.attach('lowest-contrast.json', {
+          body: JSON.stringify(lowestContrast(wcag) ?? null, null, 2),
+          contentType: 'application/json',
+        });
+
+        for (const [name, results] of Object.entries(groups)) {
           await testInfo.attach(`${name}.json`, {
             body: JSON.stringify(
               { violations: results.violations, incomplete: results.incomplete },
@@ -152,8 +189,8 @@ for (const path of paths) {
         // Soft assertions report every group before the test fails.
         expect.soft(wcag.violations, 'WCAG 2.2 A and AA').toEqual([]);
         expect.soft(bestPractice.violations, 'axe-core best practices').toEqual([]);
-        if (requireEnhancedContrast && contrast === 'more') {
-          expect.soft(enhanced.violations, 'Enhanced contrast (AAA)').toEqual([]);
+        if (requireEnhancedContrast && groups.enhanced) {
+          expect.soft(groups.enhanced.violations, 'Enhanced contrast (AAA)').toEqual([]);
         }
       });
     }
@@ -167,7 +204,10 @@ for (const path of paths) {
   2.5.8 Target Size (Minimum). Test the other new criteria by hand.
 - A clean `color-contrast-enhanced` result covers only text that axe-core could
   measure. Review `incomplete` results, such as text over images and gradients.
-- Playwright can emulate `prefers-contrast: more`, but not `less` or `custom`.
+  For a gradient, measure the text against the lightest and darkest colors behind
+  it by hand.
+- `page.emulateMedia` accepts `prefers-contrast: more`, but not `less`. The test
+  above uses the Chrome DevTools Protocol for both, so it runs in Chromium only.
   Emulation does not replace a check with real operating system settings.
 
 ## Related Guidance
