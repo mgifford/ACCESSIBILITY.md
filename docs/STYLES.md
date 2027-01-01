@@ -112,6 +112,15 @@ Both light and dark values are defined via a single `@media (prefers-color-schem
 * **Line Length:** Keep body text between 45–75 characters per line (`max-width: 760px` for `.prose` blocks).
 * **Line Height:** Minimum `1.6` for body text; `1.2` or lower for display headings.
 
+An optional reading typeface must not be presented as a universal solution
+for low vision or dyslexia. For example, use
+`"Atkinson Hyperlegible", Verdana, Tahoma, sans-serif` only when requested,
+with a return to the default. Naming a font does not install it. Verify
+licensing, language coverage, glyph fallback, wrapping and delivery cost
+before distributing a font; document any brand exception. Do not download
+a new font for everyone merely to offer a preference.
+
+
 ### 3.3 Responsive design: mobile-first
 Write base CSS for the smallest screen first, then progressively enhance with `min-width` media queries.
 
@@ -205,6 +214,14 @@ Always honor CSS media query preferences before adding JavaScript-driven control
 ```
 
 See also: `ACCESSIBILITY.md`, and the [User Personalization Best Practices](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md) guide for JavaScript-driven preference controls.
+
+Prefer authored sentence case; if a CSS preference removes decorative
+uppercase, use `text-transform: none` on affected elements rather than
+altering strings. Preserve acronyms, names, code and identifiers. Correct
+source prose written in all capitals editorially. Test this choice with
+larger text and spacing, translated labels and font fallback; see
+[combined preference checks](../examples/preferences/PREFERENCE_POLICY.md#41-combined-typography-and-decoration-checks).
+
 
 ### 3.5 Page layout patterns
 

@@ -111,6 +111,15 @@ A quieter presentation can use:
 It must not use text below AA, remove focus indicators, or remove the non-colour
 cues that distinguish links, states and validation.
 
+When reducing decoration, verify controls, focus indicators and overlapping
+surfaces remain distinguishable without shadows. Preserve a visible border or
+outline where a shadow was the only cue. Large blurred shadows can increase
+painting work when their surface is repainted; browsers may reuse painted
+content, so measure representative interactions before reporting savings.
+See the [sustainability policy](../../SUSTAINABILITY.md). Frame timing alone
+does not establish energy or emissions savings.
+
+
 ## 3. Preference precedence
 
 From highest to lowest:
@@ -225,6 +234,34 @@ disability, gate essential interaction, or remove keyboard access.
 Also address browser zoom, default font size, text-spacing overrides and custom
 style sheets. These are user-agent mechanisms; the page must reflow and remain
 operable without a site-specific control.
+
+### 4.1 Combined typography and decoration checks
+
+Exercise the largest offered text setting together with wider text spacing,
+authored capitalization and an alternative reading font. A 175% site setting
+is an example, not a substitute for WCAG's separate 200% resize check. Use
+relative text sizing, flexible containers, minimum heights and padding.
+Check long or translated labels, validation messages, headings, focus and
+actions for clipping or overlap; page overflow alone misses clipped text.
+
+Apply the WCAG 1.4.12 values together where applicable: line height 1.5 times
+font size, spacing following paragraphs 2 times font size, letter spacing
+0.12em and word spacing 0.16em. Test 200% text resize and 320 CSS pixel reflow
+separately. Record the baseline, each override and the combined stress case
+without confusing it with criterion-level conformance.
+
+Allow removal of decorative transformations with `text-transform: none`;
+this restores authored case, not sentence case for text actually typed in
+capitals. Offer an optional reading font with a system fallback and a way
+to return to the default. Do not infer disability, change meaningful
+capitalization, or claim that one typeface helps everybody.
+
+The [optional settings example](./settings/index.html) illustrates these
+controls without loading a font from the network. Test low-decoration mode
+and forced colours as well as normal light and dark themes. See the
+[behavioral reflow and spacing guidance](../BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md)
+and [project style standards](../../docs/STYLES.md).
+
 
 ## 5. Semantic tokens and visual affordances
 

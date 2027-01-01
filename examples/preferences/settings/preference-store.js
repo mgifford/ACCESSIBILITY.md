@@ -8,16 +8,22 @@
   let canRead = true;
   let canWrite = true;
   let state = {};
+  const options = { theme: ['light', 'dark'], textScale: ['large'],
+    spacing: ['wide'], originalCase: ['on'], readingFont: ['on'],
+    decoration: ['less'] };
 
   function normalize(record) {
     if (!record || record.version !== version) return {};
-    return record.theme === 'light' || record.theme === 'dark'
-      ? { theme: record.theme } : {};
+    return Object.fromEntries(Object.entries(options)
+      .filter(([name, values]) => values.includes(record[name]))
+      .map(([name]) => [name, record[name]]));
   }
 
   function apply() {
-    if (state.theme) root.dataset.theme = state.theme;
-    else delete root.dataset.theme;
+    for (const name of Object.keys(options)) {
+      if (state[name]) root.dataset[name] = state[name];
+      else delete root.dataset[name];
+    }
   }
 
   let raw = null;
@@ -49,12 +55,14 @@
   window.settingsPreferences = {
     get value() { return { ...state }; },
     get available() { return canRead && canWrite; },
-    setTheme(theme) {
-      if (!['system', 'light', 'dark'].includes(theme)) return;
-      if (theme === 'system') delete state.theme;
-      else state.theme = theme;
+    set(name, value) {
+      if (!Object.hasOwn(options, name)) return;
+      if (value === 'system') delete state[name];
+      else if (options[name].includes(value)) state[name] = value;
+      else return;
       apply();
       save();
     },
+    setTheme(theme) { this.set('theme', theme); },
   };
 })();

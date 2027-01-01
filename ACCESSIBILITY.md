@@ -226,6 +226,13 @@ reviewer.
 - Ensure tables have clear headers and remain understandable when linearized.
 - Provide equivalent text for images and complex visual information.
 
+Use sentence case for authored headings and labels, preserving proper
+names, acronyms, identifiers and language-specific capitalization. Allow
+user font overrides and removal of decorative capitalization without losing
+content or functionality. See the [preference policy](examples/preferences/PREFERENCE_POLICY.md)
+and [style standards](docs/STYLES.md).
+
+
 ### Interaction
 
 - Prefer native HTML and platform controls before custom widgets.

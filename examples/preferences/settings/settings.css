@@ -37,3 +37,26 @@ a:visited { color: var(--link-visited); }
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
 }
+
+/* User choices are independent and use the same semantic theme. */
+:root[data-text-scale="large"] { font-size: 175%; }
+:root[data-spacing="wide"] body { line-height: 1.5; letter-spacing: .12em; word-spacing: .16em; }
+:root[data-spacing="wide"] p { margin-block-end: 2em; }
+:root[data-reading-font="on"] body { font-family: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; }
+.decorative-uppercase { text-transform: uppercase; }
+:root[data-original-case="on"] .decorative-uppercase { text-transform: none; }
+.sample { box-shadow: var(--shadow); }
+:root[data-decoration="less"] .sample { box-shadow: none; }
+button {
+  color: var(--button-text);
+  background: var(--button);
+  border: var(--control-border-width) solid var(--button-border);
+  min-block-size: var(--target-size);
+  max-inline-size: 100%;
+  padding: .5em .75em;
+  font: inherit;
+  white-space: normal;
+}
+@media (forced-colors: active) {
+  .sample { border: 1px solid CanvasText; }
+}
