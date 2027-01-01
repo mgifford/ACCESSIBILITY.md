@@ -608,6 +608,32 @@ merely because `prefers-contrast: less` matches. If the site offers a real
 user-selected palette, provide a labelled way back to the accessible default and
 do not store the low-contrast choice as the only state.
 
+### Sample prompt: add contrast preferences to an existing design
+
+Fix any AA contrast failures in the default design first. Then give a coding
+agent this prompt:
+
+```text
+Support prefers-contrast: more and less in light and dark mode, without changing
+the default design. Text must meet WCAG 2.2 AAA contrast with more, and AA in
+every other mode. Test each mode in a browser and report the lowest contrast
+ratio.
+```
+
+For a site with gradients, images or custom controls, add:
+
+```text
+With more, put solid backgrounds behind text on gradients or images, and
+strengthen borders, focus outlines and icons. With less, soften harsh pairs such
+as pure black on white. Override the existing colour variables instead of adding
+new rules for each component, and leave forced-colors styles alone.
+```
+
+Check text over images by hand, because automated tools often cannot measure it.
+Where possible, test with people who use these settings. To keep the result from
+regressing, use the
+[Playwright and axe-core setup prompt](./PLAYWRIGHT_AXE_SETUP_PROMPT.md).
+
 ---
 
 ## 12. Testing

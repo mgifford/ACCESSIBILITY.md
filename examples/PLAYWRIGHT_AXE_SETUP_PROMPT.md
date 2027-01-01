@@ -31,6 +31,9 @@ must meet AA in all of them. AAA contrast (7:1 for normal text, 4.5:1 for large
 text) applies only when the user asks for more contrast. That leaves room for
 color and gradients in the default design.
 
+To change only the styles of an existing site, use the shorter
+[contrast preferences prompt](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md#sample-prompt-add-contrast-preferences-to-an-existing-design).
+
 ## The Prompt
 
 Replace the bracketed values, then paste this into your coding agent.
