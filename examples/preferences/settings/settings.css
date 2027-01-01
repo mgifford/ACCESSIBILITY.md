@@ -1,0 +1,39 @@
+/* Layout is independent of the shared semantic theme. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { max-inline-size: 68ch; margin-inline: auto; padding: 1rem; }
+fieldset, .sample {
+  min-inline-size: 0;
+  border: var(--boundary-width) solid var(--boundary);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-block: 1rem;
+}
+label { display: block; }
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: var(--target-size);
+}
+input[type="text"] {
+  font: inherit;
+  color: var(--field-text);
+  background: var(--field);
+  border: var(--control-border-width) solid var(--field-border);
+  min-block-size: var(--target-size);
+  max-inline-size: 100%;
+}
+a { color: var(--link); }
+a:visited { color: var(--link-visited); }
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
