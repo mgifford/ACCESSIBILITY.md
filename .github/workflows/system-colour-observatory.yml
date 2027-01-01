@@ -24,7 +24,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: system-colour-observatory
+  # Serialize work on the same ref without cancelling pending runs on other branches.
+  group: system-colour-observatory-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
