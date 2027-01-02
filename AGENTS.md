@@ -590,9 +590,10 @@ before changing setup commands or runtime versions.
 - [Link Check](.github/workflows/link-check.yml) currently checks
   `README.md` and Markdown under `examples/`; it does not prove every
   repository link is covered.
-- [Lighthouse CI](.github/workflows/lighthouse.yml) builds the Jekyll site and
-  reports configured Lighthouse results. A Lighthouse score is not a
-  conformance result.
+- [Site check](.github/workflows/site-check.yml) builds the Jekyll site and
+  checks nine pages with axe-core in light and dark mode, with the default, more
+  and less contrast. It blocks problems that the live site does not already
+  have. A pass is not a conformance result.
 - [Trusted Sources Maintenance](.github/workflows/maintain-trusted-sources.yml)
   can modify source metadata and open a pull request. Its output requires
   human review.

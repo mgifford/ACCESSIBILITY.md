@@ -55,7 +55,10 @@ jobs:
           site-dir: ./_site
           pages: |
             /
+            /404.html
             /search.html
+            /action-playbook.html
+            /TRUSTED_SOURCES.html
             /BROWSER_SUPPORT.html
             /docs/DEFINITION_OF_DONE.html
             /examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.html
