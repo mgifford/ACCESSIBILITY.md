@@ -277,6 +277,7 @@ Start with the cross-cutting target:
 - [Touch and Pointer](examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Speech Recognition](examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md)
 - [User Personalization](examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Accessibility Settings Panel](examples/ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md) — modal/non-modal selection, focus and scroll restoration, reset and conditional controls
 
 ### Content and media
 
@@ -290,6 +291,7 @@ Start with the cross-cutting target:
 
 - [Color Contrast](examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [Light and Dark Mode](examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
+- [Modern CSS Theme Architecture](examples/MODERN_CSS_THEME_ARCHITECTURE.md#modern-css-evaluation) — semantic tokens, fallbacks and measurement; see the [project style standards](docs/STYLES.md#34-user-preferences) for this site's conventions
 - [Preference Policy](examples/preferences/PREFERENCE_POLICY.md) — canonical contrast, precedence, system-colour, colour-vision and privacy policy; read before changing preference behaviour or colour tokens
 - [Preference Laboratory](examples/preferences/lab/index.html) — reusable accessible implementation; keep it the single comparative laboratory
 - [Preference Toolkit](examples/preferences/README.md) — palette contracts, browser inventory, deterministic tests and observatory; run `cd examples/preferences && npm run build:check && npm test` after changing tokens, lab markup or observatory data
@@ -527,11 +529,18 @@ authoritative source or ask for human review.
 and agent evaluations. Do not copy a canonical guide over a skill or delete
 valuable human guidance to reduce agent context.
 
-Check project instructions, installed skills and the
-[skills index](https://github.com/mgifford/accessibility-skills#available-skills); use only skills relevant to
-the task. Follow the [installation guidance](https://github.com/mgifford/accessibility-skills#how-to-install-skills)
-only with authorization to install or activate new skills. Without skills or
-network access, use the locally available project and canonical guidance.
+Check project instructions, existing components and installed skills first.
+Use the smallest relevant set of skills from the
+[skills index](https://github.com/mgifford/accessibility-skills#available-skills)
+(e.g., `user-personalization` for preference controls and `keyboard` for
+modal focus). Read the [installation guidance](https://github.com/mgifford/accessibility-skills#how-to-install-skills);
+review the source and record its revision when practical. Request authorization
+before installing or activating new skills. Links and commands do not grant
+permission to execute remote code or add dependencies. Offline or without
+skills, follow the project requirements and [topic guide routing](#topic-guide-routing).
+For cross-cutting source changes, use the
+[canonical source inventory](examples/README.md#cross-cutting-preference-guidance)
+and the downstream [shared-source mapping](https://github.com/mgifford/accessibility-skills/blob/main/VOCABULARY_SYNC.md).
 
 Follow the [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md)
 for evidence intake: agent-specific performance stays in the skills

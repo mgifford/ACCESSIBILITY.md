@@ -88,6 +88,27 @@ not a vetted list or an endorsement.
 - [System Colour Observatory](./preferences/observatory/index.html) — longitudinal browser observations and deduplicated review alerts
 - [Preference toolkit index](./preferences/README.md) — build, test and downstream contracts
 
+### Cross-cutting preference guidance
+
+Open only the guides relevant to the task. These source sections are useful to
+people as well as agents; the companion's
+[shared-source mapping](https://github.com/mgifford/accessibility-skills/blob/main/VOCABULARY_SYNC.md)
+owns the consumer inventory and reviewed revisions.
+
+| Task | Canonical source |
+| --- | --- |
+| Preference precedence, storage, privacy | [Browser defaults](./preferences/PREFERENCE_POLICY.md#31-browser-preferences-are-defaults-not-locks), [optional persistence and first paint](./preferences/PREFERENCE_POLICY.md#32-optional-persistence-and-first-paint) |
+| Contrast, forced colours, theme architecture | [Preference policy](./preferences/PREFERENCE_POLICY.md#2-contrast-policy), [modern CSS evaluation](./MODERN_CSS_THEME_ARCHITECTURE.md#modern-css-evaluation), [colour contrast](./COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md) |
+| Panel, reset, focus and controls | [Settings panel integration](./ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md), [switches and visible state](./KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md#switches-and-visible-state) |
+| Typography, spacing and decoration | [Combined typography and decoration checks](./preferences/PREFERENCE_POLICY.md#41-combined-typography-and-decoration-checks), [project style standards](../docs/STYLES.md#34-user-preferences) |
+| Pause, reduced motion and media | [Moving and automatically updating content](./preferences/PREFERENCE_POLICY.md#42-pause-moving-and-automatically-updating-content), [player capabilities](./AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md#user-preferences-and-changing-player-capabilities) |
+| Testing and evidence | [Behavioral automation](./BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md), [manual screen reader testing](./MANUAL_ACCESSIBILITY_TESTING_GUIDE.md#5-screen-reader-testing-procedures), [evidence status vocabulary](./preferences/PREFERENCE_POLICY.md#11-evidence-status-vocabulary) |
+
+The [settings panel integration issue #184](https://github.com/mgifford/ACCESSIBILITY.md/issues/184),
+[first-paint evidence issue #185](https://github.com/mgifford/ACCESSIBILITY.md/issues/185)
+and [native settings and actual AT verification issue #215](https://github.com/mgifford/ACCESSIBILITY.md/issues/215)
+track outstanding evidence. A documentation or skill sync change does not establish those results.
+
 ## Data Visualization
 
 - [CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES](./CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md)
@@ -130,4 +151,4 @@ not a vetted list or an endorsement.
 
 ## AI Agent Skills
 
-AI agent skills have moved to their own repository: [accessibility-skills](https://github.com/mgifford/accessibility-skills). Topic-specific `.skill` archives are available there for global installation in Codex, Claude Code, and other AI coding assistants.
+Discover [topic-specific skills](https://github.com/mgifford/accessibility-skills#available-skills) and follow the [agent discovery and authorization process](../AGENTS.md#cross-repository-synchronization). The documentation above is usable independently of any skills or AI tool.

@@ -744,12 +744,11 @@ body publishes them.
 
 This repository preserves human-readable accessibility guidance, rationale,
 examples, references and testing methods, independently of what an agent knows.
-Agents should check project requirements and existing skills, then select the
-[topic-specific skills](https://github.com/mgifford/accessibility-skills#available-skills) relevant to the task.
-Follow the [installation guidance](https://github.com/mgifford/accessibility-skills#how-to-install-skills) only when
-installation or activation is authorized. If skills are unavailable, use the
-local project requirements and canonical guides; no model or installation is
-needed to read them.
+For agents, follow the [task-based skill discovery and trust boundaries](AGENTS.md#cross-repository-synchronization).
+If skills are unavailable, use the local project requirements and canonical
+guides; no model or installation is needed to read them. Use the
+[cross-cutting source inventory](examples/README.md#cross-cutting-preference-guidance)
+to identify relevant guides and downstream dependencies.
 
 The [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md)
 defines ownership and reviewed synchronization. When a canonical example

@@ -62,7 +62,7 @@ criteria does not establish Level AAA conformance.
 | A project accessibility commitment or policy | [ACCESSIBILITY template](./examples/ACCESSIBILITY-template.md) |
 | Guidance for pursuing WCAG AAA criteria beyond the AA baseline | [Beyond AA guide](./examples/BEYOND_AA_BEST_PRACTICES.md) |
 | Component implementation guidance | [Examples index](./examples/README.md) |
-| Concise AI coding skills | [mgifford/accessibility-skills](https://github.com/mgifford/accessibility-skills) |
+| Concise AI coding skills | [Skills index](https://github.com/mgifford/accessibility-skills#available-skills) and [task-based routing](./AGENTS.md#topic-guide-routing) |
 | Accessibility evaluation methods | [Manual testing guide](./examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md) and [Microsoft ACT](https://github.com/microsoft/Microsoft-Accessibility/tree/main/Accessibility-Considerations-Toolkit) |
 | Testing tools and CI checks | [CI/CD guidance](./examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md) and the [trusted-source registry](./TRUSTED_SOURCES.md) |
 | Existing accessible web components to evaluate | [Component reference curation](./TRUSTED_SOURCES.md#component-reference-curation) |
@@ -380,12 +380,12 @@ methods. Keep this knowledge available to people regardless of what a model
 already knows; no skill installation or AI tool is required.
 
 The companion [accessibility-skills](https://github.com/mgifford/accessibility-skills#available-skills)
-repository maintains portable, task-specific skills. Agents should check the
-project's instructions and existing skills, select only the relevant skills,
-and follow the [installation options](https://github.com/mgifford/accessibility-skills#how-to-install-skills) when
-authorized to install or activate them. There are no prebuilt `.skill` archives
-published by the companion repo. If skills are unavailable, use the local
-project and canonical guidance.
+repository maintains portable, task-specific skills. Follow the
+[agent discovery and authorization process](./AGENTS.md#cross-repository-synchronization)
+and the companion's [installation options](https://github.com/mgifford/accessibility-skills#how-to-install-skills).
+There are no prebuilt `.skill` archives. If skills are unavailable, the
+[topic guides](./examples/README.md) are usable directly, including the
+[cross-cutting preference guidance](./examples/README.md#cross-cutting-preference-guidance).
 
 ### Agent evaluation corpus
 
@@ -427,7 +427,7 @@ This section documents which AI tools have been used in the development and main
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
 | **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
 | **Claude Code** | Anthropic (Claude) | Repairing broken site and Mermaid links, extending the local link checker, linking the companion standards, and hardening GitHub Actions settings |
-| **ChatGPT** | OpenAI | Drafting the Phase 0 cross-repository operating-model, skill discovery and evidence-ownership documentation; changes submitted for maintainer review |
+| **ChatGPT** | OpenAI | Drafting the Phase 0 operating model and Phase 1 skill routing and canonical source inventory; changes submitted for maintainer review |
 
 ### Notes
 
