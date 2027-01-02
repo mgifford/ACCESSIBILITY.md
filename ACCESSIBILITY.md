@@ -252,6 +252,9 @@ and [style standards](docs/STYLES.md).
 - Let the user's preference set the contrast. The default presentation meets AA.
   Use enhanced text contrast (7:1 for normal text, 4.5:1 for large text) inside
   `@media (prefers-contrast: more)`, not for everyone.
+- Treat missing support for `prefers-contrast: more` as a problem to fix.
+  Recommend it in reviews, separately from WCAG failures. See
+  [when support is missing](./examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md#when-support-for-more-contrast-is-missing).
 - For `prefers-contrast: less`, soften the presentation: avoid pure black and
   white, and quiet borders and shadows. Keep text at AA.
 - Check contrast in light, dark, increased-contrast, reduced-contrast, and forced-color
