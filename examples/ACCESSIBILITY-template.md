@@ -60,7 +60,8 @@ disproportionate implementation costs, accessibility regressions, security
 risks, or material functional constraints. For new development, we prefer
 enhanced accessibility practices from the outset and do not deliberately design
 to the lower AA threshold when an applicable AAA criterion can reasonably be
-satisfied.
+satisfied. Text contrast is the exception: apply the AAA ratios when the user
+asks for more contrast, unless a stricter project requirement applies.
 
 For each change, contributors and agents should identify relevant AAA
 criteria, implement low-risk enhancements by default, escalate significant

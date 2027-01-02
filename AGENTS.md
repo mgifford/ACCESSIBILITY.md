@@ -67,7 +67,9 @@ criteria are an explicit stretch goal: prefer the most accessible,
 maintainable implementation that reasonably meets users' needs, and implement
 low-risk, high-value enhancements by default. Do not design to the lower AA
 threshold when an applicable AAA criterion can be satisfied through ordinary
-implementation choices. Satisfying individual AAA criteria does not establish
+implementation choices. Text contrast is the exception: apply the AAA ratios
+when the user asks for more contrast, unless a stricter project requirement
+applies. Satisfying individual AAA criteria does not establish
 Level AAA conformance.
 
 Much of the repository has AI-assisted origins and has not been fully
@@ -363,7 +365,12 @@ Apply these by default where relevant, then test the rendered result:
 Do not regress from existing enhanced accessibility merely because the
 resulting implementation still satisfies AA. A reduction from 8:1 to 4.6:1
 contrast, or from a 48-pixel to a 24-pixel target, is a regression to report
-and review even when it passes the AA threshold. Not every aspirational
+and review even when it passes the AA threshold. Deliberately moving enhanced
+text contrast into `prefers-contrast: more` is not a regression under this
+project's preference policy if the default and `less` modes retain AA and
+the `more` mode reaches AAA in all relevant themes and states. Verify those
+rendered results, respect stricter project requirements, and do not reduce
+contrast that remains useful merely to hit a lower ratio. Not every aspirational
 regression blocks a release, but a meaningful reduction must be visible,
 evaluated, and justified.
 
