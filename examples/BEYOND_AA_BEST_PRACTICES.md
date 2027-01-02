@@ -834,7 +834,11 @@ design token:
 
 A redesign that drops normal-text contrast from 8:1 to 4.6:1, or targets from 48
 to 24 pixels, can still pass AA. It is still a regression to detect, report, and
-review.
+review. For the preference policy in [section 5.2](#52-146-contrast-enhanced),
+a reviewed change that keeps AA in default and less-contrast modes and achieves
+AAA in the more-contrast mode is not a regression solely because the default
+ratio is lower. Verify all relevant themes and states; honor stricter project
+requirements and avoid unnecessary reductions in existing usable contrast.
 
 ### 8.3 Classify regressions
 

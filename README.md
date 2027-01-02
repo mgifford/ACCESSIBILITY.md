@@ -432,7 +432,7 @@ This section documents which AI tools have been used in the development and main
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
 | **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
 | **Claude Code** | Anthropic (Claude) | Repairing broken site and Mermaid links, extending the local link checker, linking the companion standards, and hardening GitHub Actions settings |
-| **ChatGPT** | OpenAI | Drafting the Phase 0 operating model, Phase 1 skill routing and canonical source inventory, and the versioned release workflow; changes submitted for maintainer review |
+| **ChatGPT** | OpenAI | Drafting the Phase 0 operating model, Phase 1 skill routing and canonical source inventory, the versioned release workflow, and clarification of the contrast preference policy; changes submitted for maintainer review |
 
 ### Notes
 
