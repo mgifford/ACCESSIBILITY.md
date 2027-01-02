@@ -40,6 +40,11 @@ It is one of three companion standards:
 5. **Review the registry** → [TRUSTED_SOURCES.yaml](./examples/TRUSTED_SOURCES.yaml)
 6. **Go beyond AA** → Apply [Beyond AA: Accessibility Best Practices](./examples/BEYOND_AA_BEST_PRACTICES.md)
 
+For repeatable adoption, choose a reviewed [versioned release](https://github.com/mgifford/ACCESSIBILITY.md/releases)
+instead of rolling `main`. The historical `2026-final` snapshot remains
+available. See the [release policy and pinning instructions](./CONTRIBUTING.md#versioned-releases)
+for matching skills, reviewing changes and upgrading.
+
 **WCAG 2.2 AA is the baseline. Enhanced accessibility is the preferred direction.**
 The template and agent instructions treat applicable Level AAA criteria as a
 stretch goal: low-risk, high-value improvements are expected by default, while
@@ -427,7 +432,7 @@ This section documents which AI tools have been used in the development and main
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
 | **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
 | **Claude Code** | Anthropic (Claude) | Repairing broken site and Mermaid links, extending the local link checker, linking the companion standards, and hardening GitHub Actions settings |
-| **ChatGPT** | OpenAI | Drafting the Phase 0 operating model and Phase 1 skill routing and canonical source inventory; changes submitted for maintainer review |
+| **ChatGPT** | OpenAI | Drafting the Phase 0 operating model, Phase 1 skill routing and canonical source inventory, and the versioned release workflow; changes submitted for maintainer review |
 
 ### Notes
 
