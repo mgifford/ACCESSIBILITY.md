@@ -164,7 +164,7 @@ full_width: true
       <p>
         <strong>Key:</strong><br>
         📋 Reference and adapt: <code>ACCESSIBILITY-template.md</code>, files in <code>examples/</code><br>
-        🤖 Install globally in AI agents: see <a href="https://github.com/mgifford/accessibility-skills">accessibility-skills</a><br>
+        🤖 Discover relevant agent skills: see <a href="https://github.com/mgifford/accessibility-skills#available-skills">accessibility-skills</a><br>
         📖 Read for guidance: <code>README.md</code>, <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code><br>
         🛠️ Jekyll/docs site: <code>_layouts/</code>, <code>_config.yml</code>, <code>assets/</code>, <code>index.md</code>
       </p>
@@ -479,10 +479,18 @@ full_width: true
     <h2>Skills</h2>
     <div class="prose">
       <p>
-        AI agent skills have moved to a dedicated repository:
-        <a href="https://github.com/mgifford/accessibility-skills"><strong>accessibility-skills</strong></a>.
-        Topic-specific <code>.skill</code> archives (forms, keyboard, maps, SVG, and more) are available
-        there for global installation in Claude Code, Codex, and other AI coding assistants.
+        Human-readable guidance and examples remain here. No AI tool is required
+        to use them. The companion repository
+        <a href="https://github.com/mgifford/accessibility-skills#available-skills"><strong>accessibility-skills</strong></a>
+        provides task-specific agent skills. Check project instructions and existing skills,
+        and follow the <a href="https://github.com/mgifford/accessibility-skills#how-to-install-skills">installation options</a>
+        only when authorized to install or activate new skills. If skills are unavailable,
+        use the local and canonical guidance.
+      </p>
+      <p>
+        The <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md">shared operating model</a>
+        keeps agent evaluation evidence with the skills, and allows verified, transferable
+        accessibility findings to inform these guides through reviewed changes.
       </p>
       <p>
         For deciding whether a fix belongs locally, in an installed capability, or
@@ -512,7 +520,10 @@ full_width: true
       <article class="step">
         <h3>3. Configure AI Agents</h3>
         <p>
-          Install skills globally from the <a href="https://github.com/mgifford/accessibility-skills">accessibility-skills</a> repository in Codex, Claude Code, or other AI coding assistants. Or reference <a href="./AGENTS.md">AGENTS.md</a> / create <code>.cursorrules</code> for project-level configuration.
+          Use <a href="./AGENTS.md">AGENTS.md</a> or equivalent project-level instructions.
+          Check existing skills and select the relevant ones from
+          <a href="https://github.com/mgifford/accessibility-skills#how-to-install-skills">accessibility-skills</a> when authorized.
+          You can use the canonical guidance without installing skills.
         </p>
       </article>
       <article class="step">

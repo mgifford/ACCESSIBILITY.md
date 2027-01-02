@@ -12,7 +12,7 @@ It is one of three companion standards:
 | [SUSTAINABILITY.md](https://github.com/mgifford/sustainability.md) | Environmental and compute-efficiency constraints |
 | [STYLES.md](https://github.com/mgifford/STYLES.md) | Voice, design tokens, and AI agent style rules |
 
-> **Looking for the Claude Skills approach?** If you want to add accessibility guidance to a project as installable agent skills, see the companion repo: **[mgifford/accessibility-skills](https://github.com/mgifford/accessibility-skills/) (now with evals)**.
+> **For AI coding agents:** discover [topic-specific accessibility skills](https://github.com/mgifford/accessibility-skills#available-skills). See the [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md) for the responsibilities of both repositories.
 
 ---
 
@@ -374,11 +374,18 @@ For a broad view of where AI intersects with accessibility research, Robert Dodd
 
 ## 🧩 AI Agent Skills
 
-AI agent skills have moved to a dedicated repository: **[accessibility-skills](https://github.com/mgifford/accessibility-skills)**.
+The [examples index](./examples/README.md) points to the canonical human-readable
+guidance, rationale, standards references, implementation examples and testing
+methods. Keep this knowledge available to people regardless of what a model
+already knows; no skill installation or AI tool is required.
 
-Topic-specific `.skill` archives (forms, keyboard, maps, SVG, and more) are available there for global installation in Claude Code, Codex, and other AI coding assistants.
-
-We will do our best to keep the instructions consistent whichever way you use this. 
+The companion [accessibility-skills](https://github.com/mgifford/accessibility-skills#available-skills)
+repository maintains portable, task-specific skills. Agents should check the
+project's instructions and existing skills, select only the relevant skills,
+and follow the [installation options](https://github.com/mgifford/accessibility-skills#how-to-install-skills) when
+authorized to install or activate them. There are no prebuilt `.skill` archives
+published by the companion repo. If skills are unavailable, use the local
+project and canonical guidance.
 
 ### Agent evaluation corpus
 
@@ -394,6 +401,15 @@ Chromium and axe-core checks, and optional recorded model runs. It is not a mode
 ranking, a WCAG conformance result, or evidence that a skill improves outcomes
 without a recorded comparison. This repository links to the corpus and does not
 copy its cases or maintain a parallel evaluation set.
+
+The [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md)
+defines the reviewed loop in both directions. Agent performance evidence stays
+with the skills; implementation, native OS, browser, assistive technology and
+participant evidence about this repository's reference examples belongs here.
+An actual product retains its own evaluation evidence. Reproducible,
+transferable accessibility discoveries may be proposed back to the appropriate
+guide in a reviewed PR, with linked provenance, licensing, methods and
+limitations. Raw model logs and scores are not copied upstream.
 
 ---
 
@@ -411,6 +427,7 @@ This section documents which AI tools have been used in the development and main
 | **GitHub Copilot Coding Agent (GPT-5.4 mini)** | GitHub Copilot / OpenAI | Updating the CI/CD accessibility example to match the upstream `accessibility-skills` CI/CD skill and validating the resulting diff |
 | **DeepSeek Harness (deepseek-flash)** | DeepSeek | Drafting the Beyond AA policy and guide, updating topic guides and agent instructions, improving the published site, and running link, axe-core, Playwright and Jekyll validation. All changes reviewed by a human before merge |
 | **Claude Code** | Anthropic (Claude) | Repairing broken site and Mermaid links, extending the local link checker, linking the companion standards, and hardening GitHub Actions settings |
+| **ChatGPT** | OpenAI | Drafting the Phase 0 cross-repository operating-model, skill discovery and evidence-ownership documentation; changes submitted for maintainer review |
 
 ### Notes
 
@@ -494,7 +511,7 @@ npm run sync:report -- --output sync-report.md
 ```
 
 No model, network request, GitHub credential, or monorepo is required. See
-[SYNC_WORKFLOW.md](https://github.com/mgifford/accessibility-skills/blob/main/SYNC_WORKFLOW.md)
+[SYNC_WORKFLOW.md](https://github.com/mgifford/accessibility-skills/blob/main/docs/SYNC_WORKFLOW.md)
 for discovery precedence, statuses, review decisions, and PR order. The
 optional agent prompt is
 [UPDATE_SKILL_FROM_CANONICAL.md](https://github.com/mgifford/accessibility-skills/blob/main/prompts/UPDATE_SKILL_FROM_CANONICAL.md).
