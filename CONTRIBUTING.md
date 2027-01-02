@@ -85,6 +85,68 @@ readability, agent instruction reliability, verification completeness,
 technology compatibility, and maintainability. Do not impose arbitrary token
 reduction quotas.
 
+## Versioned releases
+
+Use `main` for rolling updates or a published tag/commit for repeatable adoption
+and evaluation. [GitHub Releases](https://github.com/mgifford/ACCESSIBILITY.md/releases)
+provide the notes and standard source archives; no extra installer is required.
+For example, to review a pinned snapshot (substitute the chosen tag):
+
+```bash
+git clone --branch v1.0.0 https://github.com/mgifford/ACCESSIBILITY.md.git
+cd ACCESSIBILITY.md
+git rev-parse HEAD
+git diff 2026-final v1.0.0
+```
+
+Compare the reported commit with the release notes. Review changes before
+upgrading a project's adopted files; a new release does not update them
+automatically. `2026-final` is a historical checkpoint, not a promise of
+cross-repository synchronization.
+
+### Version selection
+
+Use independent `vMAJOR.MINOR.PATCH` release tags in both repositories:
+
+- **Major:** incompatible consumer-facing policy, discovery/install paths,
+  schemas, record contracts, or interfaces requiring migration.
+- **Minor:** backward-compatible additions or material guidance improvements.
+- **Patch:** backward-compatible corrections, including documentation fixes.
+
+Release versions are distinct from WCAG, schema and evidence-format versions.
+Matching version numbers alone do not establish compatibility. The maintainer
+releases when a coherent, reviewed set of changes warrants a stable snapshot,
+not on every merge or a fixed calendar. Never move a published tag; publish
+a new version to correct a release.
+
+### Release checklist
+
+Use this checklist as a dry run before seeking maintainer approval.
+
+1. Choose the version and exact candidate commit on each repository's reviewed
+   `main`; record full SHAs and check that the working trees are clean.
+2. Confirm relevant CI is green on the candidates, including local links,
+   rendered site, trusted-source changes, schema, fingerprint and repair
+   catalogue checks as applicable. Review actual manual/AT and evaluation
+   evidence relevant to the changes; resolve critical blockers. Record
+   remaining issues and explicit deferrals with their limitations.
+3. Confirm the exact canonical and skill candidates together using the
+   [sync workflow](https://github.com/mgifford/accessibility-skills/blob/main/docs/SYNC_WORKFLOW.md)
+   and [downstream release checks](https://github.com/mgifford/accessibility-skills/blob/main/CONTRIBUTING.md#versioned-releases).
+   Review drift decisions and re-check current main before publishing.
+4. Draft release notes with the tag and full commit SHA, compatible peer tag
+   and SHA, change summary (policy, examples, source and standards revisions),
+   migration/upgrade steps, issue and PR links, CI and relevant evidence links,
+   and known limitations or untested scenarios. Link evidence to its owning
+   repository rather than copying it. A release does not certify accessibility
+   or model accuracy; distinguish automated and human-verified results.
+5. Obtain explicit maintainer approval of the candidates and notes. Publish
+   the canonical GitHub Release first, then the compatible skills release
+   after final pin validation. Link the canonical release from the skills
+   notes and add the published skills release link to the canonical notes.
+   Verify both published tags resolve to the reviewed SHAs and their links
+   resolve. Do not auto-publish or rewrite either commit to insert a peer hash.
+
 ## Code of collaboration
 
 - Be respectful and constructive.
