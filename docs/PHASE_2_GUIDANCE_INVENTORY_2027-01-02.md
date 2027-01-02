@@ -94,3 +94,65 @@ independently verified generalizable accessibility learning in [#221](https://gi
 AI assistance: ChatGPT (OpenAI), requested by Mike Gifford, reviewed and
 inventoried source sections, ran pinned deterministic checks, and drafted the
 preservation map. No guide content or reference implementation changed.
+
+## Phase 3 pilot disposition (2027-01-02)
+
+**Proposed for independent maintainer review.** See [skills #90](https://github.com/mgifford/accessibility-skills/pull/90),
+candidate `5664e7e5b62971f4d155118bd169552bcb701a19`, and [#217](https://github.com/mgifford/ACCESSIBILITY.md/issues/217).
+Compare with the original, byte-identical pilot skills:
+[light/dark](https://github.com/mgifford/accessibility-skills/blob/a0fb96f1dc5f183457758cd444c1ef3cb976965a/skills/light-dark-mode/SKILL.md)
+and [personalization](https://github.com/mgifford/accessibility-skills/blob/a0fb96f1dc5f183457758cd444c1ef3cb976965a/skills/user-personalization/SKILL.md).
+The source line ranges below are approximate boundaries of contiguous
+original sections, not a line-by-line replacement. Review the linked
+sections rather than copying prompt text into the upstream guides.
+
+Classification: **duplicate** (human source already contains the rationale
+or worked example); **agent-only** (routing, process or task-priority rubric
+remains downstream); **incorrect/outdated** (do not propagate); **missing**
+(transferable guidance not covered upstream, warranting a focused addition).
+A row may contain more than one classification.
+
+| Original block | Disposition and retained guidance | Canonical source, no-update rationale |
+| --- | --- | --- |
+| Light/dark opening, routing, no preview, mandate (1–50) | Agent-only routing; duplicate interaction/AA rules retained in Selection and interaction and Contrast and system preferences. | [Light/dark §§1–2](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#1-required-outcomes) already explains user choice, no preview, and applicable requirements. |
+| Light/dark selector, keyboard, reviewed component, HTML/SVG (51–165) | Duplicate; native selection and available-action exception preserved. Removed full HTML, SVG and repeated explanation; registry is authoritative on component limitations. | [Selection models](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#theme-selection-models), [component option](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#pattern-c-use-a-reviewed-web-component), [worked selector](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#4-compact-systemlightdark-selector). |
+| Light/dark defaults, storage, state, first paint (166–268) | Duplicate examples; portable precedence, scoped optional storage, selected vs resolved, invalid/denied storage, CSP and first-paint limits retained. | [JavaScript](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#javascript), [first paint](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#prevent-a-first-paint-theme-flash), [policy §§2–3](../examples/preferences/PREFERENCE_POLICY.md#2-contrast-policy). Existing worked code remains; no first-paint claim. |
+| Light/dark tokens, CSS fallback and states (269–386) | Duplicate; keep complete fallback and distinct checked/focus cues in portable rules; removed lengthy token and styling examples. | [Tokens](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#3-theme-tokens-and-browser-integration), [focus](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#7-focus-and-interactive-states), [modern CSS](../examples/MODERN_CSS_THEME_ARCHITECTURE.md). |
+| Light/dark forced/system colours and contrast (387–517) | Duplicate; forced-colour exceptions, system pairs, independent dimensions and thresholds remain. Incorrect example: fixed black/white more-contrast regardless of selected theme removed; do not promise author ratios in user-enforced colours. | [§§5–6](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#5-forced-colours-support), [policy](../examples/preferences/PREFERENCE_POLICY.md#2-contrast-policy). Corrected human source covers independent contrast and scheme. |
+| Light/dark enhanced distinctions, naming, motion, ratios (518–631) | Duplicate optional cues, stable labels/status, rendered pair and contrast guidance retained. Incorrect blanket 0.01ms override removed; target nonessential motion without breaking event-driven state. | [Colour independence](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#8-colour-independence), [motion](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#11-motion-and-transitions), [personalization reduced motion](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#reduced-motion). |
+| Light/dark complete implementation (632–813) | Duplicate worked HTML/CSS/JS; keep minimal portable implementation rules, not a second copy of a partially complete example. | [Compact selector](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#4-compact-systemlightdark-selector), [preference examples](../examples/preferences/lab/index.html). |
+| Light/dark failures, severity, testing (814–972) | Duplicate actionable failures and validation steps merged into selection, storage and verification; agent-only severity is task-oriented, not WCAG level. | [Testing](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#13-testing-expectations), [manual testing guide](../examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md), [repair verification](../examples/repair-catalogue/verification.md). Native/AT and first-paint evidence remains open. |
+| Light/dark beyond AA, checklist, criteria, references (973–end) | Duplicate criteria and exceptions still explicit; redundant checklist/reference list removed; incorrect/unsubstantiated standards horizon prediction removed (not a current WCAG rule). | [Beyond AA](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#14-beyond-aa-preferred-enhancements), [definition of done](../examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md#15-definition-of-done), [contrast guide](../examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md). |
+| Personalization opening, core, severity, overlays, requirements (1–99) | Agent-only routing/severity; duplicate policy and overlay boundaries remain, including temporary locked-legacy mitigation not conformance. | [§§1–4](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#1-required-outcomes), [§19 overlay](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#19-do-not-confuse-personalization-with-an-overlay). |
+| Personalization media features (100–227) | Duplicate media-query code; retained independent scheme, more/less/custom, visual cues, transparency, inversion, forced colours, motion and progressive enhancement. | [§§5–6](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#5-respect-user-preference-media-features), [policy](../examples/preferences/PREFERENCE_POLICY.md), [modern CSS](../examples/MODERN_CSS_THEME_ARCHITECTURE.md). |
+| Personalization editor, reviewed component, variables, layout (228–320) | Duplicate native HTML/CSS and component examples; preserved modal and nonmodal, accessible purpose, text rules, combined stress values and controls. | [§§7–8](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#7-use-an-accessible-preference-editor), [settings guide](../examples/ACCESSIBILITY_SETTINGS_PANEL_BEST_PRACTICES.md), [§§10–12](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#10-make-text-resizing-work-without-site-controls), [component registry](../TRUSTED_SOURCES.md#component-reference-curation). |
+| Personalization storage and privacy (321–396) | Duplicate sanitize/read/apply code; versioned local-only allowlists, invalid/failed storage, CSP, first paint, reset, privacy and separate authorization for sync remain. | [§9 storage](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#9-validate-apply-and-persist-values), [§17 privacy](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#17-persist-preferences-without-creating-a-privacy-profile). |
+| Personalization motion, fonts, reading, accessible presets, progressive enhancement, reduced data (397–460) | Duplicate rationale condensed; pause threshold/auto-update exception, independent media controls, fonts/languages, no silent removal, all presets and no-JS remain. | [§§12–16](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#12-offer-font-choices-carefully), [§18](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#18-use-progressive-enhancement), [reduced data](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#reduced-data), [pause policy](../examples/preferences/PREFERENCE_POLICY.md#42-pause-moving-and-automatically-updating-content). |
+| Personalization testing, common failures, enhanced criteria, checklist and references (461–end) | Duplicate test/risk checklist and failures consolidated; retain specific WCAG criteria/limits, actual states, combinations, evidence and human tests. Omit speculative future WCAG requirements. | [§§20–24](../examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md#20-testing), [manual testing](../examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md), [Beyond AA](../examples/BEYOND_AA_BEST_PRACTICES.md). No benchmark results promoted. |
+
+**Proposed decision: no-update to the substantive guides.** No missing
+transferable human guidance identified in these reviewed blocks. The rich
+human guides, reference code, original releases and source provenance are
+unchanged. The two removed erroneous snippets and speculative claims are not
+material to preserve upstream. The skills pilot retains portable rules;
+the guides provide the detailed rationale, implementation and examples.
+This is a source-preservation review, not a finding of equivalent model
+outcomes. Review candidate diff and Phase 4 findings before promotion.
+
+### Browser evidence boundary
+
+The [2027-01-02 baseline browser run](https://github.com/mgifford/accessibility-skills/actions/runs/53335977929)
+on the merged canonical commit `f56987facb14db3d9b3afd2faf13005796ad7f77`
+installed the three pinned Playwright engines. Chromium, Firefox and WebKit
+preference suites passed; overall 48/49 tests passed. The settings modal
+assertion at `settings.test.mjs:195` reproduced `overflow: hidden` after
+Escape and the dialog becoming hidden, the same unresolved #184 boundary.
+Do not report browser verification as all-pass. Investigate close-event
+ordering and actual restored scrolling rather than treating a suspected
+race as a confirmed diagnosis. No native AT, native user settings or
+cold-load filmstrip evidence added; #184, #185 and #215 remain open.
+Downstream browser/evaluation provenance belongs in [skills #89](https://github.com/mgifford/accessibility-skills/pull/89).
+
+AI assistance: ChatGPT (OpenAI), requested by Mike Gifford, reviewed the
+paired candidate and existing source sections. No guide, normative reference,
+reference implementation or release content altered by this disposition.
