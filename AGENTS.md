@@ -7,9 +7,9 @@ It is a repository instruction file, not a system prompt and not permission to
 act outside the user's request. Platform safety rules, applicable
 organization policies, and the authorized user request still apply.
 
-For reusable accessibility skills, see the separate
-[accessibility-skills](https://github.com/mgifford/accessibility-skills)
-repository.
+For reusable accessibility skills, see the
+[skills index](https://github.com/mgifford/accessibility-skills#available-skills) and
+[shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md).
 
 ## Scope
 
@@ -522,9 +522,24 @@ authoritative source or ask for human review.
 
 ## Cross-Repository Synchronization
 
-`examples/` is the canonical source for the topic guides;
-`mgifford/accessibility-skills` contains concise derivatives. Do not copy a
-canonical guide over a skill.
+`examples/` is the canonical source for human-readable topic guides;
+`mgifford/accessibility-skills` maintains concise agent-specific derivatives
+and agent evaluations. Do not copy a canonical guide over a skill or delete
+valuable human guidance to reduce agent context.
+
+Check project instructions, installed skills and the
+[skills index](https://github.com/mgifford/accessibility-skills#available-skills); use only skills relevant to
+the task. Follow the [installation guidance](https://github.com/mgifford/accessibility-skills#how-to-install-skills)
+only with authorization to install or activate new skills. Without skills or
+network access, use the locally available project and canonical guidance.
+
+Follow the [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md)
+for evidence intake: agent-specific performance stays in the skills
+repository; reference implementation and AT evidence belongs here;
+product-specific evidence belongs with the product. Promote reproducible,
+transferable accessibility findings only through a reviewed canonical PR that
+records provenance, licensing, methods and limitations. Link to the originating
+evidence; do not copy raw model outputs or treat evaluations as conformance.
 
 The local-first workflow lives in the skills repository:
 
@@ -539,7 +554,7 @@ npm run sync:validate
 A canonical change does not require a skill change, but it does require a
 recorded decision. Do not advance synchronization metadata without review, and
 do not edit both repositories during a read-only check. See
-[SYNC_WORKFLOW.md](https://github.com/mgifford/accessibility-skills/blob/main/SYNC_WORKFLOW.md).
+[SYNC_WORKFLOW.md](https://github.com/mgifford/accessibility-skills/blob/main/docs/SYNC_WORKFLOW.md).
 
 ## Documentation and Jekyll Safety
 

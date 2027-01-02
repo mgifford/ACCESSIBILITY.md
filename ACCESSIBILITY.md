@@ -742,12 +742,25 @@ body publishes them.
 
 ### Coordinating companion skills
 
-Topic-specific skills are maintained in the separate
-[accessibility-skills](https://github.com/mgifford/accessibility-skills)
-repository. When a canonical example changes, identify any companion skill
-that may need a corresponding update. Do not assume this repository has an
-automatic skill-synchronization workflow unless a current workflow can be
-verified.
+This repository preserves human-readable accessibility guidance, rationale,
+examples, references and testing methods, independently of what an agent knows.
+Agents should check project requirements and existing skills, then select the
+[topic-specific skills](https://github.com/mgifford/accessibility-skills#available-skills) relevant to the task.
+Follow the [installation guidance](https://github.com/mgifford/accessibility-skills#how-to-install-skills) only when
+installation or activation is authorized. If skills are unavailable, use the
+local project requirements and canonical guides; no model or installation is
+needed to read them.
+
+The [shared operating model](https://github.com/mgifford/accessibility-skills/blob/main/docs/OPERATING_MODEL.md)
+defines ownership and reviewed synchronization. When a canonical example
+changes, identify affected skills and record a review decision rather than
+copying the entire guide. Agent evaluation evidence stays with the skills;
+browser, native OS, AT and participant evidence about our reference
+implementations belongs here, and product-specific evidence belongs with the
+product. Reproducible, transferable findings from skill evaluations may be
+proposed here through a reviewed PR with provenance, source licensing,
+scope and limitations. Link to the evidence rather than copying model logs
+or scores. Neither a benchmark nor an automated test proves conformance.
 
 ### Review triggers
 
