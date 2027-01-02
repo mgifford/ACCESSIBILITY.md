@@ -19,6 +19,8 @@ commitment, see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 - [Definition of Done for accessibility reports](./DEFINITION_OF_DONE.md)
 - [Measured accessibility baseline](./ACCESSIBILITY_BASELINE.md) — dated site
   measurements and regression-review guidance
+- [2027 Phase 2 canonical guidance inventory](./PHASE_2_GUIDANCE_INVENTORY_2027-01-02.md) —
+  preserved human guidance and reference evidence for the skills pilot
 - [Beyond AA cross-repository change inventory](./BEYOND_AA_SYNC_INVENTORY.md) —
   canonical changes prepared for the accessibility-skills synchronization
 - [Information efficiency review](./INFORMATION_EFFICIENCY.md) — measured
